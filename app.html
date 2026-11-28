@@ -1004,13 +1004,13 @@
                 });
                 imgsHtml += `</div>`;
 
-                if (contentHtml.includes('<p1>')) {
-                    contentHtml = contentHtml.replace(/<p1>/g, imgsHtml);
+                if (/<p1>|&lt;p1\s*&gt;/.test(contentHtml)) {
+                    contentHtml = contentHtml.replace(/<p1>|&lt;p1\s*&gt;/g, imgsHtml);
                 } else {
                     contentHtml += imgsHtml;
                 }
             }
-            contentHtml = contentHtml.replace(/<p[2-9]>/g, '');
+            contentHtml = contentHtml.replace(/<p[1-9]>|&lt;p[1-9]\s*&gt;/g, '');
 
             const me = (function () {
                 try { return JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { return null; }
