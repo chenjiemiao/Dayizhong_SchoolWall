@@ -393,7 +393,13 @@
         .utag-已封禁 { border-color: #636e72; color: #636e72; }
             .online-inline { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; font-size: 11px; color: var(--text-muted); vertical-align: middle; }
         .online-inline b { color: #55efc4; font-weight: normal; }
-            .hall-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; gap: 14px; align-items: flex-start; }
+            .utag.text-admin { border-color: #ff7675; color: #ff7675; background: rgba(255,118,117,.08); }
+        .utag.text-gold { border-color: #ffd166; color: #ffd166; background: rgba(255,209,102,.08); }
+        .utag.text-diamond { border-color: #74b9ff; color: #74b9ff; background: rgba(116,185,255,.08); }
+        .utag.text-rainbow { border-color: #a29bfe; color: #a29bfe; background: rgba(162,155,254,.08); }
+        .utag.witness { border-color: #ff9a9e; color: #ff9a9e; background: rgba(255,154,158,.08); }
+        .utag.hall { border-color: #fdcb6e; color: #fdcb6e; background: rgba(253,203,110,.1); }
+        .hall-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; gap: 14px; align-items: flex-start; }
         .hall-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ffd166; }
         .hall-body { flex: 1; min-width: 0; }
         .hall-name { font-size: 16px; font-weight: bold; color: var(--text-main); margin-bottom: 4px; }
@@ -1213,7 +1219,13 @@
                     const av = x.avatar
                         ? '<img class="hall-avatar" src="' + esc(x.avatar) + '" alt="">'
                         : '<div class="hall-avatar" style="background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:22px">🍍</div>';
-                    const tags = (x.titles || []).map((t) => '<span class="utag utag-hall">' + esc(t) + '</span>').join('');
+                    const tagCls = (t) => {
+                        const s2 = String(t);
+                        if (s2.indexOf('名人堂') >= 0) return 'utag hall';
+                        if (s2.indexOf('见证') >= 0) return 'utag witness';
+                        return 'utag ' + (titleClass(s2) || '');
+                    };
+                    const tags = (x.titles || []).map((t) => '<span class="' + tagCls(t) + '">' + esc(t) + '</span>').join('');
                     return '<div class="hall-card">' + av +
                         '<div class="hall-body">' +
                         '<div class="hall-name">' + esc(x.nickname) + ' <span style="font-size:12px;color:#888">#' + (i + 1) + '</span></div>' +
