@@ -1,4 +1,4 @@
-const CACHE = 'dayizhong-wall-v3';
+const CACHE = 'dayizhong-wall-v4';
 const SHELL = [
   './',
   './index.html',
@@ -32,10 +32,25 @@ self.addEventListener('fetch', (e) => {
 
   // 接口一律走网络，永不缓存
   if (url.hostname.indexOf('tcloudbase') !== -1) return;
-  if (url.hostname.indexOf('supabase') !== -1) return;
   if (url.pathname.indexOf('/functions/v1/') !== -1) return;
   if (url.pathname.indexOf('/rest/v1/') !== -1) return;
-  if (url.pathname.indexOf('/storage/v1/') !== -1) return;
+
+  // 媒体文件（背景视频/音乐/图片）：缓存优先，只下一次
+  if (url.pathname.indexOf('/storage/v1/object/public/') !== -1) {
+    e.respondWith(
+      caches.match(req).then((hit) => {
+        if (hit) return hit;
+        return fetch(req).then((res) => {
+          if (res && (res.status === 200 || res.type === 'opaque')) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
 
   // 页面：网络优先，断网时用缓存
   if (req.mode === 'navigate' || req.destination === 'document') {
