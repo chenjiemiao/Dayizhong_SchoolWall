@@ -1872,10 +1872,11 @@
 
         const themeBtn = document.getElementById('theme-toggle');
         if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); themeBtn.innerHTML = '☀️'; }
+        else { themeBtn.innerHTML = '🌙'; }
         function toggleTheme() {
             document.body.classList.toggle('light-theme');
             if (document.body.classList.contains('light-theme')) { localStorage.setItem('theme', 'light'); themeBtn.innerHTML = '☀️'; } 
-            else { localStorage.setItem('theme', 'light'); themeBtn.innerHTML = '🌙'; }
+            else { localStorage.setItem('theme', 'dark'); themeBtn.innerHTML = '🌙'; }
         }
 
         const bgm = document.getElementById('bgm');
