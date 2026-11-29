@@ -380,8 +380,8 @@
         .main-col { min-width: 0; }
         .side-col { position: sticky; top: 74px; display: flex; flex-direction: column; gap: 10px; }
         @media (max-width: 900px) {
-            .page-layout { grid-template-columns: 1fr; }
-            .side-col { position: static; order: -1; }
+            .page-layout { grid-template-columns: 1fr; padding: 0 10px; }
+            .side-col { display: none; }
         }
         .trend-card { background: rgba(30,30,30,.66); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; }
         .trend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
