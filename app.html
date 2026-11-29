@@ -685,6 +685,29 @@
             .post-title { font-size: 18px; }
             .post-content { font-size: 15px; }
         }
+    
+        /* ===== 新手引导 ===== */
+        .onboard-overlay { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: center; justify-content: center;
+            padding: 20px; background: rgba(0, 0, 0, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        .onboard-overlay[hidden] { display: none; }
+        .onboard-box { width: min(440px, 100%); max-height: 86vh; overflow-y: auto;
+            background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-lg);
+            padding: 28px 26px 24px; box-shadow: var(--sh-lg); text-align: center;
+            animation: onboardIn .32s var(--ease); }
+        @keyframes onboardIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+        .onboard-emoji { font-size: 42px; line-height: 1; margin-bottom: 12px; }
+        .onboard-box h2 { font-size: 19px; margin: 0 0 8px; color: var(--ink); }
+        .onboard-lead { font-size: 13px; color: var(--ink-2); margin: 0 0 18px; line-height: 1.7; }
+        .onboard-list { text-align: left; display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px; }
+        .onboard-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+        .onboard-ico { flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 1px 0; white-space: nowrap; }
+        .onboard-foot { font-size: 11.5px; color: var(--ink-3); line-height: 1.7; margin: 0 0 18px; }
+        .onboard-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .onboard-actions .hero-btn { padding: 10px 22px; font-size: 13.5px; }
+        /* Hero 里的图鉴入口 */
+        .codex-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-3);
+            cursor: pointer; margin-top: 12px; transition: .18s; }
+        .codex-link:hover { color: var(--p600); }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -754,6 +777,9 @@
                             <span class="ci-ico" id="checkin-pill-ico"></span>
                             <span id="checkin-pill-text">签到</span>
                         </button>
+                    </div>
+                    <div class="codex-link" onclick="openCodex()">
+                        <span class="ico-inline" data-icon="trophy" data-size="13"></span>头衔图鉴 · 看看能拿到什么
                     </div>
                 </div>
                 <div class="hero-stats" id="hero-stats">
@@ -883,6 +909,37 @@
                 <h3>📖 头衔图鉴</h3>
                 <div id="title-codex-list" class="codex-list"></div>
                 <p class="codex-foot">普通用户最多同时佩戴 3 个头衔，站长和管理员 4 个。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="onboard-overlay" class="onboard-overlay" hidden>
+        <div class="onboard-box">
+            <div class="onboard-emoji">🏅</div>
+            <h2>欢迎来到校园墙</h2>
+            <p class="onboard-lead">这里有一套「头衔」系统，你可能还不知道。</p>
+            <div class="onboard-list">
+                <div class="onboard-item">
+                    <span class="onboard-ico text-gold">🍍StarsPro</span>
+                    <span>拿到头衔后，名字旁边会亮起专属样式</span>
+                </div>
+                <div class="onboard-item">
+                    <span class="onboard-ico text-diamond">🍍Stars++</span>
+                    <span>某些头衔还会附赠头像框</span>
+                </div>
+                <div class="onboard-item">
+                    <span class="onboard-ico text-rainbow">🎄初雪之约</span>
+                    <span>节日限定头衔，会解锁专属背景</span>
+                </div>
+                <div class="onboard-item">
+                    <span class="onboard-ico text-admin">🏆名人堂</span>
+                    <span>被站长写进名人堂，是这站最高的荣誉</span>
+                </div>
+            </div>
+            <p class="onboard-foot">大部分头衔靠签到、参与、被站长认可获得。点下面看看全集。</p>
+            <div class="onboard-actions">
+                <button class="btn hero-btn" onclick="onboardSeeCodex()">看头衔图鉴</button>
+                <button class="btn hero-btn ghost" onclick="closeOnboard()">以后再说</button>
             </div>
         </div>
     </div>
@@ -1882,6 +1939,7 @@
                 heroGreeting();
                 loadHeroStats();
                 refreshCheckinPill();
+                maybeShowOnboard();
                 loadTrend();
             } else {
                 errorMsg.style.display = 'block';
@@ -1967,6 +2025,30 @@
             } catch (e) {
                 box.textContent = '网络请求失败';
             }
+        }
+
+        const ONBOARD_KEY = 'wall_onboard_v1';
+
+        function maybeShowOnboard() {
+            if (localStorage.getItem(ONBOARD_KEY)) return;
+            const box = document.getElementById('onboard-overlay');
+            if (!box) return;
+            setTimeout(function () {
+                box.hidden = false;
+                document.body.style.overflow = 'hidden';
+            }, 900);
+        }
+
+        function closeOnboard() {
+            const box = document.getElementById('onboard-overlay');
+            if (box) box.hidden = true;
+            document.body.style.overflow = 'auto';
+            localStorage.setItem(ONBOARD_KEY, '1');
+        }
+
+        function onboardSeeCodex() {
+            closeOnboard();
+            openCodex();
         }
 
         async function openCodex() {
