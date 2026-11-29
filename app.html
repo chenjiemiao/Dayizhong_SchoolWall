@@ -602,6 +602,12 @@
             font-size: 13px; font-weight: 600; cursor: pointer; width: fit-content; transition: .2s; box-shadow: 0 0 0 0 rgba(85,239,196,0); }
         .online-pill:hover { background: rgba(85, 239, 196, .1); border-color: #55efc4; box-shadow: 0 0 14px -4px rgba(85,239,196,.5); }
         .online-pill b { font-size: 15px; color: #55efc4; margin: 0 1px; font-variant-numeric: tabular-nums; }
+        .checkin-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 99px;
+            background: rgba(255, 158, 198, .06); border: 1px solid rgba(255, 158, 198, .42); color: var(--p600);
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; font-family: inherit; }
+        .checkin-pill:hover { background: rgba(255, 158, 198, .16); border-color: var(--p600); }
+        .checkin-pill.done { background: rgba(85, 239, 196, .08); border-color: rgba(85, 239, 196, .5); color: #55efc4; cursor: default; }
+        .checkin-pill .ci-ico { display: inline-flex; }
         .feed-right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         @media (max-width: 640px) { .feed-right { margin-left: 0; width: 100%; justify-content: space-between; margin-top: 8px; } }
         .online-pill b { color: #55efc4; }
@@ -724,7 +730,6 @@
         <div class="controls">
             <button class="btn-icon" onclick="openPublish()" style="margin-right:8px;border-color:var(--accent-color);color:var(--accent-color)"><span class="ico-btn" data-icon="pen"></span>发帖</button>
             <button class="btn-icon" id="notice-btn" onclick="openNotices()" style="margin-right:8px;"><span class="ico-btn" data-icon="bell"></span></button>
-            <button class="btn-icon" id="checkin-btn" onclick="openCheckin()" style="margin-right:8px;"><span class="ico-btn" data-icon="calendar"></span>签到</button>
             <button class="btn-icon" id="account-btn" onclick="openProfile()"><span class="ico-btn" data-icon="user"></span>登录</button>
         </div>
     </header>
@@ -775,6 +780,10 @@
                 <div class="online-pill" id="online-pill" onclick="toggleOnline()">
                     <span class="online-dot"></span>在线 <b id="online-count">0</b>
                 </div>
+                <button class="checkin-pill" id="checkin-pill" onclick="openCheckin()">
+                    <span class="ci-ico" data-icon="calendar" data-size="14"></span>
+                    <span id="checkin-pill-text">签到</span>
+                </button>
             </div>
         </div>
         <div class="filter-bar" id="filter-bar">
@@ -1743,6 +1752,37 @@
             } catch (e) {}
         }
 
+        function markCheckinPill(days) {
+            const pill = document.getElementById('checkin-pill');
+            const txt = document.getElementById('checkin-pill-text');
+            if (!pill || !txt) return;
+            if (days > 0) {
+                pill.classList.add('done');
+                txt.textContent = '已签 ' + days + ' 天';
+            } else {
+                pill.classList.remove('done');
+                txt.textContent = '签到';
+            }
+        }
+
+        async function refreshCheckinPill() {
+            const token = localStorage.getItem('wall_token');
+            if (!token) { markCheckinPill(0); return; }
+            try {
+                const r = await fetch(API_ROOT + '?action=me', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+                const d = await r.json();
+                if (d.code !== 200) { markCheckinPill(0); return; }
+                const u = d.user || {};
+                const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+                markCheckinPill(u.checkin_last === today ? (u.checkin_streak || 1) : 0);
+                window.__checkinTotal = u.checkin_total || 0;
+            } catch (e) { markCheckinPill(0); }
+        }
+
         async function loadStats() {
             const box = document.getElementById('trend-stats');
             if (!box) return;
@@ -1997,6 +2037,7 @@
                 hydrateIcons();
                 heroGreeting();
                 loadHeroStats();
+                refreshCheckinPill();
                 loadTrend();
                 loadStats();
             } else {
@@ -2258,6 +2299,7 @@
             }
             renderCalendar();
             alert(res.message);
+            markCheckinPill(res.streak || 1);
             if (res.gotTitle) fetchPosts(false, true);
         }
 
