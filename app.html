@@ -327,7 +327,11 @@
         .board-cell.active { border-color: var(--accent-color); background: rgba(255,154,158,.12); }
         .board-cell { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; transition: .2s; }
         .board-cell:hover { border-color: var(--accent-color); transform: translateY(-2px); }
-        .board-ico { font-size: 20px; margin-bottom: 4px; }
+        .ico-btn { display: inline-flex; align-items: center; vertical-align: -3px; margin-right: 4px; }
+        .ico-btn:only-child { margin-right: 0; }
+        .ico-inline { display: inline-flex; align-items: center; vertical-align: -2px; margin-right: 5px; }
+        .board-ico { display: flex; align-items: center; justify-content: center; margin-bottom: 4px; color: var(--text-main); }
+        .board-cell.active .board-ico { color: var(--accent-color); }
         .board-name { font-size: 12px; color: var(--text-main); }
         .board-cnt { font-size: 10px; color: #777; margin-top: 2px; }
         .stat-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px dashed #2a2a2a; }
@@ -489,10 +493,10 @@
     <header class="header">
         <div class="logo" onclick="closeDetail()">达一中 · 校园墙</div>
         <div class="controls">
-            <button class="btn-icon" onclick="openPublish()" style="margin-right:8px;border-color:var(--accent-color);color:var(--accent-color)">✍️ 发帖</button>
-            <button class="btn-icon" id="notice-btn" onclick="openNotices()" style="margin-right:8px;">🔔</button>
-            <button class="btn-icon" id="checkin-btn" onclick="openCheckin()" style="margin-right:8px;">📅 签到</button>
-            <button class="btn-icon" id="account-btn" onclick="openProfile()">👤 登录</button>
+            <button class="btn-icon" onclick="openPublish()" style="margin-right:8px;border-color:var(--accent-color);color:var(--accent-color)"><span class="ico-btn" data-icon="pen"></span>发帖</button>
+            <button class="btn-icon" id="notice-btn" onclick="openNotices()" style="margin-right:8px;"><span class="ico-btn" data-icon="bell"></span></button>
+            <button class="btn-icon" id="checkin-btn" onclick="openCheckin()" style="margin-right:8px;"><span class="ico-btn" data-icon="calendar"></span>签到</button>
+            <button class="btn-icon" id="account-btn" onclick="openProfile()"><span class="ico-btn" data-icon="user"></span>登录</button>
         </div>
     </header>
 
@@ -532,7 +536,7 @@
                     <div class="trend-head">
                         <div>
                             <div class="trend-label">trending</div>
-                            <div class="trend-title">🔥 校园热帖榜</div>
+                            <div class="trend-title"><span class="ico-inline" data-icon="flame"></span>校园热帖榜</div>
                         </div>
                     </div>
                     <div id="trend-hot"><div class="trend-empty">加载中…</div></div>
@@ -541,7 +545,7 @@
                     <div class="trend-head">
                         <div>
                             <div class="trend-label">latest</div>
-                            <div class="trend-title">🆕 最新动态</div>
+                            <div class="trend-title"><span class="ico-inline" data-icon="clock"></span>最新动态</div>
                         </div>
                     </div>
                     <div id="trend-latest"><div class="trend-empty">加载中…</div></div>
@@ -550,7 +554,7 @@
                     <div class="trend-head">
                         <div>
                             <div class="trend-label">community</div>
-                            <div class="trend-title">📊 社区数据</div>
+                            <div class="trend-title"><span class="ico-inline" data-icon="chart"></span>社区数据</div>
                         </div>
                     </div>
                     <div id="trend-stats"><div class="trend-empty">加载中…</div></div>
@@ -1336,19 +1340,54 @@
             return Math.floor(d / 86400000) + ' 天前';
         }
 
+        const APP_ICONS = {
+            star:      '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/>',
+            notice:    '<path d="M3 11l18-8v18l-18-8z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+            chat:      '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+            heart:     '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+            users:     '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+            search:    '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+            mail:      '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>',
+            alert:     '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+            palette:   '<circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20 2 2 0 0 0 2-2 2 2 0 0 1 2-2h2a4 4 0 0 0 4-4 10 10 0 0 0-10-10z"/>',
+            bag:       '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+            trophy:    '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+            pen:       '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+            bell:      '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+            calendar:  '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+            user:      '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+            flame:     '<path d="M12 2s4 5 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-3-2 1-4 3.5-4 7a7 7 0 0 0 14 0c0-5-7-13-7-13z"/>',
+            clock:     '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+            chart:     '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>'
+        };
+
+        function svgIcon(key, size) {
+            const body = APP_ICONS[key] || APP_ICONS.star;
+            const s = size || 18;
+            return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + body + '</svg>';
+        }
+
         const BOARDS = [
-            { name: '全部', ico: '🌟' },
-            { name: '校园通知', ico: '📢' },
-            { name: '日常分享', ico: '💬' },
-            { name: '表白专区', ico: '❤️' },
-            { name: '交友广场', ico: '🤝' },
-            { name: '寻物启事', ico: '🔍' },
-            { name: '意见反馈', ico: '📮' },
-            { name: '挂人避雷', ico: '⚠️' },
-            { name: '约稿专区', ico: '🎨' },
-            { name: '二手市场', ico: '🛒' },
-            { name: '名人堂', ico: '🏆' }
+            { name: '全部', ico: 'star' },
+            { name: '校园通知', ico: 'notice' },
+            { name: '日常分享', ico: 'chat' },
+            { name: '表白专区', ico: 'heart' },
+            { name: '交友广场', ico: 'users' },
+            { name: '寻物启事', ico: 'search' },
+            { name: '意见反馈', ico: 'mail' },
+            { name: '挂人避雷', ico: 'alert' },
+            { name: '约稿专区', ico: 'palette' },
+            { name: '二手市场', ico: 'bag' },
+            { name: '名人堂', ico: 'trophy' }
         ];
+
+        function hydrateIcons() {
+            document.querySelectorAll('[data-icon]').forEach(function (el) {
+                if (el.dataset.done) return;
+                el.innerHTML = svgIcon(el.getAttribute('data-icon'), Number(el.getAttribute('data-size')) || 16);
+                el.dataset.done = '1';
+            });
+        }
 
         function renderBoards() {
             const box = document.getElementById('board-grid');
@@ -1358,7 +1397,7 @@
                 const cnt = isSpecial ? 0 : (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
                 const active = (currentFilter === b.name) ? ' active' : '';
                 return '<div class="board-cell' + active + '" onclick="pickBoard(\'' + b.name + '\')">' +
-                    '<div class="board-ico">' + b.ico + '</div>' +
+                    '<div class="board-ico">' + svgIcon(b.ico, 20) + '</div>' +
                     '<div class="board-name">' + b.name + '</div>' +
                     (isSpecial ? '' : '<div class="board-cnt">' + cnt + ' 帖</div>') +
                     '</div>';
@@ -1625,6 +1664,7 @@
                 tryPlayMusic();
                 // 密码输入正确后，立刻去拉取数据库里的帖子
                 fetchPosts(false, true);
+                hydrateIcons();
                 loadTrend();
                 loadStats();
             } else {
