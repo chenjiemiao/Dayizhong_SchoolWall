@@ -490,7 +490,7 @@
             background: transparent; border: none; cursor: pointer; transition: .18s; }
         .feed-tabs button:hover { color: var(--p600); }
         .feed-tabs button.is-active { background: var(--grade); color: #fff; }
-        .feed-count { margin-left: auto; font-size: 12px; color: var(--ink-3); }
+        .feed-count { font-size: 12px; color: var(--ink-3); }
 
         .__unused { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; max-width: 1180px; margin: 18px auto 0; padding: 0 16px; }
         @media (max-width: 900px) { .board-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 10px; margin-top: 12px; } }
@@ -597,11 +597,15 @@
         .trend-sub { font-size: 10px; color: #777; margin-top: 2px; }
         .trend-av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .trend-empty { font-size: 12px; color: #777; padding: 10px 0; }
-            .online-pill { display: inline-flex; align-items: center; gap: 7px; margin: 14px auto 0; padding: 5px 13px; border-radius: 99px;
-            background: transparent; border: 1px solid var(--border-color); color: var(--text-faint); font-size: 11px; cursor: pointer; width: fit-content; transition: .18s; }
-        .online-pill:hover { border-color: var(--border-strong); color: var(--text-muted); }
+            .online-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 99px;
+            background: rgba(85, 239, 196, .01); border: 1px solid rgba(85, 239, 196, .45); color: #55efc4;
+            font-size: 13px; font-weight: 600; cursor: pointer; width: fit-content; transition: .2s; box-shadow: 0 0 0 0 rgba(85,239,196,0); }
+        .online-pill:hover { background: rgba(85, 239, 196, .1); border-color: #55efc4; box-shadow: 0 0 14px -4px rgba(85,239,196,.5); }
+        .online-pill b { font-size: 15px; color: #55efc4; margin: 0 1px; font-variant-numeric: tabular-nums; }
+        .feed-right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        @media (max-width: 640px) { .feed-right { margin-left: 0; width: 100%; justify-content: space-between; margin-top: 8px; } }
         .online-pill b { color: #55efc4; }
-        .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #55efc4; box-shadow: 0 0 6px #55efc4; animation: online-pulse 2s ease-in-out infinite; }
+        .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #55efc4; box-shadow: 0 0 8px #55efc4; animation: online-pulse 2s ease-in-out infinite; flex-shrink: 0; }
         @keyframes online-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
         .online-panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 300; width: min(320px, 86vw);
             max-height: 70vh; overflow: auto; background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
@@ -766,7 +770,12 @@
                 <button class="is-active" data-tab="new" onclick="setFeedTab('new')">最新</button>
                 <button data-tab="hot" onclick="setFeedTab('hot')">热门</button>
             </div>
-            <span class="feed-count" id="feed-count"></span>
+            <div class="feed-right">
+                <span class="feed-count" id="feed-count"></span>
+                <div class="online-pill" id="online-pill" onclick="toggleOnline()">
+                    <span class="online-dot"></span>在线 <b id="online-count">0</b>
+                </div>
+            </div>
         </div>
         <div class="filter-bar" id="filter-bar">
             <button class="filter-btn active" data-filter="全部">🌟 全部</button>
@@ -780,9 +789,6 @@
             <button class="filter-btn" data-filter="约稿专区">🎨 约稿专区</button>
             <button class="filter-btn" data-filter="二手市场">🛒 二手市场</button>
             <button class="filter-btn" data-filter="名人堂">🏆 名人堂</button>
-        </div>
-        <div class="online-pill" id="online-pill" onclick="toggleOnline()">
-            <span class="online-dot"></span>当前在线 <b id="online-count">0</b> 人
         </div>
         <div class="page-layout">
             <div class="main-col">
