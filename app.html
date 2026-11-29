@@ -438,7 +438,56 @@
         .cmt-like { border: none; background: transparent; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 0; }
         .cmt-like.on { color: #ff7675; }
         .filter-bar { display: none !important; }
-        .board-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; max-width: 1180px; margin: 18px auto 0; padding: 0 16px; }
+        /* ===== Hero ===== */
+        .hero { position: relative; overflow: hidden; padding: 30px 32px; border-radius: 26px;
+            background: var(--grade); color: #fff; box-shadow: 0 28px 56px -30px rgba(239,61,132,.8);
+            margin: 18px auto 22px; max-width: 1180px; }
+        .hero::after { content: ''; position: absolute; right: -60px; top: -80px; width: 280px; height: 280px;
+            border-radius: 50%; background: rgba(255,255,255,.16); filter: blur(6px); }
+        .hero-inner { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .hero h1 { font-size: 30px; line-height: 1.35; letter-spacing: -.02em; margin: 0; font-weight: 700; }
+        .hero p { font-size: 13.5px; opacity: .92; margin-top: 9px; max-width: 440px; line-height: 1.8; }
+        .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+        .hero-btn { background: rgba(255,255,255,.95); color: var(--p700); border: none; padding: 10px 20px;
+            border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: .2s; }
+        .hero-btn:hover { background: #fff; transform: translateY(-1px); }
+        .hero-btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.5); }
+        .hero-btn.ghost:hover { background: rgba(255,255,255,.26); }
+        .hero-stats { display: flex; gap: 28px; position: relative; flex-wrap: wrap; }
+        .hero-stats strong { display: block; font-size: 21px; font-weight: 700; }
+        .hero-stats small { font-size: 11px; opacity: .85; letter-spacing: .05em; }
+
+        /* ===== 区块标题 ===== */
+        .section-title { display: flex; align-items: baseline; gap: 10px; max-width: 1180px; margin: 6px auto 12px; padding: 0 16px; }
+        .section-title h2 { font-size: 16px; margin: 0; color: var(--ink); }
+        .section-title span { font-size: 12px; color: var(--ink-3); }
+
+        /* ===== 板块卡片（横向） ===== */
+        .board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 12px;
+            max-width: 1180px; margin: 0 auto 22px; padding: 0 16px; }
+        .board-cell { display: flex; align-items: center; gap: 12px; padding: 14px 15px; border-radius: var(--r);
+            background: var(--surface-blur); border: 1px solid var(--line-soft); box-shadow: var(--sh-sm);
+            color: var(--ink); cursor: pointer; transition: transform .2s var(--ease), box-shadow .25s var(--ease); text-align: left; }
+        .board-cell:hover { transform: translateY(-2px); box-shadow: var(--sh-md); }
+        .board-cell.active { border-color: var(--p300); box-shadow: var(--sh-md); }
+        .board-ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: 0 0 38px;
+            color: #fff; background: var(--grade); }
+        .board-body { flex: 1; min-width: 0; }
+        .board-name { font-size: 13.5px; font-weight: 600; color: var(--ink); display: block; }
+        .board-desc { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; display: block;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .board-cnt { font-size: 11px; color: var(--ink-3); flex: 0 0 auto; }
+
+        /* ===== 排序标签 ===== */
+        .feed-head { display: flex; align-items: center; gap: 10px; max-width: 1180px; margin: 0 auto 14px; padding: 0 16px; flex-wrap: wrap; }
+        .feed-tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface-blur); border: 1px solid var(--line); border-radius: 13px; }
+        .feed-tabs button { padding: 6px 14px; border-radius: 9px; font-size: 13px; color: var(--ink-2); font-weight: 500;
+            background: transparent; border: none; cursor: pointer; transition: .18s; }
+        .feed-tabs button:hover { color: var(--p600); }
+        .feed-tabs button.is-active { background: var(--grade); color: #fff; }
+        .feed-count { margin-left: auto; font-size: 12px; color: var(--ink-3); }
+
+        .__unused { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; max-width: 1180px; margin: 18px auto 0; padding: 0 16px; }
         @media (max-width: 900px) { .board-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 10px; margin-top: 12px; } }
         .board-cell.active { border-color: var(--accent-color); background: rgba(232,116,111,.1); }
         .board-cell.active .board-name { color: var(--accent-color); }
@@ -638,7 +687,39 @@
     </div>
 
     <div class="container" id="home-container">
+        <section class="hero">
+            <div class="hero-inner">
+                <div>
+                    <h1 id="hero-greet">在这里，听见整个校园 🌸</h1>
+                    <p id="hero-sub">问问题、找搭子、出闲置、说心事，都可以。</p>
+                    <div class="hero-actions">
+                        <button class="btn hero-btn" onclick="openPublish()">发布新帖</button>
+                        <button class="btn hero-btn ghost" onclick="document.getElementById('board-grid').scrollIntoView({behavior:'smooth'})">浏览板块</button>
+                    </div>
+                </div>
+                <div class="hero-stats" id="hero-stats">
+                    <div><strong>—</strong><small>主题</small></div>
+                    <div><strong>—</strong><small>回复</small></div>
+                    <div><strong>—</strong><small>同学</small></div>
+                    <div><strong>—</strong><small>今日新帖</small></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-title">
+            <h2>板块广场</h2>
+            <span>九个角落，总有一个适合你</span>
+        </div>
         <div class="board-grid" id="board-grid"></div>
+
+        <div class="feed-head">
+            <div class="feed-tabs" id="feed-tabs">
+                <button class="is-active" data-tab="new" onclick="setFeedTab('new')">最新</button>
+                <button data-tab="hot" onclick="setFeedTab('hot')">热门</button>
+                <button data-tab="featured" onclick="setFeedTab('featured')">精华</button>
+            </div>
+            <span class="feed-count" id="feed-count"></span>
+        </div>
         <div class="filter-bar" id="filter-bar">
             <button class="filter-btn active" data-filter="全部">🌟 全部</button>
             <button class="filter-btn" data-filter="校园通知">📢 校园通知</button>
@@ -1155,12 +1236,27 @@
             const container = document.getElementById('posts-container');
             container.innerHTML = '';
             
-            if (wallData.length === 0) {
-                container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">还没有帖子哦~</div>';
+            let list = wallData.slice();
+            if (feedTab === 'hot') {
+                list.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
+            } else if (feedTab === 'featured') {
+                list = list.filter(function (p) { return p.featured === true; });
+            }
+            const feedCount = document.getElementById('feed-count');
+            if (feedCount) feedCount.textContent = '共 ' + list.length + ' 条';
+
+            if (!list.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">' +
+                    (feedTab === 'featured' ? '还没有精华帖' : '还没有帖子哦~') + '</div>';
                 return;
             }
 
-            let sortedData = [...wallData].sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+            let sortedData;
+            if (feedTab === 'hot') {
+                sortedData = list.slice();
+            } else {
+                sortedData = list.slice().sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+            }
             const filteredData = currentFilter === '全部' ? sortedData : sortedData.filter(item => catOf(item) === currentFilter);
 
             filteredData.forEach(item => {
@@ -1496,17 +1592,17 @@
         }
 
         const BOARDS = [
-            { name: '全部', ico: 'star' },
-            { name: '校园通知', ico: 'notice' },
-            { name: '日常分享', ico: 'chat' },
-            { name: '表白专区', ico: 'heart' },
-            { name: '交友广场', ico: 'users' },
-            { name: '寻物启事', ico: 'search' },
-            { name: '意见反馈', ico: 'mail' },
-            { name: '挂人避雷', ico: 'alert' },
-            { name: '约稿专区', ico: 'palette' },
-            { name: '二手市场', ico: 'bag' },
-            { name: '名人堂', ico: 'trophy' }
+            { name: '全部', ico: 'star', desc: '看所有帖子' },
+            { name: '校园通知', ico: 'notice', desc: '学校与站务公告' },
+            { name: '日常分享', ico: 'chat', desc: '今天发生了什么' },
+            { name: '表白专区', ico: 'heart', desc: '想说没说的话' },
+            { name: '交友广场', ico: 'users', desc: '找同好、找搭子' },
+            { name: '寻物启事', ico: 'search', desc: '丢的捡的都在这' },
+            { name: '意见反馈', ico: 'mail', desc: '对墙的建议' },
+            { name: '挂人避雷', ico: 'alert', desc: '提醒大家注意' },
+            { name: '约稿专区', ico: 'palette', desc: '画手与写手' },
+            { name: '二手市场', ico: 'bag', desc: '闲置转让' },
+            { name: '名人堂', ico: 'trophy', desc: '值得记住的人' }
         ];
 
         function hydrateIcons() {
@@ -1525,9 +1621,12 @@
                 const cnt = isSpecial ? 0 : (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
                 const active = (currentFilter === b.name) ? ' active' : '';
                 return '<div class="board-cell' + active + '" onclick="pickBoard(\'' + b.name + '\')">' +
-                    '<div class="board-ico">' + svgIcon(b.ico, 20) + '</div>' +
-                    '<div class="board-name">' + b.name + '</div>' +
-                    (isSpecial ? '' : '<div class="board-cnt">' + cnt + ' 帖</div>') +
+                    '<span class="board-ico">' + svgIcon(b.ico, 18) + '</span>' +
+                    '<span class="board-body">' +
+                    '<span class="board-name">' + b.name + '</span>' +
+                    '<span class="board-desc">' + b.desc + '</span>' +
+                    '</span>' +
+                    (isSpecial ? '' : '<span class="board-cnt">' + cnt + '</span>') +
                     '</div>';
             }).join('');
         }
@@ -1540,6 +1639,50 @@
             renderBoards();
             if (name === '名人堂') renderHall(); else renderPosts();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let feedTab = 'new';
+
+        function setFeedTab(tab) {
+            feedTab = tab;
+            document.querySelectorAll('#feed-tabs button').forEach(function (b) {
+                b.classList.toggle('is-active', b.getAttribute('data-tab') === tab);
+            });
+            renderPosts();
+        }
+
+        function heroGreeting() {
+            const hh = new Date(Date.now() + 8 * 3600 * 1000).getUTCHours();
+            const who = (function () {
+                try { return JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { return null; }
+            })();
+            const name = who && who.nickname ? who.nickname : '';
+            let g = '你好';
+            if (hh < 6) g = '凌晨好';
+            else if (hh < 11) g = '早上好';
+            else if (hh < 14) g = '中午好';
+            else if (hh < 18) g = '下午好';
+            else g = '晚上好';
+            const el = document.getElementById('hero-greet');
+            if (el) el.textContent = name ? (g + '，' + name + ' 🌸') : '在这里，听见整个校园 🌸';
+        }
+
+        async function loadHeroStats() {
+            try {
+                const r = await fetch(API_ROOT + '?action=communityStats', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: '{}'
+                });
+                const d = await r.json();
+                const box = document.getElementById('hero-stats');
+                if (!box || d.code !== 200) return;
+                box.innerHTML =
+                    '<div><strong>' + d.posts + '</strong><small>主题</small></div>' +
+                    '<div><strong>' + d.comments + '</strong><small>回复</small></div>' +
+                    '<div><strong>' + d.users + '</strong><small>同学</small></div>' +
+                    '<div><strong>' + d.today_posts + '</strong><small>今日新帖</small></div>';
+            } catch (e) {}
         }
 
         async function loadStats() {
@@ -1793,6 +1936,8 @@
                 // 密码输入正确后，立刻去拉取数据库里的帖子
                 fetchPosts(false, true);
                 hydrateIcons();
+                heroGreeting();
+                loadHeroStats();
                 loadTrend();
                 loadStats();
             } else {
