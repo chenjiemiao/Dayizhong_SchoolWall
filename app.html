@@ -317,6 +317,19 @@
         .comment-section { margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 20px; }
         .comment-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: var(--accent-color); }
         .comment-list { display: flex; flex-direction: column; gap: 10px; }
+        .floor-no { font-size: 11px; color: #888; margin-right: 4px; }
+        .comment-foot { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+        .cmt-like { border: none; background: transparent; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 0; }
+        .cmt-like.on { color: #ff7675; }
+        .board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; max-width: 1180px; margin: 14px auto 0; padding: 0 16px; }
+        .board-cell { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 10px; text-align: center; cursor: pointer; transition: .2s; }
+        .board-cell:hover { border-color: var(--accent-color); transform: translateY(-2px); }
+        .board-ico { font-size: 20px; margin-bottom: 4px; }
+        .board-name { font-size: 12px; color: var(--text-main); }
+        .board-cnt { font-size: 10px; color: #777; margin-top: 2px; }
+        .stat-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px dashed #2a2a2a; }
+        .stat-row:last-child { border-bottom: none; }
+        .stat-row b { color: #55efc4; font-weight: normal; }
         .comment-item { background: rgba(0,0,0,.18); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; }
         .comment-head { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
         .comment-head .avatar { width: 22px; height: 22px; }
@@ -490,6 +503,7 @@
     </div>
 
     <div class="container" id="home-container">
+        <div class="board-grid" id="board-grid"></div>
         <div class="filter-bar" id="filter-bar">
             <button class="filter-btn active" data-filter="全部">🌟 全部</button>
             <button class="filter-btn" data-filter="校园通知">📢 校园通知</button>
@@ -528,6 +542,15 @@
                         </div>
                     </div>
                     <div id="trend-latest"><div class="trend-empty">加载中…</div></div>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-head">
+                        <div>
+                            <div class="trend-label">community</div>
+                            <div class="trend-title">📊 社区数据</div>
+                        </div>
+                    </div>
+                    <div id="trend-stats"><div class="trend-empty">加载中…</div></div>
                 </div>
             </aside>
         </div>
@@ -993,6 +1016,7 @@
         }
 
         function renderPosts() {
+            renderBoards();
             const container = document.getElementById('posts-container');
             container.innerHTML = '';
             
@@ -1092,6 +1116,7 @@
                     <button class="like-btn ${post.liked ? 'liked' : ''}" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
                         👍 ${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
                     </button>
+                    <button class="like-btn" id="collect-btn" onclick="toggleCollect('${post._id}')">⭐ 收藏</button>
                 </div>
                 ${deleteHtml}
                 <div class="comment-section">
@@ -1151,23 +1176,30 @@
                 if (!d.data.length) { box.textContent = '还没有评论，来抢第一'; return; }
                 const me = (function () { try { return JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { return null; } })();
                 const staff = me && (me.role === 'owner' || me.role === 'admin');
-                function commentCard(c, child) {
+                function commentCard(c, child, floor) {
+                    const likes = Array.isArray(c.likes) ? c.likes : [];
+                    const liked = me && likes.indexOf(me.username) !== -1;
+                    const floorTag = child ? '' : '<span class="floor-no">#' + floor + '</span>';
                     return `<div class="comment-item ${child ? 'comment-child' : ''}">
                         <div class="comment-head">
                             ${c.avatar ? `<img class="avatar" src="${esc(c.avatar)}" alt="">` : ''}
+                            ${floorTag}
                             <span class="comment-name">${esc(c.nickname)}</span>
                             ${(c.titles || []).map((t) => `${titleSpan(t)}`).join('')}
                             <span style="margin-left:auto">${new Date(c.created_at).toLocaleString('zh-CN', { hour12: false })}</span>
                             ${(staff || (me && c.username === me.username)) ? `<button class="del-comment" onclick="deleteComment('${c._id}','${postId}')">删除</button>` : ''}
                         </div>
                         <div class="comment-text">${esc(c.content)}</div>
-                        <button class="reply-btn" onclick="replyTo('${c.parent_id || c._id}','${esc(c.nickname)}')">回复</button>
+                        <div class="comment-foot">
+                            <button class="reply-btn" onclick="replyTo('${c.parent_id || c._id}','${esc(c.nickname)}')">回复</button>
+                            <button class="cmt-like ${liked ? 'on' : ''}" onclick="likeComment('${c._id}','${postId}')">👍 ${likes.length || ''}</button>
+                        </div>
                     </div>`;
                 }
                 const tops = d.data.filter((c) => !c.parent_id);
                 const kids = d.data.filter((c) => c.parent_id);
-                box.innerHTML = tops.map((c) =>
-                    commentCard(c, false) + kids.filter((k) => k.parent_id === c._id).map((k) => commentCard(k, true)).join('')
+                box.innerHTML = tops.map((c, i) =>
+                    commentCard(c, false, i + 1) + kids.filter((k) => k.parent_id === c._id).map((k) => commentCard(k, true, 0)).join('')
                 ).join('');
             } catch (e) {
                 box.textContent = '网络请求失败';
@@ -1220,6 +1252,38 @@
             }
         }
 
+        async function toggleCollect(postId) {
+            const token = localStorage.getItem('wall_token');
+            if (!token) { alert('登录后才能收藏'); return; }
+            try {
+                const r = await fetch(API_ROOT + '?action=toggleCollect', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token, postId })
+                });
+                const d = await r.json();
+                if (d.code === 200) {
+                    const btn = document.getElementById('collect-btn');
+                    if (btn) btn.textContent = d.collected ? '⭐ 已收藏' : '⭐ 收藏';
+                    showHint(d.message || '');
+                } else alert(d.message || '操作失败');
+            } catch (e) { alert('网络请求失败'); }
+        }
+
+        async function likeComment(commentId, postId) {
+            const token = localStorage.getItem('wall_token');
+            if (!token) { alert('登录后才能点赞'); return; }
+            try {
+                const r = await fetch(API_ROOT + '?action=likeComment', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token, commentId })
+                });
+                const d = await r.json();
+                if (d.code === 200) loadComments(postId); else alert(d.message || '操作失败');
+            } catch (e) { alert('网络请求失败'); }
+        }
+
         async function deleteComment(id, postId) {
             if (!confirm('删掉这条评论？')) return;
             const token = localStorage.getItem('wall_token');
@@ -1267,6 +1331,62 @@
             if (d < 3600000) return Math.floor(d / 60000) + ' 分钟前';
             if (d < 86400000) return Math.floor(d / 3600000) + ' 小时前';
             return Math.floor(d / 86400000) + ' 天前';
+        }
+
+        const BOARDS = [
+            { name: '校园通知', ico: '📢' },
+            { name: '日常分享', ico: '💬' },
+            { name: '表白专区', ico: '❤️' },
+            { name: '交友广场', ico: '🤝' },
+            { name: '寻物启事', ico: '🔍' },
+            { name: '意见反馈', ico: '📮' },
+            { name: '挂人避雷', ico: '⚠️' },
+            { name: '约稿专区', ico: '🎨' },
+            { name: '二手市场', ico: '🛒' }
+        ];
+
+        function renderBoards() {
+            const box = document.getElementById('board-grid');
+            if (!box) return;
+            box.innerHTML = BOARDS.map(function (b) {
+                const cnt = (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
+                return '<div class="board-cell" onclick="pickBoard(\'' + b.name + '\')">' +
+                    '<div class="board-ico">' + b.ico + '</div>' +
+                    '<div class="board-name">' + b.name + '</div>' +
+                    '<div class="board-cnt">' + (cnt || 0) + ' 帖</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        function pickBoard(name) {
+            currentFilter = name;
+            document.querySelectorAll('.filter-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-filter') === name);
+            });
+            if (name === '名人堂') renderHall(); else renderPosts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadStats() {
+            const box = document.getElementById('trend-stats');
+            if (!box) return;
+            try {
+                const r = await fetch(API_ROOT + '?action=communityStats', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: '{}'
+                });
+                const d = await r.json();
+                if (d.code !== 200) { box.innerHTML = '<div class="trend-empty">加载失败</div>'; return; }
+                box.innerHTML =
+                    '<div class="stat-row"><span>注册同学</span><b>' + d.users + '</b></div>' +
+                    '<div class="stat-row"><span>帖子总数</span><b>' + d.posts + '</b></div>' +
+                    '<div class="stat-row"><span>评论总数</span><b>' + d.comments + '</b></div>' +
+                    '<div class="stat-row"><span>今日新帖</span><b>' + d.today_posts + '</b></div>' +
+                    '<div class="stat-row"><span>当前在线</span><b>' + d.online + '</b></div>';
+            } catch (e) {
+                box.innerHTML = '<div class="trend-empty">加载失败</div>';
+            }
         }
 
         async function loadTrend() {
@@ -1498,6 +1618,7 @@
                 // 密码输入正确后，立刻去拉取数据库里的帖子
                 fetchPosts(false, true);
                 loadTrend();
+                loadStats();
             } else {
                 errorMsg.style.display = 'block';
                 document.getElementById('gate-input').value = '';
