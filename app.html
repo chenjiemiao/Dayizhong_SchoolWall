@@ -321,8 +321,11 @@
         .comment-foot { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
         .cmt-like { border: none; background: transparent; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 0; }
         .cmt-like.on { color: #ff7675; }
-        .board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; max-width: 1180px; margin: 14px auto 0; padding: 0 16px; }
-        .board-cell { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 10px; text-align: center; cursor: pointer; transition: .2s; }
+        .filter-bar { display: none !important; }
+        .board-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px; max-width: 1180px; margin: 14px auto 0; padding: 0 16px; }
+        @media (max-width: 900px) { .board-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 10px; } }
+        .board-cell.active { border-color: var(--accent-color); background: rgba(255,154,158,.12); }
+        .board-cell { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; transition: .2s; }
         .board-cell:hover { border-color: var(--accent-color); transform: translateY(-2px); }
         .board-ico { font-size: 20px; margin-bottom: 4px; }
         .board-name { font-size: 12px; color: var(--text-main); }
@@ -1334,6 +1337,7 @@
         }
 
         const BOARDS = [
+            { name: '全部', ico: '🌟' },
             { name: '校园通知', ico: '📢' },
             { name: '日常分享', ico: '💬' },
             { name: '表白专区', ico: '❤️' },
@@ -1342,18 +1346,21 @@
             { name: '意见反馈', ico: '📮' },
             { name: '挂人避雷', ico: '⚠️' },
             { name: '约稿专区', ico: '🎨' },
-            { name: '二手市场', ico: '🛒' }
+            { name: '二手市场', ico: '🛒' },
+            { name: '名人堂', ico: '🏆' }
         ];
 
         function renderBoards() {
             const box = document.getElementById('board-grid');
             if (!box) return;
             box.innerHTML = BOARDS.map(function (b) {
-                const cnt = (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
-                return '<div class="board-cell" onclick="pickBoard(\'' + b.name + '\')">' +
+                const isSpecial = (b.name === '全部' || b.name === '名人堂');
+                const cnt = isSpecial ? 0 : (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
+                const active = (currentFilter === b.name) ? ' active' : '';
+                return '<div class="board-cell' + active + '" onclick="pickBoard(\'' + b.name + '\')">' +
                     '<div class="board-ico">' + b.ico + '</div>' +
                     '<div class="board-name">' + b.name + '</div>' +
-                    '<div class="board-cnt">' + (cnt || 0) + ' 帖</div>' +
+                    (isSpecial ? '' : '<div class="board-cnt">' + cnt + ' 帖</div>') +
                     '</div>';
             }).join('');
         }
@@ -1363,6 +1370,7 @@
             document.querySelectorAll('.filter-btn').forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-filter') === name);
             });
+            renderBoards();
             if (name === '名人堂') renderHall(); else renderPosts();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
