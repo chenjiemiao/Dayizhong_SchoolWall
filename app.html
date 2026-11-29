@@ -376,8 +376,13 @@
             max-width: 86vw; padding: 9px 16px; border-radius: 20px; font-size: 12px; color: #fff; background: rgba(30,30,30,.94);
             border: 1px solid var(--border-color); opacity: 0; pointer-events: none; transition: .25s; }
         .wall-hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-            .trend-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 860px; margin: 14px auto 0; padding: 0 10px; }
-        @media (max-width: 700px) { .trend-wrap { grid-template-columns: 1fr; } }
+            .page-layout { display: grid; grid-template-columns: 1fr 300px; gap: 18px; max-width: 1180px; margin: 0 auto; padding: 0 16px; align-items: start; }
+        .main-col { min-width: 0; }
+        .side-col { position: sticky; top: 74px; display: flex; flex-direction: column; gap: 10px; }
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .side-col { position: static; order: -1; }
+        }
         .trend-card { background: rgba(30,30,30,.66); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; }
         .trend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
         .trend-label { font-size: 10px; letter-spacing: 1px; color: #777; text-transform: uppercase; }
@@ -498,30 +503,34 @@
             <button class="filter-btn" data-filter="二手市场">🛒 二手市场</button>
             <button class="filter-btn" data-filter="名人堂">🏆 名人堂</button>
         </div>
-        <div class="trend-wrap" id="trend-wrap" hidden>
-            <div class="trend-card">
-                <div class="trend-head">
-                    <div>
-                        <div class="trend-label">trending</div>
-                        <div class="trend-title">🔥 热帖榜</div>
-                    </div>
-                </div>
-                <div id="trend-hot"><div class="trend-empty">加载中…</div></div>
-            </div>
-            <div class="trend-card">
-                <div class="trend-head">
-                    <div>
-                        <div class="trend-label">latest</div>
-                        <div class="trend-title">🆕 最新发布</div>
-                    </div>
-                </div>
-                <div id="trend-latest"><div class="trend-empty">加载中…</div></div>
-            </div>
-        </div>
         <div class="online-pill" id="online-pill" onclick="toggleOnline()">
             <span class="online-dot"></span>当前在线 <b id="online-count">0</b> 人
         </div>
-        <div id="posts-container"></div>
+        <div class="page-layout">
+            <div class="main-col">
+                <div id="posts-container"></div>
+            </div>
+            <aside class="side-col" id="trend-wrap" hidden>
+                <div class="trend-card">
+                    <div class="trend-head">
+                        <div>
+                            <div class="trend-label">trending</div>
+                            <div class="trend-title">🔥 校园热帖榜</div>
+                        </div>
+                    </div>
+                    <div id="trend-hot"><div class="trend-empty">加载中…</div></div>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-head">
+                        <div>
+                            <div class="trend-label">latest</div>
+                            <div class="trend-title">🆕 最新动态</div>
+                        </div>
+                    </div>
+                    <div id="trend-latest"><div class="trend-empty">加载中…</div></div>
+                </div>
+            </aside>
+        </div>
     </div>
 
     <div id="detail-overlay">
