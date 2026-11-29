@@ -429,7 +429,7 @@
 
     function switchTab(key) {
         currentTab = key;
-        document.querySelectorAll('#panel > .card').forEach(function (c) { c.hidden = true; });
+        document.querySelectorAll('#panel .card').forEach(function (c) { c.hidden = true; });
         const tab = TABS.find(function (t) { return t.key === key; });
         if (tab) {
             tab.cards.forEach(function (id) {
