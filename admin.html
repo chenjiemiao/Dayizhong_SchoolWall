@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>后台 · 达一中校园墙</title>
     <style>
+        .admin-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-bottom: 14px; }
+        .nav-btn { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; font-size: 12px; color: var(--text-main); transition: .2s; }
+        .nav-btn:hover { border-color: var(--accent-color); }
+        .nav-btn.active { border-color: var(--accent-color); background: rgba(255,154,158,.14); }
+        .nav-ico { font-size: 18px; display: block; margin-bottom: 3px; }
+        .nav-badge { display: inline-block; min-width: 16px; padding: 0 5px; border-radius: 8px; background: #ff6b6b; color: #fff; font-size: 10px; margin-left: 3px; }
+        .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .ov-cell { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; text-align: center; }
+        .ov-num { font-size: 22px; font-weight: bold; color: #ffd166; }
+        .ov-label { font-size: 11px; color: #888; margin-top: 3px; }
+
         :root { --bg:#121212; --panel:#1e1e1e; --text:#e0e0e0; --muted:#aaa; --accent:#ff7675; }
         * { box-sizing: border-box; }
         body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:24px 18px; }
@@ -105,6 +116,12 @@
     </div>
 
     <div id="panel" hidden>
+        <div class="admin-nav" id="admin-nav"></div>
+        <div class="card" id="sec-overview">
+            <h2>概览</h2>
+            <div class="ov-grid" id="ov-grid"><div class="empty">加载中…</div></div>
+            <div id="ov-todo"></div>
+        </div>
         <div class="card" id="sec-users">
             <h2>用户管理 <span class="cnt" id="cnt-users"></span></h2>
             <div id="user-cats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
@@ -327,18 +344,91 @@
         loadHall();
     }
 
+    const TABS = [
+        { key: 'overview', ico: '📊', name: '概览',   cards: ['sec-overview'] },
+        { key: 'users',    ico: '👥', name: '用户',   cards: ['sec-users', 'sec-requests'] },
+        { key: 'posts',    ico: '📝', name: '帖子',   cards: ['sec-posts', 'sec-approved'] },
+        { key: 'titles',   ico: '🏷️', name: '头衔',   cards: ['sec-grant', 'sec-titles', 'sec-hall'] },
+        { key: 'requests', ico: '📮', name: '申请',   cards: ['sec-profreq'] },
+        { key: 'logs',     ico: '📜', name: '日志',   cards: ['sec-security'] },
+        { key: 'settings', ico: '⚙️', name: '设置',   cards: ['sec-gate', 'sec-broadcast', 'sec-announce'] }
+    ];
+    const OWNER_ONLY = ['sec-grant', 'sec-titles', 'sec-hall', 'sec-requests', 'sec-posts',
+                        'sec-gate', 'sec-broadcast', 'sec-announce', 'sec-security', 'sec-profreq'];
+    let currentTab = 'overview';
+
+    function buildNav() {
+        const nav = document.getElementById('admin-nav');
+        if (!nav) return;
+        const owner = me && me.role === 'owner';
+        nav.innerHTML = TABS.map(function (t) {
+            const needOwner = t.cards.some(function (c) { return OWNER_ONLY.indexOf(c) !== -1; });
+            if (needOwner && !owner) return '';
+            return '<div class="nav-btn" data-tab="' + t.key + '" onclick="switchTab(\'' + t.key + '\')">' +
+                '<span class="nav-ico">' + t.ico + '</span>' + t.name +
+                '<span id="badge-' + t.key + '"></span></div>';
+        }).join('');
+    }
+
+    function switchTab(key) {
+        currentTab = key;
+        document.querySelectorAll('#panel > .card').forEach(function (c) { c.hidden = true; });
+        const tab = TABS.find(function (t) { return t.key === key; });
+        if (tab) {
+            tab.cards.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.hidden = false;
+            });
+        }
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tab') === key);
+        });
+        // 按需加载
+        if (key === 'overview') loadOverview();
+        if (key === 'users') { loadUsers(); loadRequests(); }
+        if (key === 'posts') { loadPendingPosts(); loadApproved(); }
+        if (key === 'titles') { loadTitles(); loadHall(); }
+        if (key === 'requests') loadProfileRequests();
+        if (key === 'logs') loadSecurity();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadOverview() {
+        const grid = document.getElementById('ov-grid');
+        const todo = document.getElementById('ov-todo');
+        if (!grid) return;
+        try {
+            const [st, reqs, posts] = await Promise.all([
+                api('communityStats', {}),
+                api('adminRequests', {}),
+                api('adminPosts', { status: 'pending' })
+            ]);
+            const r = reqs.data || [];
+            const p = posts.data || [];
+            grid.innerHTML =
+                '<div class="ov-cell"><div class="ov-num">' + (st.users || 0) + '</div><div class="ov-label">注册同学</div></div>' +
+                '<div class="ov-cell"><div class="ov-num">' + (st.posts || 0) + '</div><div class="ov-label">帖子总数</div></div>' +
+                '<div class="ov-cell"><div class="ov-num">' + (st.comments || 0) + '</div><div class="ov-label">评论总数</div></div>' +
+                '<div class="ov-cell"><div class="ov-num">' + (st.today_posts || 0) + '</div><div class="ov-label">今日新帖</div></div>' +
+                '<div class="ov-cell"><div class="ov-num">' + (st.online || 0) + '</div><div class="ov-label">当前在线</div></div>';
+
+            const lines = [];
+            if (r.length) lines.push('<div class="item"><div class="meta">有 ' + r.length + ' 条注册申请待审</div><div class="row"><button class="btn" onclick="switchTab(\'users\')">去处理</button></div></div>');
+            if (p.length) lines.push('<div class="item"><div class="meta">有 ' + p.length + ' 条帖子待审</div><div class="row"><button class="btn" onclick="switchTab(\'posts\')">去处理</button></div></div>');
+            todo.innerHTML = lines.length ? '<h2 style="margin-top:6px">待办</h2>' + lines.join('') : '<div class="empty">没有待处理的事</div>';
+
+            setCount('badge-users', r.length);
+            setCount('badge-posts', p.length);
+        } catch (e) {
+            grid.innerHTML = '<div class="empty">加载失败</div>';
+        }
+    }
+
     function showPanel() {
         document.getElementById('login-card').hidden = true;
         document.getElementById('panel').hidden = false;
-        const owner = me.role === 'owner';
-        document.getElementById('sec-grant').hidden = !owner;
-        document.getElementById('sec-requests').hidden = !owner;
-        document.getElementById('sec-posts').hidden = !owner;
-        document.getElementById('sec-titles').hidden = !owner;
-        document.getElementById('sec-gate').hidden = !owner;
-        document.getElementById('sec-broadcast').hidden = !owner;
-        document.getElementById('sec-announce').hidden = !owner;
-        document.getElementById('sec-hall').hidden = !owner;
+        buildNav();
+        switchTab('overview');
         var sec = document.getElementById('sec-security');
         if (sec) sec.hidden = !owner;
         var pr = document.getElementById('sec-profreq');
