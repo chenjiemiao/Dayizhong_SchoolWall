@@ -376,6 +376,21 @@
             max-width: 86vw; padding: 9px 16px; border-radius: 20px; font-size: 12px; color: #fff; background: rgba(30,30,30,.94);
             border: 1px solid var(--border-color); opacity: 0; pointer-events: none; transition: .25s; }
         .wall-hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+            .trend-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 860px; margin: 14px auto 0; padding: 0 10px; }
+        @media (max-width: 700px) { .trend-wrap { grid-template-columns: 1fr; } }
+        .trend-card { background: rgba(30,30,30,.66); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; }
+        .trend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .trend-label { font-size: 10px; letter-spacing: 1px; color: #777; text-transform: uppercase; }
+        .trend-title { font-size: 14px; font-weight: bold; color: var(--text-main); margin-top: 2px; }
+        .trend-more { font-size: 11px; color: #888; cursor: pointer; }
+        .trend-row { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed #2a2a2a; cursor: pointer; }
+        .trend-row:last-child { border-bottom: none; }
+        .trend-no { font-size: 13px; font-weight: bold; color: #ffd166; min-width: 18px; }
+        .trend-main { flex: 1; min-width: 0; }
+        .trend-t { font-size: 12px; color: var(--text-main); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .trend-sub { font-size: 10px; color: #777; margin-top: 2px; }
+        .trend-av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .trend-empty { font-size: 12px; color: #777; padding: 10px 0; }
             .online-pill { display: inline-flex; align-items: center; gap: 6px; margin: 14px auto 0; padding: 6px 14px; border-radius: 20px;
             background: rgba(30,30,30,.72); border: 1px solid var(--border-color); color: var(--text-muted); font-size: 12px; cursor: pointer; width: fit-content; }
         .online-pill b { color: #55efc4; }
@@ -482,6 +497,26 @@
             <button class="filter-btn" data-filter="约稿专区">🎨 约稿专区</button>
             <button class="filter-btn" data-filter="二手市场">🛒 二手市场</button>
             <button class="filter-btn" data-filter="名人堂">🏆 名人堂</button>
+        </div>
+        <div class="trend-wrap" id="trend-wrap" hidden>
+            <div class="trend-card">
+                <div class="trend-head">
+                    <div>
+                        <div class="trend-label">trending</div>
+                        <div class="trend-title">🔥 热帖榜</div>
+                    </div>
+                </div>
+                <div id="trend-hot"><div class="trend-empty">加载中…</div></div>
+            </div>
+            <div class="trend-card">
+                <div class="trend-head">
+                    <div>
+                        <div class="trend-label">latest</div>
+                        <div class="trend-title">🆕 最新发布</div>
+                    </div>
+                </div>
+                <div id="trend-latest"><div class="trend-empty">加载中…</div></div>
+            </div>
         </div>
         <div class="online-pill" id="online-pill" onclick="toggleOnline()">
             <span class="online-dot"></span>当前在线 <b id="online-count">0</b> 人
@@ -1217,6 +1252,69 @@
             }
         }
 
+        function fmtAgo(ts) {
+            const d = Date.now() - Number(ts || 0);
+            if (d < 60000) return '刚刚';
+            if (d < 3600000) return Math.floor(d / 60000) + ' 分钟前';
+            if (d < 86400000) return Math.floor(d / 3600000) + ' 小时前';
+            return Math.floor(d / 86400000) + ' 天前';
+        }
+
+        async function loadTrend() {
+            const wrap = document.getElementById('trend-wrap');
+            if (!wrap) return;
+            try {
+                const [hot, latest] = await Promise.all([
+                    fetch(API_ROOT + '?action=hotPosts', {
+                        method: 'POST',
+                        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ days: 30 })
+                    }).then((x) => x.json()).catch(() => ({})),
+                    fetch(API_ROOT + '?action=latestPosts', {
+                        method: 'POST',
+                        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                        body: '{}'
+                    }).then((x) => x.json()).catch(() => ({}))
+                ]);
+
+                const hotBox = document.getElementById('trend-hot');
+                const hotList = (hot && hot.data) || [];
+                if (hotBox) {
+                    hotBox.innerHTML = hotList.length
+                        ? hotList.slice(0, 4).map((x, i) =>
+                            '<div class="trend-row" onclick="openDetail(\'' + x.id + '\')">' +
+                            '<div class="trend-no">0' + (i + 1) + '</div>' +
+                            '<div class="trend-main">' +
+                            '<div class="trend-t">' + esc(x.title) + '</div>' +
+                            '<div class="trend-sub">' + (x.likes || 0) + ' 赞</div>' +
+                            '</div></div>').join('')
+                        : '<div class="trend-empty">还没有带赞的帖子</div>';
+                }
+
+                const latBox = document.getElementById('trend-latest');
+                const latList = (latest && latest.data) || [];
+                if (latBox) {
+                    latBox.innerHTML = latList.length
+                        ? latList.slice(0, 4).map((x) => {
+                            const av = x.avatar
+                                ? '<img class="trend-av" src="' + esc(x.avatar) + '" alt="">'
+                                : '<div class="trend-av" style="background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:11px">🍍</div>';
+                            return '<div class="trend-row" onclick="openDetail(\'' + x.id + '\')">' +
+                                av +
+                                '<div class="trend-main">' +
+                                '<div class="trend-t">' + esc(x.title) + '</div>' +
+                                '<div class="trend-sub">' + esc(x.nickname) + ' · ' + fmtAgo(x.created_at) + '</div>' +
+                                '</div></div>';
+                        }).join('')
+                        : '<div class="trend-empty">还没有帖子</div>';
+                }
+
+                if (hotList.length || latList.length) wrap.hidden = false;
+            } catch (e) {
+                // 出错就整块不显示，别占地方
+            }
+        }
+
         async function renderHall() {
             const box = document.getElementById('posts-container');
             box.innerHTML = '<div class="hall-empty">加载中…</div>';
@@ -1390,6 +1488,7 @@
                 tryPlayMusic();
                 // 密码输入正确后，立刻去拉取数据库里的帖子
                 fetchPosts(false, true);
+                loadTrend();
             } else {
                 errorMsg.style.display = 'block';
                 document.getElementById('gate-input').value = '';
