@@ -5,12 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>后台 · 达一中校园墙</title>
     <style>
-        .admin-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-bottom: 14px; }
-        .nav-btn { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; font-size: 12px; color: var(--text-main); transition: .2s; }
-        .nav-btn:hover { border-color: var(--accent-color); }
-        .nav-btn.active { border-color: var(--accent-color); background: rgba(255,154,158,.14); }
-        .nav-ico { font-size: 18px; display: block; margin-bottom: 3px; }
-        .nav-badge { display: inline-block; min-width: 16px; padding: 0 5px; border-radius: 8px; background: #ff6b6b; color: #fff; font-size: 10px; margin-left: 3px; }
+        .admin-layout { display: flex; gap: 0; min-height: calc(100vh - 40px); align-items: stretch; }
+        .admin-side { width: 190px; flex-shrink: 0; position: sticky; top: 12px; align-self: flex-start;
+            background: rgba(24,24,24,.72); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 10px; }
+        .side-logo { font-size: 14px; font-weight: bold; color: var(--accent-color); padding: 6px 10px 12px; }
+        .side-logo small { display: block; font-size: 9px; color: #777; font-weight: normal; letter-spacing: 1px; margin-top: 2px; }
+        .side-item { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 9px;
+            font-size: 13px; color: var(--text-main); cursor: pointer; transition: .18s; margin-bottom: 2px; }
+        .side-item:hover { background: rgba(255,255,255,.05); }
+        .side-item.active { background: rgba(255,154,158,.16); color: var(--accent-color); font-weight: bold; }
+        .side-ico { font-size: 15px; width: 18px; text-align: center; }
+        .side-badge { margin-left: auto; min-width: 16px; padding: 0 5px; border-radius: 8px; background: #ff6b6b; color: #fff; font-size: 10px; text-align: center; }
+        .admin-main { flex: 1; min-width: 0; padding: 0 0 0 16px; }
+        .admin-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 2px; }
+        .admin-head h2 { margin: 0; font-size: 18px; }
+        .admin-head .sub { font-size: 11px; color: #777; margin-top: 3px; }
+        .admin-user { font-size: 11px; color: #888; display: flex; align-items: center; gap: 6px; }
+        @media (max-width: 760px) {
+            .admin-layout { flex-direction: column; }
+            .admin-side { width: auto; position: static; display: flex; overflow-x: auto; gap: 6px; padding: 8px; }
+            .side-logo { display: none; }
+            .side-item { white-space: nowrap; margin-bottom: 0; padding: 8px 12px; }
+            .admin-main { padding: 12px 0 0; }
+        }
         .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
         .ov-cell { background: rgba(30,30,30,.62); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; text-align: center; }
         .ov-num { font-size: 22px; font-weight: bold; color: #ffd166; }
@@ -19,7 +36,7 @@
         :root { --bg:#121212; --panel:#1e1e1e; --text:#e0e0e0; --muted:#aaa; --accent:#ff7675; }
         * { box-sizing: border-box; }
         body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:24px 18px; }
-        .wrap { max-width:760px; margin:0 auto; }
+        .wrap { max-width:1120px; margin:0 auto; padding:0 16px; }
         .back { color:var(--muted); text-decoration:none; font-size:14px; }
         h1 { color:var(--accent); font-size:22px; margin:16px 0 18px; }
         h2 { font-size:16px; margin:0 0 12px; color:var(--accent); }
@@ -94,7 +111,13 @@
     }
     function setCount(id, n) {
         const el = document.getElementById(id);
-        if (el) el.textContent = n > 0 ? '(' + n + ')' : '';
+        if (!el) return;
+        if (id.indexOf('badge-') === 0) {
+            el.hidden = !(n > 0);
+            el.textContent = n > 0 ? String(n) : '';
+        } else {
+            el.textContent = n > 0 ? '(' + n + ')' : '';
+        }
     }
     foldInit();
 </script>
@@ -116,7 +139,7 @@
     </div>
 
     <div id="panel" hidden>
-        <div class="admin-nav" id="admin-nav"></div>
+        <div class="admin-side" id="admin-nav"></div>
         <div class="card" id="sec-overview">
             <h2>概览</h2>
             <div class="ov-grid" id="ov-grid"><div class="empty">加载中…</div></div>
@@ -357,17 +380,51 @@
                         'sec-gate', 'sec-broadcast', 'sec-announce', 'sec-security', 'sec-profreq'];
     let currentTab = 'overview';
 
+    let panelWrapped = false;
+    function wrapPanel() {
+        if (panelWrapped) return;
+        const panel = document.getElementById('panel');
+        const nav = document.getElementById('admin-nav');
+        if (!panel || !nav) return;
+        const main = document.createElement('main');
+        main.className = 'admin-main';
+        const head = document.createElement('div');
+        head.className = 'admin-head';
+        head.innerHTML = '<div><h2 id="admin-title">概览</h2><div class="sub" id="admin-sub">校园墙运营数据</div></div>' +
+            '<div class="admin-user" id="admin-user"></div>';
+        main.appendChild(head);
+        Array.from(panel.children).forEach(function (el) {
+            if (el.id === 'admin-nav') return;
+            main.appendChild(el);
+        });
+        nav.className = 'admin-side';
+        const layout = document.createElement('div');
+        layout.className = 'admin-layout';
+        layout.appendChild(nav);
+        layout.appendChild(main);
+        panel.appendChild(layout);
+        panelWrapped = true;
+    }
+
     function buildNav() {
         const nav = document.getElementById('admin-nav');
         if (!nav) return;
         const owner = me && me.role === 'owner';
-        nav.innerHTML = TABS.map(function (t) {
-            const needOwner = t.cards.some(function (c) { return OWNER_ONLY.indexOf(c) !== -1; });
-            if (needOwner && !owner) return '';
-            return '<div class="nav-btn" data-tab="' + t.key + '" onclick="switchTab(\'' + t.key + '\')">' +
-                '<span class="nav-ico">' + t.ico + '</span>' + t.name +
-                '<span id="badge-' + t.key + '"></span></div>';
-        }).join('');
+        nav.innerHTML = '<div class="side-logo">🌸 校园墙<small>ADMIN CONSOLE</small></div>' +
+            TABS.map(function (t) {
+                const needOwner = t.cards.some(function (c) { return OWNER_ONLY.indexOf(c) !== -1; });
+                if (needOwner && !owner) return '';
+                return '<div class="side-item" data-tab="' + t.key + '" onclick="switchTab(\'' + t.key + '\')">' +
+                    '<span class="side-ico">' + t.ico + '</span>' + t.name +
+                    '<span class="side-badge" id="badge-' + t.key + '" hidden></span></div>';
+            }).join('');
+
+        const u = document.getElementById('admin-user');
+        if (u && me) {
+            u.innerHTML = '<span>' + (me.nickname || me.username) + '</span>' +
+                '<span style="color:' + (me.role === 'owner' ? '#ffd166' : '#74b9ff') + '">' +
+                (me.role === 'owner' ? '站长' : '管理员') + '</span>';
+        }
     }
 
     function switchTab(key) {
@@ -380,9 +437,23 @@
                 if (el) el.hidden = false;
             });
         }
-        document.querySelectorAll('.nav-btn').forEach(function (b) {
+        document.querySelectorAll('.side-item').forEach(function (b) {
             b.classList.toggle('active', b.getAttribute('data-tab') === key);
         });
+        const t = TABS.find(function (x) { return x.key === key; });
+        const title = document.getElementById('admin-title');
+        const sub = document.getElementById('admin-sub');
+        const SUBS = {
+            overview: '校园墙运营数据',
+            users: '账号、封禁、角色',
+            posts: '审核、置顶、加精、锁定',
+            titles: '头衔发放与名人堂',
+            requests: '资料修改申请',
+            logs: '安全记录',
+            settings: '暗号、通知、公告'
+        };
+        if (title && t) title.textContent = t.name === '概览' ? '数据总览' : t.name + '管理';
+        if (sub) sub.textContent = SUBS[key] || '';
         // 按需加载
         if (key === 'overview') loadOverview();
         if (key === 'users') { loadUsers(); loadRequests(); }
@@ -427,6 +498,7 @@
     function showPanel() {
         document.getElementById('login-card').hidden = true;
         document.getElementById('panel').hidden = false;
+        wrapPanel();
         buildNav();
         switchTab('overview');
         var sec = document.getElementById('sec-security');
