@@ -743,6 +743,7 @@
                     <div class="hero-actions">
                         <button class="btn hero-btn" onclick="openPublish()">发布新帖</button>
                         <button class="btn hero-btn ghost" onclick="document.getElementById('board-grid').scrollIntoView({behavior:'smooth'})">浏览板块</button>
+                        <button class="btn hero-btn ghost" onclick="jumpHall()">名人堂</button>
                     </div>
                 </div>
                 <div class="hero-stats" id="hero-stats">
@@ -764,7 +765,6 @@
             <div class="feed-tabs" id="feed-tabs">
                 <button class="is-active" data-tab="new" onclick="setFeedTab('new')">最新</button>
                 <button data-tab="hot" onclick="setFeedTab('hot')">热门</button>
-                <button data-tab="featured" onclick="setFeedTab('featured')">精华</button>
             </div>
             <span class="feed-count" id="feed-count"></span>
         </div>
@@ -1287,15 +1287,13 @@
             let list = wallData.slice();
             if (feedTab === 'hot') {
                 list.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
-            } else if (feedTab === 'featured') {
-                list = list.filter(function (p) { return p.featured === true; });
             }
             const feedCount = document.getElementById('feed-count');
             if (feedCount) feedCount.textContent = '共 ' + list.length + ' 条';
 
             if (!list.length) {
                 container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">' +
-                    (feedTab === 'featured' ? '还没有精华帖' : '还没有帖子哦~') + '</div>';
+                    '还没有帖子哦~' + '</div>';
                 return;
             }
 
@@ -1649,8 +1647,7 @@
             { name: '意见反馈', ico: 'mail', desc: '对墙的建议' },
             { name: '挂人避雷', ico: 'alert', desc: '提醒大家注意' },
             { name: '约稿专区', ico: 'palette', desc: '画手与写手' },
-            { name: '二手市场', ico: 'bag', desc: '闲置转让' },
-            { name: '名人堂', ico: 'trophy', desc: '值得记住的人' }
+            { name: '二手市场', ico: 'bag', desc: '闲置转让' }
         ];
 
         function hydrateIcons() {
@@ -1677,6 +1674,13 @@
                     (isSpecial ? '' : '<span class="board-cnt">' + cnt + '</span>') +
                     '</div>';
             }).join('');
+        }
+
+        function jumpHall() {
+            currentFilter = '全部';
+            document.querySelectorAll('.board-cell').forEach(function (b) { b.classList.remove('active'); });
+            renderHall();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function pickBoard(name) {
