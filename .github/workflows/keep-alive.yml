@@ -1,0 +1,27 @@
+name: keep-alive
+
+on:
+  schedule:
+    # 每 3 天跑一次（UTC 04:12），避开整点高峰
+    - cron: '12 4 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase API
+        run: |
+          set -e
+          URL="https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api?action=ping"
+          KEY="sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk"
+          echo "Pinging $URL"
+          CODE=$(curl -s -o /tmp/out.json -w "%{http_code}" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "$URL")
+          echo "HTTP $CODE"
+          cat /tmp/out.json
+          if [ "$CODE" != "200" ]; then
+            echo "::error::keep-alive failed with HTTP $CODE"
+            exit 1
+          fi
