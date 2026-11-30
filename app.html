@@ -840,6 +840,98 @@
         </div>
     </div>
 
+    <div id="detail-overlay">
+        <div class="detail-header">
+            <button class="back-btn" onclick="closeDetail()">⬅ 返回列表</button>
+        </div>
+        <div class="detail-body" id="detail-body"></div>
+    </div>
+
+    <div id="profile-overlay">
+        <div class="pf-bg" id="pf-bg"><div class="snow"></div></div>
+        <div class="detail-header">
+            <button class="back-btn" onclick="closeProfile()">⬅ 返回</button>
+        </div>
+        <div class="pf-body">
+            <div class="pf-card">
+                <div class="pf-top">
+                    <span id="pf-avatar-ring" class="ring"><img id="pf-avatar" class="pf-avatar" alt=""></span>
+                    <div>
+                        <div class="pf-name" id="pf-name">未登录</div>
+                        <div class="pf-meta" id="pf-meta"></div>
+                        <label class="pf-btn" for="pf-avatar-file">换头像</label>
+                        <button class="pf-btn" onclick="pfRename()">改名字</button>
+                        <input type="file" id="pf-avatar-file" accept="image/*" onchange="pfPickAvatar(event)" style="display:none">
+                    </div>
+                </div>
+                <div class="pf-msg" id="pf-avatar-msg"></div>
+            </div>
+            <div class="pf-card">
+                <h3>我的头衔</h3>
+                <div id="pf-titles"><div class="pf-empty">加载中…</div></div>
+                <button class="pf-save" onclick="pfSaveTitles()">保存头衔</button>
+                <button class="pf-save" style="background:transparent;border:1px solid #555;color:var(--text-main);margin-left:8px" onclick="openCodex()">头衔图鉴</button>
+                <button class="pf-save" style="background:transparent;border:1px solid #555;color:var(--text-main);margin-left:8px" onclick="openFrameCodex()">头像框图鉴</button>
+                <p class="pf-hint" id="pf-title-hint"></p>
+                <div id="pf-frames" style="margin-top:12px"></div>
+                <div id="pf-bgs" style="margin-top:12px"></div>
+                <div class="pf-msg" id="pf-title-msg"></div>
+            </div>
+            <div class="pf-card" id="pf-checkin-card">
+                <h3>每日签到</h3>
+                <div class="pf-meta" id="pf-checkin-info">—</div>
+                <div style="margin-top:10px"><button class="pf-save" id="pf-checkin-btn" onclick="pfCheckin()">签到</button></div>
+                <p class="pf-hint" id="pf-checkin-hint">连续签到别断，累计满 100 天可得「🏅百日守候」</p>
+            </div>
+            <div class="pf-card">
+                <h3>修改密码</h3>
+                <div class="edit-form">
+                    <label>原密码</label><input id="pf-pw-old" type="password" placeholder="现在的密码">
+                    <label>新密码</label><input id="pf-pw-new" type="password" placeholder="至少 8 位，含字母和数字">
+                    <label>确认新密码</label><input id="pf-pw-new2" type="password" placeholder="再输一遍">
+                </div>
+                <div style="margin-top:12px"><button class="pf-save" onclick="pfChangePassword()">修改密码</button></div>
+                <p class="pf-hint" id="pf-pw-msg">改完其他设备会自动下线</p>
+            </div>
+            <div class="pf-card">
+                <h3>我的黑名单 <span class="pf-hint" style="font-weight:normal">这些人发的帖子你看不到</span></h3>
+                <div id="pf-blocked"><div class="pf-empty">加载中…</div></div>
+            </div>
+            <div class="pf-card">
+                <h3>我的申请记录</h3>
+                <div id="pf-records"><div class="pf-empty">加载中…</div></div>
+            </div>
+            <div class="pf-card">
+                <h3>我发过的帖子</h3>
+                <div id="pf-posts"><div class="pf-empty">加载中…</div></div>
+            </div>
+            <div class="pf-card" id="pf-edit-card">
+                <h3>修改资料 <span class="pf-hint" style="font-weight:normal">提交后等站长审核</span></h3>
+                <div class="edit-form">
+                    <label>昵称</label><input id="pf-edit-nick" maxlength="24">
+                    <label>真实姓名</label><input id="pf-edit-real" maxlength="24">
+                    <label>班级</label><input id="pf-edit-class" maxlength="24" placeholder="比如：2025级9班">
+                    <label>联系方式</label><input id="pf-edit-contact" maxlength="60" placeholder="微信 / QQ">
+                    <div><button class="pf-save" onclick="pfSubmitProfile()">提交审核</button></div>
+                </div>
+            </div>
+            <button class="pf-logout" onclick="pfLogout()">退出登录</button>
+            <div id="pf-delete-area" style="margin-top:10px"></div>
+        </div>
+    </div>
+
+    <div id="notice-overlay">
+        <div class="detail-header">
+            <button class="back-btn" onclick="closeNotices()">⬅ 返回</button>
+        </div>
+        <div class="pf-body">
+            <div class="pf-card">
+                <h3>🔔 通知</h3>
+                <div id="notice-list"><div class="pf-empty">加载中…</div></div>
+            </div>
+        </div>
+    </div>
+
     <div id="online-panel" class="online-panel" hidden>
         <div class="online-head">当前在线 <span id="online-total">0</span> 人</div>
         <div id="online-list" class="online-list"></div>
