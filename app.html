@@ -1164,9 +1164,32 @@
         const AVATAR_FB = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjUwIiB5PSI3MiIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPvCfjY08L3RleHQ+PC9zdmc+';
         window.__AVATAR_FB = AVATAR_FB;
 
+        // 判断一个头像值是否可用：空值、非 data 开头、base64 被截断都算坏
+        function avatarOk(src) {
+            const s = String(src == null ? '' : src).trim();
+            if (!s) return false;
+            if (s.indexOf('data:image/') === 0) {
+                const comma = s.indexOf(',');
+                if (comma < 0) return false;
+                const b64 = s.slice(comma + 1);
+                // 合法 base64 长度必须是 4 的倍数，被截断的一定不是
+                if (b64.length < 100) return false;
+                if (b64.length % 4 !== 0) return false;
+                return true;
+            }
+            if (s.indexOf('http://') === 0 || s.indexOf('https://') === 0) return true;
+            return false;
+        }
+
+        // 统一的头像地址：坏的一律换成菠萝
+        function avatarSrc(src) {
+            return avatarOk(src) ? src : AVATAR_FB;
+        }
+        window.__avatarSrc = avatarSrc;
+
         function avatarHtml(src, big, frame) {
             const cls = 'avatar' + (big ? ' avatar-lg' : '') + (frame && frame !== 'xmas' ? ' frame-' + frame : '');
-            const use = (src && String(src).trim()) ? src : AVATAR_FB;
+            const use = avatarSrc(src);
             const img = '<img class="' + cls + '" src="' + esc(use) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.__AVATAR_FB">';
             if (frame === 'xmas') {
                 return '<span class="ring ring-xmas ' + (big ? 'ring-lg' : 'ring-sm') + '">' + img + '</span>';
@@ -1871,7 +1894,7 @@
                 }
                 box.innerHTML = list.map((x, i) => {
                     const av = x.avatar
-                        ? '<img class="hall-avatar" src="' + esc(x.avatar) + '" alt="">'
+                        ? '<img class="hall-avatar" src="' + esc(avatarSrc(x.avatar)) + '" alt="" onerror="this.onerror=null;this.src=window.__AVATAR_FB">'
                         : '<div class="hall-avatar" style="background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:22px">🍍</div>';
                     const tagCls = (t) => {
                         const s2 = String(t);
@@ -2094,7 +2117,7 @@
                     wrap.style.height = isX ? '112px' : '96px';
                 }
                 uav.className = 'pf-avatar' + (d.user.frame && d.user.frame !== 'xmas' ? ' frame-' + d.user.frame : '');
-                uav.src = d.user.avatar || PF_DEFAULT_AVATAR;
+                uav.src = avatarSrc(d.user.avatar);
                 var fl = document.getElementById('u-frames');
                 if (fl) {
                     var names = { gold: '金色框', diamond: '钻石框', xmas: '圣诞框', hundred: '百日框' };
@@ -2405,7 +2428,7 @@
             ring.style.display = pfMe.frame === 'xmas' ? 'inline-flex' : 'inline';
             ring.style.width = pfMe.frame === 'xmas' ? '112px' : '96px';
             ring.style.height = pfMe.frame === 'xmas' ? '112px' : '96px';
-            document.getElementById('pf-avatar').src = pfMe.avatar || PF_DEFAULT_AVATAR;
+            document.getElementById('pf-avatar').src = avatarSrc(pfMe.avatar);
             document.getElementById('pf-name').textContent = pfMe.nickname;
             document.getElementById('pf-meta').textContent = '@' + pfMe.username;
             pfRenderTitles();
@@ -2511,7 +2534,7 @@
             if (!box) return;
             const frames = pfMe.frames || [];
             if (!frames.length) { box.innerHTML = ''; return; }
-            const src = esc(pfMe.avatar || PF_DEFAULT_AVATAR);
+            const src = esc(avatarSrc(pfMe.avatar));
             const opts = [{ id: '', label: '不戴' }].concat(frames.map((f) => ({ id: f, label: f === 'gold' ? '金色' : (f === 'diamond' ? '钻石' : (f === 'hundred' ? '百日' : '圣诞')) })));
             box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">头像框（购买头衔附赠）</p>' +
                 '<div class="pf-frame-row">' + opts.map((o) => {
@@ -2640,7 +2663,11 @@
                     canvas.height = Math.round(img.height * scale);
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
                     URL.revokeObjectURL(url);
-                    resolve(canvas.toDataURL('image/jpeg', 0.8));
+                    // 优先 WebP，体积比 JPEG 再小 30%，且不爆请求体
+                    let out = '';
+                    try { out = canvas.toDataURL('image/webp', 0.72); } catch (err) { out = ''; }
+                    if (!out || out.indexOf('data:image/webp') !== 0) out = canvas.toDataURL('image/jpeg', 0.72);
+                    resolve(out);
                 };
                 img.src = url;
             });
@@ -2661,19 +2688,35 @@
         async function pfPickAvatar(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            const data = await pfCompress(file, 240, 0.8);
+            const data = await pfCompress(file, 192, 0.72);
             document.getElementById('pf-avatar').src = data;
             const msg = document.getElementById('pf-avatar-msg');
             const res = await pfApi('updateAvatar', { avatar: data });
-            msg.textContent = res.message || '已保存';
-            msg.className = 'pf-msg ' + (res.code === 200 ? 'ok' : 'err');
-            if (res.code === 200) {
-                try {
-                    const user = JSON.parse(localStorage.getItem('wall_user') || '{}');
-                    user.avatar = data;
-                    localStorage.setItem('wall_user', JSON.stringify(user));
-                } catch (err) {}
+            if (res.code !== 200) {
+                msg.textContent = res.message || '上传失败，请重试';
+                msg.className = 'pf-msg err';
+                document.getElementById('pf-avatar').src = avatarSrc(pfMe && pfMe.avatar);
+                return;
             }
+            // 关键：回读核对，确认真的落库了，别骗用户说成功
+            const check = await pfApi('me');
+            const saved = check.code === 200 && check.user && check.user.avatar;
+            if (!avatarOk(saved)) {
+                msg.textContent = '保存没生效（图片可能过大被截断），请换一张小一点的图再试';
+                msg.className = 'pf-msg err';
+                document.getElementById('pf-avatar').src = avatarSrc(pfMe && pfMe.avatar);
+                return;
+            }
+            pfMe.avatar = saved;
+            document.getElementById('pf-avatar').src = saved;
+            msg.textContent = '已保存';
+            msg.className = 'pf-msg ok';
+            try {
+                const user = JSON.parse(localStorage.getItem('wall_user') || '{}');
+                user.avatar = saved;
+                localStorage.setItem('wall_user', JSON.stringify(user));
+            } catch (err) {}
+            fetchPosts(false, true);
         }
 
         function pfLogout() {
