@@ -1160,9 +1160,14 @@
             return list.map((t) => titleHtml(t)).join('');
         }
 
+        // 缺失/损坏头像统一兜底成菠萝，避免渲染成空气
+        const AVATAR_FB = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjUwIiB5PSI3MiIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPvCfjY08L3RleHQ+PC9zdmc+';
+        window.__AVATAR_FB = AVATAR_FB;
+
         function avatarHtml(src, big, frame) {
-            if (!src) return '';
-            const img = '<img class="avatar' + (big ? ' avatar-lg' : '') + (frame && frame !== 'xmas' ? ' frame-' + frame : '') + '" src="' + esc(src) + '" alt="">';
+            const cls = 'avatar' + (big ? ' avatar-lg' : '') + (frame && frame !== 'xmas' ? ' frame-' + frame : '');
+            const use = (src && String(src).trim()) ? src : AVATAR_FB;
+            const img = '<img class="' + cls + '" src="' + esc(use) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.__AVATAR_FB">';
             if (frame === 'xmas') {
                 return '<span class="ring ring-xmas ' + (big ? 'ring-lg' : 'ring-sm') + '">' + img + '</span>';
             }
@@ -1506,7 +1511,7 @@
                     const floorTag = child ? '' : '<span class="floor-no">#' + floor + '</span>';
                     return `<div class="comment-item ${child ? 'comment-child' : ''}">
                         <div class="comment-head">
-                            ${c.avatar ? `<img class="avatar" src="${esc(c.avatar)}" alt="">` : ''}
+                            ${avatarHtml(c.avatar)}
                             ${floorTag}
                             <span class="comment-name">${esc(c.nickname)}</span>
                             ${(c.titles || []).map((t) => `${titleSpan(t)}`).join('')}
@@ -2798,6 +2803,21 @@
 
         document.getElementById('password-gate').style.display = 'flex';
         document.body.style.overflow = 'hidden';
+
+        // 全局头像兜底：任何位置的头像图加载失败都换成菠萝，绝不显示成空气
+        (function bindAvatarFallback() {
+            if (window.__avatarFbBound) return;
+            window.__avatarFbBound = true;
+            document.addEventListener('error', function (e) {
+                var t = e.target;
+                if (!t || t.tagName !== 'IMG') return;
+                var cls = ' ' + (t.className || '') + ' ';
+                if (!/ avatar | pf-avatar | hall-avatar /.test(cls)) return;
+                if (t.dataset.fbDone) return;
+                t.dataset.fbDone = '1';
+                t.src = window.__AVATAR_FB;
+            }, true);
+        })();
 
         // 顶部显示登录状态
         (function () {
