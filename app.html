@@ -740,8 +740,8 @@
     <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
         <h1 style="color: var(--accent-color); font-size: 24px; margin-bottom: 10px;">🍍 达一中 · 内部空间</h1>
         <p style="color: var(--text-muted); margin-bottom: 30px;">请输入本周内部暗号</p>
-        <input type="password" id="gate-input" placeholder="输入暗号..." style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; margin-bottom: 15px; outline: none;">
-        <button onclick="checkPassword()" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: none; background: var(--accent-color); color: #fff; font-weight: bold; cursor: pointer;">进 入</button>
+        <input type="password" id="gate-input" placeholder="输入暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; margin-bottom: 15px; outline: none;">
+        <button id="gate-btn" onclick="checkPassword()" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: none; background: var(--accent-color); color: #fff; font-weight: bold; cursor: pointer; transition:.2s;">进 入</button>
         <p id="gate-error" style="color: #ff5252; font-size: 14px; margin-top: 15px; display: none;">暗号错误，请重试！</p>
     </div>
 
@@ -1089,12 +1089,15 @@
             location.replace('./account.html');
         }
 
-        // 暗号由后台控制，取不到就用默认的
-        (function loadGate() {
-            fetch(API_ROOT + '?action=getGate', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: '{}' })
+        // 暗号由后台控制：只请求一次，返回可 await 的 Promise
+        window.__gateReady = (function loadGate() {
+            return fetch(API_ROOT + '?action=getGate', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: '{}' })
                 .then((r) => r.json())
-                .then((d) => { if (d && d.gate) window.__GATE_CODE = d.gate; })
-                .catch(() => {});
+                .then((d) => {
+                    if (d && d.gate) window.__GATE_CODE = String(d.gate).trim();
+                    return window.__GATE_CODE;
+                })
+                .catch(() => window.__GATE_CODE);
         })();
         
         const CAT_MAP = { '通知': '校园通知', '日常': '日常分享', '表白': '表白专区', '交友': '交友广场', '寻物': '寻物启事', '反馈': '意见反馈' };
@@ -2039,10 +2042,26 @@
         // ==========================================
         // 暗号验证与启动
         // ==========================================
-        function checkPassword() {
+        async function checkPassword() {
             const input = document.getElementById('gate-input').value.trim();
             const errorMsg = document.getElementById('gate-error');
-            const SECRET_CODE = window.__GATE_CODE || "V50";
+            const btn = document.getElementById('gate-btn');
+
+            // 先把后台暗号等回来，绝不拿写死的默认值兜底
+            if (btn) { btn.disabled = true; btn.textContent = '验证中…'; }
+            try {
+                if (window.__gateReady) await window.__gateReady;
+            } catch (e) {}
+            if (btn) { btn.disabled = false; btn.textContent = '进入'; }
+
+            const SECRET_CODE = window.__GATE_CODE ? String(window.__GATE_CODE).trim() : '';
+
+            // 后台没取到暗号时，不能放行也不能误判
+            if (!SECRET_CODE) {
+                errorMsg.textContent = '暗号获取失败，请检查网络后刷新页面重试';
+                errorMsg.style.display = 'block';
+                return;
+            }
 
             if (input === SECRET_CODE) {
                 document.getElementById('password-gate').style.display = 'none';
@@ -2058,6 +2077,7 @@
                 maybeShowOnboard();
                 loadTrend();
             } else {
+                errorMsg.textContent = '暗号错误，请重试！';
                 errorMsg.style.display = 'block';
                 document.getElementById('gate-input').value = '';
             }
