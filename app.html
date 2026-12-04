@@ -1089,16 +1089,16 @@
             location.replace('./account.html');
         }
 
-        // 暗号由后台控制：只请求一次，返回可 await 的 Promise
-        window.__gateReady = (function loadGate() {
-            return fetch(API_ROOT + '?action=getGate', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: '{}' })
+        // 暗号校验全部在服务端完成，前端不接收、也不保存正确答案
+        function verifyGate(input) {
+            return fetch(API_ROOT + '?action=verifyGate', {
+                method: 'POST',
+                headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ input: input })
+            })
                 .then((r) => r.json())
-                .then((d) => {
-                    if (d && d.gate) window.__GATE_CODE = String(d.gate).trim();
-                    return window.__GATE_CODE;
-                })
-                .catch(() => window.__GATE_CODE);
-        })();
+                .catch(() => ({ code: -1, message: '网络请求失败' }));
+        }
         
         const CAT_MAP = { '通知': '校园通知', '日常': '日常分享', '表白': '表白专区', '交友': '交友广场', '寻物': '寻物启事', '反馈': '意见反馈' };
         function catOf(p) { return CAT_MAP[p.category] || p.category; }
@@ -2047,23 +2047,17 @@
             const errorMsg = document.getElementById('gate-error');
             const btn = document.getElementById('gate-btn');
 
-            // 先把后台暗号等回来，绝不拿写死的默认值兜底
-            if (btn) { btn.disabled = true; btn.textContent = '验证中…'; }
-            try {
-                if (window.__gateReady) await window.__gateReady;
-            } catch (e) {}
-            if (btn) { btn.disabled = false; btn.textContent = '进入'; }
-
-            const SECRET_CODE = window.__GATE_CODE ? String(window.__GATE_CODE).trim() : '';
-
-            // 后台没取到暗号时，不能放行也不能误判
-            if (!SECRET_CODE) {
-                errorMsg.textContent = '暗号获取失败，请检查网络后刷新页面重试';
+            if (!input) {
+                errorMsg.textContent = '请输入暗号';
                 errorMsg.style.display = 'block';
                 return;
             }
 
-            if (input === SECRET_CODE) {
+            if (btn) { btn.disabled = true; btn.textContent = '验证中…'; }
+            const res = await verifyGate(input);
+            if (btn) { btn.disabled = false; btn.textContent = '进 入'; }
+
+            if (res && res.code === 200) {
                 document.getElementById('password-gate').style.display = 'none';
                 document.body.style.overflow = 'auto';
                 // 进墙就开音乐（点击“进入”本身就是一次用户交互）
@@ -2077,7 +2071,7 @@
                 maybeShowOnboard();
                 loadTrend();
             } else {
-                errorMsg.textContent = '暗号错误，请重试！';
+                errorMsg.textContent = (res && res.message) || '暗号错误，请重试！';
                 errorMsg.style.display = 'block';
                 document.getElementById('gate-input').value = '';
             }
