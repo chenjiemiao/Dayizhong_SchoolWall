@@ -597,6 +597,11 @@
         .trend-sub { font-size: 10px; color: #777; margin-top: 2px; }
         .trend-av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .trend-empty { font-size: 12px; color: #777; padding: 10px 0; }
+        .trend-scope { display: flex; gap: 4px; }
+        .trend-scope-btn { padding: 3px 10px; border-radius: 6px; font-size: 11px; color: var(--text-muted); font-weight: 500;
+            background: transparent; border: 1px solid var(--border-color); cursor: pointer; transition: .18s; }
+        .trend-scope-btn:hover { color: var(--accent-color); border-color: var(--accent-color); }
+        .trend-scope-btn.is-active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
             .online-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 99px;
             background: rgba(85, 239, 196, .01); border: 1px solid rgba(85, 239, 196, .45); color: #55efc4;
             font-size: 13px; font-weight: 600; cursor: pointer; width: fit-content; transition: .2s; box-shadow: 0 0 0 0 rgba(85,239,196,0); }
@@ -808,6 +813,14 @@
                     <span class="online-dot"></span>在线 <b id="online-count">0</b>
                 </div>
             </div>
+            <!-- 搜索条 -->
+            <div class="search-wrap" style="margin-top: 10px; width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; padding: 0 16px;">
+                <input type="search" id="search-input" placeholder="搜标题、内容、作者…" 
+                    style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-color); 
+                    background: var(--panel-bg); color: var(--text-main); font-size: 13.5px; outline: none;
+                    transition: border-color .2s, box-shadow .2s;"
+                    oninput="debouncedSearch(this.value)">
+            </div>
         </div>
         <div class="filter-bar" id="filter-bar">
             <button class="filter-btn active" data-filter="全部">🌟 全部</button>
@@ -832,6 +845,11 @@
                         <div>
                             <div class="trend-label">trending</div>
                             <div class="trend-title"><span class="ico-inline" data-icon="flame"></span>校园热帖榜</div>
+                        </div>
+                        <div class="trend-scope" style="display: flex; gap: 4px; margin-top: 6px;">
+                            <button class="trend-scope-btn is-active" data-scope="week" onclick="setTrendScope('week')">本周</button>
+                            <button class="trend-scope-btn" data-scope="month" onclick="setTrendScope('month')">本月</button>
+                            <button class="trend-scope-btn" data-scope="all" onclick="setTrendScope('all')">总榜</button>
                         </div>
                     </div>
                     <div id="trend-hot"><div class="trend-empty">加载中…</div></div>
@@ -1007,27 +1025,31 @@
 
     <div id="onboard-overlay" class="onboard-overlay" hidden>
         <div class="onboard-box">
-            <div class="onboard-emoji">🏅</div>
-            <h2>欢迎来到校园墙</h2>
-            <p class="onboard-lead">这里有一套「头衔」系统，你可能还不知道。</p>
+            <div class="onboard-emoji">🍍</div>
+            <h2>欢迎来到达一中校园墙</h2>
+            <p class="onboard-lead">第一次来？这 4 件事先知道，上手快一倍。</p>
             <div class="onboard-list">
                 <div class="onboard-item">
-                    <span class="onboard-ico text-gold">🍍</span>
-                    <span>签到、发帖、被站长认可，都能拿到头衔</span>
+                    <span class="onboard-ico text-gold">📅</span>
+                    <span><b>每天签到攒天数</b>：连续签到拿「百日守候」头衔，累计天数永不清零，名字还会亮金边</span>
                 </div>
                 <div class="onboard-item">
-                    <span class="onboard-ico text-diamond">💎</span>
-                    <span>拿到头衔后，名字会亮起专属样式，有的还会附赠头像框</span>
+                    <span class="onboard-ico text-diamond">🖼️</span>
+                    <span><b>头像框在个人中心换</b>：点右上角头像 → 个人中心 → 头像框那一排，拿到对应头衔自动解锁</span>
                 </div>
                 <div class="onboard-item">
-                    <span class="onboard-ico text-rainbow">🌈</span>
-                    <span>后面会有更多好看的免费头衔陆续开放</span>
+                    <span class="onboard-ico text-rainbow">🎭</span>
+                    <span><b>发帖可选「匿名」</b>：对外显示「匿名同学」，站长可见真实账号；别用匿名开盒/骂人，封号不商量</span>
+                </div>
+                <div class="onboard-item">
+                    <span class="onboard-ico">🔐</span>
+                    <span><b>暗号每周一换</b>：忘了去「最新」板块找置顶公告，或加站长微信（右下角🆘按钮）私聊要</span>
                 </div>
             </div>
-            <p class="onboard-foot">点下面看看完整头衔图鉴。</p>
+            <p class="onboard-foot">记住这 4 条，你就比 90% 的新人懂了。</p>
             <div class="onboard-actions">
                 <button class="btn hero-btn" onclick="onboardSeeCodex()">看头衔图鉴</button>
-                <button class="btn hero-btn ghost" onclick="closeOnboard()">以后再说</button>
+                <button class="btn hero-btn ghost" onclick="closeOnboard()">我知道啦</button>
             </div>
         </div>
     </div>
@@ -1106,6 +1128,8 @@
         let currentFilter = '全部';
         let currentPostId = '';
         let wallData = []; // 用来存从数据库拉下来的数据
+        let searchQuery = ''; // 搜索关键词
+        let searchTimer = null; // 防抖定时器
 
         function fmtTime(ts, fallback) {
             let t = ts || 0;
@@ -1325,6 +1349,15 @@
             window.__hintTimer = setTimeout(function () { el.classList.remove('show'); }, 4000);
         }
 
+        // 搜索防抖
+        function debouncedSearch(query) {
+            searchQuery = query.trim().toLowerCase();
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(function () {
+                renderPosts();
+            }, 200);
+        }
+
         // ==========================================
         // 渲染列表
         // ==========================================
@@ -1366,12 +1399,27 @@
             if (feedTab === 'hot') {
                 list.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
             }
+            
+            // 搜索过滤
+            if (searchQuery) {
+                list = list.filter(item => {
+                    const haystack = [
+                        item.title || '',
+                        item.content || '',
+                        item.author || '',
+                        item.author_nickname || '',
+                        item.category || ''
+                    ].join(' ').toLowerCase();
+                    return haystack.includes(searchQuery);
+                });
+            }
+
             const feedCount = document.getElementById('feed-count');
             if (feedCount) feedCount.textContent = '共 ' + list.length + ' 条';
 
             if (!list.length) {
                 container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">' +
-                    '还没有帖子哦~' + '</div>';
+                    (searchQuery ? '搜不到相关内容，换个词试试' : '还没有帖子哦~') + '</div>';
                 return;
             }
 
@@ -1772,6 +1820,7 @@
         }
 
         let feedTab = 'new';
+        let currentTrendScope = 'week'; // week | month | all
 
         function setFeedTab(tab) {
             feedTab = tab;
@@ -1856,10 +1905,11 @@
             const wrap = document.getElementById('trend-wrap');
             if (!wrap) return;
             try {
+                const days = currentTrendScope === 'week' ? 7 : (currentTrendScope === 'month' ? 30 : 365);
                 const hot = await fetch(API_ROOT + '?action=hotPosts', {
                     method: 'POST',
                     headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ days: 30 })
+                    body: JSON.stringify({ days: days })
                 }).then((x) => x.json()).catch(() => ({}));
 
                 const hotBox = document.getElementById('trend-hot');
@@ -1878,6 +1928,14 @@
 
                 if (hotList.length) wrap.hidden = false;
             } catch (e) {}
+        }
+
+        function setTrendScope(scope) {
+            currentTrendScope = scope;
+            document.querySelectorAll('.trend-scope-btn').forEach(function (b) {
+                b.classList.toggle('is-active', b.getAttribute('data-scope') === scope);
+            });
+            loadTrend();
         }
 
         async function renderHall() {
