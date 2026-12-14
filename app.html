@@ -544,6 +544,13 @@
         .hero h1 { font-size: 30px; line-height: 1.35; letter-spacing: -.02em; margin: 0; font-weight: 700; color: var(--ink); }
         .hero p { font-size: 13.5px; color: var(--ink-3); margin-top: 9px; max-width: 440px; line-height: 1.8; }
         .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+        .hero-dm-btn { display: inline-flex; align-items: center; gap: 6px; position: relative; }
+        .hero-dm-btn .hdm-ico { font-size: 12.5px; opacity: .85; }
+        .hero-dm-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px;
+            padding: 0 5px; border-radius: 9px; background: #e8626b; color: #fff; font-size: 10.5px; font-weight: 700;
+            line-height: 1; box-shadow: 0 0 0 2px rgba(232, 98, 107, .22); }
+        .hero-dm-badge[hidden] { display: none; }
+        .hero-dm-btn.has-new { color: var(--p600); border-color: rgba(232, 98, 107, .5); }
         .hero-btn { background: var(--p600); color: #1a1317; border: none; padding: 10px 20px;
             border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: .2s; }
         .hero-btn:hover { background: var(--p500); transform: translateY(-1px); }
@@ -2007,7 +2014,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=22').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=23').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2071,6 +2078,10 @@
                     <p id="hero-sub">问问题、找搭子、出闲置、说心事，都可以。</p>
                     <div class="hero-actions">
                         <button class="btn hero-btn" onclick="openPublish()">发布新帖</button>
+                        <button class="btn hero-btn ghost hero-dm-btn" id="hero-dm-btn" onclick="openMessages('dm')">
+                            <span class="hdm-ico">✉</span>私信
+                            <span class="hero-dm-badge" id="hero-dm-badge" hidden>0</span>
+                        </button>
                         <button class="btn hero-btn ghost" onclick="jumpHall()">名人堂</button>
                         <button class="btn hero-btn ghost checkin-pill" id="checkin-pill" onclick="openCheckin()">
                             <span class="ci-ico" id="checkin-pill-ico"></span>
@@ -4680,6 +4691,23 @@
             setNoticeBadgeCount(unread + dm);
             markMsgTabDot('notice', unread);
             markMsgTabDot('dm', dm);
+            setHeroDmBadge(dm);
+        }
+
+        async function refreshDmBadge() {
+            const r = await pfApi('dmUnread');
+            if (r.code === 200) setHeroDmBadge(r.unread || 0);
+        }
+
+        function setHeroDmBadge(n) {
+            const el = document.getElementById('hero-dm-badge');
+            const btn = document.getElementById('hero-dm-btn');
+            const v = Number(n) || 0;
+            if (el) {
+                el.hidden = v <= 0;
+                el.textContent = v > 9 ? '9+' : String(v);
+            }
+            if (btn) btn.classList.toggle('has-new', v > 0);
         }
 
         function markMsgTabDot(key, n) {
@@ -4690,10 +4718,15 @@
             el.classList.toggle('show', v > 0);
         }
 
-        async function openNotices() {
-            if (!localStorage.getItem('wall_token')) { alert('登录后就能看通知'); return; }
+        async function openNotices() { return openMessages('notice'); }
+
+        // 打开消息中心并直接落在指定页（notice / dm / follow）
+        async function openMessages(tab) {
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能收发私信'); return; }
+            const key = tab || 'notice';
             document.getElementById('notice-overlay').classList.add('active');
-            msgTab('notice');
+            msgTab(key);
+            if (key !== 'notice') return;
             const box = document.getElementById('notice-list');
             box.innerHTML = '<div class="pf-empty">加载中…</div>';
             const res = await pfApi('myNotices');
@@ -4796,6 +4829,7 @@
             document.getElementById('dm-overlay').classList.add('active');
             document.body.style.overflow = 'hidden';
             await loadDmThread(true);
+            refreshDmBadge();
             if (dmTimer) clearInterval(dmTimer);
             dmTimer = setInterval(function () { if (!document.hidden && dmWith) loadDmThread(false); }, 8000);
             setTimeout(function () { document.getElementById('dm-input').focus(); }, 150);
