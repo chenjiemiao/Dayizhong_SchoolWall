@@ -1,0 +1,36 @@
+-- ============================================================
+-- 达一中校园墙 · 数据库升级（v21：私信 / 关注 / 浏览量）
+-- 用法：Supabase 控制台 → SQL Editor → 新建查询 → 整段粘进去 → Run
+-- 可以重复执行，不会破坏已有数据。
+-- ============================================================
+
+-- 1. 帖子浏览量
+alter table posts add column if not exists views bigint default 0;
+
+-- 2. 关注关系
+create table if not exists follows (
+  id          bigserial primary key,
+  follower    text not null,
+  following   text not null,
+  created_at  bigint,
+  unique (follower, following)
+);
+create index if not exists follows_follower_idx  on follows (follower);
+create index if not exists follows_following_idx on follows (following);
+
+-- 3. 私信
+create table if not exists dms (
+  id          bigserial primary key,
+  pair        text not null,      -- 两个用户名排序后用 | 拼起来，方便一次查全整个会话
+  from_user   text not null,
+  to_user     text not null,
+  text        text not null,
+  read        boolean default false,
+  created_at  bigint
+);
+create index if not exists dms_pair_idx on dms (pair, created_at);
+create index if not exists dms_to_idx   on dms (to_user, read);
+
+-- 4. 这两张新表只走 Edge Function（service_role），不需要给 anon 开权限
+alter table follows enable row level security;
+alter table dms     enable row level security;

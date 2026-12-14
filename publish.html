@@ -72,8 +72,8 @@
 
 <div class="wrap">
     <a class="back" href="./app.html">← 返回校园墙</a>
-    <h1>达一中校园墙の投稿入口</h1>
-    <p class="sub">内容需经过站长人工审核，通过后才会出现。</p>
+    <h1 id="page-title">达一中校园墙の投稿入口</h1>
+    <p class="sub" id="page-sub">内容需经过站长人工审核，通过后才会出现。</p>
 
     <div class="card">
 
@@ -115,7 +115,7 @@
         <div class="q">05 备注内容 <small>非必要情况勿填</small></div>
         <input id="note" placeholder="只有站长看得到">
 
-        <button class="btn" onclick="submitPost()">提交，等站长审核</button>
+        <button class="btn" id="submit-btn" onclick="submitPost()">提交，等站长审核</button>
         <div class="msg" id="msg"></div>
     </div>
 
@@ -147,6 +147,8 @@
 
     function onAnonChange() {}
 
+    const EDIT_ID = new URLSearchParams(location.search).get('edit') || '';
+
     async function submitPost() {
         const anonymous = document.getElementById('anonymous').checked;
         const title = document.getElementById('title').value.trim();
@@ -164,20 +166,24 @@
             return;
         }
 
-        const res = await api('createPost', {
-            token,
+        const payload = {
             title,
             category: document.getElementById('category').value,
             content,
             images: imagesData,
-
-            note: document.getElementById('note').value.trim(),
             anonymous
-        });
+        };
+        if (!EDIT_ID) payload.note = document.getElementById('note').value.trim();
+
+        const res = EDIT_ID ? await api('editPost', Object.assign({ id: EDIT_ID }, payload)) : await api('createPost', payload);
 
         if (res.code === 200) {
-            msg.textContent = res.message;
+            msg.textContent = (EDIT_ID ? '已保存：' : '') + res.message;
             msg.className = 'msg ok';
+            if (EDIT_ID) {
+                try { window.parent.postMessage({ type: 'post-edited', id: EDIT_ID }, '*'); } catch (e) {}
+                return;
+            }
             document.getElementById('title').value = '';
             document.getElementById('content').value = '';
             imagesData = [];
@@ -190,6 +196,33 @@
             msg.textContent = res.message || '提交失败';
             msg.className = 'msg err';
         }
+    }
+
+    async function loadForEdit() {
+        document.getElementById('page-title').textContent = '编辑这条帖子';
+        document.getElementById('page-sub').textContent = '改完还要过一次审核，通过前别人看不到。';
+        document.getElementById('submit-btn').textContent = '保存修改';
+        const noteInput = document.getElementById('note');
+        if (noteInput) {
+            const qLabel = noteInput.previousElementSibling;
+            if (qLabel && qLabel.classList.contains('q')) qLabel.style.display = 'none';
+            noteInput.parentNode.removeChild(noteInput);
+        }
+        const res = await api('myPosts', { token });
+        if (res.code !== 200) { document.getElementById('msg').textContent = '加载失败'; return; }
+        const p = (res.data || []).filter(function (x) { return x.id === EDIT_ID; })[0];
+        if (!p) {
+            document.getElementById('msg').textContent = '找不到这条帖子，可能已经被删了';
+            document.getElementById('msg').className = 'msg err';
+            return;
+        }
+        document.getElementById('title').value = p.title || '';
+        document.getElementById('content').value = p.content || '';
+        document.getElementById('category').value = p.category || '日常分享';
+        document.getElementById('anonymous').checked = !!p.anonymous;
+        imagesData = (p.images || []).slice();
+        previews = imagesData.slice();
+        renderThumbs();
     }
 
     const STATUS = { pending: '待审核', approved: '已通过', rejected: '已拒绝' };
@@ -259,6 +292,7 @@
     }
 
     loadMine();
+    if (EDIT_ID) loadForEdit();
 </script>
 </body>
 </html>

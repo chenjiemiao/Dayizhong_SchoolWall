@@ -1925,6 +1925,69 @@
         #hsPine stop:nth-child(1) { stop-color: var(--hs-pine-1); }
         #hsPine stop:nth-child(2) { stop-color: var(--hs-pine-2); }
         #hsPine stop:nth-child(3) { stop-color: var(--hs-pine-3); }
+
+        /* ===== 消息中心 / 私信 / 关注 ===== */
+        .msg-tabs { display: flex; gap: 6px; margin: 2px 0 14px; flex-wrap: wrap; }
+        .msg-tabs button { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line-2);
+            background: transparent; color: var(--ink-3); font-size: 13px; cursor: pointer; transition: all .18s; }
+        .msg-tabs button:hover { color: var(--ink); }
+        .msg-tabs button.on { background: var(--accent-color); border-color: transparent; color: #fff; font-weight: 600; }
+        .msg-tabs .dot { display: none; min-width: 17px; height: 17px; padding: 0 5px; margin-left: 5px;
+            border-radius: 999px; background: #ff5252; color: #fff; font-size: 11px; line-height: 17px; text-align: center; }
+        .msg-tabs .dot.show { display: inline-block; }
+        .dm-item { display: flex; gap: 10px; align-items: center; padding: 11px 12px; border-radius: 12px;
+            border: 1px solid var(--line); margin-bottom: 8px; cursor: pointer; transition: border-color .18s, background .18s; }
+        .dm-item:hover { border-color: var(--line-2); background: rgba(255, 255, 255, .04); }
+        body.light-theme .dm-item:hover { background: rgba(0, 0, 0, .03); }
+        .dm-item .dm-av { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: 0 0 38px; background: rgba(255, 255, 255, .08); }
+        .dm-main { flex: 1; min-width: 0; }
+        .dm-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+        .dm-top b { font-weight: 600; }
+        .dm-top span { font-size: 11.5px; color: var(--ink-3); flex: 0 0 auto; }
+        .dm-last { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .dm-unread { flex: 0 0 auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+            background: #ff5252; color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+        #dm-overlay { position: fixed; inset: 0; z-index: 220; display: none; flex-direction: column; background: var(--bg-color); overflow: hidden; }
+        #dm-overlay.active { display: flex; }
+        .dm-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+        .dm-bar b { font-size: 14.5px; }
+        .dm-scroll { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 9px; }
+        .dm-msg { max-width: min(76%, 520px); padding: 9px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.62;
+            word-break: break-word; white-space: pre-wrap; }
+        .dm-msg.them { align-self: flex-start; background: rgba(255, 255, 255, .07); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+        body.light-theme .dm-msg.them { background: #fff; border-color: rgba(0, 0, 0, .08); }
+        .dm-msg.me { align-self: flex-end; background: var(--accent-color); color: #fff; border-bottom-right-radius: 5px; }
+        .dm-time { align-self: center; font-size: 11px; color: var(--ink-3); margin: 3px 0; }
+        .dm-send { display: flex; gap: 8px; padding: 10px 14px 16px; border-top: 1px solid var(--line); }
+        .dm-send textarea { flex: 1 1 auto; min-width: 0; box-sizing: border-box; min-height: 44px; max-height: 120px; resize: none; padding: 12px 13px; border-radius: 12px;
+            border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-size: 13.5px; font-family: inherit; outline: none; line-height: 1.5; }
+        .dm-send textarea:focus { border-color: var(--accent-color); }
+        .dm-send button { padding: 0 20px; border-radius: 12px; border: 0; background: var(--accent-color); color: #fff; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+        .follow-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+        .follow-btn { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--accent-color); background: transparent;
+            color: var(--accent-color); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .18s; }
+        .follow-btn.on { background: var(--accent-color); color: #fff; }
+        .follow-stat { font-size: 12.5px; color: var(--ink-3); }
+        .follow-stat b { color: var(--ink); font-size: 13.5px; margin-right: 2px; }
+        .mini-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent;
+            color: var(--ink-2); font-size: 12.5px; cursor: pointer; transition: all .18s; }
+        .mini-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .u-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .u-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 4px; border-radius: 999px;
+            border: 1px solid var(--line); cursor: pointer; font-size: 12.5px; transition: border-color .18s; }
+        .u-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+        .u-chip:hover { border-color: var(--accent-color); }
+        .post-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+        .tag-chip { padding: 2px 9px; border-radius: 999px; font-size: 11.5px; color: var(--accent-color);
+            background: rgba(232, 98, 107, .1); border: 1px solid rgba(232, 98, 107, .26); cursor: pointer; }
+        .tag-chip:hover { background: rgba(232, 98, 107, .2); }
+        body.light-theme .tag-chip { background: rgba(207, 125, 151, .12); border-color: rgba(207, 125, 151, .3); }
+        .post-views { font-size: 11.5px; color: var(--ink-3); }
+        @media (min-width: 900px) {
+            .dm-bar, .dm-send { padding-left: calc((100vw - 760px) / 2); padding-right: calc((100vw - 760px) / 2); }
+            .dm-scroll { padding-left: calc((100vw - 760px) / 2); padding-right: calc((100vw - 760px) / 2); }
+            .dm-msg { font-size: 14px; }
+        }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -1933,7 +1996,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=18').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=19').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2225,6 +2288,7 @@
             <div class="feed-tabs" id="feed-tabs">
                 <button class="is-active" data-tab="new" onclick="setFeedTab('new')">最新</button>
                 <button data-tab="hot" onclick="setFeedTab('hot')">热门</button>
+                <button data-tab="following" onclick="setFeedTab('following')">关注</button>
             </div>
             <div class="feed-right">
                 <span class="feed-count" id="feed-count"></span>
@@ -2400,9 +2464,33 @@
         </div>
         <div class="pf-body">
             <div class="pf-card">
-                <h3>🔔 通知</h3>
+                <h3>🔔 消息中心</h3>
+                <div class="msg-tabs">
+                    <button class="on" data-mtab="notice" onclick="msgTab('notice')">通知<span class="dot" id="mtab-notice"></span></button>
+                    <button data-mtab="dm" onclick="msgTab('dm')">私信<span class="dot" id="mtab-dm"></span></button>
+                    <button data-mtab="follow" onclick="msgTab('follow')">关注</button>
+                </div>
                 <div id="notice-list"><div class="pf-empty">加载中…</div></div>
+                <div id="dm-list-wrap" hidden><div id="dm-list" class="pf-empty">加载中…</div></div>
+                <div id="follow-wrap" hidden>
+                    <p class="pf-hint" style="margin:0 0 4px">我关注的 · <span id="fo-count">0</span> 人</p>
+                    <div id="fo-list" class="u-list"><span class="pf-empty">加载中…</span></div>
+                    <p class="pf-hint" style="margin:16px 0 4px">关注我的 · <span id="fer-count">0</span> 人</p>
+                    <div id="fer-list" class="u-list"><span class="pf-empty">加载中…</span></div>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div id="dm-overlay">
+        <div class="dm-bar">
+            <button class="back-btn" onclick="closeDm()">⬅ 返回</button>
+            <b id="dm-name">聊天</b>
+        </div>
+        <div class="dm-scroll" id="dm-scroll"></div>
+        <div class="dm-send">
+            <textarea id="dm-input" maxlength="500" placeholder="说点什么… 回车发送，Shift+回车换行" onkeydown="dmKeydown(event)"></textarea>
+            <button onclick="sendDm()">发送</button>
         </div>
     </div>
 
@@ -2441,6 +2529,11 @@
                         <div class="pf-titles" id="u-titles"></div>
                         <div class="pf-frames-row" id="u-frames"></div>
                     </div>
+                </div>
+                <div class="follow-row">
+                    <button class="follow-btn" id="u-follow" onclick="toggleFollow()">+ 关注</button>
+                    <button class="mini-btn" id="u-dm" onclick="dmFromUser()">私信</button>
+                    <span class="follow-stat"><b id="u-followers">0</b>粉丝 · <b id="u-following">0</b>关注</span>
                 </div>
                 <div style="margin-top:12px">
                     <button class="btn-del" id="u-block" onclick="blockUser()">拉黑他</button>
@@ -2850,7 +2943,7 @@
             const container = document.getElementById('posts-container');
             container.innerHTML = '';
             
-            let list = wallData.slice();
+            let list = (feedTab === 'following' && followingData) ? followingData.slice() : wallData.slice();
             if (feedTab === 'hot') {
                 list.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
             }
@@ -2909,8 +3002,10 @@
                     </div>
                     <div class="post-title">${esc(item.title || '（无标题）')}</div>
                     <div class="post-content">${shortContent}${item.images && item.images.length ? ' <span class="img-tag">[图片' + (item.images.length > 1 ? ' ×' + item.images.length : '') + ']</span>' : ''}</div>
+                    ${tagsHtml(item.content)}
                     <div class="post-footer">
                         <span class="like-count">👍 ${(item.likes || []).length}</span>
+                        ${item.views ? '<span class="post-views">👁 ' + item.views + '</span>' : ''}
                     </div>
                 `;
                 container.appendChild(card);
@@ -2970,7 +3065,7 @@
                     <span onclick="openUser('${post.created_by || ''}')" style="cursor:pointer">${avatarHtml(post.author_avatar, true, post.author_frame)}</span>
                     <div class="detail-author-info">
                         <div class="author-name author-name-lg">@${esc(post.author)}${utag(post.author_tag)}${titlesHtml(post)}${daysBadge(post.author_days)}</div>
-                        <div class="post-meta">${fmtTime(post.created_at, post.date)} · ${post.category}${post.class_name ? ' · ' + esc(post.class_name) : ''}</div>
+                        <div class="post-meta">${fmtTime(post.created_at, post.date)} · ${post.category}${post.class_name ? ' · ' + esc(post.class_name) : ''} · 👁 <span id="view-num">${post.views || 0}</span></div>
                     </div>
                 </div>
                 <div class="detail-content">${contentHtml}</div>
@@ -2979,6 +3074,8 @@
                         👍 ${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
                     </button>
                     <button class="like-btn" id="collect-btn" onclick="toggleCollect('${post._id}')">⭐ 收藏</button>
+                    <button class="like-btn" onclick="sharePost('${post._id}')">🔗 分享</button>
+                    ${canDelete ? '<button class="like-btn" onclick="editOwnPost(\'' + post._id + '\')">✏️ 编辑</button>' : ''}
                     <button class="like-btn" onclick="reportPost('${post._id}')">🚩 举报</button>
                 </div>
                 ${deleteHtml}
@@ -2995,6 +3092,7 @@
 
             overlay.classList.add('active');
             loadComments(post._id);
+            bumpViews(post._id, post);
         }
 
         async function reportPost(id) {
@@ -3321,14 +3419,30 @@
         }
 
         let feedTab = 'new';
+        let followingData = null;
         let currentTrendScope = 'week'; // week | month | all
 
-        function setFeedTab(tab) {
+        async function setFeedTab(tab) {
+            if (tab === 'following') {
+                if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }
+                const ok = await loadFollowingFeed();
+                if (!ok) return;
+            }
             feedTab = tab;
             document.querySelectorAll('#feed-tabs button').forEach(function (b) {
                 b.classList.toggle('is-active', b.getAttribute('data-tab') === tab);
             });
             renderPosts();
+        }
+
+        async function loadFollowingFeed() {
+            const res = await pfApi('followingFeed');
+            if (res.code !== 200) {
+                showWallHint(res.message || '关注流加载失败');
+                return false;
+            }
+            followingData = res.data || [];
+            return true;
         }
 
         function heroGreeting() {
@@ -3816,6 +3930,22 @@
                 }
                 document.getElementById('u-name').textContent = d.user.nickname;
                 document.getElementById('u-meta').textContent = '@' + d.user.username + (d.user.class_name ? ' · ' + d.user.class_name : '');
+                currentFollowTarget = d.user.username;
+                (function () {
+                    const isMe = myUsername() === d.user.username;
+                    const fb = document.getElementById('u-follow');
+                    if (fb) {
+                        fb.style.display = isMe ? 'none' : 'inline-block';
+                        fb.classList.toggle('on', !!d.is_following);
+                        fb.textContent = d.is_following ? '已关注' : '+ 关注';
+                    }
+                    const fers = document.getElementById('u-followers');
+                    if (fers) fers.textContent = d.followers || 0;
+                    const fing = document.getElementById('u-following');
+                    if (fing) fing.textContent = d.following_count || 0;
+                    const dmb = document.getElementById('u-dm');
+                    if (dmb) dmb.style.display = isMe ? 'none' : 'inline-block';
+                })();
                 const titles = d.user.titles || [];
                 const ubg = document.getElementById('u-bg');
                 if (ubg) ubg.className = 'pf-bg' + (d.user.bg === 'xmas' ? ' on' : '');
@@ -4502,26 +4632,32 @@
             const res = await pfApi('myNotices');
             if (res.code !== 200) return;
             const unread = (res.data || []).filter(function (n) { return !n.read; }).length;
-            const btn = document.getElementById('notice-btn');
-            if (!btn) return;
-            let dot = btn.querySelector('.notice-dot');
-            if (unread > 0) {
-                if (!dot) { dot = document.createElement('span'); dot.className = 'notice-dot'; btn.appendChild(dot); }
-                dot.textContent = unread > 9 ? '9+' : String(unread);
-            } else if (dot) {
-                dot.remove();
-            }
+            let dm = 0;
+            const r2 = await pfApi('dmUnread');
+            if (r2.code === 200) dm = r2.unread || 0;
+            setNoticeBadgeCount(unread + dm);
+            markMsgTabDot('notice', unread);
+            markMsgTabDot('dm', dm);
+        }
+
+        function markMsgTabDot(key, n) {
+            const el = document.getElementById('mtab-' + key);
+            if (!el) return;
+            const v = Number(n) || 0;
+            el.textContent = v > 9 ? '9+' : String(v || '');
+            el.classList.toggle('show', v > 0);
         }
 
         async function openNotices() {
             if (!localStorage.getItem('wall_token')) { alert('登录后就能看通知'); return; }
             document.getElementById('notice-overlay').classList.add('active');
+            msgTab('notice');
             const box = document.getElementById('notice-list');
             box.innerHTML = '<div class="pf-empty">加载中…</div>';
             const res = await pfApi('myNotices');
             if (res.code !== 200) { box.innerHTML = '<div class="pf-empty">加载失败</div>'; return; }
-            if (!res.data.length) { box.innerHTML = '<div class="pf-empty">没有通知</div>'; return; }
-            box.innerHTML = res.data.map((n) => `
+            if (!res.data.length) { box.innerHTML = '<div class="pf-empty">还没有通知</div>'; }
+            else box.innerHTML = res.data.map((n) => `
                 <div class="pf-post" ${n.post_id ? 'style="cursor:pointer" onclick="jumpToPost(\'' + n.post_id + '\')"' : ''}>
                     <div class="m">${new Date(n.created_at).toLocaleString('zh-CN', { hour12: false })}</div>
                     <div class="t">${esc(n.text)}</div>
@@ -4533,6 +4669,7 @@
             btn.textContent = '🔔';
             btn.classList.remove('ring');
             await pfApi('markNoticesRead');
+            markMsgTabDot('notice', 0);
             updateNoticeBadge();
         }
 
@@ -4550,6 +4687,251 @@
 
         function closeNotices() {
             document.getElementById('notice-overlay').classList.remove('active');
+        }
+
+        // ==========================================
+        // 消息中心 / 私信 / 关注 / 话题 / 分享
+        // ==========================================
+        let currentFollowTarget = '';
+        let dmWith = '';
+        let dmTimer = null;
+
+        function myUsername() {
+            try { return JSON.parse(localStorage.getItem('wall_user') || '{}').username || ''; } catch (e) { return ''; }
+        }
+
+        async function msgTab(key) {
+            const isNotice = key === 'notice', isDm = key === 'dm', isFo = key === 'follow';
+            document.querySelectorAll('.msg-tabs button').forEach(function (b) {
+                b.classList.toggle('on', b.getAttribute('data-mtab') === key);
+            });
+            document.getElementById('notice-list').hidden = !isNotice;
+            document.getElementById('dm-list-wrap').hidden = !isDm;
+            document.getElementById('follow-wrap').hidden = !isFo;
+            if (isDm) await loadDmList();
+            if (isFo) await loadFollowLists();
+        }
+
+        function fmtMsgTime(ts) {
+            const t = Number(ts) || 0;
+            if (!t) return '';
+            const d = new Date(t);
+            const now = new Date();
+            const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            if (d.toDateString() === now.toDateString()) return hm;
+            if (d.getFullYear() === now.getFullYear()) return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm;
+            return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+        }
+
+        async function loadDmList() {
+            const box = document.getElementById('dm-list');
+            box.innerHTML = '<div class="pf-empty">加载中…</div>';
+            const res = await pfApi('dmConversations');
+            if (res.code !== 200) { box.innerHTML = '<div class="pf-empty">' + esc(res.message || '加载失败') + '</div>'; return; }
+            if (!res.data.length) {
+                box.innerHTML = '<div class="pf-empty">还没有私信。想找谁聊，就去他主页点「私信」。</div>';
+                return;
+            }
+            box.innerHTML = res.data.map(function (c) {
+                return '<div class="dm-item" onclick="openDm(\'' + c.username + '\', \'' + esc(c.nickname).replace(/'/g, '') + '\')">' +
+                    '<img class="dm-av" src="' + esc(avatarSrc(c.avatar)) + '" alt="" onerror="this.src=window.__AVATAR_FB">' +
+                    '<div class="dm-main">' +
+                    '<div class="dm-top"><b>' + esc(c.nickname) + '</b><span>' + fmtMsgTime(c.created_at) + '</span></div>' +
+                    '<div class="dm-last">' + (c.mine ? '我：' : '') + esc(c.last) + '</div>' +
+                    '</div>' +
+                    (c.unread ? '<span class="dm-unread">' + (c.unread > 9 ? '9+' : c.unread) + '</span>' : '') +
+                    '</div>';
+            }).join('');
+        }
+
+        async function openDm(username, nickname) {
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能私信'); return; }
+            if (!username) return;
+            dmWith = username;
+            document.getElementById('dm-name').textContent = nickname || username;
+            document.getElementById('dm-input').value = '';
+            document.getElementById('dm-scroll').innerHTML = '<div class="pf-empty" style="margin:auto">加载中…</div>';
+            document.getElementById('dm-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            await loadDmThread(true);
+            if (dmTimer) clearInterval(dmTimer);
+            dmTimer = setInterval(function () { if (!document.hidden && dmWith) loadDmThread(false); }, 8000);
+            setTimeout(function () { document.getElementById('dm-input').focus(); }, 150);
+        }
+
+        function closeDm() {
+            document.getElementById('dm-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            if (dmTimer) { clearInterval(dmTimer); dmTimer = null; }
+            dmWith = '';
+            updateNoticeBadge();
+        }
+
+        async function loadDmThread(toBottom) {
+            if (!dmWith) return;
+            const box = document.getElementById('dm-scroll');
+            const res = await pfApi('dmThread', { 'with': dmWith });
+            if (dmWith === '') return;
+            if (res.code !== 200) {
+                box.innerHTML = '<div class="pf-empty" style="margin:auto">' + esc(res.message || '加载失败') + '</div>';
+                return;
+            }
+            if (!res.data.length) {
+                box.innerHTML = '<div class="pf-empty" style="margin:auto">还没聊过，先打个招呼吧</div>';
+                return;
+            }
+            const me = myUsername();
+            box.innerHTML = res.data.map(function (m, i) {
+                const prev = res.data[i - 1];
+                let html = '';
+                if (!prev || Number(m.created_at) - Number(prev.created_at) > 10 * 60 * 1000) {
+                    html += '<div class="dm-time">' + fmtMsgTime(m.created_at) + '</div>';
+                }
+                html += '<div class="dm-msg ' + (m.from === me ? 'me' : 'them') + '">' + esc(m.text) + '</div>';
+                return html;
+            }).join('');
+            if (toBottom) box.scrollTop = box.scrollHeight;
+        }
+
+        function dmKeydown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendDm(); }
+        }
+
+        async function sendDm() {
+            const ta = document.getElementById('dm-input');
+            const text = ta.value.trim();
+            if (!dmWith || !text) return;
+            ta.value = '';
+            const res = await pfApi('dmSend', { to: dmWith, text: text });
+            if (res.code !== 200) {
+                alert(res.message || '发不出去，稍后再试');
+                ta.value = text;
+                return;
+            }
+            await loadDmThread(true);
+        }
+
+        async function toggleFollow() {
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能关注'); return; }
+            if (!currentFollowTarget) return;
+            const btn = document.getElementById('u-follow');
+            btn.disabled = true;
+            const res = await pfApi('toggleFollow', { username: currentFollowTarget });
+            btn.disabled = false;
+            if (res.code !== 200) { alert(res.message || '操作失败'); return; }
+            btn.classList.toggle('on', !!res.following);
+            btn.textContent = res.following ? '已关注' : '+ 关注';
+            const fers = document.getElementById('u-followers');
+            if (fers) fers.textContent = res.followers || 0;
+            followingData = null;
+        }
+
+        function dmFromUser() {
+            const name = document.getElementById('u-name').textContent || currentFollowTarget;
+            const target = currentFollowTarget;
+            closeUser();
+            openDm(target, name);
+        }
+
+        async function loadFollowLists() {
+            const a = document.getElementById('fo-list');
+            const b = document.getElementById('fer-list');
+            a.innerHTML = '<span class="pf-empty">加载中…</span>';
+            b.innerHTML = '<span class="pf-empty">加载中…</span>';
+            const res = await pfApi('myFollows');
+            if (res.code !== 200) {
+                a.innerHTML = '<span class="pf-empty">' + esc(res.message || '加载失败') + '</span>';
+                b.innerHTML = '<span class="pf-empty">—</span>';
+                return;
+            }
+            const chip = function (u) {
+                return '<span class="u-chip" onclick="openUserFromMsg(\'' + u.username + '\')">' +
+                    '<img src="' + esc(avatarSrc(u.avatar)) + '" alt="" onerror="this.src=window.__AVATAR_FB">' +
+                    esc(u.nickname) + (u.tag ? '<span class="utag utag-' + u.tag + '" style="margin-left:2px">' + u.tag + '</span>' : '') +
+                    '</span>';
+            };
+            a.innerHTML = res.following.length ? res.following.map(chip).join('') : '<span class="pf-empty">还没关注谁</span>';
+            b.innerHTML = res.followers.length ? res.followers.map(chip).join('') : '<span class="pf-empty">还没有粉丝</span>';
+            document.getElementById('fo-count').textContent = res.following.length;
+            document.getElementById('fer-count').textContent = res.followers.length;
+        }
+
+        function openUserFromMsg(username) {
+            document.getElementById('notice-overlay').classList.remove('active');
+            openUser(username);
+        }
+
+        // ---- 话题标签 ----
+        function tagsOf(text) {
+            const m = String(text || '').replace(/<[^>]+>/g, '').match(/#[^\s#<>]{1,14}#/g) || [];
+            const out = [];
+            m.forEach(function (t) {
+                const k = t.slice(1, -1).trim();
+                if (k && out.indexOf(k) === -1) out.push(k);
+            });
+            return out.slice(0, 4);
+        }
+
+        function tagsHtml(text) {
+            const list = tagsOf(text);
+            if (!list.length) return '';
+            return '<div class="post-tags">' + list.map(function (t) {
+                return '<span class="tag-chip" onclick="event.stopPropagation(); searchTag(\'' + t.replace(/'/g, '') + '\')">#' + esc(t) + '#</span>';
+            }).join('') + '</div>';
+        }
+
+        function searchTag(tag) {
+            const kw = '#' + tag + '#';
+            const input = document.getElementById('search-input');
+            if (input) input.value = kw;
+            searchQuery = kw.toLowerCase();
+            renderPosts();
+            window.scrollTo({ top: document.getElementById('feed-tabs') ? document.getElementById('feed-tabs').getBoundingClientRect().top + window.scrollY - 90 : 0, behavior: 'smooth' });
+        }
+
+        // ---- 分享 / 编辑 / 浏览 ----
+        async function sharePost(id) {
+            const url = location.origin + location.pathname + '?p=' + encodeURIComponent(id);
+            try {
+                if (navigator.share) { await navigator.share({ title: '达一中校园墙', text: '看看这条', url: url }); return; }
+            } catch (e) { return; }
+            try {
+                await navigator.clipboard.writeText(url);
+                alert('链接复制好了，发给同学就能直接打开这条：\n' + url);
+            } catch (e) {
+                prompt('复制这个链接分享：', url);
+            }
+        }
+
+        function editOwnPost(id) {
+            const f = document.getElementById('publish-frame');
+            f.src = './publish.html?embed=1&edit=' + encodeURIComponent(id) + '&v=' + Date.now();
+            document.getElementById('publish-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        async function bumpViews(id, post) {
+            const el = document.getElementById('view-num');
+            try {
+                const res = await pfApi('viewPost', { id: id });
+                if (res.code === 200 && res.views) {
+                    if (el) el.textContent = res.views;
+                    if (post) post.views = res.views;
+                }
+            } catch (e) {}
+        }
+
+        function openDeepLinkedPost() {
+            const m = location.search.match(/[?&]p=([^&]+)/);
+            if (!m) return;
+            const id = decodeURIComponent(m[1]);
+            let tries = 0;
+            const timer = setInterval(function () {
+                tries++;
+                const target = (wallData || []).find(function (p) { return p.id === id || p._id === id; });
+                if (target) { clearInterval(timer); openDetail(target.id); }
+                else if (tries > 20) { clearInterval(timer); }
+            }, 400);
         }
 
 
@@ -4583,7 +4965,7 @@
         })();
 
     
-        window.addEventListener('load', function () { updateNoticeBadge(); setTimeout(updateNoticeBadge, 10000); });
+        window.addEventListener('load', function () { updateNoticeBadge(); setTimeout(updateNoticeBadge, 10000); openDeepLinkedPost(); });
     </script>
 </body>
 </html>
