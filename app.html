@@ -1162,8 +1162,10 @@
         body.theme-xmas .bg-media .bg-mask {
             background: linear-gradient(180deg, rgba(7, 13, 10, .44) 0%, rgba(7, 13, 10, .66) 55%, rgba(6, 10, 8, .88) 100%); }
         /* 一层几乎看不见的雪点，飘得很慢，只做氛围 */
+        /* 雪点跟着页面走，不再钉在屏幕上 */
+        body.theme-xmas { position: relative; }
         body.theme-xmas::after {
-            content: ''; position: fixed; inset: -60px 0 0 0; z-index: 1; pointer-events: none;
+            content: ''; position: absolute; left: 0; right: 0; top: -60px; bottom: 0; z-index: 0; pointer-events: none;
             background-image:
                 radial-gradient(1.6px 1.6px at 24px 42px, rgba(255, 255, 255, .5), transparent 60%),
                 radial-gradient(1.2px 1.2px at 160px 120px, rgba(255, 255, 255, .38), transparent 60%),
@@ -3916,6 +3918,7 @@
     </script>
 </body>
 </html>
+
 
 
 

@@ -62,8 +62,9 @@
                 linear-gradient(180deg, #070d0a 0%, #08110d 100%);
         }
         body.theme-xmas .bg-media video { opacity: .58; filter: saturate(.8) hue-rotate(-6deg); }
+        body.theme-xmas { position: relative; }
         body.theme-xmas::after {
-            content: ''; position: fixed; inset: -60px 0 0 0; z-index: 1; pointer-events: none;
+            content: ''; position: absolute; left: 0; right: 0; top: -60px; bottom: 0; z-index: 0; pointer-events: none;
             background-image:
                 radial-gradient(1.6px 1.6px at 24px 42px, rgba(255, 255, 255, .5), transparent 60%),
                 radial-gradient(1.2px 1.2px at 160px 120px, rgba(255, 255, 255, .38), transparent 60%),
@@ -802,6 +803,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
 </body>
 </html>
+
 
 
 
