@@ -1958,6 +1958,8 @@
         body.light-theme .dm-msg.them { background: #fff; border-color: rgba(0, 0, 0, .08); }
         .dm-msg.me { align-self: flex-end; background: var(--accent-color); color: #fff; border-bottom-right-radius: 5px; }
         .dm-time { align-self: center; font-size: 11px; color: var(--ink-3); margin: 3px 0; }
+        .dm-recall { display: block; margin-top: 4px; text-align: right; font-size: 11px; color: #fff; opacity: .68; cursor: pointer; }
+        .dm-recall:hover { opacity: 1; text-decoration: underline; }
         .dm-send { display: flex; gap: 8px; padding: 10px 14px 16px; border-top: 1px solid var(--line); }
         .dm-send textarea { flex: 1 1 auto; min-width: 0; box-sizing: border-box; min-height: 44px; max-height: 120px; resize: none; padding: 12px 13px; border-radius: 12px;
             border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-size: 13.5px; font-family: inherit; outline: none; line-height: 1.5; }
@@ -1996,7 +1998,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=19').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=20').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -4787,7 +4789,11 @@
                 if (!prev || Number(m.created_at) - Number(prev.created_at) > 10 * 60 * 1000) {
                     html += '<div class="dm-time">' + fmtMsgTime(m.created_at) + '</div>';
                 }
-                html += '<div class="dm-msg ' + (m.from === me ? 'me' : 'them') + '">' + esc(m.text) + '</div>';
+                html += '<div class="dm-msg ' + (m.from === me ? 'me' : 'them') + '">' + esc(m.text) +
+                    ((m.from === me && (Date.now() - Number(m.created_at)) < 120000)
+                        ? '<span class="dm-recall" onclick="event.stopPropagation(); recallDm(' + Number(m.id) + ')">撤回</span>'
+                        : '') +
+                    '</div>';
                 return html;
             }).join('');
             if (toBottom) box.scrollTop = box.scrollHeight;
@@ -4795,6 +4801,14 @@
 
         function dmKeydown(e) {
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendDm(); }
+        }
+
+        async function recallDm(id) {
+            if (!confirm('撤回这条消息？对方那边也会一起消失')) return;
+            const res = await pfApi('dmRecall', { id: String(id) });
+            if (res.code !== 200) { showWallHint(res.message || '撤不回'); return; }
+            showWallHint('已撤回');
+            await loadDmThread(true);
         }
 
         async function sendDm() {
@@ -4892,15 +4906,25 @@
         // ---- 分享 / 编辑 / 浏览 ----
         async function sharePost(id) {
             const url = location.origin + location.pathname + '?p=' + encodeURIComponent(id);
-            try {
-                if (navigator.share) { await navigator.share({ title: '达一中校园墙', text: '看看这条', url: url }); return; }
-            } catch (e) { return; }
+            let copied = false;
             try {
                 await navigator.clipboard.writeText(url);
-                alert('链接复制好了，发给同学就能直接打开这条：\n' + url);
+                copied = true;
             } catch (e) {
-                prompt('复制这个链接分享：', url);
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = url;
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-1000px';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (e2) { copied = false; }
             }
+            if (copied) showWallHint('链接已复制，直接粘给同学就行');
+            else prompt('复制这个链接分享：', url);
         }
 
         function editOwnPost(id) {
