@@ -5,203 +5,362 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>达一中 · 校园墙 by 陈羯喵Client</title>
     <style>
+        /* ================= 设计变量：与 app.html 同一套 ================= */
         :root {
-            --bg-color: #121212;
-            --panel-bg: #1e1e1e;
-            --text-main: #e0e0e0;
-            --text-muted: #aaa;
-            --accent-color: #ff7675;
-            --accent-hover: #ff9f9e;
+            --p50:  #241a20;
+            --p100: #2d2028;
+            --p200: #3f2934;
+            --p300: #6b3a4c;
+            --p400: #b3557a;
+            --p500: #ff80b6;
+            --p600: #ff9ec6;
+            --p700: #ffbedb;
+
+            --ink:   #f6ecf1;
+            --ink-2: #dcc8d2;
+            --ink-3: #a8919d;
+
+            --line:      rgba(255, 158, 198, 0.13);
+            --line-2:    rgba(255, 158, 198, 0.24);
+            --line-soft: rgba(255, 158, 198, 0.10);
+
+            --bg-color: #0f0b0d;
+            --bg-grad:
+                radial-gradient(1000px 560px at 92% -6%, rgba(255,120,170,.10) 0%, rgba(255,120,170,0) 60%),
+                radial-gradient(820px 460px at 2% 4%, rgba(255,150,190,.05) 0%, rgba(255,150,190,0) 58%),
+                linear-gradient(170deg, #0f0b0d 0%, #120d10 60%, #0c090b 100%);
+
+            --surface: #1a1317;
+            --surface-2: #201720;
+            --surface-blur: rgba(26, 19, 23, 0.94);
+            --panel-bg: rgba(26, 19, 23, 0.94);
+            --panel-solid: #1a1317;
+
+            --text-main: var(--ink);
+            --text-muted: var(--ink-2);
+            --text-faint: var(--ink-3);
+
+            --border-color: var(--line);
+            --border-strong: var(--line-2);
+
+            --accent-color: var(--p600);
+            --accent-hover: var(--p500);
+            --grade: linear-gradient(135deg, #ff8cbb 0%, #ff5c9d 48%, #e0347a 100%);
+
+            --header-bg: rgba(15, 11, 13, 0.82);
+
+            --sh-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+            --sh-md: 0 12px 30px -16px rgba(0, 0, 0, 0.65);
+            --sh-lg: 0 26px 60px -30px rgba(0, 0, 0, 0.75);
+
+            --r-sm: 10px;
+            --r-md: 16px;
+            --r-lg: 22px;
+            --ease: cubic-bezier(.22, .9, .32, 1);
         }
+
+        body.light-theme {
+            --p50:  #fff3f8;
+            --p100: #ffe3ef;
+            --p200: #ffcfe3;
+            --p300: #ffb0cf;
+            --p400: #ff87b6;
+            --p500: #ff5c9d;
+            --p600: #ef3d84;
+            --p700: #cb1f68;
+
+            --ink:   #3f1d2c;
+            --ink-2: #6d4055;
+            --ink-3: #a3808f;
+
+            --line:      rgba(239, 61, 132, 0.12);
+            --line-2:    rgba(239, 61, 132, 0.22);
+            --line-soft: rgba(255, 255, 255, 0.95);
+
+            --bg-color: #fffafc;
+            --bg-grad:
+                radial-gradient(1000px 560px at 92% -6%, #ffe1ee 0%, rgba(255,225,238,0) 60%),
+                radial-gradient(820px 460px at 2% 4%, #fff2f8 0%, rgba(255,242,248,0) 58%),
+                linear-gradient(170deg, #fffafc 0%, #fff5fa 45%, #fdeaf2 100%);
+
+            --surface: #fff;
+            --surface-2: #fffafc;
+            --surface-blur: rgba(255, 255, 255, 0.93);
+            --panel-bg: rgba(255, 255, 255, 0.93);
+            --panel-solid: #fff;
+
+            --text-main: var(--ink);
+            --text-muted: var(--ink-2);
+            --text-faint: var(--ink-3);
+
+            --border-color: var(--line);
+            --border-strong: var(--line-2);
+
+            --accent-color: var(--p600);
+            --accent-hover: var(--p500);
+            --grade: linear-gradient(135deg, #ff9ec6 0%, #ff5c9d 48%, #ef3d84 100%);
+
+            --header-bg: rgba(255, 250, 252, 0.82);
+
+            --sh-sm: 0 2px 10px rgba(203, 31, 104, 0.06);
+            --sh-md: 0 12px 30px -16px rgba(203, 31, 104, 0.3);
+            --sh-lg: 0 26px 60px -30px rgba(203, 31, 104, 0.45);
+        }
+
+        * { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            font-size: 14.5px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            background: var(--bg-grad);
+            background-attachment: fixed;
+            min-height: 100vh;
+            transition: background .3s, color .3s;
         }
-        .container {
-            max-width: 500px;
-            width: 100%;
-            background: var(--panel-bg);
-            border-radius: 16px;
-            padding: 30px 25px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid #2a2a2a;
-            box-sizing: border-box;
-        }
-        h1 {
-            color: var(--accent-color);
-            text-align: center;
-            font-size: 24px;
-            margin-top: 0;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
-        .warning-box {
-            background: rgba(235, 77, 75, 0.1);
-            border-left: 4px solid #eb4d4b;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 0 8px 8px 0;
-        }
-        .warning-box h2 {
-            color: var(--accent-color);
-            font-size: 16px;
-            margin-top: 0;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-        }
-        .warning-box p {
-            font-size: 13px;
-            line-height: 1.6;
-            margin: 8px 0;
-            color: #ccc;
-        }
-        .warning-box strong { color: #fff; }
-        
-        .contact-info {
-            font-size: 12px;
-            color: var(--text-muted);
-            background: rgba(0,0,0,0.2);
-            padding: 10px;
-            border-radius: 6px;
-            margin-top: 10px;
-            line-height: 1.8;
-        }
-        .info-box {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 25px;
-            font-size: 13px;
-            color: var(--text-muted);
-            text-align: center;
-            border: 1px dashed #444;
-        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; }
 
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 15px;
+        /* ================= 动态背景 ================= */
+        .bg-media { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .bg-media video { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; filter: saturate(0.95); }
+        .bg-media .bg-mask {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(18,18,18,0.15) 0%, rgba(18,18,18,0.45) 55%, rgba(18,18,18,0.78) 100%);
         }
+        body.light-theme .bg-media video { opacity: 0.85; }
+        body.light-theme .bg-media .bg-mask {
+            background: linear-gradient(180deg, rgba(244,246,249,0.2) 0%, rgba(244,246,249,0.55) 55%, rgba(244,246,249,0.78) 100%);
+        }
+        @media (prefers-reduced-motion: reduce) { .bg-media { display: none; } }
+
+        /* ================= 顶栏 ================= */
+        .hdr {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--header-bg);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+            transition: background .3s;
+        }
+        .hdr-in {
+            max-width: 1180px; margin: 0 auto; padding: 13px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .logo { font-size: 15px; font-weight: 600; letter-spacing: .3px; display: flex; align-items: center; gap: 8px; }
+        .logo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-color); box-shadow: 0 0 10px var(--accent-color); }
+        .hdr-actions { display: flex; align-items: center; gap: 8px; }
+        .pill {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 7px 14px; border-radius: 99px; cursor: pointer; font-size: 12.5px;
+            transition: .18s var(--ease); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+        .pill:hover { border-color: var(--accent-color); color: var(--accent-color); background: rgba(255,158,198,.07); }
+        .pill.icon-only { padding: 7px 11px; font-size: 13px; }
+
+        /* ================= 主体 ================= */
+        .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 22px 80px; }
+
+        .hero { padding: 54px 0 34px; text-align: center; }
+        .hero-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--text-faint); border: 1px solid var(--line-2);
+            padding: 6px 14px; border-radius: 99px; margin-bottom: 22px;
+            background: rgba(255,255,255,.03);
+        }
+        .hero-tag b { color: var(--accent-color); font-weight: 600; }
+        .hero h1 {
+            margin: 0 0 16px;
+            font-size: clamp(34px, 6vw, 58px);
+            line-height: 1.12;
+            letter-spacing: -.02em;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .hero h1 .grad {
+            background: var(--grade); -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+        }
+        .hero-sub {
+            max-width: 560px; margin: 0 auto 28px;
+            color: var(--text-muted); font-size: 14.5px; line-height: 1.8;
+        }
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
         .btn {
-            padding: 14px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 15px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            display: block;
-            box-sizing: border-box;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 26px; border-radius: 99px; font-size: 14.5px; font-weight: 600;
+            cursor: pointer; border: 1px solid transparent; transition: .2s var(--ease);
+            box-sizing: border-box; text-align: center;
         }
-        .btn-submit {
-            background: var(--accent-color);
-            color: #121212;
-            border: none;
+        .btn-primary {
+            background: var(--grade); color: #fff;
+            box-shadow: 0 12px 30px -14px rgba(255, 92, 157, .8);
         }
-        .btn-submit:hover { background: var(--accent-hover); }
-        
-        .btn-home {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid #555;
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -14px rgba(255, 92, 157, .95); }
+        .btn-ghost {
+            background: rgba(255,255,255,.04); border-color: var(--line-2); color: var(--ink-2);
         }
-        .btn-home:hover { background: rgba(255, 255, 255, 0.05); border-color: #888; }
+        .btn-ghost:hover { color: var(--ink); border-color: var(--p500); background: rgba(255,158,198,.08); transform: translateY(-2px); }
+        .btn-gold {
+            background: rgba(253,203,110,.08); border-color: rgba(253,203,110,.45); color: #fdcb6e;
+        }
+        .btn-gold:hover { background: rgba(253,203,110,.16); box-shadow: 0 0 18px rgba(253,203,110,.25); transform: translateY(-2px); }
 
-        .btn-title-view {
-            background: rgba(253, 203, 110, 0.1);
-            color: #fdcb6e;
-            border: 1px solid #fdcb6e;
+        /* 数据条 */
+        .stats {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 10px 0; margin: 34px auto 0;
+            border: 1px solid var(--line); border-radius: var(--r-lg);
+            background: var(--panel-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--sh-sm); padding: 16px 10px; max-width: 620px;
         }
-        .btn-title-view:hover {
-            background: rgba(253, 203, 110, 0.2);
-            box-shadow: 0 0 10px rgba(253, 203, 110, 0.3);
+        .stat { flex: 1 1 0; min-width: 92px; text-align: center; position: relative; }
+        .stat + .stat::before {
+            content: ''; position: absolute; left: 0; top: 12%; height: 76%; width: 1px; background: var(--line);
+        }
+        .stat b { display: block; font-size: 21px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+        .stat span { font-size: 11.5px; color: var(--text-faint); letter-spacing: .04em; }
+        .stat.live b { color: #6fe0a8; }
+
+        /* 双栏 */
+        .grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 20px; align-items: start; }
+        @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--panel-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--line); border-radius: var(--r-lg);
+            padding: 22px 22px 20px; box-shadow: var(--sh-md);
+        }
+        .card-title {
+            display: flex; align-items: center; gap: 9px;
+            font-size: 15px; font-weight: 650; margin: 0 0 14px; color: var(--ink);
+        }
+        .card-title .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-color); }
+        .card-title .warn {
+            width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+            background: rgba(255, 92, 157, .12); border: 1px solid rgba(255, 92, 157, .28); font-size: 12px;
         }
 
+        .risk p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.85; color: var(--text-muted); }
+        .risk p strong { color: var(--ink); font-weight: 600; }
+        .risk-highlight {
+            background: linear-gradient(90deg, rgba(255,92,157,.10), rgba(255,92,157,0));
+            border-left: 2px solid var(--accent-color);
+            border-radius: 0 var(--r-sm) var(--r-sm) 0;
+            padding: 10px 14px; margin: 0 0 12px;
+            font-size: 13.5px; line-height: 1.8; color: var(--ink-2);
+        }
+        .risk-highlight strong { color: var(--ink); }
+
+        .contact {
+            margin-top: 14px; padding: 14px 16px;
+            border: 1px dashed var(--line-2); border-radius: var(--r-md);
+            background: rgba(255,255,255,.02);
+        }
+        .contact-title { font-size: 12px; color: var(--text-faint); letter-spacing: .06em; margin-bottom: 10px; }
+        .contact-row { display: flex; gap: 10px; font-size: 13px; padding: 3px 0; color: var(--text-muted); }
+        .contact-row b { color: var(--text-main); font-weight: 500; min-width: 62px; }
+        .contact-note { margin-top: 10px; font-size: 11.5px; color: var(--text-faint); border-top: 1px solid var(--line-soft); padding-top: 9px; }
+
+        /* 侧栏入口 */
+        .entries { display: flex; flex-direction: column; gap: 10px; }
+        .entry {
+            display: flex; align-items: center; gap: 12px; width: 100%;
+            background: var(--panel-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--line); border-radius: var(--r-md);
+            padding: 14px 16px; cursor: pointer; text-align: left;
+            transition: .2s var(--ease); box-shadow: var(--sh-sm); color: var(--ink);
+        }
+        .entry:hover { transform: translateY(-2px); border-color: var(--p200); box-shadow: var(--sh-md); }
+        .entry .ico {
+            width: 36px; height: 36px; border-radius: 11px; flex: 0 0 auto;
+            display: grid; place-items: center; font-size: 16px;
+            background: var(--p50); border: 1px solid var(--line-2);
+        }
+        .entry .txt { flex: 1; min-width: 0; }
+        .entry .txt b { display: block; font-size: 13.5px; font-weight: 600; }
+        .entry .txt span { display: block; font-size: 11.5px; color: var(--text-faint); }
+        .entry .arrow { color: var(--text-faint); font-size: 15px; transition: .2s; }
+        .entry:hover .arrow { color: var(--accent-color); transform: translateX(2px); }
+        .entry.gold .ico { background: rgba(253,203,110,.10); border-color: rgba(253,203,110,.3); }
+        .entry.danger .ico { background: rgba(255,107,107,.10); border-color: rgba(255,107,107,.3); }
+        .entry.danger .txt b { color: #ff8f8f; }
+
+        .info-line {
+            margin-top: 16px; border: 1px solid var(--line); border-radius: var(--r-md);
+            background: var(--panel-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            padding: 15px 18px; font-size: 13px; line-height: 1.85; color: var(--text-muted);
+            box-shadow: var(--sh-sm);
+        }
+        .info-line b { color: var(--text-main); font-weight: 600; }
+        .info-line .dim { display: block; color: var(--text-faint); font-size: 12px; margin-top: 4px; }
+
+        /* 页脚 */
         .footer {
-            margin-top: 25px;
-            text-align: center;
-            font-size: 12px;
-            color: #666;
-            line-height: 1.6;
-            border-top: 1px solid #2a2a2a;
-            padding-top: 15px;
+            margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line);
+            text-align: center; font-size: 12px; color: var(--text-faint); line-height: 1.9;
         }
+        .footer p { margin: 2px 0; }
+        .footer b { color: var(--text-muted); font-weight: 500; }
 
-        /* 弹窗基础 */
+        /* ================= 弹窗 ================= */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(4px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            padding: 20px;
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(6,4,5,.72);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; padding: 20px;
         }
         .modal-overlay.active { display: flex; }
         .modal-content {
-            background: var(--panel-bg);
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 25px 20px;
-            max-width: 380px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            animation: fadeIn 0.3s ease;
-            max-height: 85vh;
-            overflow-y: auto;
+            background: var(--panel-solid);
+            border: 1px solid var(--line-2);
+            border-radius: var(--r-lg);
+            padding: 26px 24px 20px; width: 100%; max-width: 420px;
+            text-align: center; box-shadow: var(--sh-lg);
+            animation: pop .26s var(--ease);
+            max-height: 86vh; overflow-y: auto;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .modal-content h3 { margin-top: 0; color: var(--accent-color); font-size: 18px; }
-        .modal-content p { font-size: 13px; color: var(--text-muted); line-height: 1.6; text-align: left; }
-        
-        .qr-group {
-            display: flex;
-            justify-content: space-around;
-            gap: 10px;
-            margin: 15px 0;
-        }
-        .qr-item { display: flex; flex-direction: column; align-items: center; width: 48%; }
-        .qr-item img, .single-img { cursor: zoom-in; }
-        .qr-item img { width: 100%; max-width: 130px; border-radius: 8px; border: 1px solid #444; margin-bottom: 5px; }
-        .qr-item span { font-size: 12px; color: var(--text-muted); }
-        .modal-content img.single-img { width: 100%; max-width: 240px; border-radius: 8px; margin: 15px auto; border: 1px solid #444; display: block; }
+        @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } to { opacity: 1; transform: none; } }
+        .modal-content h3 { margin: 0 0 14px; font-size: 17px; color: var(--ink); font-weight: 650; }
+        .modal-content p { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+        .modal-content .divider { border: none; border-top: 1px dashed var(--line-2); margin: 16px 0; }
 
         .close-btn {
-            background: transparent; color: var(--text-muted); border: 1px solid #444;
-            border-radius: 20px; padding: 8px 24px; cursor: pointer; font-size: 14px;
-            margin-top: 20px; transition: 0.2s;
+            background: transparent; color: var(--text-faint); border: 1px solid var(--line-2);
+            border-radius: 99px; padding: 9px 26px; cursor: pointer; font-size: 13px;
+            margin-top: 18px; transition: .2s var(--ease);
         }
-        .close-btn:hover { color: #fff; border-color: #fff; }
+        .close-btn:hover { color: var(--ink); border-color: var(--p500); }
 
-        /* 全屏图片预览层 */
+        .qr-group { display: flex; justify-content: space-around; gap: 12px; margin: 16px 0 4px; }
+        .qr-item { display: flex; flex-direction: column; align-items: center; width: 48%; }
+        .qr-item img, .single-img { cursor: zoom-in; }
+        .qr-item img { width: 100%; max-width: 130px; border-radius: var(--r-sm); border: 1px solid var(--line-2); margin-bottom: 6px; background: var(--surface-2); }
+        .qr-item span { font-size: 11.5px; color: var(--text-faint); }
+        .modal-content img.single-img { width: 100%; max-width: 230px; border-radius: var(--r-md); margin: 14px auto; border: 1px solid var(--line-2); display: block; background: var(--surface-2); }
+
+        .field { width: 100%; padding: 11px 14px; border-radius: var(--r-sm); border: 1px solid var(--line-2);
+            background: var(--surface-2); color: var(--ink); font-size: 14px; outline: none; transition: .18s; }
+        .field:focus { border-color: var(--p500); box-shadow: 0 0 0 3px rgba(255,158,198,.12); }
+        .field::placeholder { color: var(--text-faint); }
+
+        /* 全屏图片预览 */
         #image-viewer {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(8px); display: none; justify-content: center;
-            align-items: center; z-index: 99999; flex-direction: column;
+            position: fixed; inset: 0; z-index: 99999;
+            background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
+            display: none; flex-direction: column; justify-content: center; align-items: center;
         }
         #image-viewer.active { display: flex; }
-        #image-viewer img { max-width: 95vw; max-height: 85vh; object-fit: contain; border-radius: 8px; animation: zoomIn 0.3s ease; }
-        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .viewer-tip { color: #fff; font-size: 14px; margin-top: 20px; opacity: 0.7; text-align: center; }
+        #image-viewer img { max-width: 95vw; max-height: 85vh; object-fit: contain; border-radius: var(--r-sm); animation: zoomIn .3s var(--ease); }
+        @keyframes zoomIn { from { transform: scale(.86); opacity: 0; } to { transform: none; opacity: 1; } }
+        .viewer-tip { color: #fff; font-size: 13px; margin-top: 20px; opacity: .66; text-align: center; line-height: 1.8; }
 
-        /* --- 核心：所有头衔的专属颜色特效 --- */
+        /* ================= 头衔配色（与前台一致） ================= */
         .text-gold {
             background: linear-gradient(90deg, #f9ca24, #f6e58d, #f9ca24);
             background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
@@ -224,80 +383,48 @@
             color: transparent; animation: gradient-flow 2.5s linear infinite;
             text-shadow: 0 0 8px rgba(224, 64, 251, 0.4);
         }
-        @keyframes gradient-flow {
-            0% { background-position: 0% 50%; }
-            100% { background-position: -200% 50%; }
-        }
+        @keyframes gradient-flow { 0% { background-position: 0% 50%; } 100% { background-position: -200% 50%; } }
 
-        /* --- 头衔福利页面的专属排版 --- */
         .title-intro {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 10px 15px;
-            margin-bottom: 20px;
-            font-size: 13px;
-            line-height: 1.8;
+            background: rgba(255,255,255,.03); border: 1px solid var(--line);
+            border-radius: var(--r-md); padding: 12px 15px; margin-bottom: 16px;
+            font-size: 12.5px; line-height: 2; text-align: left; color: var(--text-muted);
         }
-        .title-intro span { color: #fdcb6e; font-weight: bold; }
-        
+        .title-intro b { color: var(--ink); }
+        .title-intro span { color: #fdcb6e; font-weight: 600; }
+
         .mock-comment-box {
-            background: #181818;
-            border: 1px solid #2a2a2a;
-            border-radius: 8px;
-            padding: 15px;
-            text-align: left;
+            background: var(--surface-2); border: 1px solid var(--line);
+            border-radius: var(--r-md); padding: 15px; text-align: left;
         }
         .mock-comment-box-title {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            border-bottom: 1px dashed #333;
-            padding-bottom: 10px;
+            font-size: 11.5px; color: var(--text-faint); letter-spacing: .05em;
+            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line-2);
         }
-        .comment-item {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #222;
-        }
-        .comment-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-        .comment-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-        }
-        .comment-author {
-            font-weight: bold;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .comment-time { color: #666; font-size: 12px; }
-        .comment-text { color: #ccc; font-size: 14px; line-height: 1.5; }
+        .comment-item { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+        .comment-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .comment-header { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+        .comment-author { font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .comment-time { color: var(--text-faint); font-size: 11px; }
+        .comment-text { color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
-        /* 适配 */
-        @media (max-height: 700px) { body { align-items: flex-start; padding-top: 30px; padding-bottom: 30px; } }
-        @media (min-width: 768px) { .container { padding: 40px 35px; } h1 { font-size: 28px; } .btn:hover { transform: translateY(-2px); } }
-    
-        /* 全站动态背景 */
-        .bg-media { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-        .bg-media video { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
-        .bg-media .bg-mask { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0.45) 0%, rgba(18,18,18,0.88) 100%); }
-        .wrap, .container, .card, .pf-card, .modal-content { position: relative; z-index: 1; }
+        @media (max-width: 560px) {
+            .hdr-actions .pill:not(.icon-only) { display: none; }
+            .hdr-in { padding: 11px 14px; }
+            .wrap { padding: 0 14px 64px; }
+            .hero { padding: 38px 0 26px; }
+            .hero-btns .btn { flex: 1 1 100%; }
+            .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 0; padding: 16px 8px; }
+            .stat { min-width: 0; }
+            .stat + .stat::before { display: none; }
+            .stat b { font-size: 18px; }
+            .card { padding: 18px 16px; border-radius: var(--r-md); }
+        }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
-    <meta name="theme-color" content="#0f0f0f">
+    <meta name="theme-color" content="#0f0b0d">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
@@ -318,105 +445,154 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 })();
 </script>
 
-
-<div class="container">
-    <h1>达一中 · 校园墙</h1>
-    
-    <div class="warning-box">
-        <h2>⚠️ 投稿前必看风险提示</h2>
-        <p>本墙支持<strong>实名 / 匿名</strong>两种发帖方式。</p>
-        <p>我们<strong>绝不允许任何黄色、暴力、造谣等内容出现</strong>，一旦违规将永久封禁发帖资格。</p>
-        <p>如果您选择了<strong>实名</strong>（或在内容中露出了真实姓名、班级等关键信息），请务必知道：我们无法确定校领导是否允许此网站的存在，一旦被定性为违规，他们大概率会顺着信息直接找到您本人。(寻物启事贴除外)，因此为了安全请勿将暗号泄露给任何非本网站成员的人！</p>
-        <p>是否实名请自己权衡。<strong>建议尽量匿名。</strong></p>
-        
-        <div class="contact-info">
-            <strong>站长联系方式：</strong><br>
-            微信：ChenjiemiaoClient<br>
-            QQ：1961643668<br>
-            Discord：@chenjiemiao<br>
-            <span style="font-size: 11px; color: #888; margin-top: 5px; display: block;">（想线下真实我？2025级9班陈xy👍到了直接说找菠萝）</span>
+<header class="hdr">
+    <div class="hdr-in">
+        <div class="logo">达一中 · 校园墙</div>
+        <div class="hdr-actions">
+            <button class="pill" onclick="openModal('modal-titles')">✨ 头衔福利</button>
+            <button class="pill" onclick="openModal('modal-contact')">📝 申请注册</button>
+            <button class="pill icon-only" id="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
         </div>
     </div>
+</header>
 
-    <div class="info-box">
-        暗号每周更新，请留意系统通知页最新帖子。<br>
-        如果您因为疏忽遗忘了暗号/未第一时间查看最新暗号且联系不到其他人，可以通过站长/管理员的联系方式&在交流群内询问我们。<br>
-        <span style="font-size: 12px; color: #777; margin-top: 5px; display: inline-block;">（暗号过期不候，请找站长获取）</span>
-    </div>
+<main class="wrap">
 
-    <div class="btn-group">
-        <a href="./app.html" class="btn btn-submit">🚀 进入校园墙</a>
-        <button class="btn btn-title-view" onclick="openModal('modal-titles')">✨ 查看专属头衔福利</button>
-        <button class="btn btn-home" onclick="openModal('modal-contact')">📝 申请注册账号</button>
-        <button class="btn btn-home" onclick="openModal('modal-sponsor')">🍍 赞助请站长吃个菠萝</button>
-        <a href="https://chenjiemiao.github.io/PineAppleStars" class="btn btn-home" style="font-size: 13px; opacity: 0.7;">🔗 前往站长的个人网站</a>
-        <button class="btn btn-home" onclick="openModal('modal-help')" style="border-color:#ff7675; color:#ff7675;">🆘 举报 / 加速审核 / 忘了暗号</button>
-    </div>
+    <section class="hero">
+        <div class="hero-tag">Dazhou No.1 Middle School · <b>校园匿名墙</b></div>
+        <h1>把想说的话<br><span class="grad">留在墙上</span></h1>
+        <p class="hero-sub">实名或匿名，都能说。写出来、投上去，站长审核后上墙——这里记录达一中的日常。</p>
+        <div class="hero-btns">
+            <a class="btn btn-primary" href="./app.html">🚀 进入校园墙</a>
+            <button class="btn btn-ghost" onclick="openModal('modal-contact')">📝 申请注册账号</button>
+            <button class="btn btn-gold" onclick="openModal('modal-titles')">✨ 查看头衔福利</button>
+        </div>
+
+        <div class="stats" id="stats">
+            <div class="stat"><b id="st-users">—</b><span>注册成员</span></div>
+            <div class="stat"><b id="st-posts">—</b><span>已上墙</span></div>
+            <div class="stat"><b id="st-comments">—</b><span>条回复</span></div>
+            <div class="stat"><b id="st-today">—</b><span>今日新增</span></div>
+            <div class="stat live"><b id="st-online">—</b><span>当前在线</span></div>
+        </div>
+    </section>
+
+    <section class="grid">
+        <div class="card risk">
+            <h2 class="card-title"><span class="warn">⚠️</span> 投稿前必看风险提示</h2>
+            <div class="risk-highlight">
+                本墙支持<strong>实名 / 匿名</strong>两种发帖方式，是否实名请自己权衡，<strong>建议尽量匿名</strong>。
+            </div>
+            <p>我们<strong>绝不允许任何黄色、暴力、造谣等内容</strong>出现，一旦违规将永久封禁发帖资格。</p>
+            <p>为了安全性，请勿将暗号泄露给任何非本站成员，站长在此承诺你们的注册信息<strong>绝对安全</strong>。如果你不知道暗号，请加站长联系方式。</p>
+
+            <div class="contact">
+                <div class="contact-title">站长联系方式</div>
+                <div class="contact-row"><b>微信</b><span>ChenjiemiaoClient</span></div>
+                <div class="contact-row"><b>QQ</b><span>1961643668</span></div>
+                <div class="contact-row"><b>Discord</b><span>@chenjiemiao</span></div>
+                <div class="contact-note">（想线下真实我？2025级9班陈xy👍到了直接说找菠萝）</div>
+            </div>
+        </div>
+
+        <div>
+            <div class="entries">
+                <button class="entry gold" onclick="openModal('modal-titles')">
+                    <span class="ico">✨</span>
+                    <span class="txt"><b>专属头衔福利</b><span>StarsPro / 钻石 / 七彩称号</span></span>
+                    <span class="arrow">›</span>
+                </button>
+                <button class="entry" onclick="openModal('modal-sponsor')">
+                    <span class="ico">🍍</span>
+                    <span class="txt"><b>赞助请站长吃菠萝</b><span>全部用于服务器与域名</span></span>
+                    <span class="arrow">›</span>
+                </button>
+                <button class="entry" onclick="openModal('modal-help')">
+                    <span class="ico">🔑</span>
+                    <span class="txt"><b>忘了暗号 / 催审核</b><span>扫码加微信，备注「校园墙」</span></span>
+                    <span class="arrow">›</span>
+                </button>
+                <button class="entry danger" onclick="openModal('modal-help')">
+                    <span class="ico">🆘</span>
+                    <span class="txt"><b>举报违规帖子</b><span>涉黄、暴力、造谣优先处理</span></span>
+                    <span class="arrow">›</span>
+                </button>
+                <a class="entry" href="https://chenjiemiao.github.io/PineAppleStars">
+                    <span class="ico">🔗</span>
+                    <span class="txt"><b>站长个人网站</b><span>chenjiemiao.github.io</span></span>
+                    <span class="arrow">›</span>
+                </a>
+            </div>
+
+            <div class="info-line">
+                暗号每周更新，请留意<strong>系统通知页</strong>的最新帖子。
+                <span class="dim">忘带暗号且联系不到别人，可通过站长 / 管理员联系方式或交流群询问，过期不候。</span>
+            </div>
+        </div>
+    </section>
 
     <div class="footer">
-        <p>达一中校园墙 | 所有技术内容： 2025级9班 陈xy</p>
-        <p>©copyright 陈羯喵Client&🍍Stars工作室 2026 All Rights Reserved 最终解释权归站长所有</p>
+        <p>达一中校园墙 · 所有技术内容：<b>2025级9班 陈xy</b></p>
+        <p>©copyright 陈羯喵Client &amp; 🍍Stars工作室 2026 All Rights Reserved · 最终解释权归站长所有</p>
     </div>
-</div>
+</main>
 
-<!-- 1. 申请注册账号弹窗 -->
+<!-- 1. 申请注册账号 -->
 <div id="modal-contact" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
         <h3>申请注册账号</h3>
-        <p style="text-align: center;">现在可以自己在网站里提交申请，<br>站长审核通过后就能登录发帖。</p>
-        <a class="btn btn-submit" href="./account.html" style="margin:6px 0 4px;">去申请 / 登录</a>
-        <p style="text-align:center; font-size:12px; color:#888; margin:14px 0 8px;">等不及？加站长私人联系方式催一下</p>
+        <p>现在可以自己在网站里提交申请，<br>站长审核通过后就能登录发帖。</p>
+        <a class="btn btn-primary" href="./account.html" style="margin:12px 0 4px; width:100%;">去申请 / 登录</a>
+        <p style="font-size:12px; color:var(--text-faint); margin:16px 0 6px;">等不及？加站长私人联系方式催一下</p>
         <div class="qr-group">
             <div class="qr-item"><img src="images/wechat.jpg" alt="微信二维码" onclick="openImageViewer(this.src)" onerror="this.src='https://via.placeholder.com/130x130/333/fff?text=微信码'"><span>微信扫码</span></div>
             <div class="qr-item"><img src="images/qq.jpg" alt="QQ二维码" onclick="openImageViewer(this.src)" onerror="this.src='https://via.placeholder.com/130x130/333/fff?text=QQ码'"><span>QQ扫码</span></div>
         </div>
-        <div style="margin-top:16px; padding-top:14px; border-top:1px dashed #3a3a3a; text-align:left;">
-            <p style="font-size:13px; color:#aaa; margin:0 0 8px;">查一下申请通过没有（不用登录）</p>
-            <input id="status-name" placeholder="输入用户名" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#161616; color:#e0e0e0; font-size:14px; box-sizing:border-box; outline:none;">
-            <button class="btn btn-home" style="margin-top:8px;" onclick="checkStatus()">查询进度</button>
-            <div id="status-result" style="font-size:13px; color:#aaa; line-height:1.8; margin-top:10px;"></div>
+        <hr class="divider">
+        <div style="text-align:left;">
+            <p style="font-size:12.5px; margin:0 0 8px;">查一下申请通过没有（不用登录）</p>
+            <input id="status-name" class="field" placeholder="输入用户名">
+            <button class="btn btn-ghost" style="margin-top:8px; width:100%; padding:11px;" onclick="checkStatus()">查询进度</button>
+            <div id="status-result" style="font-size:13px; color:var(--text-muted); line-height:1.9; margin-top:10px;"></div>
         </div>
         <button class="close-btn" onclick="closeModal(event)">关闭</button>
     </div>
 </div>
 
-<!-- 2. 赞助弹窗 -->
+<!-- 2. 赞助 -->
 <div id="modal-sponsor" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
         <h3>支持校园墙</h3>
-        <p style="text-align: center; font-size: 13px; color: #ff7675; margin-bottom: 15px; border-bottom: 1px dashed #444; padding-bottom: 10px;">
+        <div class="risk-highlight" style="text-align:left;">
             <strong>💖 站长承诺：</strong>您的每一笔赞赏，都将全部用于服务器、域名等网站基础维护开销。
+        </div>
+        <p style="text-align:left;">
+            🎁 <strong style="color:var(--ink)">如何获得头衔：</strong><br>
+            长按下方赞赏码付款后，点下面的按钮提交申请，写上你的昵称、赞赏金额和截图链接，站长确认后给你挂上头衔。
         </p>
-        <p>
-            🎁 <strong>如何获得头衔：</strong><br>
-            长按下方赞赏码付款后，点下面的按钮提交申请，<b>写上你的昵称、赞赏金额和截图链接</b>，站长确认后给你挂上头衔！
-        </p>
-        <p style="text-align:center;font-size:12px;color:#74b9ff;margin-top:10px">头像框随头衔附赠：任意金额→金色框，5 元及以上→钻石框</p>
-        <p style="text-align: center; font-size: 12px; color: #fdcb6e; margin-top: 10px;">（基础档位：0.1 / 0.5 / 1 / 5 / 10 / 20）</p>
+        <p style="font-size:12px; color:#74b9ff; margin-top:12px;">头像框随头衔附赠：任意金额 → 金色框，5 元及以上 → 钻石框</p>
+        <p style="font-size:12px; color:#fdcb6e; margin-top:6px;">基础档位：0.1 / 0.5 / 1 / 5 / 10 / 20</p>
         <img class="single-img" src="images/sponsor.jpg" alt="赞助二维码" onclick="openImageViewer(this.src)" onerror="this.src='https://via.placeholder.com/240x240/333/fff?text=请替换赞赏码'">
-        <a class="btn btn-submit" href="./title.html" style="margin:10px 0 0;">去提交头衔申请</a>
+        <a class="btn btn-primary" href="./title.html" style="width:100%;">去提交头衔申请</a>
         <button class="close-btn" onclick="closeModal(event)">关闭</button>
     </div>
 </div>
 
-<!-- 3. 头衔福利预览弹窗（合并版） -->
+<!-- 3. 头衔福利预览 -->
 <div id="modal-titles" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
-        <h3>✨ 专属头衔福利 ✨</h3>
-        
-        <!-- 文字说明部分 -->
+        <h3>✨ 专属头衔福利</h3>
+
         <div class="title-intro">
-            <div style="margin-bottom: 5px;">🍍 <b>StarsPro</b>：赞赏任意金额</div>
-            <div style="margin-bottom: 5px;">🍍 <b>Stars++</b>：赞赏 <span>5元</span> 及以上</div>
-            <div style="margin-bottom: 5px;">🌈 <b>自定义七彩称号</b>：赞赏 <span>10元</span> 及以上</div>
-            <div>👑 <b>StarsMaster/Admin/Plus</b>：网站建设人员/管理员/入选名人堂</div>
+            <div>🍍 <b>StarsPro</b>：赞赏任意金额</div>
+            <div>🍍 <b>Stars++</b>：赞赏 <span>5 元</span> 及以上</div>
+            <div>🌈 <b>自定义七彩称号</b>：赞赏 <span>10 元</span> 及以上</div>
+            <div>👑 <b>StarsMaster / Admin / Plus</b>：建设人员 / 管理员 / 名人堂</div>
         </div>
-        
-        <!-- 模拟评论展示区 -->
+
         <div class="mock-comment-box">
-            <div class="mock-comment-box-title">💬 评论效果预览</div>
-            
-            <!-- 站长/管理 -->
+            <div class="mock-comment-box-title">评论效果预览</div>
+
             <div class="comment-item">
                 <div class="comment-header">
                     <span class="comment-author">chenjiemiao <span class="text-admin">🍍StarsMaster</span></span>
@@ -425,59 +601,67 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
                 <div class="comment-text">这是一条评论</div>
             </div>
 
-            <!-- 自定义 -->
             <div class="comment-item">
                 <div class="comment-header">
                     <span class="comment-author">chenjiemiao <span class="text-rainbow">达一中最懂电脑之人</span></span>
-                    <span class="comment-time">1分钟前</span>
+                    <span class="comment-time">1 分钟前</span>
                 </div>
                 <div class="comment-text">这是一条评论</div>
             </div>
 
-            <!-- 钻石 -->
             <div class="comment-item">
                 <div class="comment-header">
                     <span class="comment-author">chenjiemiao <span class="text-diamond">🍍Stars++</span></span>
-                    <span class="comment-time">5分钟前</span>
+                    <span class="comment-time">5 分钟前</span>
                 </div>
                 <div class="comment-text">这是一条评论</div>
             </div>
 
-            <!-- 金色 Pro -->
             <div class="comment-item">
                 <div class="comment-header">
                     <span class="comment-author">chenjiemiao <span class="text-gold">🍍StarsPro</span></span>
-                    <span class="comment-time">10分钟前</span>
+                    <span class="comment-time">10 分钟前</span>
                 </div>
                 <div class="comment-text">这是一条评论</div>
             </div>
         </div>
-        
-        <a class="btn btn-title-view" href="./title.html" style="margin:14px 0 0;">现在去申请头衔</a>
+
+        <a class="btn btn-gold" href="./title.html" style="margin-top:14px; width:100%;">现在去申请头衔</a>
         <button class="close-btn" onclick="closeModal(event)">我知道了</button>
     </div>
 </div>
 
-<!-- 4. 求助弹窗 -->
+<!-- 4. 求助 -->
 <div id="modal-help" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
         <h3>🆘 举报 / 加速审核 / 找暗号</h3>
-        <p style="text-align:center">举报违规帖子、催审核、忘了暗号，都可以加我微信。<br>不知道暗号也能进群问。</p>
+        <p>举报违规帖子、催审核、忘了暗号，都可以加我微信。<br>不知道暗号也能进群问。</p>
         <img class="single-img" src="images/wechat.jpg" alt="站长微信" onclick="openImageViewer(this.src)">
-        <p style="text-align:center;font-size:12px;color:#fdcb6e;margin-top:8px">扫码加微信，备注「校园墙」</p>
+        <p style="font-size:12px; color:#fdcb6e; margin-top:8px;">扫码加微信，备注「校园墙」</p>
         <button class="close-btn" onclick="closeModal(event)">关闭</button>
     </div>
 </div>
 
-<!-- 全屏图片预览层 -->
+<!-- 全屏图片预览 -->
 <div id="image-viewer" onclick="closeImageViewer()">
     <img id="viewer-img" src="" alt="二维码大图">
     <div class="viewer-tip">长按图片保存 / 识别二维码<br>点击空白处关闭</div>
 </div>
 
 <script>
+    /* ---------- 主题 ---------- */
+    const themeBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); themeBtn.textContent = '☀️'; }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        const light = document.body.classList.contains('light-theme');
+        localStorage.setItem('theme', light ? 'light' : 'dark');
+        themeBtn.textContent = light ? '☀️' : '🌙';
+    }
+
+    /* ---------- 弹窗 ---------- */
     function openModal(modalId) { document.getElementById(modalId).classList.add('active'); }
-    
+
     function closeModal(event) {
         if (event.target.classList.contains('modal-overlay') || event.target.classList.contains('close-btn')) {
             const modal = event.target.closest('.modal-overlay');
@@ -502,6 +686,26 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
         setTimeout(() => { viewerImg.src = ''; }, 200);
     }
 
+    /* ---------- 社区数据 ---------- */
+    (async function loadStats() {
+        const API = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
+        const set = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
+        try {
+            const res = await fetch(API + '?action=communityStats', {
+                headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+            });
+            const d = await res.json();
+            if (d && d.code === 200) {
+                set('st-users', d.users);
+                set('st-posts', d.posts);
+                set('st-comments', d.comments);
+                set('st-today', d.today_posts);
+                set('st-online', d.online);
+            }
+        } catch (e) { /* 静默失败，保持占位符 */ }
+    })();
+
+    /* ---------- 申请进度查询 ---------- */
     async function checkStatus() {
         const name = document.getElementById('status-name').value.trim();
         const out = document.getElementById('status-result');
