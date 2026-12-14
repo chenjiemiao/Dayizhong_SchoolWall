@@ -748,7 +748,7 @@
         if (!res.data.length) { box.innerHTML = '<div class="empty">没有待审核的注册申请</div>'; return; }
         box.innerHTML = res.data.map(u => `
             <div class="item">
-                <div class="meta">${esc(u.username)} · 昵称 ${esc(u.nickname)} · ${esc(u.contact || '没留联系方式')}</div>
+                <div class="meta">${esc(u.username)} · 昵称 ${esc(u.nickname)} · 班级 ${esc(u.class_name || '未填')} · 姓名 ${esc(u.real_name || '未填')} · ${esc(u.contact || '没留联系方式')}</div>
                 <div class="row">
                     <button class="btn ok" onclick="handleUser('${u._id}','approveUser')">通过</button>
                     <button class="btn no" onclick="handleUser('${u._id}','rejectUser')">拒绝</button>
