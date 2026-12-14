@@ -1958,6 +1958,9 @@
         body.light-theme .dm-msg.them { background: #fff; border-color: rgba(0, 0, 0, .08); }
         .dm-msg.me { align-self: flex-end; background: var(--accent-color); color: #fff; border-bottom-right-radius: 5px; }
         .dm-time { align-self: center; font-size: 11px; color: var(--ink-3); margin: 3px 0; }
+        .dm-sys { align-self: center; font-size: 11.5px; color: var(--ink-3); padding: 3px 10px; margin: 2px 0;
+            border-radius: 999px; background: rgba(255, 255, 255, .06); }
+        body.light-theme .dm-sys { background: rgba(0, 0, 0, .05); }
         .dm-recall { display: block; margin-top: 4px; text-align: right; font-size: 11px; color: #fff; opacity: .68; cursor: pointer; }
         .dm-recall:hover { opacity: 1; text-decoration: underline; }
         .dm-send { display: flex; gap: 8px; padding: 10px 14px 16px; border-top: 1px solid var(--line); }
@@ -1998,7 +2001,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=20').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=21').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -4739,7 +4742,7 @@
                     '<img class="dm-av" src="' + esc(avatarSrc(c.avatar)) + '" alt="" onerror="this.src=window.__AVATAR_FB">' +
                     '<div class="dm-main">' +
                     '<div class="dm-top"><b>' + esc(c.nickname) + '</b><span>' + fmtMsgTime(c.created_at) + '</span></div>' +
-                    '<div class="dm-last">' + (c.mine ? '我：' : '') + esc(c.last) + '</div>' +
+                    '<div class="dm-last">' + (c.mine ? '我：' : '') + (c.last_recalled ? '撤回了一条消息' : esc(c.last)) + '</div>' +
                     '</div>' +
                     (c.unread ? '<span class="dm-unread">' + (c.unread > 9 ? '9+' : c.unread) + '</span>' : '') +
                     '</div>';
@@ -4788,6 +4791,10 @@
                 let html = '';
                 if (!prev || Number(m.created_at) - Number(prev.created_at) > 10 * 60 * 1000) {
                     html += '<div class="dm-time">' + fmtMsgTime(m.created_at) + '</div>';
+                }
+                if (m.recalled) {
+                    html += '<div class="dm-sys">' + (m.from === me ? '你' : '对方') + '撤回了一条消息</div>';
+                    return html;
                 }
                 html += '<div class="dm-msg ' + (m.from === me ? 'me' : 'them') + '">' + esc(m.text) +
                     ((m.from === me && (Date.now() - Number(m.created_at)) < 120000)
