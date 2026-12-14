@@ -809,8 +809,8 @@
         /* 背景：压暗、降饱和，让文字和卡片站住，同时省一次重绘 */
         .bg-media video { opacity: .58; filter: saturate(.72) contrast(1.02); }
         .bg-media .bg-mask { background: linear-gradient(180deg, rgba(10,8,9,.48) 0%, rgba(10,8,9,.66) 55%, rgba(10,8,9,.86) 100%); }
-        body.light-theme .bg-media video { opacity: .30; }
-        body.light-theme .bg-media .bg-mask { background: linear-gradient(180deg, rgba(247,244,245,.55) 0%, rgba(247,244,245,.75) 55%, rgba(247,244,245,.92) 100%); }
+        body.light-theme .bg-media video { opacity: .55; }
+        body.light-theme .bg-media .bg-mask { background: linear-gradient(180deg, rgba(247,244,245,.26) 0%, rgba(247,244,245,.40) 55%, rgba(247,244,245,.62) 100%); }
 
         /* 顶栏 */
         .header { border-bottom: 1px solid var(--line); }
@@ -1030,10 +1030,7 @@
             mask-image: linear-gradient(90deg, #000 0, #000 94%, rgba(0,0,0,.15) 100%);
             -webkit-mask-image: linear-gradient(90deg, #000 0, #000 94%, rgba(0,0,0,.15) 100%); }
         .board-grid::-webkit-scrollbar { display: none; }
-        /* 桌面上不横滑：放不下就换行，省得一拖整条滑走、看起来像飞了 */
-        @media (min-width: 721px) {
-            .board-grid { flex-wrap: wrap; overflow-x: visible; mask-image: none; -webkit-mask-image: none; }
-        }
+        /* 板块条就是一条可横滑的胶囊，别再改成换行（会掉出一颗孤零零的） */
         .board-cell { flex: 0 0 auto; grid-column: auto !important; border-radius: 999px;
             background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09) !important; padding: 8px 14px; gap: 7px;
             transition: background .2s var(--ease), color .2s var(--ease); }
@@ -1165,25 +1162,36 @@
             --grade: linear-gradient(135deg, #f4d7a1 0%, #e3b878 48%, #b98a48 100%);
         }
         /* 背景：视频压暗成冷调，前面罩一层松绿 */
-        body.theme-xmas .bg-media video { opacity: .62; filter: saturate(.85) hue-rotate(-6deg); }
+        body.theme-xmas .bg-media video { opacity: .66; filter: saturate(.9) hue-rotate(-6deg); }
         body.theme-xmas .bg-media .bg-mask {
-            background: linear-gradient(180deg, rgba(7, 13, 10, .44) 0%, rgba(7, 13, 10, .66) 55%, rgba(6, 10, 8, .88) 100%); }
+            background: linear-gradient(180deg, rgba(7, 13, 10, .30) 0%, rgba(7, 13, 10, .50) 55%, rgba(6, 10, 8, .78) 100%); }
         /* 一层几乎看不见的雪点，飘得很慢，只做氛围 */
         /* 雪点跟着页面走，不再钉在屏幕上 */
         body.theme-xmas { position: relative; }
+        /* 环境光：右上暖金、左下圣诞红、正上一点松绿，给整页一点节日温度 */
+        body.theme-xmas::before {
+            content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            background:
+                radial-gradient(58vw 42vw at 94% -8%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 62%),
+                radial-gradient(46vw 38vw at 0% 102%, rgba(200, 84, 94, .13), rgba(200, 84, 94, 0) 66%),
+                radial-gradient(42vw 32vw at 46% -4%, rgba(74, 150, 110, .13), rgba(74, 150, 110, 0) 70%);
+        }
         body.theme-xmas::after {
             content: ''; position: absolute; left: 0; right: 0; top: -60px; bottom: 0; z-index: 0; pointer-events: none;
             background-image:
-                radial-gradient(1.6px 1.6px at 24px 42px, rgba(255, 255, 255, .5), transparent 60%),
-                radial-gradient(1.2px 1.2px at 160px 120px, rgba(255, 255, 255, .38), transparent 60%),
-                radial-gradient(2px 2px at 260px 60px, rgba(255, 255, 255, .3), transparent 60%);
-            background-size: 320px 320px, 240px 240px, 460px 460px;
-            opacity: .38;
+                radial-gradient(2.4px 2.4px at 30px 46px, rgba(255, 255, 255, .8), transparent 62%),
+                radial-gradient(1.5px 1.5px at 170px 130px, rgba(255, 255, 255, .58), transparent 62%),
+                radial-gradient(2.8px 2.8px at 268px 70px, rgba(255, 255, 255, .45), transparent 64%),
+                radial-gradient(1.3px 1.3px at 96px 250px, rgba(255, 255, 255, .55), transparent 62%),
+                radial-gradient(2px 2px at 380px 300px, rgba(255, 255, 255, .42), transparent 62%),
+                radial-gradient(1.7px 1.7px at 520px 180px, rgba(255, 255, 255, .5), transparent 62%);
+            background-size: 340px 340px, 250px 250px, 470px 470px, 300px 300px, 520px 520px, 400px 400px;
+            opacity: .62;
             animation: xmasSnow 120s linear infinite;
         }
         @keyframes xmasSnow {
-            from { background-position: 0 0, 0 0, 0 0; }
-            to { background-position: 0 320px, -140px 240px, 90px 460px; }
+            from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+            to { background-position: 0 340px, -140px 250px, 90px 470px, -60px 300px, 120px 520px, -90px 400px; }
         }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas::after { animation: none; } }
         /* 面板与卡片：深绿玻璃 + 一道金色发丝高光 */
@@ -1536,6 +1544,10 @@
         body.theme-xmas .post-card.xmas-deco-6 { --deco-a: var(--xi-bauble2); --deco-b: var(--xi-gift); }
         body.theme-xmas .post-card.xmas-deco-7 { --deco-a: var(--xi-snowman); --deco-b: var(--xi-pinecone); }
         body.theme-xmas .post-card.xmas-deco-8 { --deco-a: var(--xi-bell);    --deco-b: var(--xi-ginger); }
+        /* 卡片的檐口给一点圣诞红压边和暖光，氛围更立起来 */
+        body.theme-xmas .post-card::after { opacity: 1; }
+        body.theme-xmas .post-card { box-shadow: 0 0 0 1px rgba(227, 184, 120, .08), 0 20px 46px -36px rgba(0, 0, 0, .55); }
+        body.theme-xmas .post-card:hover { box-shadow: 0 0 0 1px rgba(227, 184, 120, .16), 0 24px 54px -36px rgba(227, 184, 120, .3); }
         @media (max-width: 640px) {
             body.theme-xmas .post-card {
                 background-position: right 36px bottom 13px, right 60px bottom 3px;
@@ -1605,18 +1617,39 @@
             --sh-lg: 0 32px 70px -52px rgba(60, 48, 26, .32);
             background: var(--bg-color);
         }
-        body.theme-xmas.light-theme .bg-media video { opacity: .26; }
+        body.theme-xmas.light-theme .bg-media video { opacity: .52; filter: saturate(.95); }
         body.theme-xmas.light-theme .bg-media .bg-mask {
-            background: linear-gradient(180deg, rgba(247, 245, 237, .62) 0%, rgba(247, 245, 237, .82) 55%, rgba(247, 245, 237, .94) 100%); }
+            background: linear-gradient(180deg, rgba(247, 245, 237, .28) 0%, rgba(247, 245, 237, .42) 55%, rgba(247, 245, 237, .66) 100%); }
+        /* 浅色下的环境光：暖金更亮、圣诞红更明显，别让白底太干净 */
+        body.theme-xmas.light-theme::before {
+            background:
+                radial-gradient(60vw 44vw at 92% -10%, rgba(226, 165, 78, .34), rgba(226, 165, 78, 0) 64%),
+                radial-gradient(48vw 40vw at 0% 102%, rgba(198, 82, 92, .20), rgba(198, 82, 92, 0) 66%),
+                radial-gradient(44vw 34vw at 46% -6%, rgba(52, 118, 84, .18), rgba(52, 118, 84, 0) 70%);
+        }
         /* 浅底上雪花要反过来画，不然全白看不见 */
         body.theme-xmas.light-theme::after {
             background-image:
-                radial-gradient(1.6px 1.6px at 24px 42px, rgba(58, 88, 68, .22), transparent 60%),
-                radial-gradient(1.2px 1.2px at 160px 120px, rgba(58, 88, 68, .16), transparent 60%),
-                radial-gradient(2px 2px at 260px 60px, rgba(168, 121, 47, .18), transparent 60%);
-            opacity: .5;
+                radial-gradient(2.4px 2.4px at 30px 46px, rgba(46, 84, 62, .38), transparent 62%),
+                radial-gradient(1.5px 1.5px at 170px 130px, rgba(46, 84, 62, .26), transparent 62%),
+                radial-gradient(2.8px 2.8px at 268px 70px, rgba(168, 121, 47, .30), transparent 64%),
+                radial-gradient(1.3px 1.3px at 96px 250px, rgba(46, 84, 62, .24), transparent 62%),
+                radial-gradient(2px 2px at 380px 300px, rgba(198, 82, 92, .22), transparent 62%),
+                radial-gradient(1.7px 1.7px at 520px 180px, rgba(168, 121, 47, .26), transparent 62%);
+            opacity: .62;
         }
-        body.theme-xmas.light-theme .post-card { background: rgba(255, 255, 255, .93); }
+        /* 浅底上松枝和灯串要更浓一点，不然白花花一片看不出圣诞 */
+        body.theme-xmas.light-theme .post-card::after,
+        body.theme-xmas.light-theme .header::after,
+        body.theme-xmas.light-theme .trend-card::before,
+        body.theme-xmas.light-theme .checkin-pop::before,
+        body.theme-xmas.light-theme .hero {
+            filter: saturate(1.22) contrast(1.06);
+        }
+        body.theme-xmas.light-theme .post-card::after { opacity: 1; }
+        body.theme-xmas.light-theme .post-card { background: #fffdf6; border-color: rgba(168, 121, 47, .2);
+            box-shadow: 0 14px 34px -30px rgba(120, 90, 40, .38), 0 0 0 1px rgba(226, 165, 78, .1); }
+        body.theme-xmas.light-theme .post-card:hover { box-shadow: 0 18px 40px -30px rgba(120, 90, 40, .45), 0 0 0 1px rgba(226, 165, 78, .22); }
         body.theme-xmas.light-theme .post-card:hover { background: #fff; border-color: rgba(168, 121, 47, .26); }
         body.theme-xmas.light-theme .board-cell,
         body.theme-xmas.light-theme .feed-tabs button,
@@ -1678,7 +1711,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=6').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=7').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -4029,6 +4062,7 @@
     </script>
 </body>
 </html>
+
 
 
 
