@@ -1565,6 +1565,104 @@
         @media (prefers-reduced-motion: reduce) {
             body.theme-xmas .logo::after { animation: none; }
         }
+
+    /* ===== V16-P 圣诞主题的浅色版：明暗切换不再把圣诞皮肤挤掉 ===== */
+        body.theme-xmas.light-theme {
+            --bg-color: #f7f5ed;
+            --bg-grad:
+                radial-gradient(1100px 620px at 88% -10%, rgba(168, 121, 47, .12) 0%, rgba(168, 121, 47, 0) 62%),
+                radial-gradient(900px 520px at 4% 6%, rgba(46, 104, 74, .09) 0%, rgba(46, 104, 74, 0) 60%),
+                linear-gradient(170deg, #f7f5ed 0%, #fbfaf3 58%, #f4f1e6 100%);
+            --surface: #ffffff;
+            --surface-2: #fbf9f0;
+            --surface-blur: rgba(255, 255, 255, .9);
+            --panel-bg: rgba(255, 255, 255, .94);
+            --panel-solid: #ffffff;
+            --ink: #1c2b21;
+            --ink-2: #4a5860;
+            --ink-3: #85907f;
+            --rose: #a8792f;
+            --rose-deep: #8a6122;
+            --line: rgba(168, 121, 47, .18);
+            --line-2: rgba(168, 121, 47, .30);
+            --line-soft: rgba(168, 121, 47, .10);
+            --p50: #fbfaf3; --p100: #f5f2e6; --p200: #ece7d6;
+            --p400: #8a6122; --p500: #a8792f; --p600: #8a6122; --p700: #6d4b16;
+            --accent-color: #a8792f;
+            --accent-hover: #8a6122;
+            --accent-soft: #f5f2e6;
+            --grade: linear-gradient(135deg, #bf8f41 0%, #a8792f 48%, #7f5a1e 100%);
+            --header-bg: rgba(247, 245, 237, .88);
+            --sh-sm: 0 1px 2px rgba(60, 48, 26, .06);
+            --sh-md: 0 16px 36px -30px rgba(60, 48, 26, .26);
+            --sh-lg: 0 32px 70px -52px rgba(60, 48, 26, .32);
+            background: var(--bg-color);
+        }
+        body.theme-xmas.light-theme .bg-media video { opacity: .26; }
+        body.theme-xmas.light-theme .bg-media .bg-mask {
+            background: linear-gradient(180deg, rgba(247, 245, 237, .62) 0%, rgba(247, 245, 237, .82) 55%, rgba(247, 245, 237, .94) 100%); }
+        /* 浅底上雪花要反过来画，不然全白看不见 */
+        body.theme-xmas.light-theme::after {
+            background-image:
+                radial-gradient(1.6px 1.6px at 24px 42px, rgba(58, 88, 68, .22), transparent 60%),
+                radial-gradient(1.2px 1.2px at 160px 120px, rgba(58, 88, 68, .16), transparent 60%),
+                radial-gradient(2px 2px at 260px 60px, rgba(168, 121, 47, .18), transparent 60%);
+            opacity: .5;
+        }
+        body.theme-xmas.light-theme .post-card { background: rgba(255, 255, 255, .93); }
+        body.theme-xmas.light-theme .post-card:hover { background: #fff; border-color: rgba(168, 121, 47, .26); }
+        body.theme-xmas.light-theme .board-cell,
+        body.theme-xmas.light-theme .feed-tabs button,
+        body.theme-xmas.light-theme .filter-btn,
+        body.theme-xmas.light-theme #search-input,
+        body.theme-xmas.light-theme .btn-icon,
+        body.theme-xmas.light-theme .online-pill,
+        body.theme-xmas.light-theme .hero-btn.ghost { background: rgba(255, 255, 255, .88); color: var(--ink-2); }
+        body.theme-xmas.light-theme .board-cell:hover,
+        body.theme-xmas.light-theme .feed-tabs button:hover,
+        body.theme-xmas.light-theme .filter-btn:hover,
+        body.theme-xmas.light-theme .btn-icon:hover,
+        body.theme-xmas.light-theme .hero-btn.ghost:hover { background: #fff; }
+        body.theme-xmas.light-theme .board-cell.active,
+        body.theme-xmas.light-theme .feed-tabs button.is-active,
+        body.theme-xmas.light-theme .filter-btn.active { background: rgba(168, 121, 47, .14); color: var(--rose); }
+        body.theme-xmas.light-theme .post-tag { background: rgba(168, 121, 47, .14) !important; color: #8a6122 !important; }
+        body.theme-xmas.light-theme .days-badge::before { background: rgba(168, 121, 47, .85); }
+        body.theme-xmas.light-theme .hero-stats strong { color: #1c2b21; }
+        body.theme-xmas.light-theme #nav-publish { background: rgba(168, 121, 47, .16) !important; color: #8a6122 !important; }
+        body.theme-xmas.light-theme .ck-btn { background: var(--accent-color); color: #fff; }
+        /* 浅色下欢迎面板和榜单卡也换成浅底，装饰照旧挂着 */
+        body.theme-xmas.light-theme .hero {
+            background:
+                var(--xmas-snow) no-repeat right 28px top 14px / 62px 62px,
+                var(--xi-tree) no-repeat right 146px top 30px / 40px 40px,
+                var(--xi-gift) no-repeat right 168px top 76px / 24px 24px,
+                var(--xi-snowman) no-repeat right 214px top 22px / 30px 30px,
+                var(--xi-holly) no-repeat right 256px top 62px / 26px 26px,
+                var(--xi-bell) no-repeat right 300px top 34px / 20px 20px,
+                var(--xi-candy) no-repeat right 330px top 96px / 20px 20px,
+                var(--xi-nutcracker) no-repeat right 34px top 92px / 40px 40px,
+                var(--xmas-pine) repeat-x left bottom / auto 12px,
+                radial-gradient(680px 240px at 92% -30%, rgba(168, 121, 47, .16), rgba(168, 121, 47, 0) 70%),
+                radial-gradient(520px 200px at 4% 110%, rgba(46, 104, 74, .12), rgba(46, 104, 74, 0) 70%),
+                linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(250, 249, 242, .97));
+            border-color: rgba(168, 121, 47, .2);
+        }
+        @media (max-width: 640px) {
+            body.theme-xmas.light-theme .hero {
+                background:
+                    var(--xmas-snow) no-repeat right 10px top 10px / 52px 52px,
+                    var(--xi-tree) no-repeat right 66px top 30px / 26px 26px,
+                    var(--xi-gift) no-repeat right 44px top 56px / 18px 18px,
+                    var(--xi-holly) no-repeat right 96px top 58px / 20px 20px,
+                    var(--xi-nutcracker) no-repeat right 12px top 82px / 28px 28px,
+                    var(--xmas-pine) repeat-x left bottom / auto 10px,
+                    radial-gradient(420px 180px at 96% -20%, rgba(168, 121, 47, .16), rgba(168, 121, 47, 0) 70%),
+                    linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(250, 249, 242, .97));
+            }
+        }
+        body.theme-xmas.light-theme .trend-card { background-color: rgba(255, 255, 255, .93); }
+        body.light-theme .trend-card { background-color: rgba(255, 255, 255, .93); }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -1573,7 +1671,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=3').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=4').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2869,15 +2967,9 @@
         if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); themeBtn.innerHTML = '☀️'; }
         else { themeBtn.innerHTML = '🌙'; }
         function toggleTheme() {
-            // 这个按钮只管明暗；圣诞主题在「个人主页」里单独开
+            // 这个按钮只管明暗；圣诞主题在「个人主页」里单独开，两者互不影响
             document.body.classList.toggle('light-theme');
             if (document.body.classList.contains('light-theme')) {
-                // 浅色底和圣诞深绿不搭，切到浅色时顺手退出圣诞主题
-                if (document.body.classList.contains('theme-xmas')) {
-                    localStorage.setItem('xmas_theme_off', '1');
-                    document.body.classList.remove('theme-xmas');
-                    pfRenderThemes();
-                }
                 localStorage.setItem('theme', 'light'); themeBtn.innerHTML = '☀️';
             }
             else { localStorage.setItem('theme', 'dark'); themeBtn.innerHTML = '🌙'; }
@@ -2902,7 +2994,6 @@
             var owned = titlesHaveXmas(list);
             var on = owned && localStorage.getItem('xmas_theme_off') !== '1';
             document.body.classList.toggle('theme-xmas', on);
-            if (on) document.body.classList.remove('light-theme');
             renderXmasBtn();
             return on;
         }
@@ -2922,9 +3013,10 @@
             var owned = titlesHaveXmas((pfMe && pfMe.titles) || cachedTitles());
             if (!owned) { box.innerHTML = ''; return; }
             var on = document.body.classList.contains('theme-xmas');
+            var light = document.body.classList.contains('light-theme');
             var btn = function (active) {
                 return 'margin:0 6px 6px 0;background:' + (active ? 'var(--accent-color)' : 'transparent') +
-                    ';border:1px solid #555;color:' + (active ? '#121212' : 'var(--text-main)');
+                    ';border:1px solid #555;color:' + (active ? (light ? '#fff' : '#121212') : 'var(--text-main)');
             };
             box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">页面主题</p>' +
                 '<button class="pf-save" style="' + btn(!on) + '" onclick="pfSetXmasTheme(false)">默认</button>' +
@@ -2934,7 +3026,6 @@
         function pfSetXmasTheme(on) {
             localStorage.setItem('xmas_theme_off', on ? '0' : '1');
             document.body.classList.toggle('theme-xmas', !!on);
-            if (on) { document.body.classList.remove('light-theme'); localStorage.setItem('theme', 'dark'); themeBtn.innerHTML = '🌙'; }
             renderXmasBtn();
             pfRenderThemes();
         }
@@ -3931,6 +4022,7 @@
     </script>
 </body>
 </html>
+
 
 
 
