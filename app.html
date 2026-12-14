@@ -1181,8 +1181,8 @@
         body.theme-xmas .hero {
             background:
                 var(--xmas-snow) no-repeat right 24px top 14px / 68px 68px,
-                var(--xmas-tree) no-repeat right 148px top 34px / 32px 32px,
-                var(--xmas-gift) no-repeat right 116px top 40px / 26px 26px,
+                var(--xi-tree) no-repeat right 150px top 30px / 38px 38px,
+                var(--xi-gift) no-repeat right 112px top 36px / 32px 32px,
                 radial-gradient(680px 240px at 92% -30%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 70%),
                 radial-gradient(520px 200px at 4% 110%, rgba(74, 150, 110, .16), rgba(74, 150, 110, 0) 70%),
                 linear-gradient(160deg, rgba(16, 29, 22, .93), rgba(10, 19, 15, .95));
@@ -1252,6 +1252,23 @@
             --xmas-ribbon-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='44' viewBox='0 0 13 44'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%238f2d36'/%3E%3Cstop offset='.22' stop-color='%23d2434e'/%3E%3Cstop offset='.46' stop-color='%23ffab95'/%3E%3Cstop offset='.62' stop-color='%23bd3b47'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='13' height='44' fill='url(%23g2)'/%3E%3Cpath d='M.5 0v44' stroke='%23f7d296' stroke-width='1' stroke-opacity='.95'/%3E%3Cg stroke='%23fff' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M0 5.5l13-4M0 16.5l13-4M0 27.5l13-4M0 38.5l13-4'/%3E%3C/g%3E%3Cpath d='M12.5 0v44' stroke='%23601a20' stroke-width='1'/%3E%3C/svg%3E");
             --xmas-ribbon-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d2434e'/%3E%3Cstop offset='.55' stop-color='%23a02e38'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h13v13H0z' fill='url(%23c)'/%3E%3Cpath d='M0 0l13 13' stroke='%23fff' stroke-opacity='.2' stroke-width='2.4'/%3E%3C/svg%3E");
             --xmas-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='28' viewBox='0 0 36 28'%3E%3Cg fill='%23c1384a' stroke='%23f7d296' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M17 13C13 6.5 7.5 3.2 4.2 6.6c-2.9 3 .1 8 5 8.4-4.9.4-7.9 5.4-5 8.4C7.5 26.8 13 23.5 17 17z'/%3E%3Cpath d='M19 13c4-6.5 9.5-9.8 12.8-6.4 2.9 3-.1 8-5 8.4 4.9.4 7.9 5.4 5 8.4-3.3 3.4-8.8.1-12.8-6.4z'/%3E%3C/g%3E%3Cpath d='M16 17l-3.4 9.4 4.2-2.3 2.4 3.6 2-9.4z' fill='%23b8384a' stroke='%23f7d296' stroke-width='.9'/%3E%3Cpath d='M20 17l3.4 9.4-4.2-2.3-2.4 3.6-2-9.4z' fill='%23a8333d' stroke='%23f7d296' stroke-width='.9' opacity='.9'/%3E%3Crect x='14.4' y='10' width='7.2' height='8.4' rx='2.4' fill='%23d94f5c' stroke='%23f7d296' stroke-width='1'/%3E%3C/svg%3E");
+            /* 彩色圣诞小图标（真实素材，160px 透明底） */
+            --xi-ginger: url("assets/ginger.png");
+            --xi-sock: url("assets/sock.png");
+            --xi-bauble: url("assets/bauble.png");
+            --xi-bell: url("assets/bell.png");
+            --xi-candy: url("assets/candy.png");
+            --xi-tree: url("assets/tree.png");
+            --xi-gift: url("assets/gift.png");
+            --xi-holly: url("assets/holly.png");
+            --xi-star: url("assets/star.png");
+            --xi-bow: url("assets/bow.png");
+            --xi-snowman: url("assets/snowman.png");
+            --xi-nutcracker: url("assets/nutcracker.png");
+            --xi-bell2: url("assets/bell2.png");
+            --xi-cane: url("assets/cane-blue.png");
+            --xi-bauble2: url("assets/bauble-silver.png");
+            --xi-pinecone: url("assets/pinecone.png");
         }
         @keyframes xmasTurn { to { transform: rotate(360deg); } }
 
@@ -1269,47 +1286,65 @@
             background: linear-gradient(90deg, rgba(227,184,120,0), rgba(247,210,150,.85) 18%, rgba(226,116,128,.9) 50%, rgba(247,210,150,.85) 82%, rgba(227,184,120,0));
             opacity: .9;
         }
-        /* 帖子预览：卡片顶边挂一条真实松枝花环彩带（波浪下垂） */
-        body.theme-xmas .post-card { overflow: hidden; position: relative; padding-top: 54px;
+        /* 帖子预览：卡片顶边挂一条真实松枝花环彩带（细一点、来回 3-4 个波） */
+        body.theme-xmas .post-card { overflow: hidden; position: relative; padding-top: 38px;
             border: 1px solid rgba(227, 184, 120, .16); }
         body.theme-xmas .post-card:hover { border-color: rgba(247, 210, 150, .32); }
         body.theme-xmas .post-card::before {
-            content: ''; position: absolute; right: 14px; bottom: 10px; width: 26px; height: 26px; pointer-events: none; z-index: 1;
-            background: var(--xmas-candy) center / contain no-repeat; opacity: .45; transition: opacity .25s;
+            content: ''; position: absolute; right: 12px; bottom: 7px; width: 22px; height: 22px; pointer-events: none; z-index: 1;
+            background: var(--xi-sock) center / contain no-repeat; opacity: .55;
+            transition: opacity .25s, transform .25s;
         }
-        body.theme-xmas .post-card:hover::before { opacity: .8; }
+        body.theme-xmas .post-card:hover::before { opacity: .95; transform: rotate(-7deg); }
         body.theme-xmas .post-card::after {
-            content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 56px; pointer-events: none; z-index: 3;
-            background: url("assets/garland.png") repeat-x left top / auto 56px;
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45));
-            transition: filter .25s, opacity .25s; opacity: .96;
+            content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 40px; pointer-events: none; z-index: 3;
+            background: url("assets/garland.png") repeat-x left top / auto 40px;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45));
+            transition: filter .25s, opacity .25s; opacity: .98;
         }
-        body.theme-xmas .post-card:hover::after { opacity: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)) brightness(1.08); }
+        body.theme-xmas .post-card:hover::after { opacity: 1; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .5)) brightness(1.1); }
         @media (max-width: 640px) {
-            body.theme-xmas .post-card { padding: 44px 16px 18px; }
-            body.theme-xmas .post-card::after { height: 46px; top: -4px; background-size: auto 46px; }
-            body.theme-xmas .post-card::before { width: 20px; height: 20px; right: 10px; bottom: 8px; }
+            body.theme-xmas .post-card { padding: 24px 16px 18px; }
+            body.theme-xmas .post-card::after { height: 20px; top: -3px; background-size: auto 20px; }
+            body.theme-xmas .post-card::before { width: 18px; height: 18px; right: 9px; bottom: 6px; }
         }
+        /* 每颗板块胶囊挂一个不同的彩色小图（很五颜六色） */
+        body.theme-xmas #board-grid .board-cell::after { width: 14px; height: 14px; opacity: .9; transition: opacity .2s, transform .2s; }
+        body.theme-xmas #board-grid .board-cell:hover::after { opacity: 1; transform: scale(1.15); }
+        body.theme-xmas #board-grid .board-cell:nth-child(1)::after { background-image: var(--xi-star); }
+        body.theme-xmas #board-grid .board-cell:nth-child(2)::after { background-image: var(--xi-bell); }
+        body.theme-xmas #board-grid .board-cell:nth-child(3)::after { background-image: var(--xi-holly); }
+        body.theme-xmas #board-grid .board-cell:nth-child(4)::after { background-image: var(--xi-candy); }
+        body.theme-xmas #board-grid .board-cell:nth-child(5)::after { background-image: var(--xi-snowman); }
+        body.theme-xmas #board-grid .board-cell:nth-child(6)::after { background-image: var(--xi-pinecone); }
+        body.theme-xmas #board-grid .board-cell:nth-child(7)::after { background-image: var(--xi-ginger); }
+        body.theme-xmas #board-grid .board-cell:nth-child(8)::after { background-image: var(--xi-nutcracker); }
+        body.theme-xmas #board-grid .board-cell:nth-child(9)::after { background-image: var(--xi-bauble); }
+        body.theme-xmas #board-grid .board-cell:nth-child(10)::after { background-image: var(--xi-bow); }
+        body.theme-xmas #board-grid .board-cell.active::after { opacity: 1; }
+        body.theme-xmas .feed-tabs button:nth-child(1)::after { background-image: var(--xi-star); }
+        body.theme-xmas .feed-tabs button:nth-child(2)::after { background-image: var(--xi-bauble); }
+        body.theme-xmas .feed-tabs button::after { opacity: .8; }
         /* 帖子右上角时间前面一只铃铛 */
         body.theme-xmas .post-header > span:last-child::before {
             content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 5px;
-            background: var(--xmas-bell) center / contain no-repeat; opacity: 1; vertical-align: -2px;
+            background: var(--xi-bell2) center / 16px 16px no-repeat; opacity: .95; vertical-align: -2px;
         }
         /* 「板块广场」标题前一只礼物盒 */
         body.theme-xmas .section-title h2::before {
             content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 7px;
-            background: var(--xmas-gift) center / contain no-repeat; opacity: 1; vertical-align: -3px;
+            background: var(--xi-bauble) center / 20px 20px no-repeat; opacity: 1; vertical-align: -3px;
         }
         /* 榜单卡片：右上角一只铃铛、标题前一棵树 */
         body.theme-xmas .trend-card { position: relative; overflow: hidden; }
         body.theme-xmas .trend-card::after {
-            content: ''; position: absolute; right: 16px; top: 12px; width: 40px; height: 40px;
-            background: var(--xmas-bell) center / contain no-repeat; opacity: .22; pointer-events: none;
+            content: ''; position: absolute; right: 14px; bottom: 14px; width: 36px; height: 36px;
+            background: var(--xi-bauble2) center / 34px 34px no-repeat; opacity: .5; pointer-events: none;
         }
         /* 签到卡右侧礼物盒 */
         body.theme-xmas .checkin-pop::after {
             content: ''; position: absolute; right: 8px; bottom: 10px; width: 30px; height: 30px;
-            background: var(--xmas-gift) center / contain no-repeat; opacity: .25; pointer-events: none;
+            background: var(--xi-ginger) center / 34px 34px no-repeat; opacity: .5; pointer-events: none;
         }
         /* 右侧悬浮钮：右上角挂一片雪花 */
         body.theme-xmas .side-btn { position: relative; overflow: visible; }
@@ -1340,7 +1375,7 @@
         }
         /* 搜索框右端一片雪花 */
         body.theme-xmas #search-input {
-            background-image: var(--xmas-snow) !important;
+            background-image: var(--xi-cane) !important;
             background-repeat: no-repeat !important;
             background-position: right 13px center !important;
             background-size: 16px 16px !important;
@@ -1349,7 +1384,7 @@
         /* 侧栏榜单标题前一棵小树 */
         body.theme-xmas .trend-title::before {
             content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 7px;
-            background: var(--xmas-tree) center / contain no-repeat; vertical-align: -3px;
+            background: var(--xi-tree) center / 20px 20px no-repeat; vertical-align: -3px;
         }
         /* 签到卡片顶部也挂一串灯 */
         body.theme-xmas .checkin-pop { overflow: hidden; }
@@ -3667,6 +3702,13 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 
