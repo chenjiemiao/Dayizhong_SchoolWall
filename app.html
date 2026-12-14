@@ -1247,6 +1247,11 @@
             --xmas-candy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2747f' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M15.6 3.8a4.1 4.1 0 0 1 0 8.2H9.4a3.3 3.3 0 0 0 0 6.6h2.6'/%3E%3Cpath d='M17.6 6.4l-1.6 1.4M17.6 10.2l-1.6-1.4M11.4 12.6L9.8 14M11.4 16.2l-1.6-1.4'/%3E%3C/svg%3E");
             --xmas-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.6l6.1-.8z' fill='%23e3b878'/%3E%3C/svg%3E");
             --xmas-holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386b294' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M9 13.8C6.3 12.9 4.6 10.6 4.8 8c2.7.2 4.6 1.8 5.1 4.2.1.5.1 1 0 1.5z'/%3E%3Cpath d='M15 13.8c2.7-.9 4.4-3.2 4.2-5.8-2.7.2-4.6 1.8-5.1 4.2-.1.5-.1 1 0 1.5z'/%3E%3Ccircle cx='9.6' cy='16.6' r='1.3' fill='%23e2747f' stroke='none'/%3E%3Ccircle cx='14.4' cy='16.6' r='1.3' fill='%23e2747f' stroke='none'/%3E%3C/svg%3E");
+            /* 彩带：横向/纵向缎带 + 转角扣 + 蝴蝶结 */
+            --xmas-ribbon-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='13' viewBox='0 0 44 13'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238f2d36'/%3E%3Cstop offset='.22' stop-color='%23d2434e'/%3E%3Cstop offset='.46' stop-color='%23ffab95'/%3E%3Cstop offset='.62' stop-color='%23bd3b47'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='44' height='13' fill='url(%23g)'/%3E%3Cpath d='M0 .5h44' stroke='%23f7d296' stroke-width='1' stroke-opacity='.95'/%3E%3Cg stroke='%23fff' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M5.5 0l-4 13M16.5 0l-4 13M27.5 0l-4 13M38.5 0l-4 13'/%3E%3C/g%3E%3Cpath d='M0 12.5h44' stroke='%23601a20' stroke-width='1'/%3E%3C/svg%3E");
+            --xmas-ribbon-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='44' viewBox='0 0 13 44'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%238f2d36'/%3E%3Cstop offset='.22' stop-color='%23d2434e'/%3E%3Cstop offset='.46' stop-color='%23ffab95'/%3E%3Cstop offset='.62' stop-color='%23bd3b47'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='13' height='44' fill='url(%23g2)'/%3E%3Cpath d='M.5 0v44' stroke='%23f7d296' stroke-width='1' stroke-opacity='.95'/%3E%3Cg stroke='%23fff' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M0 5.5l13-4M0 16.5l13-4M0 27.5l13-4M0 38.5l13-4'/%3E%3C/g%3E%3Cpath d='M12.5 0v44' stroke='%23601a20' stroke-width='1'/%3E%3C/svg%3E");
+            --xmas-ribbon-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d2434e'/%3E%3Cstop offset='.55' stop-color='%23a02e38'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h13v13H0z' fill='url(%23c)'/%3E%3Cpath d='M0 0l13 13' stroke='%23fff' stroke-opacity='.2' stroke-width='2.4'/%3E%3C/svg%3E");
+            --xmas-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='28' viewBox='0 0 36 28'%3E%3Cg fill='%23c1384a' stroke='%23f7d296' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M17 13C13 6.5 7.5 3.2 4.2 6.6c-2.9 3 .1 8 5 8.4-4.9.4-7.9 5.4-5 8.4C7.5 26.8 13 23.5 17 17z'/%3E%3Cpath d='M19 13c4-6.5 9.5-9.8 12.8-6.4 2.9 3-.1 8-5 8.4 4.9.4 7.9 5.4 5 8.4-3.3 3.4-8.8.1-12.8-6.4z'/%3E%3C/g%3E%3Cpath d='M16 17l-3.4 9.4 4.2-2.3 2.4 3.6 2-9.4z' fill='%23b8384a' stroke='%23f7d296' stroke-width='.9'/%3E%3Cpath d='M20 17l3.4 9.4-4.2-2.3-2.4 3.6-2-9.4z' fill='%23a8333d' stroke='%23f7d296' stroke-width='.9' opacity='.9'/%3E%3Crect x='14.4' y='10' width='7.2' height='8.4' rx='2.4' fill='%23d94f5c' stroke='%23f7d296' stroke-width='1'/%3E%3C/svg%3E");
         }
         @keyframes xmasTurn { to { transform: rotate(360deg); } }
 
@@ -1260,32 +1265,34 @@
         /* 欢迎面板：装饰直接画在 .hero 背景里（伪元素会被 hero-inner 盖住） */
         body.theme-xmas .hero::after { display: none; }
         body.theme-xmas .hero::before {
-            content: ''; display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1; pointer-events: none;
-            background: repeating-linear-gradient(45deg, #e2747f 0 8px, #fbf3e6 8px 16px);
-            opacity: .85;
+            content: ''; display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 1; pointer-events: none;
+            background: linear-gradient(90deg, rgba(227,184,120,0), rgba(247,210,150,.85) 18%, rgba(226,116,128,.9) 50%, rgba(247,210,150,.85) 82%, rgba(227,184,120,0));
+            opacity: .9;
         }
-        /* 帖子预览：彩带描边 + 顶部彩灯串 */
+        /* 帖子预览：一圈真彩带绕着卡片（四边缎带 + 四角扣 + 左上角蝴蝶结） */
         body.theme-xmas .post-card { overflow: hidden; position: relative; border-color: transparent; }
         body.theme-xmas .post-card::before {
-            content: ''; position: absolute; left: 18px; right: 18px; top: 5px; height: 10px; pointer-events: none; z-index: 2;
-            background-image:
-                radial-gradient(circle 3.2px at 7px 5px, #ea7c88, rgba(234, 124, 136, 0) 74%),
-                radial-gradient(circle 3.2px at 29px 5px, #f7d296, rgba(247, 210, 150, 0) 74%);
-            background-size: 44px 10px; background-repeat: repeat-x;
-            opacity: .95; transition: opacity .25s; filter: drop-shadow(0 0 4px rgba(240, 203, 141, .45));
+            content: ''; position: absolute; right: 14px; bottom: 10px; width: 26px; height: 26px; pointer-events: none; z-index: 1;
+            background: var(--xmas-candy) center / contain no-repeat; opacity: .45; transition: opacity .25s;
         }
-        body.theme-xmas .post-card:hover::before { opacity: 1; filter: drop-shadow(0 0 6px rgba(247, 210, 150, .7)); }
-        /* 卡片边框 = 红金彩带 */
+        body.theme-xmas .post-card:hover::before { opacity: .8; }
         body.theme-xmas .post-card::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
-            background: repeating-linear-gradient(45deg, #e2747f 0 10px, #f6d6a2 10px 20px);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            mask-composite: exclude;
-            opacity: .8; transition: opacity .25s;
+            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+            background-image:
+                var(--xmas-bow),
+                var(--xmas-ribbon-corner), var(--xmas-ribbon-corner), var(--xmas-ribbon-corner), var(--xmas-ribbon-corner),
+                var(--xmas-ribbon-h), var(--xmas-ribbon-h), var(--xmas-ribbon-v), var(--xmas-ribbon-v);
+            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+            background-position: calc(50% - 16px) -1px, 0 0, 100% 0, 0 100%, 100% 100%, 0 0, 0 100%, 0 0, 100% 0;
+            background-size: 32px 24px, 13px 13px, 13px 13px, 13px 13px, 13px 13px, 44px 13px, 44px 13px, 13px 44px, 13px 44px;
+            opacity: .92; transition: opacity .25s, filter .25s;
         }
-        body.theme-xmas .post-card:hover::after { opacity: 1; }
+        body.theme-xmas .post-card:hover::after { opacity: 1; filter: brightness(1.12); }
+        body.theme-xmas .post-card { padding-top: 26px; }
+        @media (max-width: 640px) {
+            body.theme-xmas .post-card { padding: 22px 16px 18px; }
+            body.theme-xmas .post-card::before { width: 20px; height: 20px; right: 10px; bottom: 8px; }
+        }
         /* 帖子右上角时间前面一只铃铛 */
         body.theme-xmas .post-header > span:last-child::before {
             content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 5px;
@@ -3663,6 +3670,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 
