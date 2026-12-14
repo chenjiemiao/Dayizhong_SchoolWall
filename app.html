@@ -2014,7 +2014,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=23').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=24').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2880,7 +2880,7 @@
                     ONLINE_USERS = result.online || [];
                     renderOnline();
                 } else if (result.code === 503) {
-                    if (!wallData.length) container.innerHTML = '<div style="text-align:center;padding:28px;color:#ffb347;line-height:2;">🌙 现在不是开放时间<br><span style="font-size:12px;color:#999">工作日 8:00–20:00 服务器关闭，晚上和周末再来吧</span></div>';
+                    if (!wallData.length) container.innerHTML = '<div style="text-align:center;padding:28px;color:#ffb347;line-height:2;">🌙 现在不是开放时间<br><span style="font-size:12px;color:#999">上课日 8:00–10:30、12:30–20:00 服务器关闭，中午 10:30–12:30 和晚上再来吧</span></div>';
                     return;
                 } else if (result.code === 429 || String(result.message || '').indexOf('rate limit') !== -1 || String(result.message || '').indexOf('RATELIMIT') !== -1) {
                     rateLimitedUntil = Date.now() + 30000;
