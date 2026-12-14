@@ -1117,6 +1117,19 @@
         body.light-theme .days-badge { background: rgba(35, 26, 30, .06); color: #7a666d; }
 
         .post-class { color: var(--ink-3); opacity: .8; font-size: 11.5px; }
+    /* ===== V16-F 签到弹窗要关得掉 ===== */
+        .checkin-pop { padding-right: 14px; }
+        .ck-head { padding-right: 26px; align-items: center; }
+        .ck-close { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: inline-flex;
+            align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 999px;
+            background: rgba(255, 255, 255, .07); color: var(--ink-3); font-size: 16px; line-height: 1;
+            font-family: inherit; cursor: pointer; transition: background .18s, color .18s; }
+        .ck-close:hover { background: rgba(255, 255, 255, .13); color: var(--ink); }
+        .ck-close:active { transform: scale(.94); }
+        body.light-theme .ck-close { background: rgba(35, 26, 30, .07); color: #8a7480; }
+        @media (max-width: 640px) {
+            .checkin-pop { top: 54px; right: 8px; left: 8px; width: auto; max-height: calc(100vh - 80px); overflow: auto; }
+        }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -1167,6 +1180,7 @@
 
     <div id="checkin-pop" class="checkin-pop" hidden>
         <div class="ck-head"><b id="ck-month">—</b><span id="ck-stat"></span></div>
+        <button class="ck-close" type="button" aria-label="关闭签到" onclick="closeCheckin()">×</button>
         <div class="ck-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="ck-grid" id="ck-grid"></div>
         <button class="ck-btn" id="ck-btn" onclick="doCheckin()">今天签到</button>
@@ -2776,6 +2790,23 @@
             renderCalendar();
             pop.hidden = false;
         }
+
+        function closeCheckin() {
+            var pop = document.getElementById('checkin-pop');
+            if (pop) pop.hidden = true;
+        }
+
+        // 点空白处或按 Esc 也能关掉签到卡片
+        document.addEventListener('click', function (e) {
+            var pop = document.getElementById('checkin-pop');
+            if (!pop || pop.hidden) return;
+            if (pop.contains(e.target)) return;
+            if (e.target.closest && e.target.closest('#checkin-pill')) return;
+            pop.hidden = true;
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeCheckin();
+        });
 
         function renderCalendar() {
             var t = beijingNow();
