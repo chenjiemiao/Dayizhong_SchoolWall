@@ -319,7 +319,8 @@
         .pf-bg .t3 { right: 8%; transform: scale(.95); bottom: 19%; }
         .pf-bg .star { position: absolute; width: 10px; height: 10px; background: #ffe9a8; border-radius: 50%;
             box-shadow: 0 0 12px #ffe9a8; }
-        #profile-overlay { position: fixed; inset: 0; z-index: 300; background: var(--bg-color); display: none; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
+        #profile-overlay { position: fixed; inset: 0; z-index: 300; background: var(--bg-color); display: none; flex-direction: column; overflow: hidden; transform: translateX(100%); transition: transform 0.3s ease; }
+        #profile-overlay .pf-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
         #profile-overlay.active { display: flex; transform: translateX(0); }
         .pf-body { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; width: 100%; box-sizing: border-box;
             padding: 8px 20px 90px; }
@@ -357,8 +358,21 @@
         .pf-btn:hover { color: var(--ink); border-color: var(--accent-color); }
         .pf-title-opt { display: flex; align-items: center; gap: 9px; padding: 7px 0; font-size: 14px; }
         @media (min-width: 560px) { #pf-titles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; } }
-        .pf-label { font-size: 11.5px; letter-spacing: .08em; color: var(--ink-3); margin: 16px 0 8px; }
-        .pf-title-opt input { width: auto; }
+                .pf-label { font-size: 11.5px; letter-spacing: .08em; color: var(--ink-3); margin: 0 0 8px; }
+        .pf-tip { font-weight: 400; color: var(--ink-3); opacity: .8; letter-spacing: 0; margin-left: 6px; }
+        .pf-group + .pf-group { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+        .pf-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .pf-row .pf-save { margin-top: 0; }
+        .pf-fold { border-top: 1px solid var(--line-soft); }
+        .pf-fold:first-of-type { border-top: 0; }
+        .pf-fold > summary {
+            list-style: none; cursor: pointer; padding: 12px 0; font-size: 13.5px; color: var(--ink);
+            display: flex; align-items: center; gap: 6px;
+        }
+        .pf-fold > summary::-webkit-details-marker { display: none; }
+        .pf-fold > summary::after { content: '⌄'; margin-left: auto; color: var(--ink-3); transition: transform .2s; }
+        .pf-fold[open] > summary::after { transform: rotate(180deg); }
+        .pf-title-opt input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: var(--accent-color); cursor: pointer; }
         .pf-save { margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: 0; background: var(--accent-color);
             color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: background .18s; }
         .pf-save:hover { background: var(--accent-hover); }
@@ -1740,7 +1754,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=9').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=10').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -1906,15 +1920,29 @@
                 <div class="pf-msg" id="pf-avatar-msg"></div>
             </div>
             <div class="pf-card">
-                <h3>我的头衔</h3>
-                <div id="pf-titles"><div class="pf-empty">加载中…</div></div>
-                <button class="pf-save" onclick="pfSaveTitles()">保存头衔</button>
-                <button class="pf-save ghost" onclick="openCodex()">头衔图鉴</button>
-                <button class="pf-save ghost" onclick="openFrameCodex()">头像框图鉴</button>
-                <p class="pf-hint" id="pf-title-hint"></p>
-                <div id="pf-frames" style="margin-top:12px"></div>
-                <div id="pf-bgs" style="margin-top:12px"></div>
-                <div id="pf-themes" style="margin-top:12px"></div>
+                <h3>我的装扮</h3>
+                <div class="pf-group">
+                    <p class="pf-label">头衔</p>
+                    <div id="pf-titles"><div class="pf-empty">加载中…</div></div>
+                    <p class="pf-hint" id="pf-title-hint"></p>
+                    <div class="pf-row">
+                        <button class="pf-save" onclick="pfSaveTitles()">保存头衔</button>
+                        <button class="pf-save ghost" onclick="openCodex()">头衔图鉴</button>
+                    </div>
+                </div>
+                <div class="pf-group">
+                    <p class="pf-label">头像框 <span class="pf-tip">购买头衔会附赠</span></p>
+                    <div id="pf-frames"></div>
+                    <div class="pf-row"><button class="pf-save ghost" onclick="openFrameCodex()">头像框图鉴</button></div>
+                </div>
+                <div class="pf-group">
+                    <p class="pf-label">主页背景</p>
+                    <div id="pf-bgs"></div>
+                </div>
+                <div class="pf-group">
+                    <p class="pf-label">页面主题 <span class="pf-tip">有「初雪之约」才有圣诞</span></p>
+                    <div id="pf-themes"></div>
+                </div>
                 <div class="pf-msg" id="pf-title-msg"></div>
             </div>
             <div class="pf-card" id="pf-checkin-card">
@@ -1924,36 +1952,42 @@
                 <p class="pf-hint" id="pf-checkin-hint">连续签到别断，累计满 100 天可得「🏅百日守候」</p>
             </div>
             <div class="pf-card">
-                <h3>修改密码</h3>
-                <div class="edit-form">
-                    <label>原密码</label><input id="pf-pw-old" type="password" placeholder="现在的密码">
-                    <label>新密码</label><input id="pf-pw-new" type="password" placeholder="至少 8 位，含字母和数字">
-                    <label>确认新密码</label><input id="pf-pw-new2" type="password" placeholder="再输一遍">
+                <h3>我的动态</h3>
+                <div class="pf-group">
+                    <p class="pf-label">我发过的帖子</p>
+                    <div id="pf-posts"><div class="pf-empty">加载中…</div></div>
                 </div>
-                <div style="margin-top:12px"><button class="pf-save" onclick="pfChangePassword()">修改密码</button></div>
-                <p class="pf-hint" id="pf-pw-msg">改完其他设备会自动下线</p>
-            </div>
-            <div class="pf-card">
-                <h3>我的黑名单 <span class="pf-hint" style="font-weight:normal">这些人发的帖子你看不到</span></h3>
-                <div id="pf-blocked"><div class="pf-empty">加载中…</div></div>
-            </div>
-            <div class="pf-card">
-                <h3>我的申请记录</h3>
-                <div id="pf-records"><div class="pf-empty">加载中…</div></div>
-            </div>
-            <div class="pf-card">
-                <h3>我发过的帖子</h3>
-                <div id="pf-posts"><div class="pf-empty">加载中…</div></div>
-            </div>
-            <div class="pf-card" id="pf-edit-card">
-                <h3>修改资料 <span class="pf-hint" style="font-weight:normal">提交后等站长审核</span></h3>
-                <div class="edit-form">
-                    <label>昵称</label><input id="pf-edit-nick" maxlength="24">
-                    <label>真实姓名</label><input id="pf-edit-real" maxlength="24">
-                    <label>班级</label><input id="pf-edit-class" maxlength="24" placeholder="比如：2025级9班">
-                    <label>联系方式</label><input id="pf-edit-contact" maxlength="60" placeholder="微信 / QQ">
-                    <div><button class="pf-save" onclick="pfSubmitProfile()">提交审核</button></div>
+                <div class="pf-group">
+                    <p class="pf-label">申请记录</p>
+                    <div id="pf-records"><div class="pf-empty">加载中…</div></div>
                 </div>
+                <div class="pf-group">
+                    <p class="pf-label">黑名单 <span class="pf-tip">这些人发的帖子你看不到</span></p>
+                    <div id="pf-blocked"><div class="pf-empty">加载中…</div></div>
+                </div>
+            </div>
+            <div class="pf-card">
+                <h3>资料与安全</h3>
+                <details class="pf-fold">
+                    <summary>修改资料 <span class="pf-tip">提交后等站长审核</span></summary>
+                    <div class="edit-form" id="pf-edit-card">
+                        <label>昵称</label><input id="pf-edit-nick" maxlength="24">
+                        <label>真实姓名</label><input id="pf-edit-real" maxlength="24">
+                        <label>班级</label><input id="pf-edit-class" maxlength="24" placeholder="比如：2025级9班">
+                        <label>联系方式</label><input id="pf-edit-contact" maxlength="60" placeholder="微信 / QQ">
+                        <div><button class="pf-save" onclick="pfSubmitProfile()">提交审核</button></div>
+                    </div>
+                </details>
+                <details class="pf-fold">
+                    <summary>修改密码 <span class="pf-tip">改完其他设备会自动下线</span></summary>
+                    <div class="edit-form">
+                        <label>原密码</label><input id="pf-pw-old" type="password" placeholder="现在的密码">
+                        <label>新密码</label><input id="pf-pw-new" type="password" placeholder="至少 8 位，含字母和数字">
+                        <label>确认新密码</label><input id="pf-pw-new2" type="password" placeholder="再输一遍">
+                    </div>
+                    <div class="pf-row"><button class="pf-save" onclick="pfChangePassword()">修改密码</button></div>
+                    <p class="pf-hint" id="pf-pw-msg"></p>
+                </details>
             </div>
             <button class="pf-logout" onclick="pfLogout()">退出登录</button>
             <div id="pf-delete-area" style="margin-top:10px"></div>
@@ -3084,8 +3118,7 @@
             var owned = titlesHaveXmas((pfMe && pfMe.titles) || cachedTitles());
             if (!owned) { box.innerHTML = ''; return; }
             var on = document.body.classList.contains('theme-xmas');
-            box.innerHTML = '<p class="pf-label">页面主题</p>' +
-                '<button class="pf-save' + (on ? ' ghost' : '') + '" onclick="pfSetXmasTheme(false)">默认</button>' +
+            box.innerHTML = '<button class="pf-save' + (on ? ' ghost' : '') + '" onclick="pfSetXmasTheme(false)">默认</button>' +
                 '<button class="pf-save' + (on ? '' : ' ghost') + '" style="margin-left:8px" onclick="pfSetXmasTheme(true)">🎄 圣诞</button>';
         }
 
@@ -3744,8 +3777,7 @@
             if (!frames.length) { box.innerHTML = ''; return; }
             const src = esc(avatarSrc(pfMe.avatar));
             const opts = [{ id: '', label: '不戴' }].concat(frames.map((f) => ({ id: f, label: f === 'gold' ? '金色' : (f === 'diamond' ? '钻石' : (f === 'hundred' ? '百日' : '圣诞')) })));
-            box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">头像框（购买头衔附赠）</p>' +
-                '<div class="pf-frame-row">' + opts.map((o) => {
+            box.innerHTML = '<div class="pf-frame-row">' + opts.map((o) => {
                     const active = pfMe.frame === o.id;
                     if (o.id === 'xmas') {
                         return '<div class="pf-frame-wrap" onclick="pfSetFrame(\'xmas\')"><span class="ring ring-xmas ring-lg" style="opacity:' + (active ? 1 : .55) + '"><img class="pf-frame-opt" src="' + src + '" alt=""></span><span>' + o.label + '</span></div>';
@@ -3822,7 +3854,7 @@
             const owned = Array.isArray(pfMe.bg_owned) ? pfMe.bg_owned : [];
             const xmas = owned.indexOf('xmas') !== -1 || (pfMe.titles || []).some((t) => String(t).indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1);
             const opts = [{ id: '', label: '默认' }].concat(xmas ? [{ id: 'xmas', label: '圣诞雪夜' }] : []);
-            box.innerHTML = '<p class="pf-label">主页背景</p>' + opts.map((o) => {
+            box.innerHTML = opts.map((o) => {
                 const active = (pfMe.bg || '') === o.id;
                 return '<button class="pf-save' + (active ? '' : ' ghost') +
                     '" style="margin:0 6px 6px 0" onclick="pfSetBg(\'' + o.id + '\')">' + o.label + '</button>';
@@ -4088,6 +4120,10 @@
     </script>
 </body>
 </html>
+
+
+
+
 
 
 
