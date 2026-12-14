@@ -130,7 +130,7 @@
             content: ''; width: 12px; height: 12px; border-radius: 0; background: var(--xmas-bell) center / contain no-repeat;
             margin-right: 8px; vertical-align: -2px;
         }
-        body.theme-xmas .card::after {
+        body.theme-xmas .card-gift::after {
             content: ''; position: absolute; right: 18px; bottom: 16px; width: 24px; height: 24px;
             background: var(--xmas-gift) center / contain no-repeat; opacity: .3; pointer-events: none;
         }
@@ -149,17 +149,11 @@
             opacity: .5;
         }
         /* 彩带边框：与墙主页帖子卡同一套（缎带 + 角扣 + 蝴蝶结） */
-        body.theme-xmas .card { position: relative; padding-top: 34px; }
+        body.theme-xmas .card { position: relative; padding-top: 42px; overflow: hidden; }
         body.theme-xmas .card::before {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-            background-image:
-                var(--xmas-bow),
-                var(--xmas-ribbon-corner), var(--xmas-ribbon-corner), var(--xmas-ribbon-corner), var(--xmas-ribbon-corner),
-                var(--xmas-ribbon-h), var(--xmas-ribbon-h), var(--xmas-ribbon-v), var(--xmas-ribbon-v);
-            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
-            background-position: calc(50% - 16px) -1px, 0 0, 100% 0, 0 100%, 100% 100%, 0 0, 0 100%, 0 0, 100% 0;
-            background-size: 32px 24px, 13px 13px, 13px 13px, 13px 13px, 13px 13px, 44px 13px, 44px 13px, 13px 44px, 13px 44px;
-            opacity: .95;
+            content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 56px; pointer-events: none;
+            background: url("assets/garland.png") repeat-x left top / auto 56px;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .5));
         }
         body.theme-xmas .card { border-color: transparent; }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas .logo::after { animation: none; } }
@@ -754,6 +748,8 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
 </body>
 </html>
+
+
 
 
 

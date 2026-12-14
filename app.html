@@ -1269,28 +1269,25 @@
             background: linear-gradient(90deg, rgba(227,184,120,0), rgba(247,210,150,.85) 18%, rgba(226,116,128,.9) 50%, rgba(247,210,150,.85) 82%, rgba(227,184,120,0));
             opacity: .9;
         }
-        /* 帖子预览：一圈真彩带绕着卡片（四边缎带 + 四角扣 + 左上角蝴蝶结） */
-        body.theme-xmas .post-card { overflow: hidden; position: relative; border-color: transparent; }
+        /* 帖子预览：卡片顶边挂一条真实松枝花环彩带（波浪下垂） */
+        body.theme-xmas .post-card { overflow: hidden; position: relative; padding-top: 54px;
+            border: 1px solid rgba(227, 184, 120, .16); }
+        body.theme-xmas .post-card:hover { border-color: rgba(247, 210, 150, .32); }
         body.theme-xmas .post-card::before {
             content: ''; position: absolute; right: 14px; bottom: 10px; width: 26px; height: 26px; pointer-events: none; z-index: 1;
             background: var(--xmas-candy) center / contain no-repeat; opacity: .45; transition: opacity .25s;
         }
         body.theme-xmas .post-card:hover::before { opacity: .8; }
         body.theme-xmas .post-card::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
-            background-image:
-                var(--xmas-bow),
-                var(--xmas-ribbon-corner), var(--xmas-ribbon-corner), var(--xmas-ribbon-corner), var(--xmas-ribbon-corner),
-                var(--xmas-ribbon-h), var(--xmas-ribbon-h), var(--xmas-ribbon-v), var(--xmas-ribbon-v);
-            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
-            background-position: calc(50% - 16px) -1px, 0 0, 100% 0, 0 100%, 100% 100%, 0 0, 0 100%, 0 0, 100% 0;
-            background-size: 32px 24px, 13px 13px, 13px 13px, 13px 13px, 13px 13px, 44px 13px, 44px 13px, 13px 44px, 13px 44px;
-            opacity: .92; transition: opacity .25s, filter .25s;
+            content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 56px; pointer-events: none; z-index: 3;
+            background: url("assets/garland.png") repeat-x left top / auto 56px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45));
+            transition: filter .25s, opacity .25s; opacity: .96;
         }
-        body.theme-xmas .post-card:hover::after { opacity: 1; filter: brightness(1.12); }
-        body.theme-xmas .post-card { padding-top: 26px; }
+        body.theme-xmas .post-card:hover::after { opacity: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)) brightness(1.08); }
         @media (max-width: 640px) {
-            body.theme-xmas .post-card { padding: 22px 16px 18px; }
+            body.theme-xmas .post-card { padding: 44px 16px 18px; }
+            body.theme-xmas .post-card::after { height: 46px; top: -4px; background-size: auto 46px; }
             body.theme-xmas .post-card::before { width: 20px; height: 20px; right: 10px; bottom: 8px; }
         }
         /* 帖子右上角时间前面一只铃铛 */
@@ -3670,6 +3667,10 @@
     </script>
 </body>
 </html>
+
+
+
+
 
 
 
