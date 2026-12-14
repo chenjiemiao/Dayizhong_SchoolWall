@@ -1324,7 +1324,9 @@
                     linear-gradient(160deg, rgba(16, 29, 22, .95), rgba(10, 19, 15, .96));
             }
             body.theme-xmas .hero h1 { padding-right: 62px; }
-        @media (min-width: 901px) { body.theme-xmas .hero h1 { padding-right: 340px; } }
+        @media (min-width: 1101px) { body.theme-xmas .hero h1 { padding-right: 350px; } }
+        @media (min-width: 901px) and (max-width: 1100px) { body.theme-xmas .hero h1 { padding-right: 300px; } }
+        @media (min-width: 761px) and (max-width: 900px) { body.theme-xmas .hero h1 { padding-right: 250px; } }
         }
         body.theme-xmas .post-card { background: rgba(12, 23, 18, .9); }
         body.theme-xmas .post-card:hover { background: rgba(16, 34, 24, .96); border-color: rgba(232, 98, 107, .26); }
@@ -1568,61 +1570,24 @@
         }
         .hero-scene { display: none; }
         body.theme-xmas .hero-scene {
-            display: block; position: absolute; right: 10px; top: 0; bottom: 76px; width: 340px;
+            display: block; position: absolute; right: 4px; bottom: 84px; width: 400px;
             pointer-events: none; z-index: 0;
         }
-        .hero-scene > * { position: absolute; }
-        .hs-moon {
-            right: 22px; top: 2px; width: 46px; height: 46px; border-radius: 50%;
-            background: radial-gradient(circle at 38% 34%, #fffdf0, #ffe9a8 62%, #f3cf7c);
-            box-shadow: 0 0 34px 12px rgba(255, 224, 150, .35), 0 0 90px 34px rgba(255, 200, 110, .16);
+        .hero-scene svg { display: block; width: 100%; height: auto; overflow: visible;
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 100%); }
+        /* 烟囱冒出的烟，一团一团慢慢往上散 */
+        .hs-smoke circle { transform-box: fill-box; transform-origin: center; animation: hsSmoke 7s ease-in-out infinite; }
+        .hs-smoke circle:nth-child(2) { animation-delay: 2.3s; }
+        .hs-smoke circle:nth-child(3) { animation-delay: 4.6s; }
+        @keyframes hsSmoke {
+            0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+            30% { opacity: .45; }
+            100% { opacity: 0; transform: translate(-9px, -24px) scale(1.6); }
         }
-        .hs-ground {
-            left: -10%; right: -6%; bottom: 0; height: 22px;
-            background: linear-gradient(180deg, #f4f8ff, #d9e6f5 62%, #c6d8ec);
-            border-radius: 62% 78% 0 0 / 100% 100% 0 0; opacity: .92;
-        }
-        .hero-scene .hs-tree {
-            bottom: 22px; background: linear-gradient(180deg, #2f7d52, #16492f);
-            clip-path: polygon(50% 0, 100% 100%, 0 100%);
-        }
-        .hero-scene .hs-tree::after {
-            content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26%;
-            background: linear-gradient(180deg, rgba(240, 248, 255, .92), rgba(240, 248, 255, 0));
-            clip-path: polygon(50% 0, 100% 100%, 0 100%);
-        }
-        .hs-t1 { left: 6px;   width: 68px;  height: 90px; opacity: .95; }
-        .hs-t2 { left: 70px;  width: 94px;  height: 106px; }
-        .hs-t3 { left: 164px; width: 64px;  height: 84px; opacity: .9; }
-        .hero-scene .hs-house { left: 226px; bottom: 20px; width: 58px; height: 42px; }
-        .hs-house::before {
-            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
-            background: linear-gradient(180deg, #6d3f32, #4a2820); border-radius: 2px;
-        }
-        .hs-house::after {
-            content: ''; position: absolute; left: -7px; right: -7px; bottom: 30px; height: 34px;
-            background: linear-gradient(180deg, #b9484f, #8d343b);
-            clip-path: polygon(50% 0, 100% 100%, 0 100%);
-        }
-        .hs-house i {
-            position: absolute; left: 12px; bottom: 9px; width: 14px; height: 14px; border-radius: 2px;
-            background: #ffd98a; box-shadow: 0 0 12px 3px rgba(255, 205, 120, .55);
-        }
-        .hs-house i + i { left: 34px; width: 12px; height: 12px; }
-        body.theme-xmas.light-theme .hs-ground {
-            background: linear-gradient(180deg, #fff, #e9f0fa 60%, #dbe6f6);
-            box-shadow: 0 -8px 20px rgba(47, 125, 82, .10);
-        }
-        body.theme-xmas.light-theme .hs-moon {
-            background: radial-gradient(circle at 38% 34%, #fffbe8, #ffe08a 64%, #f3c558);
-            box-shadow: 0 0 24px 9px rgba(255, 206, 110, .32);
-        }
-        @media (max-width: 900px) { body.theme-xmas .hero-scene { display: none; } }
-        @media (min-width: 641px) and (max-width: 900px) {
-            body.theme-xmas .hero-scene { display: block; bottom: 70px; transform: scale(.66); transform-origin: right bottom; }
-            body.theme-xmas .hero h1 { padding-right: 190px; }
-            body.theme-xmas .hero { padding-top: 34px; }
-        }
+        @media (max-width: 1100px) { body.theme-xmas .hero-scene { width: 330px; } }
+        @media (max-width: 900px) { body.theme-xmas .hero-scene { width: 270px; } }
+        @media (max-width: 760px) { body.theme-xmas .hero-scene { display: none; } }
         @media (max-width: 640px) {
             body.theme-xmas .hero {
                 background:
@@ -1850,16 +1815,9 @@
         /* 浅色下欢迎面板和榜单卡也换成浅底，装饰照旧挂着 */
         body.theme-xmas.light-theme .hero {
             background:
-                var(--xmas-snow) no-repeat right 28px top 14px / 62px 62px,
-                var(--xi-tree) no-repeat right 146px top 30px / 40px 40px,
-                var(--xi-gift) no-repeat right 168px top 76px / 24px 24px,
-                var(--xi-snowman) no-repeat right 214px top 22px / 30px 30px,
-                var(--xi-holly) no-repeat right 256px top 62px / 26px 26px,
-                var(--xi-bell) no-repeat right 300px top 34px / 20px 20px,
-                var(--xi-candy) no-repeat right 330px top 96px / 20px 20px,
-                var(--xi-nutcracker) no-repeat right 34px top 92px / 40px 40px,
                 var(--xmas-pine) repeat-x left bottom / auto 12px,
-                radial-gradient(680px 240px at 92% -30%, rgba(214, 74, 86, .16), rgba(214, 74, 86, 0) 70%),
+                radial-gradient(680px 240px at 92% -30%, rgba(214, 74, 86, .14), rgba(214, 74, 86, 0) 70%),
+                radial-gradient(760px 260px at 100% 118%, rgba(122, 168, 214, .30), rgba(122, 168, 214, 0) 72%),
                 radial-gradient(520px 200px at 4% 110%, rgba(47, 125, 82, .14), rgba(47, 125, 82, 0) 70%),
                 linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(250, 249, 242, .97));
             border-color: rgba(47, 125, 82, .18);
@@ -1867,11 +1825,6 @@
         @media (max-width: 640px) {
             body.theme-xmas.light-theme .hero {
                 background:
-                    var(--xmas-snow) no-repeat right 10px top 10px / 52px 52px,
-                    var(--xi-tree) no-repeat right 66px top 30px / 26px 26px,
-                    var(--xi-gift) no-repeat right 44px top 56px / 18px 18px,
-                    var(--xi-holly) no-repeat right 96px top 58px / 20px 20px,
-                    var(--xi-nutcracker) no-repeat right 12px top 82px / 28px 28px,
                     var(--xmas-pine) repeat-x left bottom / auto 10px,
                     radial-gradient(420px 180px at 96% -20%, rgba(214, 74, 86, .16), rgba(214, 74, 86, 0) 70%),
                     linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(250, 249, 242, .97));
@@ -1879,6 +1832,28 @@
         }
         body.theme-xmas.light-theme .trend-card { background-color: rgba(255, 255, 255, .93); }
         body.light-theme .trend-card { background-color: rgba(255, 255, 255, .93); }
+
+        /* ===== 夜景配色随明暗走：深色=雪映月光，浅色=雪映冷蓝 ===== */
+        body.theme-xmas {
+            --hs-snow-1: #fdfeff; --hs-snow-2: #e9f1fd; --hs-snow-3: #c3d6ee;
+            --hs-shadow: #7f9cc4;
+            --hs-pine-1: #4ea97c; --hs-pine-2: #1f6242; --hs-pine-3: #0e3725;
+        }
+        body.theme-xmas.light-theme {
+            --hs-snow-1: #e3effc; --hs-snow-2: #c8ddf4; --hs-snow-3: #9dbbdd;
+            --hs-shadow: #6787b4;
+            --hs-pine-1: #57a97e; --hs-pine-2: #256b49; --hs-pine-3: #134a33;
+        }
+        #hsSnowG stop:nth-child(1) { stop-color: var(--hs-snow-1); }
+        #hsSnowG stop:nth-child(2) { stop-color: var(--hs-snow-2); }
+        #hsSnowG stop:nth-child(3) { stop-color: var(--hs-snow-3); }
+        #hsSnowShadow stop:nth-child(1) { stop-color: var(--hs-shadow); stop-opacity: .5; }
+        #hsSnowShadow stop:nth-child(2) { stop-color: var(--hs-shadow); stop-opacity: 0; }
+        body.theme-xmas.light-theme .hero-scene svg path[fill="#ffffff"] { stroke: rgba(126, 158, 196, .5); stroke-width: .9; stroke-linejoin: round; }\n        .hero-scene svg path[fill="url(#hsPine)"] { stroke: rgba(255, 255, 255, .22); stroke-width: 1; stroke-linejoin: round; }
+        body.theme-xmas.light-theme .hero-scene svg path[fill="url(#hsPine)"] { filter: drop-shadow(0 3px 4px rgba(24, 74, 52, .22)); }
+        #hsPine stop:nth-child(1) { stop-color: var(--hs-pine-1); }
+        #hsPine stop:nth-child(2) { stop-color: var(--hs-pine-2); }
+        #hsPine stop:nth-child(3) { stop-color: var(--hs-pine-3); }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -1887,7 +1862,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=13').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=14').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -1968,12 +1943,179 @@
                 </div>
             </div>
             <div class="hero-scene" aria-hidden="true">
-                <span class="hs-moon"></span>
-                <span class="hs-ground"></span>
-                <span class="hs-tree hs-t1"></span>
-                <span class="hs-tree hs-t2"></span>
-                <span class="hs-tree hs-t3"></span>
-                <span class="hs-house"><i></i><i></i></span>
+                <svg viewBox="0 0 440 170" preserveAspectRatio="xMaxYMax meet" role="presentation">
+                    <defs>
+                        <linearGradient id="hsPine" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#40956a"/><stop offset=".55" stop-color="#1f6242"/><stop offset="1" stop-color="#0f3a27"/>
+                        </linearGradient>
+                        <linearGradient id="hsSnowG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fdfefe"/><stop offset=".55" stop-color="#eaf2fd"/><stop offset="1" stop-color="#c6d8ee"/>
+                        </linearGradient>
+                        <linearGradient id="hsWood" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#8a5540"/><stop offset="1" stop-color="#4a2a1d"/>
+                        </linearGradient>
+                        <linearGradient id="hsRoof" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#cf6067"/><stop offset="1" stop-color="#8b3238"/>
+                        </linearGradient>
+                        <radialGradient id="hsHalo">
+                            <stop offset=".45" stop-color="#ffe7ae" stop-opacity=".38"/><stop offset="1" stop-color="#ffe7ae" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="hsMoon">
+                            <stop offset="0" stop-color="#fffdf3"/><stop offset=".62" stop-color="#ffeab4"/><stop offset="1" stop-color="#f2ca7d"/>
+                        </radialGradient>
+                        <radialGradient id="hsGlow">
+                            <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="hsFMask" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+                        </linearGradient>
+                        <mask id="hsGroundMask"><rect x="0" y="0" width="440" height="170" fill="url(#hsFMask)"/></mask>
+                        <linearGradient id="hsSnowShadow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#8fa9cc" stop-opacity=".55"/><stop offset="1" stop-color="#8fa9cc" stop-opacity="0"/>
+                        </linearGradient>
+                        <radialGradient id="hsWarm">
+                            <stop offset="0" stop-color="#ffbf5e" stop-opacity=".5"/><stop offset="1" stop-color="#ffbf5e" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <path d="M0 118 C46 96 88 110 128 112 C172 115 208 100 250 108 C298 118 338 104 382 112 C404 116 424 114 440 116 L440 150 L0 150 Z" fill="#123524" opacity=".7"/>
+                    <path d="M0 130 C58 118 108 128 158 130 C212 132 250 120 300 128 C348 136 400 124 440 130 L440 150 L0 150 Z" fill="#0d2a1c" opacity=".85"/>
+                    <g fill="#0b2417" opacity=".7">
+                        <path d="M348 106 l7 16 h-14 z"/>
+                        <path d="M364 110 l5 12 h-10 z"/>
+                        <path d="M420 108 l6 14 h-12 z"/>
+                    </g>
+
+                    <circle cx="396" cy="34" r="38" fill="url(#hsHalo)"/>
+                    <circle cx="396" cy="34" r="15" fill="url(#hsMoon)"/>
+                    <circle cx="391" cy="29" r="2.6" fill="#e6c482" opacity=".45"/>
+                    <circle cx="401" cy="38" r="3.4" fill="#e6c482" opacity=".32"/>
+                    <circle cx="395" cy="40" r="1.6" fill="#e6c482" opacity=".4"/>
+
+                    <g fill="#ffffff">
+                        <circle cx="26" cy="22" r="1.3" opacity=".75"/>
+                        <circle cx="60" cy="12" r="1" opacity=".5"/>
+                        <circle cx="104" cy="28" r="1.2" opacity=".65"/>
+                        <circle cx="148" cy="14" r=".9" opacity=".45"/>
+                        <circle cx="196" cy="26" r="1.4" opacity=".7"/>
+                        <circle cx="268" cy="12" r="1" opacity=".5"/>
+                        <circle cx="330" cy="20" r="1.1" opacity=".55"/>
+                    </g>
+
+                    <g mask="url(#hsGroundMask)">
+                    <path d="M0 127 C40 111 78 133 118 123 C156 114 190 135 230 125 C268 116 302 135 342 127 C378 120 410 130 440 122 L440 170 L0 170 Z" fill="url(#hsSnowG)"/>
+                    <path d="M0 127 C40 111 78 133 118 123 C156 114 190 135 230 125 C268 116 302 135 342 127 C378 120 410 130 440 122 L440 141 L0 141 Z" fill="url(#hsSnowShadow)"/>
+                    <path d="M0 127 C40 111 78 133 118 123 C156 114 190 135 230 125 C268 116 302 135 342 127 C378 120 410 130 440 122" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+                    <path d="M0 144 C64 134 122 150 186 142 C250 134 312 150 440 140 L440 170 L0 170 Z" fill="#ffffff" opacity=".5"/>
+                    <ellipse cx="330" cy="130" rx="56" ry="18" fill="url(#hsWarm)"/>
+                    <ellipse cx="70" cy="127" rx="30" ry="4" fill="#fff" opacity=".85"/>
+                    <ellipse cx="160" cy="128" rx="40" ry="5" fill="#fff" opacity=".9"/>
+                    <ellipse cx="240" cy="128" rx="32" ry="4" fill="#fff" opacity=".85"/>
+                    <ellipse cx="160" cy="133" rx="46" ry="4.4" fill="#9cb4d4" opacity=".4"/>
+                    <ellipse cx="240" cy="134" rx="34" ry="3.6" fill="#9cb4d4" opacity=".35"/>
+                    <g stroke="#7a5238" stroke-width="2.4" stroke-linecap="round">
+                        <path d="M258 126 v11 M272 126 v11 M286 126 v11"/>
+                        <path d="M256 129 h32 M256 134 h32"/>
+                    </g>
+                    <g fill="#ffffff" opacity=".9">
+                        <rect x="255" y="124" width="7" height="2.6" rx="1.3"/>
+                        <rect x="269" y="124" width="7" height="2.6" rx="1.3"/>
+                        <rect x="283" y="124" width="7" height="2.6" rx="1.3"/>
+                    </g>
+                    <g fill="#c6d7ee" opacity=".75">
+                        <ellipse cx="196" cy="140" rx="2.6" ry="1.5"/>
+                        <ellipse cx="204" cy="143.5" rx="2.6" ry="1.5"/>
+                        <ellipse cx="212" cy="140.5" rx="2.4" ry="1.4"/>
+                    </g>
+                    </g>
+
+                    <g transform="translate(30 0)">
+                        <rect x="67" y="122" width="6" height="12" rx="1.5" fill="#3a2418"/>
+                        <path d="M70 78 L94 126 L46 126 Z" fill="url(#hsPine)"/>
+                        <path d="M70 78 L82 97.2 L58 97.2 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M70 62 L88 110 L52 110 Z" fill="url(#hsPine)"/>
+                        <path d="M70 62 L79 81.2 L61 81.2 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M70 46 L82 94 L58 94 Z" fill="url(#hsPine)"/>
+                        <path d="M70 46 L76 65.2 L64 65.2 Z" fill="#ffffff" opacity=".92"/>
+                    </g>
+
+                    <g>
+                        <rect x="157" y="124" width="7" height="12" rx="1.5" fill="#3a2418"/>
+                        <path d="M160 54 L198 128 L122 128 Z" fill="url(#hsPine)"/>
+                        <path d="M160 54 L179 83.6 L141 83.6 Z" fill="#ffffff" opacity=".88"/>
+                        <path d="M160 34 L189 104 L131 104 Z" fill="url(#hsPine)"/>
+                        <path d="M160 34 L174.5 62 L145.5 62 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M160 14 L179 78 L141 78 Z" fill="url(#hsPine)"/>
+                        <path d="M160 14 L169.5 39.6 L150.5 39.6 Z" fill="#ffffff" opacity=".92"/>
+                    </g>
+
+                    <g>
+                        <rect x="237" y="123" width="6" height="12" rx="1.5" fill="#3a2418"/>
+                        <path d="M240 70 L270 128 L210 128 Z" fill="url(#hsPine)"/>
+                        <path d="M240 70 L255 93.2 L225 93.2 Z" fill="#ffffff" opacity=".88"/>
+                        <path d="M240 52 L263 108 L217 108 Z" fill="url(#hsPine)"/>
+                        <path d="M240 52 L251.5 74.4 L228.5 74.4 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M240 34 L255 86 L225 86 Z" fill="url(#hsPine)"/>
+                        <path d="M240 34 L247.5 54.8 L232.5 54.8 Z" fill="#ffffff" opacity=".9"/>
+                    </g>
+
+                    <g>
+                        <ellipse cx="330" cy="130" rx="40" ry="4" fill="#b7cbe6" opacity=".3"/>
+                        <rect x="296" y="96" width="68" height="34" rx="2" fill="url(#hsWood)"/>
+                        <path d="M296 104 h68 M296 112 h68 M296 120 h68" stroke="#2f1b13" stroke-opacity=".35" stroke-width="1"/>
+                        <path d="M290 98 L330 70 L370 98 Z" fill="url(#hsRoof)"/>
+                        <path d="M290 98 L330 70 L370 98 L363 98 L330 77 L297 98 Z" fill="#ffffff" opacity=".92"/>
+                        <rect x="348" y="76" width="8" height="17" rx="1" fill="#8a4f3e"/>
+                        <rect x="346" y="73" width="12" height="4" rx="1.6" fill="#ffffff" opacity=".95"/>
+                        <g class="hs-smoke" fill="#e3ecf7">
+                            <circle cx="352" cy="72" r="4" opacity=".3"/>
+                            <circle cx="352" cy="72" r="5" opacity=".25"/>
+                            <circle cx="352" cy="72" r="6" opacity=".2"/>
+                        </g>
+                        <circle cx="306" cy="111" r="15" fill="url(#hsGlow)"/>
+                        <circle cx="352" cy="111" r="13" fill="url(#hsGlow)"/>
+                        <rect x="300" y="105" width="13" height="12" rx="1.5" fill="#ffdf9c"/>
+                        <rect x="346" y="105" width="12" height="12" rx="1.5" fill="#ffdf9c"/>
+                        <path d="M306.5 105 v12 M300 111 h13 M352 105 v12 M346 111 h12" stroke="#a9782f" stroke-opacity=".55" stroke-width="1"/>
+                        <rect x="322" y="107" width="14" height="23" rx="1.6" fill="#3b2219"/>
+                        <circle cx="333" cy="119" r="1.2" fill="#ffd98a"/>
+                        <rect x="299" y="117" width="15" height="3" rx="1.4" fill="#ffffff" opacity=".9"/>
+                        <rect x="345" y="117" width="14" height="3" rx="1.4" fill="#ffffff" opacity=".9"/>
+                        <rect x="324" y="94" width="12" height="3" rx="1.4" fill="#ffffff" opacity=".55"/>
+                        <g fill="#e8f2ff" opacity=".92">
+                            <path d="M296 98 l2.4 0 l-1.2 5.2 z"/>
+                            <path d="M302 98 l3 0 l-1.5 6.4 z"/>
+                            <path d="M309 98 l2.2 0 l-1.1 4.6 z"/>
+                            <path d="M338 98 l2.6 0 l-1.3 5.6 z"/>
+                            <path d="M345 98 l2 0 l-1 4.2 z"/>
+                            <path d="M357 98 l2.8 0 l-1.4 6 z"/>
+                            <path d="M364 98 l2.2 0 l-1.1 4.8 z"/>
+                        </g>
+                        <g fill="#ffd98a">
+                            <circle cx="303" cy="99.5" r="1.1" opacity=".95"/>
+                            <circle cx="316" cy="98.5" r="1" opacity=".9"/>
+                            <circle cx="330" cy="97.6" r="1" opacity=".9"/>
+                            <circle cx="344" cy="98.5" r="1" opacity=".9"/>
+                            <circle cx="357" cy="99.5" r="1.1" opacity=".95"/>
+                        </g>
+                        <path d="M330 70 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6-4.4 l-4.4-1.6 l4.4-1.6 z" fill="#fff3cf" opacity=".9"/>
+                    </g>
+
+                    <g fill="#ffffff" opacity=".8">
+                        <path d="M186 136 l.8 2.2 l2.2 .8 l-2.2 .8 l-.8 2.2 l-.8-2.2 l-2.2-.8 l2.2-.8 z"/>
+                        <path d="M250 138 l.7 1.9 l1.9 .7 l-1.9 .7 l-.7 1.9 l-.7-1.9 l-1.9-.7 l1.9-.7 z"/>
+                        <path d="M300 134 l.6 1.6 l1.6 .6 l-1.6 .6 l-.6 1.6 l-.6-1.6 l-1.6-.6 l1.6-.6 z"/>
+                        <path d="M128 132 l.6 1.6 l1.6 .6 l-1.6 .6 l-.6 1.6 l-.6-1.6 l-1.6-.6 l1.6-.6 z"/>
+                    </g>
+                    <g fill="#ffffff" opacity=".55">
+                        <circle cx="118" cy="60" r="1.1"/>
+                        <circle cx="204" cy="44" r="1"/>
+                        <circle cx="278" cy="66" r="1.1"/>
+                        <circle cx="352" cy="44" r=".9"/>
+                        <circle cx="88" cy="104" r="1"/>
+                        <circle cx="300" cy="86" r=".9"/>
+                    </g>
+                </svg>
             </div>
         </section>
 
@@ -4294,6 +4436,22 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
