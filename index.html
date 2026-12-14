@@ -179,7 +179,7 @@
         .entry .arrow { color: var(--ink-3); font-size: 14px; transition: transform .2s var(--ease), color .2s; }
         .entry:hover .arrow { color: var(--rose); transform: translateX(3px); }
 
-        .hint { margin-top: 20px; padding: 0; border: 0; background: transparent;
+        .hint { margin-top: 28px; padding: 0; border: 0; background: transparent;
             font-size: 12px; line-height: 1.9; color: var(--ink-3); }
         .hint b { color: var(--ink-2); font-weight: 500; }
         .hint .dim { display: block; color: var(--ink-3); font-size: 11.5px; margin-top: 4px; }
@@ -286,6 +286,43 @@
             font-size: 12px !important; color: var(--ink-3) !important; letter-spacing: .02em; }
         .risk .note { margin-top: 10px !important; font-size: 11.5px !important; color: var(--ink-3) !important; }
         .entries .entry .txt b { font-size: 13px; }
+        /* ===== V16 精修：质感与层次 ===== */
+        h1 { letter-spacing: -.042em; }
+        h1 span { background: linear-gradient(118deg, #f8d3de 0%, #e6a0b7 52%, #c98299 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+        .hero-sub { font-size: 14.5px; color: var(--ink-2); }
+        .btn-primary { background: linear-gradient(135deg, #fbebf1 0%, #eab6c8 58%, #dfa0b7 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 1px 2px rgba(0,0,0,.28),
+                        0 14px 30px -16px rgba(230,160,183,.7); }
+        .btn-primary:hover { transform: translateY(-1px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 18px 34px -16px rgba(230,160,183,.75); }
+        .link:hover { color: var(--rose); }
+
+        .stats { border-top-color: rgba(255,255,255,.13); }
+        .stat b { font-size: 31px; font-weight: 300; letter-spacing: -.05em; color: #fdf8fa; }
+        .stat span { color: var(--ink-3); }
+
+        .sec-title { display: flex; align-items: center; gap: 8px; }
+        .sec-title::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--rose); }
+
+        .card, .entries { border-radius: 20px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 26px 50px -36px rgba(0,0,0,.95); }
+        .entry { position: relative; }
+        .entry::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px;
+            border-radius: 0 2px 2px 0; background: var(--rose); opacity: 0; transition: opacity .25s var(--ease); }
+        .entry:hover::before { opacity: 1; }
+        .entry:hover .txt b { color: #fff; }
+        .entry .txt b { transition: color .2s var(--ease); }
+        .footer { color: rgba(255,255,255,.32); }
+
+        @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .hero-main > *, .stats { animation: rise .75s var(--ease) both; }
+        .hero-main h1 { animation-delay: .02s; }
+        .hero-main .hero-sub { animation-delay: .1s; }
+        .hero-main .hero-btns { animation-delay: .18s; }
+        .stats { animation-delay: .26s; }
+        .section { animation: rise .75s var(--ease) .3s both; }
+        @media (prefers-reduced-motion: reduce) { .hero-main > *, .stats, .section { animation: none; } }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
