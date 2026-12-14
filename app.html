@@ -2221,6 +2221,7 @@
                         👍 ${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
                     </button>
                     <button class="like-btn" id="collect-btn" onclick="toggleCollect('${post._id}')">⭐ 收藏</button>
+                    <button class="like-btn" onclick="reportPost('${post._id}')">🚩 举报</button>
                 </div>
                 ${deleteHtml}
                 <div class="comment-section">
@@ -2236,6 +2237,25 @@
 
             overlay.classList.add('active');
             loadComments(post._id);
+        }
+
+        async function reportPost(id) {
+            const token = localStorage.getItem('wall_token');
+            if (!token) { alert('登录后才能举报'); return; }
+            const reason = prompt('举报理由（写清楚哪里违规，站长会看到）：');
+            if (reason === null) return;
+            if (!reason.trim()) { alert('理由不能空着'); return; }
+            try {
+                const res = await fetch(API_ROOT + '?action=submitReport', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token, postId: id, reason: reason.trim() })
+                });
+                const data = await res.json();
+                alert(data.message || (data.code === 200 ? '已提交举报' : '提交失败'));
+            } catch (e) {
+                alert('网络出错，稍后再试');
+            }
         }
 
         async function likePost(id) {

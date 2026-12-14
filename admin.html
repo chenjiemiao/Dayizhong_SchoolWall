@@ -231,6 +231,12 @@
             <div id="title-list"><div class="empty">加载中…</div></div>
         </div>
 
+        <div class="card" id="sec-reports" hidden>
+            <h2>举报处理 <span class="cnt" id="cnt-reports"></span> <button class="btn ghost" style="float:right;padding:3px 10px;font-size:12px" onclick="loadReports()">刷新</button></h2>
+            <p style="font-size:12px;color:#777;margin:0 0 10px">同学在帖子详情里点「举报」提交的都会进到这里；删掉内容会连同评论一起清掉</p>
+            <div id="report-list"><div class="empty">加载中…</div></div>
+        </div>
+
         <div class="card" id="sec-gate" hidden>
             <h2>更改暗号 <span class="tag">只有站长</span></h2>
             <input id="gate-input" placeholder="新的暗号，改完要通知大家">
@@ -387,6 +393,7 @@
         { key: 'overview', ico: '📊', name: '概览',   cards: ['sec-overview'] },
         { key: 'users',    ico: '👥', name: '用户',   cards: ['sec-users', 'sec-requests'] },
         { key: 'posts',    ico: '📝', name: '帖子',   cards: ['sec-posts', 'sec-approved'] },
+        { key: 'reports',  ico: '🚩', name: '举报',   cards: ['sec-reports'] },
         { key: 'titles',   ico: '🏷️', name: '头衔',   cards: ['sec-grant', 'sec-titles', 'sec-hall'] },
         { key: 'requests', ico: '📮', name: '申请',   cards: ['sec-profreq'] },
         { key: 'logs',     ico: '📜', name: '日志',   cards: ['sec-security'] },
@@ -463,6 +470,7 @@
             overview: '校园墙运营数据',
             users: '账号、封禁、角色',
             posts: '审核、置顶、锁定',
+            reports: '同学举报的内容',
             titles: '头衔发放与名人堂',
             requests: '资料修改申请',
             logs: '安全记录',
@@ -474,6 +482,7 @@
         if (key === 'overview') loadOverview();
         if (key === 'users') { loadUsers(); loadRequests(); }
         if (key === 'posts') { loadPendingPosts(); loadApproved(); }
+        if (key === 'reports') loadReports();
         if (key === 'titles') { loadTitles(); loadHall(); }
         if (key === 'requests') loadProfileRequests();
         if (key === 'logs') loadSecurity();
@@ -529,6 +538,7 @@
     async function reload() {
         loadUsers();
         loadApproved();
+        loadReports();
         if (me.role === 'owner') {
             loadRequests();
             loadProfileRequests();
@@ -711,6 +721,34 @@
         alert(res.message || '完成');
         loadProfileRequests();
         loadUsers();
+    }
+
+    async function loadReports() {
+        var box = document.getElementById('report-list');
+        if (!box) return;
+        var res = await api('adminReports');
+        if (res.code !== 200) { box.innerHTML = '<div class="empty">' + esc(res.message || '加载失败') + '</div>'; return; }
+        var list = res.data || [];
+        setCount('cnt-reports', list.length);
+        setCount('badge-reports', list.length);
+        if (!list.length) { box.innerHTML = '<div class="empty">没有待处理的举报</div>'; return; }
+        box.innerHTML = list.map(function (r) {
+            var target = r.post_id ? '帖子《' + esc(r.post_title || '（已删除或找不到标题）') + '》' : '评论（' + esc(r.comment_id || '') + '）';
+            return '<div class="item">' +
+                '<div class="meta">' + esc(r.reporter || '匿名') + ' 举报了 ' + target + ' · ' + time(r.created_at) + '</div>' +
+                '<div style="margin:6px 0;font-size:13px;color:#ddd;white-space:pre-wrap">' + esc(r.reason || '') + '</div>' +
+                '<div class="row">' +
+                '<button class="btn no" onclick="resolveReport(\'' + r._id + '\', true)">删除内容</button>' +
+                '<button class="btn ghost" onclick="resolveReport(\'' + r._id + '\', false)">忽略</button>' +
+                '</div></div>';
+        }).join('');
+    }
+
+    async function resolveReport(id, remove) {
+        if (remove && !confirm('确定把被举报的内容删掉？帖子会连同它的评论一起清掉。')) return;
+        var res = await api('adminResolveReport', { id: id, remove: !!remove });
+        if (res.code !== 200) { alert(res.message || '操作失败'); return; }
+        loadReports();
     }
 
     async function loadApproved() {
