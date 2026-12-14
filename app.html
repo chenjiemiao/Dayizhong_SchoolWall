@@ -1515,15 +1515,24 @@
         }
         /* 卡片里再挂两件：左下角冬青、右下角拐杖糖（圣诞袜还在更右边） */
         body.theme-xmas .post-card {
-            background-image: var(--xi-holly), var(--xi-candy);
+            background-image: var(--deco-a, var(--xi-holly)), var(--deco-b, var(--xi-candy));
             background-repeat: no-repeat, no-repeat;
-            background-position: left 12px bottom 6px, right 46px bottom 6px;
-            background-size: 22px 22px, 20px 20px;
+            background-position: right 44px bottom 15px, right 74px bottom 4px;
+            background-size: 23px 23px, 18px 18px;
         }
+        /* 每张卡随机一对小物，八种搭配轮着来 */
+        body.theme-xmas .post-card.xmas-deco-1 { --deco-a: var(--xi-holly);   --deco-b: var(--xi-candy); }
+        body.theme-xmas .post-card.xmas-deco-2 { --deco-a: var(--xi-gift);    --deco-b: var(--xi-bell); }
+        body.theme-xmas .post-card.xmas-deco-3 { --deco-a: var(--xi-pinecone);--deco-b: var(--xi-snowman); }
+        body.theme-xmas .post-card.xmas-deco-4 { --deco-a: var(--xi-candy);   --deco-b: var(--xi-holly); }
+        body.theme-xmas .post-card.xmas-deco-5 { --deco-a: var(--xi-ginger);  --deco-b: var(--xi-bauble); }
+        body.theme-xmas .post-card.xmas-deco-6 { --deco-a: var(--xi-bauble2); --deco-b: var(--xi-gift); }
+        body.theme-xmas .post-card.xmas-deco-7 { --deco-a: var(--xi-snowman); --deco-b: var(--xi-pinecone); }
+        body.theme-xmas .post-card.xmas-deco-8 { --deco-a: var(--xi-bell);    --deco-b: var(--xi-ginger); }
         @media (max-width: 640px) {
             body.theme-xmas .post-card {
-                background-position: left 10px bottom 5px, right 38px bottom 5px;
-                background-size: 18px 18px, 16px 16px;
+                background-position: right 36px bottom 13px, right 60px bottom 3px;
+                background-size: 19px 19px, 15px 15px;
             }
         }
 
@@ -1564,7 +1573,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=2').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=3').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2277,6 +2286,10 @@
             filteredData.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'post-card';
+                // 每张卡随机挂一对不同的圣诞小物（按 id 定，刷新不会跳）
+                var _d = 0, _id = String(item.id || item._id || item.created_at || '');
+                for (var _i = 0; _i < _id.length; _i++) _d = (_d * 31 + _id.charCodeAt(_i)) % 9973;
+                card.classList.add('xmas-deco-' + (_d % 8 + 1));
                 card.setAttribute('onclick', `openDetail('${item.id}')`);
                 // 安全地截取纯文本内容
                 let shortContent = esc(String(item.content || '').replace(/<[^>]+>/g, ''));
@@ -3918,6 +3931,9 @@
     </script>
 </body>
 </html>
+
+
+
 
 
 
