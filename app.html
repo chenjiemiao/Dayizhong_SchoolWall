@@ -1220,9 +1220,12 @@
             --grade: linear-gradient(135deg, #f4909a 0%, #e8626b 48%, #b2333d 100%);
         }
         /* 背景：视频压暗成冷调，前面罩一层松绿 */
-        body.theme-xmas .bg-media video { opacity: .66; filter: saturate(.9) hue-rotate(-6deg); }
+        body.theme-xmas .bg-media video { opacity: .6; filter: saturate(.72) brightness(.72) contrast(1.08); }
         body.theme-xmas .bg-media .bg-mask {
-            background: linear-gradient(180deg, rgba(7, 13, 10, .30) 0%, rgba(7, 13, 10, .50) 55%, rgba(6, 10, 8, .78) 100%); }
+            background:
+                radial-gradient(70vw 55vw at 88% -6%, rgba(198, 52, 66, .30), rgba(198, 52, 66, 0) 62%),
+                radial-gradient(60vw 50vw at 2% 104%, rgba(32, 116, 78, .34), rgba(32, 116, 78, 0) 66%),
+                linear-gradient(180deg, rgba(7, 13, 10, .32) 0%, rgba(7, 13, 10, .52) 55%, rgba(6, 10, 8, .80) 100%); }
         /* 一层几乎看不见的雪点，飘得很慢，只做氛围 */
         /* 雪点跟着页面走，不再钉在屏幕上 */
         body.theme-xmas { position: relative; }
@@ -1242,16 +1245,66 @@
                 radial-gradient(2.8px 2.8px at 268px 70px, rgba(255, 255, 255, .45), transparent 64%),
                 radial-gradient(1.3px 1.3px at 96px 250px, rgba(255, 255, 255, .55), transparent 62%),
                 radial-gradient(2px 2px at 380px 300px, rgba(255, 255, 255, .42), transparent 62%),
-                radial-gradient(1.7px 1.7px at 520px 180px, rgba(255, 255, 255, .5), transparent 62%);
-            background-size: 340px 340px, 250px 250px, 470px 470px, 300px 300px, 520px 520px, 400px 400px;
-            opacity: .62;
+                radial-gradient(1.7px 1.7px at 520px 180px, rgba(255, 255, 255, .5), transparent 62%),
+                radial-gradient(5px 5px at 64px 560px, rgba(225, 240, 255, .55), transparent 68%),
+                radial-gradient(6.5px 6.5px at 430px 640px, rgba(235, 245, 255, .42), transparent 70%);
+            background-size: 340px 340px, 250px 250px, 470px 470px, 300px 300px, 520px 520px, 400px 400px, 620px 620px, 780px 780px;
+            opacity: .72;
             animation: xmasSnow 120s linear infinite;
         }
         @keyframes xmasSnow {
-            from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
-            to { background-position: 0 340px, -140px 250px, 90px 470px, -60px 300px, 120px 520px, -90px 400px; }
+            from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+            to { background-position: 0 340px, -140px 250px, 90px 470px, -60px 300px, 120px 520px, -90px 400px, 0 620px, -120px 780px; }
         }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas::after { animation: none; } }
+        /* 满屏圣诞彩灯光斑：散在整个视口，明暗呼吸，像夜里远处一串串灯 */
+        .xmas-bokeh { display: none; }
+        body.theme-xmas .xmas-bokeh { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .xmas-bokeh i { position: absolute; inset: -20%; background-repeat: repeat; opacity: .5; }
+        .xmas-bokeh i:nth-child(1) {
+            background-image:
+                radial-gradient(22px 22px at 60px 90px, rgba(255, 138, 146, .55), rgba(255, 138, 146, 0) 70%),
+                radial-gradient(15px 15px at 300px 220px, rgba(255, 214, 140, .5), rgba(255, 214, 140, 0) 70%),
+                radial-gradient(26px 26px at 520px 60px, rgba(120, 220, 168, .38), rgba(120, 220, 168, 0) 70%),
+                radial-gradient(12px 12px at 180px 360px, rgba(255, 236, 190, .45), rgba(255, 236, 190, 0) 70%);
+            background-size: 620px 480px;
+            animation: xmasTwinkle 7s ease-in-out infinite;
+        }
+        .xmas-bokeh i:nth-child(2) {
+            background-image:
+                radial-gradient(18px 18px at 140px 70px, rgba(255, 170, 120, .45), rgba(255, 170, 120, 0) 70%),
+                radial-gradient(30px 30px at 420px 330px, rgba(232, 98, 107, .32), rgba(232, 98, 107, 0) 72%),
+                radial-gradient(13px 13px at 240px 460px, rgba(150, 230, 190, .34), rgba(150, 230, 190, 0) 70%);
+            background-size: 760px 620px;
+            animation: xmasTwinkle 9.5s ease-in-out infinite .8s;
+        }
+        .xmas-bokeh i:nth-child(3) {
+            background-image:
+                radial-gradient(34px 34px at 90px 300px, rgba(255, 205, 120, .30), rgba(255, 205, 120, 0) 72%),
+                radial-gradient(16px 16px at 360px 120px, rgba(255, 150, 160, .40), rgba(255, 150, 160, 0) 70%),
+                radial-gradient(20px 20px at 600px 420px, rgba(140, 235, 180, .30), rgba(140, 235, 180, 0) 72%);
+            background-size: 880px 700px;
+            animation: xmasTwinkle 12s ease-in-out infinite 1.6s;
+        }
+        @keyframes xmasTwinkle { 0%, 100% { opacity: .20; } 45% { opacity: .62; } }
+        /* 两侧留白里散落的小挂件：不进正文、不挡按钮，只在宽屏出现 */
+        .xmas-gutter { display: none; }
+        body.theme-xmas .xmas-gutter { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        .xmas-gutter span { position: absolute; background-repeat: no-repeat; background-size: contain; opacity: .92;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); animation: xmasFloat 9s ease-in-out infinite; }
+        .xmas-gutter .g1 { left: 5%;  top: 24%; width: 46px; height: 46px; background-image: var(--xi-bauble); }
+        .xmas-gutter .g2 { left: 11%; top: 50%; width: 34px; height: 34px; background-image: var(--xi-candy); animation-delay: 1.2s; }
+        .xmas-gutter .g3 { left: 6%;  top: 72%; width: 40px; height: 40px; background-image: var(--xi-ginger); animation-delay: 2.4s; }
+        .xmas-gutter .g4 { left: 13%; top: 88%; width: 30px; height: 30px; background-image: var(--xi-bell); animation-delay: 3.1s; }
+        .xmas-gutter .g5 { right: 5%;  top: 30%; width: 42px; height: 42px; background-image: var(--xi-gift); animation-delay: .6s; }
+        .xmas-gutter .g6 { right: 12%; top: 56%; width: 32px; height: 32px; background-image: var(--xi-holly); animation-delay: 1.9s; }
+        .xmas-gutter .g7 { right: 6%;  top: 78%; width: 38px; height: 38px; background-image: var(--xi-pinecone); animation-delay: 2.8s; }
+        .xmas-gutter .g8 { right: 14%; top: 13%; width: 30px; height: 30px; background-image: var(--xi-star); animation-delay: 3.6s; }
+        @media (max-width: 1240px) { body.theme-xmas .xmas-gutter { display: none; } }
+        @keyframes xmasFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+        @media (prefers-reduced-motion: reduce) { .xmas-bokeh i, .xmas-gutter span { animation: none; } }
+        /* 浅色版：光斑收一点，别在白底上变成彩色小脏点 */
+        body.theme-xmas.light-theme .xmas-bokeh i { animation: none; opacity: .26; }
         /* 面板与卡片：深绿玻璃 + 一道金色发丝高光 */
         body.theme-xmas .hero {
             background:
@@ -1368,7 +1421,7 @@
             border: 1px solid rgba(227, 184, 120, .16); }
         body.theme-xmas .post-card:hover { border-color: rgba(247, 210, 150, .32); }
         body.theme-xmas .post-card::before {
-            content: ''; position: absolute; right: 12px; bottom: 7px; width: 22px; height: 22px; pointer-events: none; z-index: 1;
+            content: ''; position: absolute; right: 12px; bottom: 7px; width: 26px; height: 26px; pointer-events: none; z-index: 1;
             background: var(--xi-sock) center / contain no-repeat; opacity: .55;
             transition: opacity .25s, transform .25s;
         }
@@ -1378,17 +1431,17 @@
             background-image: var(--xmas-lights);
             background-repeat: repeat-x;
             background-position: left top;
-            background-size: auto 26px;
+            background-size: auto 30px;
             opacity: .95; transition: opacity .25s, filter .25s;
         }
         body.theme-xmas .post-card:hover::after { opacity: 1; filter: brightness(1.15) drop-shadow(0 0 4px rgba(247, 210, 150, .35)); }
         @media (max-width: 640px) {
             body.theme-xmas .post-card { padding: 26px 16px 18px; }
-            body.theme-xmas .post-card::after { height: 24px; background-size: auto 24px; }
-            body.theme-xmas .post-card::before { width: 18px; height: 18px; right: 9px; bottom: 6px; }
+            body.theme-xmas .post-card::after { height: 28px; background-size: auto 28px; }
+            body.theme-xmas .post-card::before { width: 22px; height: 22px; right: 9px; bottom: 6px; }
         }
         /* 每颗板块胶囊挂一个不同的彩色小图（很五颜六色） */
-        body.theme-xmas #board-grid .board-cell::after { width: 14px; height: 14px; opacity: .9; transition: opacity .2s, transform .2s; }
+        body.theme-xmas #board-grid .board-cell::after { width: 17px; height: 17px; opacity: .95; transition: opacity .2s, transform .2s; }
         body.theme-xmas #board-grid .board-cell:hover::after { opacity: 1; transform: scale(1.15); }
         body.theme-xmas #board-grid .board-cell:nth-child(1)::after { background-image: var(--xi-star); }
         body.theme-xmas #board-grid .board-cell:nth-child(2)::after { background-image: var(--xi-bell); }
@@ -1495,8 +1548,12 @@
         /* 顶栏底边压一条松枝彩带，整站像被框进相框 */
         body.theme-xmas .header { position: sticky; }
         body.theme-xmas .header::after {
-            content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 11px; margin-top: -1px;
-            background: var(--xmas-pine) repeat-x left top / auto 11px; opacity: .8; pointer-events: none; z-index: 2;
+            content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 46px; margin-top: -2px;
+            background:
+                var(--xmas-lights) repeat-x left top / auto 40px,
+                var(--xmas-pine) repeat-x left bottom / auto 13px;
+            opacity: .95; pointer-events: none; z-index: 2;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .38));
         }
 
         /* 欢迎面板：底部一条松枝，右侧一排雪人 / 树 / 礼物 / 胡桃夹子 / 姜饼人 / 彩球 / 冬青 / 拐杖糖 / 铃铛 */
@@ -1590,8 +1647,8 @@
         body.theme-xmas .post-card {
             background-image: var(--deco-a, var(--xi-holly)), var(--deco-b, var(--xi-candy));
             background-repeat: no-repeat, no-repeat;
-            background-position: right 44px bottom 15px, right 74px bottom 4px;
-            background-size: 23px 23px, 18px 18px;
+            background-position: right 50px bottom 16px, right 84px bottom 3px;
+            background-size: 30px 30px, 23px 23px;
         }
         /* 每张卡随机一对小物，八种搭配轮着来 */
         body.theme-xmas .post-card.xmas-deco-1 { --deco-a: var(--xi-holly);   --deco-b: var(--xi-candy); }
@@ -1769,9 +1826,16 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=11').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=12').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
+
+    <!-- 圣诞氛围：满屏暖色光斑 + 两侧散落的挂件，只在圣诞主题下显示 -->
+    <div class="xmas-bokeh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="xmas-gutter" aria-hidden="true">
+        <span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span>
+        <span class="g5"></span><span class="g6"></span><span class="g7"></span><span class="g8"></span>
+    </div>
 
     <!-- 动态背景：电脑 1080p 高码率，手机 720p 高码率 -->
     <div class="bg-media" aria-hidden="true">
@@ -4161,6 +4225,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 
