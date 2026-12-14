@@ -978,6 +978,43 @@
             .board-cell:first-child { grid-column: 1 / -1; }
             .board-cell:last-child { grid-column: 1 / -1; border-bottom: 0 !important; }
         }
+        /* ===== 手机端收紧：去掉悬浮遮挡，板块排满 ===== */
+        @media (max-width: 720px) {
+            .container, .page-layout { padding-bottom: 96px; }
+            .board-cell:first-child, .board-cell:last-child { grid-column: auto; }
+            .board-cell { padding: 11px 12px; gap: 8px; border-bottom: 1px solid var(--line) !important; }
+            .board-ico { width: 16px; height: 16px; flex: 0 0 16px; }
+            .board-name { font-size: 12px; }
+            .board-cnt { font-size: 10.5px; }
+            .section-title { margin: 14px 4px 8px; }
+            .hero-stats { gap: 14px; }
+            .hero-stats strong { font-size: 20px; }
+            .feed-head { margin-top: 12px; }
+            .feed-tabs { margin-bottom: 0; }
+            .codex-link { display: none; }
+            .help-btn { font-size: 0; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+                left: 10px; bottom: 12px; display: grid; place-items: center; }
+            .help-btn::before { content: '🆘'; font-size: 15px; }
+            .side-actions { right: 8px; bottom: 10px; gap: 6px; }
+            .side-btn, .side-actions .music-btn { width: 34px; height: 34px; font-size: 14px; }
+            .media-hint { bottom: 58px; }
+        }
+        @media (max-width: 420px) {
+            .board-cell { padding: 10px 10px; }
+            .hero h1 { font-size: 20px; }
+        }
+        /* 手机端顶栏与浮层：一行放下，提示收成圆形 */
+        @media (max-width: 720px) {
+            .header { padding: 10px 12px; gap: 8px; }
+            .logo { font-size: 12.5px; white-space: nowrap; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+            .controls { flex-wrap: nowrap; max-width: none; gap: 6px; flex: 0 0 auto; }
+            .btn-icon { padding: 5px 10px; font-size: 11.5px; }
+            .media-hint { left: 10px; right: auto; bottom: 58px; transform: none;
+                width: 38px; height: 38px; padding: 0; border-radius: 50%;
+                display: grid; place-items: center; font-size: 0; }
+            .media-hint::before { content: '🎵'; font-size: 15px; }
+            .help-btn { left: 10px; bottom: 12px; }
+        }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
