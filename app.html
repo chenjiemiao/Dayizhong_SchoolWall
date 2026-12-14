@@ -1269,6 +1269,8 @@
             --xi-cane: url("assets/cane-blue.png");
             --xi-bauble2: url("assets/bauble-silver.png");
             --xi-pinecone: url("assets/pinecone.png");
+            /* 纯 CSS/SVG 彩灯串：波浪下垂，红金绿蓝粉五色，零请求 */
+            --xmas-lights: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='24' viewBox='0 0 720 24'%3E%3Cpath d='M0 5 C22 19 68 19 90 5 C112 19 158 19 180 5 C202 19 248 19 270 5 C292 19 338 19 360 5 C382 19 428 19 450 5 C472 19 518 19 540 5 C562 19 608 19 630 5 C652 19 698 19 720 5' fill='none' stroke='%23f7d296' stroke-opacity='.42' stroke-width='1'/%3E%3Ccircle cx='90' cy='16' r='3.4' fill='%23ff8a7a'/%3E%3Ccircle cx='90' cy='16' r='8' fill='%23ff8a7a' fill-opacity='.22'/%3E%3Ccircle cx='180' cy='5' r='2.6' fill='%23ffa8d0'/%3E%3Ccircle cx='270' cy='16' r='3.4' fill='%23ffd479'/%3E%3Ccircle cx='270' cy='16' r='8' fill='%23ffd479' fill-opacity='.22'/%3E%3Ccircle cx='360' cy='5' r='2.6' fill='%238fd0ff'/%3E%3Ccircle cx='450' cy='16' r='3.4' fill='%237ddc9a'/%3E%3Ccircle cx='450' cy='16' r='8' fill='%237ddc9a' fill-opacity='.2'/%3E%3Ccircle cx='540' cy='5' r='2.6' fill='%23ffa8d0'/%3E%3Ccircle cx='630' cy='16' r='3.4' fill='%238fd0ff'/%3E%3Ccircle cx='630' cy='16' r='8' fill='%238fd0ff' fill-opacity='.2'/%3E%3C/svg%3E");
         }
         @keyframes xmasTurn { to { transform: rotate(360deg); } }
 
@@ -1286,8 +1288,8 @@
             background: linear-gradient(90deg, rgba(227,184,120,0), rgba(247,210,150,.85) 18%, rgba(226,116,128,.9) 50%, rgba(247,210,150,.85) 82%, rgba(227,184,120,0));
             opacity: .9;
         }
-        /* 帖子预览：卡片顶边挂一条真实松枝花环彩带（细一点、来回 3-4 个波） */
-        body.theme-xmas .post-card { overflow: hidden; position: relative; padding-top: 38px;
+        /* 帖子预览：卡片顶边挂一串纯 CSS 彩灯（波浪下垂，零图片、零请求） */
+        body.theme-xmas .post-card { overflow: hidden; position: relative; padding-top: 32px;
             border: 1px solid rgba(227, 184, 120, .16); }
         body.theme-xmas .post-card:hover { border-color: rgba(247, 210, 150, .32); }
         body.theme-xmas .post-card::before {
@@ -1297,15 +1299,17 @@
         }
         body.theme-xmas .post-card:hover::before { opacity: .95; transform: rotate(-7deg); }
         body.theme-xmas .post-card::after {
-            content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 40px; pointer-events: none; z-index: 3;
-            background: url("assets/garland.png") repeat-x left top / auto 40px;
-            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45));
-            transition: filter .25s, opacity .25s; opacity: .98;
+            content: ''; position: absolute; left: 0; right: 0; top: 1px; height: 30px; pointer-events: none; z-index: 3;
+            background-image: var(--xmas-lights);
+            background-repeat: repeat-x;
+            background-position: left top;
+            background-size: auto 26px;
+            opacity: .95; transition: opacity .25s, filter .25s;
         }
-        body.theme-xmas .post-card:hover::after { opacity: 1; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .5)) brightness(1.1); }
+        body.theme-xmas .post-card:hover::after { opacity: 1; filter: brightness(1.15) drop-shadow(0 0 4px rgba(247, 210, 150, .35)); }
         @media (max-width: 640px) {
             body.theme-xmas .post-card { padding: 24px 16px 18px; }
-            body.theme-xmas .post-card::after { height: 20px; top: -3px; background-size: auto 20px; }
+            body.theme-xmas .post-card::after { height: 17px; background-size: auto 17px; }
             body.theme-xmas .post-card::before { width: 18px; height: 18px; right: 9px; bottom: 6px; }
         }
         /* 每颗板块胶囊挂一个不同的彩色小图（很五颜六色） */
@@ -3702,6 +3706,7 @@
     </script>
 </body>
 </html>
+
 
 
 

@@ -118,6 +118,7 @@
             --xi-cane: url("assets/cane-blue.png");
             --xi-bauble2: url("assets/bauble-silver.png");
             --xi-pinecone: url("assets/pinecone.png");
+            --xmas-lights: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='24' viewBox='0 0 720 24'%3E%3Cpath d='M0 5 C22 19 68 19 90 5 C112 19 158 19 180 5 C202 19 248 19 270 5 C292 19 338 19 360 5 C382 19 428 19 450 5 C472 19 518 19 540 5 C562 19 608 19 630 5 C652 19 698 19 720 5' fill='none' stroke='%23f7d296' stroke-opacity='.42' stroke-width='1'/%3E%3Ccircle cx='90' cy='16' r='3.4' fill='%23ff8a7a'/%3E%3Ccircle cx='90' cy='16' r='8' fill='%23ff8a7a' fill-opacity='.22'/%3E%3Ccircle cx='180' cy='5' r='2.6' fill='%23ffa8d0'/%3E%3Ccircle cx='270' cy='16' r='3.4' fill='%23ffd479'/%3E%3Ccircle cx='270' cy='16' r='8' fill='%23ffd479' fill-opacity='.22'/%3E%3Ccircle cx='360' cy='5' r='2.6' fill='%238fd0ff'/%3E%3Ccircle cx='450' cy='16' r='3.4' fill='%237ddc9a'/%3E%3Ccircle cx='450' cy='16' r='8' fill='%237ddc9a' fill-opacity='.2'/%3E%3Ccircle cx='540' cy='5' r='2.6' fill='%23ffa8d0'/%3E%3Ccircle cx='630' cy='16' r='3.4' fill='%238fd0ff'/%3E%3Ccircle cx='630' cy='16' r='8' fill='%238fd0ff' fill-opacity='.2'/%3E%3C/svg%3E");
 --xmas-ribbon-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='13' viewBox='0 0 44 13'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238f2d36'/%3E%3Cstop offset='.22' stop-color='%23d2434e'/%3E%3Cstop offset='.46' stop-color='%23ffab95'/%3E%3Cstop offset='.62' stop-color='%23bd3b47'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='44' height='13' fill='url(%23g)'/%3E%3Cpath d='M0 .5h44' stroke='%23f7d296' stroke-width='1' stroke-opacity='.95'/%3E%3Cg stroke='%23fff' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M5.5 0l-4 13M16.5 0l-4 13M27.5 0l-4 13M38.5 0l-4 13'/%3E%3C/g%3E%3Cpath d='M0 12.5h44' stroke='%23601a20' stroke-width='1'/%3E%3C/svg%3E");
                     --xmas-ribbon-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='44' viewBox='0 0 13 44'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%238f2d36'/%3E%3Cstop offset='.22' stop-color='%23d2434e'/%3E%3Cstop offset='.46' stop-color='%23ffab95'/%3E%3Cstop offset='.62' stop-color='%23bd3b47'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='13' height='44' fill='url(%23g2)'/%3E%3Cpath d='M.5 0v44' stroke='%23f7d296' stroke-width='1' stroke-opacity='.95'/%3E%3Cg stroke='%23fff' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M0 5.5l13-4M0 16.5l13-4M0 27.5l13-4M0 38.5l13-4'/%3E%3C/g%3E%3Cpath d='M12.5 0v44' stroke='%23601a20' stroke-width='1'/%3E%3C/svg%3E");
                     --xmas-ribbon-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d2434e'/%3E%3Cstop offset='.55' stop-color='%23a02e38'/%3E%3Cstop offset='1' stop-color='%23721f27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h13v13H0z' fill='url(%23c)'/%3E%3Cpath d='M0 0l13 13' stroke='%23fff' stroke-opacity='.2' stroke-width='2.4'/%3E%3C/svg%3E");
@@ -170,11 +171,11 @@
             opacity: .5;
         }
         /* 彩带边框：与墙主页帖子卡同一套（缎带 + 角扣 + 蝴蝶结） */
-        body.theme-xmas .card { position: relative; padding-top: 30px; overflow: hidden; }
+        body.theme-xmas .card { position: relative; padding-top: 36px; overflow: hidden; }
         body.theme-xmas .card::before {
-            content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 34px; pointer-events: none;
-            background: url("assets/garland.png") repeat-x left top / auto 34px;
-            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .5));
+            content: ''; position: absolute; left: 0; right: 0; top: 1px; height: 28px; pointer-events: none;
+            background: var(--xmas-lights) repeat-x left top / auto 28px;
+            opacity: .95;
         }
         body.theme-xmas .card { border-color: transparent; }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas .logo::after { animation: none; } }
@@ -769,6 +770,8 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
 </body>
 </html>
+
+
 
 
 
