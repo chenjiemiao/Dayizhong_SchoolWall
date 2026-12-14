@@ -1411,6 +1411,131 @@
             background-image: radial-gradient(circle 2px at 6px 4px, rgba(240, 203, 141, .9), rgba(240, 203, 141, 0) 72%);
             background-size: 38px 8px; background-repeat: repeat-x; opacity: .5;
         }
+/* ===== 圣诞加料：松枝彩边 + 更密的挂饰 ===== */
+        body.theme-xmas {
+            /* 松枝彩带：一条波浪枝 + 针叶 + 红果 + 金点，横向无缝平铺 */
+            --xmas-pine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 3 Q15 11 30 3 Q45 11 60 3 Q75 11 90 3 Q105 11 120 3' fill='none' stroke='%232f5d43' stroke-width='2.2' stroke-linecap='round'/%3E%3Cg stroke='%234e8a5f' stroke-width='1.5' stroke-linecap='round' opacity='.95'%3E%3Cpath d='M15 7 l-5.5 -5 M15 7 l5.5 -5 M15 7 l-6.5 2.5 M15 7 l6.5 2.5'/%3E%3Cpath d='M45 7 l-5.5 -5 M45 7 l5.5 -5 M45 7 l-6.5 2.5 M45 7 l6.5 2.5'/%3E%3Cpath d='M75 7 l-5.5 -5 M75 7 l5.5 -5 M75 7 l-6.5 2.5 M75 7 l6.5 2.5'/%3E%3Cpath d='M105 7 l-5.5 -5 M105 7 l5.5 -5 M105 7 l-6.5 2.5 M105 7 l6.5 2.5'/%3E%3C/g%3E%3Cg fill='%23c8545e'%3E%3Ccircle cx='30' cy='8' r='2.3'/%3E%3Ccircle cx='90' cy='8' r='2.3'/%3E%3C/g%3E%3Cg fill='%23e8c98f'%3E%3Ccircle cx='60' cy='8' r='1.5'/%3E%3Ccircle cx='120' cy='8' r='1.5'/%3E%3Ccircle cx='0' cy='8' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* 顶栏底边压一条松枝彩带，整站像被框进相框 */
+        body.theme-xmas .header { position: sticky; }
+        body.theme-xmas .header::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 11px; margin-top: -1px;
+            background: var(--xmas-pine) repeat-x left top / auto 11px; opacity: .8; pointer-events: none; z-index: 2;
+        }
+
+        /* 欢迎面板：底部一条松枝，右侧一排雪人 / 树 / 礼物 / 胡桃夹子 / 姜饼人 / 彩球 / 冬青 / 拐杖糖 / 铃铛 */
+        body.theme-xmas .hero {
+            background:
+                var(--xmas-snow) no-repeat right 26px top 12px / 64px 64px,
+                var(--xi-tree) no-repeat right 160px top 22px / 40px 40px,
+                var(--xi-gift) no-repeat right 118px top 34px / 30px 30px,
+                var(--xi-snowman) no-repeat right 218px top 34px / 32px 32px,
+                var(--xi-nutcracker) no-repeat right 26px top 86px / 44px 44px,
+                var(--xi-ginger) no-repeat right 96px top 94px / 30px 30px,
+                var(--xi-bauble) no-repeat right 154px top 98px / 24px 24px,
+                var(--xi-holly) no-repeat right 204px top 96px / 28px 28px,
+                var(--xi-candy) no-repeat right 256px top 98px / 22px 22px,
+                var(--xi-bell) no-repeat right 306px top 96px / 22px 22px,
+                var(--xmas-pine) repeat-x left bottom / auto 12px,
+                radial-gradient(680px 240px at 92% -30%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 70%),
+                radial-gradient(520px 200px at 4% 110%, rgba(74, 150, 110, .16), rgba(74, 150, 110, 0) 70%),
+                linear-gradient(160deg, rgba(16, 29, 22, .93), rgba(10, 19, 15, .95));
+        }
+        @media (max-width: 640px) {
+            body.theme-xmas .hero {
+                background:
+                    var(--xmas-snow) no-repeat right 10px top 8px / 56px 56px,
+                    var(--xi-tree) no-repeat right 70px top 14px / 28px 28px,
+                    var(--xi-gift) no-repeat right 40px top 20px / 22px 22px,
+                    var(--xi-nutcracker) no-repeat right 12px top 74px / 30px 30px,
+                    var(--xi-ginger) no-repeat right 48px top 78px / 22px 22px,
+                    var(--xmas-pine) repeat-x left bottom / auto 10px,
+                    radial-gradient(420px 180px at 96% -20%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 70%),
+                    linear-gradient(160deg, rgba(16, 29, 22, .95), rgba(10, 19, 15, .96));
+            }
+        }
+
+        /* 帖子卡：顶上先一条松枝，再挂彩灯（两层叠成一条圣诞檐口） */
+        body.theme-xmas .post-card::after {
+            height: 40px;
+            background-image: var(--xmas-pine), var(--xmas-lights);
+            background-repeat: repeat-x, repeat-x;
+            background-position: left 0 top 0, left 0 top 9px;
+            background-size: auto 9px, auto 26px;
+        }
+        @media (max-width: 640px) {
+            body.theme-xmas .post-card { padding: 30px 16px 18px; }
+            body.theme-xmas .post-card::after {
+                height: 32px;
+                background-position: left 0 top 0, left 0 top 7px;
+                background-size: auto 7px, auto 22px;
+            }
+        }
+
+        /* 榜单卡：同一条松枝 + 彩灯 */
+        body.theme-xmas .trend-card::before {
+            height: 36px;
+            background-image: var(--xmas-pine), var(--xmas-lights);
+            background-repeat: repeat-x, repeat-x;
+            background-position: left 0 top 0, left 0 top 8px;
+            background-size: auto 8px, auto 26px;
+            opacity: .95;
+        }
+        /* 签到卡：小一号的同款檐口 */
+        body.theme-xmas .checkin-pop::before {
+            height: 30px;
+            background-image: var(--xmas-pine), var(--xmas-lights);
+            background-repeat: repeat-x, repeat-x;
+            background-position: left 0 top 0, left 0 top 7px;
+            background-size: auto 7px, auto 22px;
+            opacity: .95;
+        }
+
+        /* 榜单卡 / 签到卡顶上的檐口要留出位置，别压住文字 */
+        body.theme-xmas .trend-card { padding-top: 44px; }
+        @media (max-width: 640px) { body.theme-xmas .trend-card { padding-top: 40px; } }
+        body.theme-xmas .checkin-pop { padding-top: 34px; }
+        /* 卡片里再挂两件：左下角冬青、右下角拐杖糖（圣诞袜还在更右边） */
+        body.theme-xmas .post-card {
+            background-image: var(--xi-holly), var(--xi-candy);
+            background-repeat: no-repeat, no-repeat;
+            background-position: left 12px bottom 6px, right 46px bottom 6px;
+            background-size: 22px 22px, 20px 20px;
+        }
+        @media (max-width: 640px) {
+            body.theme-xmas .post-card {
+                background-position: left 10px bottom 5px, right 38px bottom 5px;
+                background-size: 18px 18px, 16px 16px;
+            }
+        }
+
+        /* 评论区标题前加一枝冬青 */
+        body.theme-xmas .comment-title::before {
+            content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 6px;
+            background: var(--xi-holly) center / 20px 20px no-repeat; vertical-align: -4px;
+        }
+
+        /* 整页最下面收一条松枝线 */
+        body.theme-xmas .container::after {
+            content: ''; position: absolute; left: 16px; right: 16px; bottom: 46px; height: 12px;
+            background: var(--xmas-pine) repeat-x center / auto 12px; opacity: .45; pointer-events: none;
+        }
+
+        /* 板块胶囊 / 最新热门：图标放大一点、亮一点，才看得出是什么 */
+        body.theme-xmas #board-grid .board-cell::after { width: 16px; height: 16px; opacity: 1; }
+        body.theme-xmas .feed-tabs button::after { width: 12px; height: 12px; }
+
+        /* 桌面大屏：两侧各挂一串，像门口两边挂着彩球 */
+        @media (min-width: 1680px) {
+            body.theme-xmas .container::before {
+                content: ''; position: fixed; top: 18vh; left: calc(50vw - 790px); width: 88px; height: 64vh;
+                pointer-events: none; opacity: .8; background-repeat: no-repeat;
+                background-image: var(--xi-bauble), var(--xi-gift), var(--xi-snowman), var(--xi-candy), var(--xi-bell);
+                background-position: center 0, center 24%, center 50%, center 74%, center 96%;
+                background-size: 30px, 26px, 34px, 26px, 24px;
+            }
+        }
         @media (prefers-reduced-motion: reduce) {
             body.theme-xmas .logo::after { animation: none; }
         }
@@ -3741,6 +3866,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 
