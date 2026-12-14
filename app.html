@@ -1324,6 +1324,7 @@
                     linear-gradient(160deg, rgba(16, 29, 22, .95), rgba(10, 19, 15, .96));
             }
             body.theme-xmas .hero h1 { padding-right: 62px; }
+        @media (min-width: 901px) { body.theme-xmas .hero h1 { padding-right: 340px; } }
         }
         body.theme-xmas .post-card { background: rgba(12, 23, 18, .9); }
         body.theme-xmas .post-card:hover { background: rgba(16, 34, 24, .96); border-color: rgba(232, 98, 107, .26); }
@@ -1556,21 +1557,71 @@
             filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .38));
         }
 
-        /* 欢迎面板：底部一条松枝，右侧一排雪人 / 树 / 礼物 / 胡桃夹子 / 姜饼人 / 彩球 / 冬青 / 拐杖糖 / 铃铛 */
+        /* 欢迎面板：右侧一整块圣诞夜景（月亮 / 三棵雪松 / 小木屋 / 雪坡），不再是一排小图标 */
         body.theme-xmas .hero {
             background:
-                var(--xmas-snow) no-repeat right 28px top 14px / 62px 62px,
-                var(--xi-tree) no-repeat right 146px top 30px / 40px 40px,
-                var(--xi-gift) no-repeat right 168px top 76px / 24px 24px,
-                var(--xi-snowman) no-repeat right 214px top 22px / 30px 30px,
-                var(--xi-holly) no-repeat right 256px top 62px / 26px 26px,
-                var(--xi-bell) no-repeat right 300px top 34px / 20px 20px,
-                var(--xi-candy) no-repeat right 330px top 96px / 20px 20px,
-                var(--xi-nutcracker) no-repeat right 34px top 92px / 40px 40px,
-                var(--xmas-pine) repeat-x left bottom / auto 12px,
+                repeating-linear-gradient(45deg, #d94e58 0 11px, #fdf6ee 11px 22px) left bottom / 100% 7px no-repeat,
+                var(--xmas-pine) repeat-x left bottom 7px / auto 12px,
                 radial-gradient(680px 240px at 92% -30%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 70%),
                 radial-gradient(520px 200px at 4% 110%, rgba(74, 150, 110, .16), rgba(74, 150, 110, 0) 70%),
                 linear-gradient(160deg, rgba(16, 29, 22, .93), rgba(10, 19, 15, .95));
+        }
+        .hero-scene { display: none; }
+        body.theme-xmas .hero-scene {
+            display: block; position: absolute; right: 10px; top: 0; bottom: 76px; width: 340px;
+            pointer-events: none; z-index: 0;
+        }
+        .hero-scene > * { position: absolute; }
+        .hs-moon {
+            right: 22px; top: 2px; width: 46px; height: 46px; border-radius: 50%;
+            background: radial-gradient(circle at 38% 34%, #fffdf0, #ffe9a8 62%, #f3cf7c);
+            box-shadow: 0 0 34px 12px rgba(255, 224, 150, .35), 0 0 90px 34px rgba(255, 200, 110, .16);
+        }
+        .hs-ground {
+            left: -10%; right: -6%; bottom: 0; height: 22px;
+            background: linear-gradient(180deg, #f4f8ff, #d9e6f5 62%, #c6d8ec);
+            border-radius: 62% 78% 0 0 / 100% 100% 0 0; opacity: .92;
+        }
+        .hero-scene .hs-tree {
+            bottom: 22px; background: linear-gradient(180deg, #2f7d52, #16492f);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+        .hero-scene .hs-tree::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26%;
+            background: linear-gradient(180deg, rgba(240, 248, 255, .92), rgba(240, 248, 255, 0));
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+        .hs-t1 { left: 6px;   width: 68px;  height: 90px; opacity: .95; }
+        .hs-t2 { left: 70px;  width: 94px;  height: 106px; }
+        .hs-t3 { left: 164px; width: 64px;  height: 84px; opacity: .9; }
+        .hero-scene .hs-house { left: 226px; bottom: 20px; width: 58px; height: 42px; }
+        .hs-house::before {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+            background: linear-gradient(180deg, #6d3f32, #4a2820); border-radius: 2px;
+        }
+        .hs-house::after {
+            content: ''; position: absolute; left: -7px; right: -7px; bottom: 30px; height: 34px;
+            background: linear-gradient(180deg, #b9484f, #8d343b);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+        .hs-house i {
+            position: absolute; left: 12px; bottom: 9px; width: 14px; height: 14px; border-radius: 2px;
+            background: #ffd98a; box-shadow: 0 0 12px 3px rgba(255, 205, 120, .55);
+        }
+        .hs-house i + i { left: 34px; width: 12px; height: 12px; }
+        body.theme-xmas.light-theme .hs-ground {
+            background: linear-gradient(180deg, #fff, #e9f0fa 60%, #dbe6f6);
+            box-shadow: 0 -8px 20px rgba(47, 125, 82, .10);
+        }
+        body.theme-xmas.light-theme .hs-moon {
+            background: radial-gradient(circle at 38% 34%, #fffbe8, #ffe08a 64%, #f3c558);
+            box-shadow: 0 0 24px 9px rgba(255, 206, 110, .32);
+        }
+        @media (max-width: 900px) { body.theme-xmas .hero-scene { display: none; } }
+        @media (min-width: 641px) and (max-width: 900px) {
+            body.theme-xmas .hero-scene { display: block; bottom: 70px; transform: scale(.66); transform-origin: right bottom; }
+            body.theme-xmas .hero h1 { padding-right: 190px; }
+            body.theme-xmas .hero { padding-top: 34px; }
         }
         @media (max-width: 640px) {
             body.theme-xmas .hero {
@@ -1631,6 +1682,14 @@
             content: ''; margin-left: auto; width: 15px; height: 15px;
             background: var(--xi-pinecone) center / 17px 17px no-repeat; opacity: .45;
         }
+        /* 板块胶囊：底边一条细拐杖糖，选中时整条亮起来 */
+        body.theme-xmas #board-grid .board-cell {
+            box-shadow: inset 0 -2px 0 0 rgba(217, 78, 88, .35);
+        }
+        body.theme-xmas #board-grid .board-cell.active,
+        body.theme-xmas #board-grid .board-cell:hover {
+            box-shadow: inset 0 -2px 0 0 rgba(217, 78, 88, .9);
+        }
         body.theme-xmas .trend-card {
             background-image: var(--xi-candy);
             background-repeat: no-repeat;
@@ -1643,12 +1702,14 @@
             background-position: left 16px bottom 14px;
             background-size: 18px 18px;
         }
-        /* 卡片里再挂两件：左下角冬青、右下角拐杖糖（圣诞袜还在更右边） */
+        /* 卡片里再挂两件：左下角冬青、右下角拐杖糖（圣诞袜还在更右边）+ 左边一条竖的拐杖糖 */
         body.theme-xmas .post-card {
-            background-image: var(--deco-a, var(--xi-holly)), var(--deco-b, var(--xi-candy));
-            background-repeat: no-repeat, no-repeat;
-            background-position: right 50px bottom 16px, right 84px bottom 3px;
-            background-size: 30px 30px, 23px 23px;
+            background-image:
+                repeating-linear-gradient(45deg, #d94e58 0 9px, #fdf6ee 9px 18px),
+                var(--deco-a, var(--xi-holly)), var(--deco-b, var(--xi-candy));
+            background-repeat: no-repeat, no-repeat, no-repeat;
+            background-position: left top, right 50px bottom 16px, right 84px bottom 3px;
+            background-size: 5px 100%, 30px 30px, 23px 23px;
         }
         /* 每张卡随机一对小物，八种搭配轮着来 */
         body.theme-xmas .post-card.xmas-deco-1 { --deco-a: var(--xi-holly);   --deco-b: var(--xi-candy); }
@@ -1826,7 +1887,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=12').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=13').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -1905,6 +1966,14 @@
                     <div><strong>—</strong><small>同学</small></div>
                     <div><strong>—</strong><small>今日新帖</small></div>
                 </div>
+            </div>
+            <div class="hero-scene" aria-hidden="true">
+                <span class="hs-moon"></span>
+                <span class="hs-ground"></span>
+                <span class="hs-tree hs-t1"></span>
+                <span class="hs-tree hs-t2"></span>
+                <span class="hs-tree hs-t3"></span>
+                <span class="hs-house"><i></i><i></i></span>
             </div>
         </section>
 
@@ -4225,6 +4294,10 @@
     </script>
 </body>
 </html>
+
+
+
+
 
 
 
