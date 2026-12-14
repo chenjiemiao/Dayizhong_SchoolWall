@@ -1913,9 +1913,8 @@
         <button class="side-btn" id="theme-toggle" onclick="toggleTheme()" title="主题">🌙</button>
         <div class="music-btn" id="music-toggle" onclick="toggleMusic()" title="音乐">🔇</div>
     </div>
-    <audio id="bgm" loop preload="none">
-        <source src="https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/bgm.m4a" type="audio/mp4">
-    </audio>
+    <audio id="bgm" loop preload="none"
+        src="https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/bgm.m4a"></audio>
     <div id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src=""></div>
 
     <script>
@@ -2898,6 +2897,20 @@
         let userPaused = false; // 用户自己按了暂停，就别再自作聪明地自动播
         let mediaStarted = false;
         bgm.volume = 0.6;
+
+        // 圣诞主题换一首 BGM，切回普通主题换回来；正在放的会在新曲子上接着放
+        const BGM_NORMAL = 'https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/bgm.m4a';
+        const BGM_XMAS = 'https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/XmasBGM.mp3';
+        function applyBgmSource() {
+            const want = document.body.classList.contains('theme-xmas') ? BGM_XMAS : BGM_NORMAL;
+            if (bgm.getAttribute('src') === want) return;
+            const wasPlaying = !bgm.paused;
+            bgm.setAttribute('src', want);
+            bgm.load();
+            if (wasPlaying) bgm.play().catch(() => {});
+        }
+        applyBgmSource();
+        new MutationObserver(applyBgmSource).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
         function setMusicUI(playing) {
             isPlaying = playing;
