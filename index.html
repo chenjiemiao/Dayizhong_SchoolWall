@@ -113,12 +113,14 @@
             background: var(--xmas-snow-dark) center / contain no-repeat; opacity: .5; vertical-align: -1px;
         }
         body.theme-xmas .card { position: relative; overflow: hidden; }
-        body.theme-xmas .card::before {
-            content: ''; position: absolute; left: 22px; right: 22px; top: 5px; height: 9px; pointer-events: none;
+        body.theme-xmas .card {
+            background-color: rgba(10, 8, 9, .82);
             background-image:
                 radial-gradient(circle 2.2px at 6px 5px, rgba(226, 116, 128, .95), rgba(226, 116, 128, 0) 72%),
                 radial-gradient(circle 2.2px at 28px 5px, rgba(240, 203, 141, .95), rgba(240, 203, 141, 0) 72%);
-            background-size: 44px 9px; background-repeat: repeat-x; opacity: .5;
+            background-size: 44px 9px;
+            background-repeat: repeat-x;
+            background-position: 14px 13px;
         }
         body.theme-xmas .logo::before {
             content: ''; width: 12px; height: 12px; border-radius: 0; background: var(--xmas-bell) center / contain no-repeat;
@@ -126,11 +128,11 @@
         }
         body.theme-xmas .card::after {
             content: ''; position: absolute; right: 18px; bottom: 16px; width: 24px; height: 24px;
-            background: var(--xmas-gift) center / contain no-repeat; opacity: .16; pointer-events: none;
+            background: var(--xmas-gift) center / contain no-repeat; opacity: .3; pointer-events: none;
         }
         body.theme-xmas .entry::after {
             content: ''; position: absolute; right: 52px; top: 50%; width: 13px; height: 13px; margin-top: -6px;
-            background: var(--xmas-candy) center / contain no-repeat; opacity: .6; pointer-events: none;
+            background: var(--xmas-candy) center / contain no-repeat; opacity: .85; pointer-events: none;
         }
         body.theme-xmas .sec-title::before {
             content: ''; width: 13px; height: 13px; border-radius: 0;
@@ -142,7 +144,20 @@
             background: repeating-linear-gradient(45deg, rgba(226, 116, 128, .5) 0 7px, rgba(255, 255, 255, .45) 7px 14px);
             opacity: .5;
         }
+        /* 彩带边框：与墙主页帖子卡同一套 */
+        body.theme-xmas .card { position: relative; }
+        body.theme-xmas .card::before {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 3px; pointer-events: none;
+            background: repeating-linear-gradient(45deg, #e2747f 0 10px, #f6d6a2 10px 20px);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            opacity: .8;
+        }
+        body.theme-xmas .card { border-color: transparent; }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas .logo::after { animation: none; } }
+
 
         * { box-sizing: border-box; }
         html, body { max-width: 100%; overflow-x: hidden; }
@@ -733,3 +748,6 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
 </body>
 </html>
+
+
+
