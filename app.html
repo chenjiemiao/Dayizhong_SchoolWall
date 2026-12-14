@@ -1257,6 +1257,31 @@
             to { background-position: 0 340px, -140px 250px, 90px 470px, -60px 300px, 120px 520px, -90px 400px, 0 620px, -120px 780px; }
         }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas::after { animation: none; } }
+        /* 真会往下落的雪：每片独立大小 / 速度 / 摆动，钉在视口上不跟页面滚 */
+        .xmas-fall { display: none; }
+        body.theme-xmas .xmas-fall {
+            display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+        }
+        .xmas-fall i {
+            position: absolute; top: 0; left: var(--x, 50vw); width: var(--s, 3px); height: var(--s, 3px);
+            margin-top: -8vh; will-change: transform;
+            animation: flakeFall var(--d, 14s) linear var(--delay, 0s) infinite;
+        }
+        .xmas-fall i b {
+            display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+            opacity: var(--o, .6); filter: blur(var(--b, 0px)); box-shadow: 0 0 5px rgba(255, 255, 255, .45);
+            animation: flakeSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+        }
+        @keyframes flakeFall {
+            from { transform: translate3d(0, 0, 0); }
+            to   { transform: translate3d(var(--dx, 0px), 118vh, 0); }
+        }
+        @keyframes flakeSway {
+            from { transform: translateX(calc(var(--amp, 10px) * -1)); }
+            to   { transform: translateX(var(--amp, 10px)); }
+        }
+        body.theme-xmas.light-theme .xmas-fall i b { background: #90b3d3; box-shadow: 0 0 5px rgba(255, 255, 255, .85); }
+        @media (prefers-reduced-motion: reduce) { body.theme-xmas .xmas-fall { display: none; } }
         /* 满屏圣诞彩灯光斑：散在整个视口，明暗呼吸，像夜里远处一串串灯 */
         .xmas-bokeh { display: none; }
         body.theme-xmas .xmas-bokeh { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
@@ -1862,12 +1887,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=14').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=15').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
     <!-- 圣诞氛围：满屏暖色光斑 + 两侧散落的挂件，只在圣诞主题下显示 -->
     <div class="xmas-bokeh" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="xmas-fall" id="xmas-fall" aria-hidden="true"></div>
     <div class="xmas-gutter" aria-hidden="true">
         <span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span>
         <span class="g5"></span><span class="g6"></span><span class="g7"></span><span class="g8"></span>
@@ -3404,7 +3430,37 @@
             var on = owned && localStorage.getItem('xmas_theme_off') !== '1';
             document.body.classList.toggle('theme-xmas', on);
             renderXmasBtn();
+            xmasFallSync();
             return on;
+        }
+
+        /* 生成会往下落的雪；只在圣诞主题下、且没有开「减少动态」时挂上 */
+        var xmasFallCount = 0;
+        function xmasFallSync() {
+            var box = document.getElementById('xmas-fall');
+            if (!box) return;
+            var on = document.body.classList.contains('theme-xmas');
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!on || reduce) { if (xmasFallCount) { box.innerHTML = ''; xmasFallCount = 0; } return; }
+            if (xmasFallCount) return;
+            var w = window.innerWidth;
+            var n = w < 640 ? 40 : (w < 1100 ? 62 : 88);
+            var html = '';
+            for (var i = 0; i < n; i++) {
+                var s = (Math.random() * 4.2 + 1.8).toFixed(1);
+                var d = (Math.random() * 10 + 9).toFixed(1);
+                var delay = (-Math.random() * 19).toFixed(1);
+                var o = (Math.random() * .5 + .42).toFixed(2);
+                var amp = (Math.random() * 20 + 5).toFixed(0);
+                var dx = (Math.random() * 140 - 70).toFixed(0);
+                var sw = (Math.random() * 3 + 2.4).toFixed(1);
+                var b = s > 4.6 ? .7 : 0;
+                html += '<i style="--x:' + (Math.random() * 100).toFixed(2) + 'vw;--s:' + s + 'px;--d:' + d +
+                    's;--delay:' + delay + 's;--o:' + o + ';--amp:' + amp + 'px;--dx:' + dx + 'px;--sw:' + sw +
+                    's;--b:' + b + 'px"><b></b></i>';
+            }
+            box.innerHTML = html;
+            xmasFallCount = n;
         }
         function renderXmasBtn() {
             var btn = document.getElementById('theme-toggle');
@@ -3431,6 +3487,7 @@
             document.body.classList.toggle('theme-xmas', !!on);
             renderXmasBtn();
             pfRenderThemes();
+            xmasFallSync();
         }
         // 先用本地缓存点亮，避免登录后白闪一下
         applyXmasTheme();
@@ -4436,6 +4493,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 
