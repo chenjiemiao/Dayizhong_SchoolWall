@@ -1220,6 +1220,74 @@
         body.theme-xmas .logo::before { background: #c8545e; }
         /* 圣诞主题是深色皮肤，和浅色主题二选一 */
         body.theme-xmas.light-theme { background: var(--bg-color); }
+    /* ===== V16-H 圣诞装饰：板块、按钮、帖子预览都带一点 ===== */
+        body.theme-xmas {
+            --xmas-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b878' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2.8v18.4M3.9 7.4l16.2 9.2M20.1 7.4L3.9 16.6'/%3E%3Cpath d='M12 6.4l2.2-2.2M12 6.4L9.8 4.2M12 17.6l2.2 2.2M12 17.6l-2.2 2.2M5.4 10.2l.2-3M5.4 13.8l.2 3M18.6 10.2l-.2-3M18.6 13.8l-.2 3'/%3E%3C/svg%3E");
+            --xmas-snow-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d0c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2.8v18.4M3.9 7.4l16.2 9.2M20.1 7.4L3.9 16.6'/%3E%3Cpath d='M12 6.4l2.2-2.2M12 6.4L9.8 4.2M12 17.6l2.2 2.2M12 17.6l-2.2 2.2'/%3E%3C/svg%3E");
+            --xmas-tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l4.6 6.3h-2.6l4 5.6h-4.6l3.4 4.9H7.2l3.4-4.9H6l4-5.6H7.4z' fill='%23e3b878'/%3E%3Crect x='11' y='19.1' width='2' height='2.7' rx='.6' fill='%23b98a48'/%3E%3C/svg%3E");
+        }
+        @keyframes xmasTurn { to { transform: rotate(360deg); } }
+
+        /* 顶栏 logo 后面一朵慢慢转的雪花 */
+        body.theme-xmas .logo::after {
+            content: ''; display: inline-block; width: 10px; height: 10px; margin-left: 7px;
+            background: var(--xmas-snow) center / contain no-repeat; opacity: .7; vertical-align: -1px;
+            animation: xmasTurn 26s linear infinite;
+        }
+        /* 欢迎面板右上角一大片很淡的雪花 */
+        body.theme-xmas .hero::after {
+            content: ''; position: absolute; right: 26px; top: 20px; width: 52px; height: 52px;
+            background: var(--xmas-snow) center / contain no-repeat; opacity: .09; pointer-events: none;
+        }
+        /* 帖子预览：顶部一串彩灯 + 右下角一片雪花 */
+        body.theme-xmas .post-card { overflow: hidden; position: relative; }
+        body.theme-xmas .post-card::before {
+            content: ''; position: absolute; left: 18px; right: 18px; top: 4px; height: 9px; pointer-events: none;
+            background-image:
+                radial-gradient(circle 2.2px at 6px 5px, rgba(226, 116, 128, .95), rgba(226, 116, 128, 0) 72%),
+                radial-gradient(circle 2.2px at 28px 5px, rgba(240, 203, 141, .95), rgba(240, 203, 141, 0) 72%);
+            background-size: 44px 9px; background-repeat: repeat-x;
+            opacity: .55; transition: opacity .25s;
+        }
+        body.theme-xmas .post-card:hover::before { opacity: .95; }
+        body.theme-xmas .post-card::after {
+            content: ''; position: absolute; right: 15px; bottom: 13px; width: 12px; height: 12px;
+            background: var(--xmas-snow) center / contain no-repeat; opacity: .26; pointer-events: none;
+        }
+        /* 主按钮：右边一片深色雪花 */
+        body.theme-xmas .hero-btn:not(.ghost)::after {
+            content: ''; display: inline-block; width: 12px; height: 12px; margin-left: 2px;
+            background: var(--xmas-snow-dark) center / contain no-repeat; opacity: .5; vertical-align: -1px;
+        }
+        /* 板块胶囊 / 最新热门：选中的那颗多一朵雪花 */
+        body.theme-xmas .board-cell.active::after,
+        body.theme-xmas .feed-tabs button.is-active::after {
+            content: ''; display: inline-block; width: 9px; height: 9px; margin-left: 4px;
+            background: var(--xmas-snow) center / contain no-repeat; opacity: .85; vertical-align: -1px;
+        }
+        /* 搜索框右端一片雪花 */
+        body.theme-xmas #search-input {
+            background-image: var(--xmas-snow) !important;
+            background-repeat: no-repeat !important;
+            background-position: right 13px center !important;
+            background-size: 13px 13px !important;
+            padding-right: 38px !important;
+        }
+        /* 侧栏榜单标题前一棵小树 */
+        body.theme-xmas .trend-title::before {
+            content: ''; display: inline-block; width: 13px; height: 13px; margin-right: 7px;
+            background: var(--xmas-tree) center / contain no-repeat; vertical-align: -2px;
+        }
+        /* 签到卡片顶部也挂一串灯 */
+        body.theme-xmas .checkin-pop { overflow: hidden; }
+        body.theme-xmas .checkin-pop::before {
+            content: ''; position: absolute; left: 14px; right: 14px; top: 3px; height: 8px; pointer-events: none;
+            background-image: radial-gradient(circle 2px at 6px 4px, rgba(240, 203, 141, .9), rgba(240, 203, 141, 0) 72%);
+            background-size: 38px 8px; background-repeat: repeat-x; opacity: .5;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.theme-xmas .logo::after { animation: none; }
+        }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
