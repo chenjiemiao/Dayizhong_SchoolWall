@@ -3453,7 +3453,8 @@
         function pfRenderBgs() {
             const box = document.getElementById('pf-bgs');
             if (!box) return;
-            const xmas = (pfMe.titles || []).some((t) => String(t).indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1);
+            const owned = Array.isArray(pfMe.bg_owned) ? pfMe.bg_owned : [];
+            const xmas = owned.indexOf('xmas') !== -1 || (pfMe.titles || []).some((t) => String(t).indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1);
             const opts = [{ id: '', label: '默认' }].concat(xmas ? [{ id: 'xmas', label: '圣诞雪夜' }] : []);
             box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">主页背景</p>' + opts.map((o) => {
                 const active = (pfMe.bg || '') === o.id;
