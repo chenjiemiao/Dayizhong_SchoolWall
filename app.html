@@ -1130,6 +1130,96 @@
         @media (max-width: 640px) {
             .checkin-pop { top: 54px; right: 8px; left: 8px; width: auto; max-height: calc(100vh - 80px); overflow: auto; }
         }
+    /* ===== V16-G 圣诞主题（拥有「初雪之约」头衔自动开启） =====
+           配色：松林黑底 + 暖金强调 + 一点点圣诞红。强调色依然只有一种，不走花哨路线。 */
+        body.theme-xmas {
+            --bg-color: #070d0a;
+            --bg-grad:
+                radial-gradient(1100px 620px at 88% -10%, rgba(227, 184, 120, .10) 0%, rgba(227, 184, 120, 0) 62%),
+                radial-gradient(900px 520px at 4% 6%, rgba(74, 150, 110, .10) 0%, rgba(74, 150, 110, 0) 60%),
+                linear-gradient(170deg, #070d0a 0%, #08110d 58%, #050a08 100%);
+            --surface: #0c1712;
+            --surface-2: #101d16;
+            --panel-bg: rgba(12, 23, 18, .94);
+            --panel-solid: #0c1712;
+            --ink: #f3f0e8;
+            --ink-2: #c6cec6;
+            --ink-3: #8b9a91;
+            --rose: #e3b878;
+            --rose-deep: #c99a55;
+            --line: rgba(227, 184, 120, .13);
+            --line-2: rgba(227, 184, 120, .24);
+            --line-soft: rgba(227, 184, 120, .09);
+            --p50: #101a15; --p100: #15221b; --p200: #1d2c23;
+            --p400: #b98a48; --p500: #f0cb8d; --p600: #e3b878; --p700: #f2d9ae;
+            --accent-color: #e3b878;
+            --accent-hover: #f0cb8d;
+            --accent-soft: #15221b;
+            --grade: linear-gradient(135deg, #f4d7a1 0%, #e3b878 48%, #b98a48 100%);
+        }
+        /* 背景：视频压暗成冷调，前面罩一层松绿 */
+        body.theme-xmas .bg-media video { opacity: .62; filter: saturate(.85) hue-rotate(-6deg); }
+        body.theme-xmas .bg-media .bg-mask {
+            background: linear-gradient(180deg, rgba(7, 13, 10, .44) 0%, rgba(7, 13, 10, .66) 55%, rgba(6, 10, 8, .88) 100%); }
+        /* 一层几乎看不见的雪点，飘得很慢，只做氛围 */
+        body.theme-xmas::after {
+            content: ''; position: fixed; inset: -60px 0 0 0; z-index: 1; pointer-events: none;
+            background-image:
+                radial-gradient(1.6px 1.6px at 24px 42px, rgba(255, 255, 255, .5), transparent 60%),
+                radial-gradient(1.2px 1.2px at 160px 120px, rgba(255, 255, 255, .38), transparent 60%),
+                radial-gradient(2px 2px at 260px 60px, rgba(255, 255, 255, .3), transparent 60%);
+            background-size: 320px 320px, 240px 240px, 460px 460px;
+            opacity: .38;
+            animation: xmasSnow 120s linear infinite;
+        }
+        @keyframes xmasSnow {
+            from { background-position: 0 0, 0 0, 0 0; }
+            to { background-position: 0 320px, -140px 240px, 90px 460px; }
+        }
+        @media (prefers-reduced-motion: reduce) { body.theme-xmas::after { animation: none; } }
+        /* 面板与卡片：深绿玻璃 + 一道金色发丝高光 */
+        body.theme-xmas .hero {
+            background:
+                radial-gradient(720px 320px at 96% -20%, rgba(227, 184, 120, .10), transparent 65%),
+                linear-gradient(160deg, rgba(16, 29, 22, .93), rgba(10, 19, 15, .95));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 22px 60px rgba(0, 0, 0, .45);
+        }
+        body.theme-xmas .post-card { background: rgba(12, 23, 18, .9); }
+        body.theme-xmas .post-card:hover { background: rgba(16, 29, 22, .95); border-color: rgba(227, 184, 120, .18); }
+        /* 胶囊与输入：底色从暖黑换成松绿 */
+        body.theme-xmas .board-cell,
+        body.theme-xmas .feed-tabs button,
+        body.theme-xmas .filter-btn,
+        body.theme-xmas #search-input,
+        body.theme-xmas .btn-icon,
+        body.theme-xmas .online-pill,
+        body.theme-xmas .hero-btn.ghost { background: rgba(12, 23, 18, .8); }
+        body.theme-xmas .board-cell:hover,
+        body.theme-xmas .feed-tabs button:hover,
+        body.theme-xmas .filter-btn:hover,
+        body.theme-xmas .btn-icon:hover,
+        body.theme-xmas .hero-btn.ghost:hover { background: rgba(18, 33, 26, .92); }
+        body.theme-xmas .board-cell.active,
+        body.theme-xmas .feed-tabs button.is-active,
+        body.theme-xmas .filter-btn.active { background: rgba(227, 184, 120, .15); color: var(--rose); }
+        body.theme-xmas .board-cell.active .board-name { color: var(--rose); }
+        body.theme-xmas .post-tag { background: rgba(227, 184, 120, .13) !important; color: #e9c887 !important; }
+        body.theme-xmas .days-badge::before { background: rgba(227, 184, 120, .8); }
+        /* 主按钮与顶栏发帖：跟随圣诞金 */
+        body.theme-xmas .hero-btn {
+            background: linear-gradient(135deg, #f7e3bd, #e3b878 62%, #c99a55);
+            color: #2a1d0c;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 12px 26px -16px rgba(227, 184, 120, .55);
+        }
+        body.theme-xmas .hero-btn:hover { background: linear-gradient(135deg, #fdf0d6, #ecc78c 62%, #d3a660); }
+        body.theme-xmas .hero-btn.ghost { background: rgba(12, 23, 18, .8); color: var(--ink-2); }
+        body.theme-xmas #nav-publish { background: rgba(227, 184, 120, .16) !important; color: var(--rose) !important; }
+        body.theme-xmas .hero-stats strong { color: #f7efdf; }
+        body.theme-xmas .ck-btn { background: var(--accent-color); color: #22180a; }
+        /* 圣诞红只用在小面积点睛 */
+        body.theme-xmas .logo::before { background: #c8545e; }
+        /* 圣诞主题是深色皮肤，和浅色主题二选一 */
+        body.theme-xmas.light-theme { background: var(--bg-color); }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -1170,7 +1260,7 @@
     <header class="header">
         <div class="logo" onclick="closeDetail()">达一中 · 校园墙</div>
         <div class="controls">
-            <button class="btn-icon" onclick="openPublish()" style="margin-right:8px;border:0;background:rgba(230,160,183,.16);color:var(--rose)"><span class="ico-btn" data-icon="pen"></span>发帖</button>
+            <button class="btn-icon" id="nav-publish" onclick="openPublish()" style="margin-right:8px;border:0;background:rgba(230,160,183,.16);color:var(--rose)"><span class="ico-btn" data-icon="pen"></span>发帖</button>
             <button class="btn-icon" id="notice-btn" onclick="openNotices()" style="margin-right:8px;"><span class="ico-btn" data-icon="bell"></span></button>
             <button class="btn-icon" id="account-btn" onclick="openProfile()"><span class="ico-btn" data-icon="user"></span>登录</button>
         </div>
@@ -2311,6 +2401,7 @@
                 const d = await r.json();
                 if (d.code !== 200) { markCheckinPill(0); return; }
                 const u = d.user || {};
+                applyXmasTheme(u.titles || []);
                 const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
                 markCheckinPill(u.checkin_last === today ? (u.checkin_streak || 1) : 0);
                 window.__checkinTotal = u.checkin_total || 0;
@@ -2409,10 +2500,58 @@
         if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); themeBtn.innerHTML = '☀️'; }
         else { themeBtn.innerHTML = '🌙'; }
         function toggleTheme() {
+            // 有圣诞主题的账号，这个按钮就是圣诞主题的开关
+            if (titlesHaveXmas(cachedTitles())) {
+                var on = !document.body.classList.contains('theme-xmas');
+                localStorage.setItem('xmas_theme_off', on ? '0' : '1');
+                document.body.classList.toggle('theme-xmas', on);
+                if (on) {
+                    document.body.classList.remove('light-theme');
+                    localStorage.setItem('theme', 'dark');
+                }
+                renderXmasBtn();
+                return;
+            }
             document.body.classList.toggle('light-theme');
             if (document.body.classList.contains('light-theme')) { localStorage.setItem('theme', 'light'); themeBtn.innerHTML = '☀️'; } 
             else { localStorage.setItem('theme', 'dark'); themeBtn.innerHTML = '🌙'; }
         }
+
+        function cachedTitles() {
+            try { return JSON.parse(localStorage.getItem('wall_titles') || '[]'); } catch (e) { return []; }
+        }
+
+        /* ===== 圣诞主题：拥有「初雪之约」头衔自动获得 ===== */
+        function titlesHaveXmas(list) {
+            return (list || []).some(function (t) {
+                var s = String(t);
+                return s.indexOf('初雪') >= 0 || s.indexOf('圣诞') >= 0;
+            });
+        }
+        function applyXmasTheme(titles) {
+            if (titles) { try { localStorage.setItem('wall_titles', JSON.stringify(titles)); } catch (e) { } }
+            var list = titles;
+            if (!list) { try { list = JSON.parse(localStorage.getItem('wall_titles') || '[]'); } catch (e) { list = []; } }
+            var owned = titlesHaveXmas(list);
+            var on = owned && localStorage.getItem('xmas_theme_off') !== '1';
+            document.body.classList.toggle('theme-xmas', on);
+            if (on) document.body.classList.remove('light-theme');
+            renderXmasBtn();
+            return on;
+        }
+        function renderXmasBtn() {
+            var btn = document.getElementById('theme-toggle');
+            if (!btn) return;
+            if (document.body.classList.contains('theme-xmas')) {
+                btn.innerHTML = '❄️';
+                btn.title = '圣诞主题 · 点一下换成普通主题';
+            } else {
+                btn.innerHTML = document.body.classList.contains('light-theme') ? '☀️' : '🌙';
+                btn.title = '主题';
+            }
+        }
+        // 先用本地缓存点亮，避免登录后白闪一下
+        applyXmasTheme();
 
         const bgm = document.getElementById('bgm');
         const musicBtn = document.getElementById('music-toggle');
@@ -2564,7 +2703,10 @@
                 method: 'POST',
                 headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
                 body: JSON.stringify(Object.assign({ token }, data || {}))
-            }).then((r) => r.json()).catch(() => ({ code: -1, message: '网络请求失败' }));
+            }).then((r) => r.json()).then(function (res) {
+                if (action === 'me' && res && res.code === 200 && res.user) applyXmasTheme(res.user.titles);
+                return res;
+            }).catch(() => ({ code: -1, message: '网络请求失败' }));
         }
 
         function openProfile() {

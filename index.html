@@ -42,6 +42,56 @@
             --ok: #2f9c6a;
         }
 
+        /* ===== 圣诞主题：拥有「初雪之约」头衔自动获得（配色与墙主页一致） ===== */
+        body.theme-xmas {
+            --bg: #070d0a;
+            --bg-2: #08110d;
+            --ink: #f3f0e8;
+            --ink-2: #c6cec6;
+            --ink-3: #8b9a91;
+            --line: rgba(227, 184, 120, 0.13);
+            --line-2: rgba(227, 184, 120, 0.24);
+            --surface: rgba(12, 23, 18, 0.58);
+            --surface-2: rgba(16, 29, 22, 0.72);
+            --rose: #e3b878;
+            --rose-deep: #c99a55;
+            --grad: linear-gradient(135deg, #f7e3bd 0%, #e3b878 100%);
+            background:
+                radial-gradient(1200px 600px at 78% -10%, rgba(227, 184, 120, 0.10) 0%, rgba(227, 184, 120, 0) 62%),
+                radial-gradient(900px 520px at 0% 8%, rgba(74, 150, 110, 0.10) 0%, rgba(74, 150, 110, 0) 60%),
+                linear-gradient(180deg, #070d0a 0%, #08110d 100%);
+        }
+        body.theme-xmas .bg-media video { opacity: .58; filter: saturate(.8) hue-rotate(-6deg); }
+        body.theme-xmas::after {
+            content: ''; position: fixed; inset: -60px 0 0 0; z-index: 1; pointer-events: none;
+            background-image:
+                radial-gradient(1.6px 1.6px at 24px 42px, rgba(255, 255, 255, .5), transparent 60%),
+                radial-gradient(1.2px 1.2px at 160px 120px, rgba(255, 255, 255, .38), transparent 60%),
+                radial-gradient(2px 2px at 260px 60px, rgba(255, 255, 255, .3), transparent 60%);
+            background-size: 320px 320px, 240px 240px, 460px 460px;
+            opacity: .38;
+            animation: xmasSnow 120s linear infinite;
+        }
+        @keyframes xmasSnow {
+            from { background-position: 0 0, 0 0, 0 0; }
+            to { background-position: 0 320px, -140px 240px, 90px 460px; }
+        }
+        @media (prefers-reduced-motion: reduce) { body.theme-xmas::after { animation: none; } }
+        body.theme-xmas .btn-primary { color: #2a1d0c; }
+        body.theme-xmas h1 span {
+            background: linear-gradient(118deg, #f8e6c4 0%, #e3b878 52%, #c99a55 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+        }
+        body.theme-xmas .btn-primary {
+            background: linear-gradient(135deg, #f7e3bd 0%, #e6bd82 58%, #d2a463 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 14px 30px -16px rgba(227, 184, 120, .6);
+        }
+        body.theme-xmas .btn-primary:hover {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 34px -16px rgba(227, 184, 120, .65);
+        }
+        body.theme-xmas .stat.live b { color: var(--rose); }
+        body.theme-xmas .logo::before { background: #c8545e; }
+
         * { box-sizing: border-box; }
         html, body { max-width: 100%; overflow-x: hidden; }
 
@@ -611,6 +661,22 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
             out.textContent = '网络请求失败';
         }
     }
+</script>
+
+<script>
+    // 拥有「初雪之约」头衔的账号，首页也自动切成圣诞主题
+    (function () {
+        try {
+            var list = JSON.parse(localStorage.getItem('wall_titles') || '[]');
+            var owned = (list || []).some(function (t) {
+                var s = String(t);
+                return s.indexOf('初雪') >= 0 || s.indexOf('圣诞') >= 0;
+            });
+            if (owned && localStorage.getItem('xmas_theme_off') !== '1') {
+                document.body.classList.add('theme-xmas');
+            }
+        } catch (e) { }
+    })();
 </script>
 
 </body>
