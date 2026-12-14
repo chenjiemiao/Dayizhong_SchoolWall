@@ -1135,31 +1135,31 @@
             .checkin-pop { top: 54px; right: 8px; left: 8px; width: auto; max-height: calc(100vh - 80px); overflow: auto; }
         }
     /* ===== V16-G 圣诞主题（拥有「初雪之约」头衔自动开启） =====
-           配色：松林黑底 + 暖金强调 + 一点点圣诞红。强调色依然只有一种，不走花哨路线。 */
+           配色：深松林绿底 + 圣诞红做主色，金色只留在铃铛、星星这些小挂件上。 */
         body.theme-xmas {
-            --bg-color: #070d0a;
+            --bg-color: #06120c;
             --bg-grad:
-                radial-gradient(1100px 620px at 88% -10%, rgba(227, 184, 120, .10) 0%, rgba(227, 184, 120, 0) 62%),
-                radial-gradient(900px 520px at 4% 6%, rgba(74, 150, 110, .10) 0%, rgba(74, 150, 110, 0) 60%),
-                linear-gradient(170deg, #070d0a 0%, #08110d 58%, #050a08 100%);
-            --surface: #0c1712;
-            --surface-2: #101d16;
-            --panel-bg: rgba(12, 23, 18, .94);
-            --panel-solid: #0c1712;
-            --ink: #f3f0e8;
-            --ink-2: #c6cec6;
-            --ink-3: #8b9a91;
-            --rose: #e3b878;
-            --rose-deep: #c99a55;
-            --line: rgba(227, 184, 120, .13);
-            --line-2: rgba(227, 184, 120, .24);
-            --line-soft: rgba(227, 184, 120, .09);
-            --p50: #101a15; --p100: #15221b; --p200: #1d2c23;
-            --p400: #b98a48; --p500: #f0cb8d; --p600: #e3b878; --p700: #f2d9ae;
-            --accent-color: #e3b878;
-            --accent-hover: #f0cb8d;
-            --accent-soft: #15221b;
-            --grade: linear-gradient(135deg, #f4d7a1 0%, #e3b878 48%, #b98a48 100%);
+                radial-gradient(1100px 620px at 88% -10%, rgba(214, 74, 86, .16) 0%, rgba(214, 74, 86, 0) 62%),
+                radial-gradient(900px 520px at 4% 6%, rgba(58, 156, 106, .16) 0%, rgba(58, 156, 106, 0) 60%),
+                linear-gradient(170deg, #06120c 0%, #081910 58%, #040d08 100%);
+            --surface: #0b1d14;
+            --surface-2: #0f2619;
+            --panel-bg: rgba(11, 29, 20, .94);
+            --panel-solid: #0b1d14;
+            --ink: #f3f4ec;
+            --ink-2: #c1cec4;
+            --ink-3: #83968a;
+            --rose: #e8626b;
+            --rose-deep: #c9454f;
+            --line: rgba(232, 98, 107, .14);
+            --line-2: rgba(232, 98, 107, .26);
+            --line-soft: rgba(232, 98, 107, .09);
+            --p50: #0d2117; --p100: #122b1c; --p200: #1a3626;
+            --p400: #c9454f; --p500: #ef7a82; --p600: #e8626b; --p700: #f59aa0;
+            --accent-color: #e8626b;
+            --accent-hover: #ef7a82;
+            --accent-soft: #122b1c;
+            --grade: linear-gradient(135deg, #f4909a 0%, #e8626b 48%, #b2333d 100%);
         }
         /* 背景：视频压暗成冷调，前面罩一层松绿 */
         body.theme-xmas .bg-media video { opacity: .66; filter: saturate(.9) hue-rotate(-6deg); }
@@ -1168,13 +1168,13 @@
         /* 一层几乎看不见的雪点，飘得很慢，只做氛围 */
         /* 雪点跟着页面走，不再钉在屏幕上 */
         body.theme-xmas { position: relative; }
-        /* 环境光：右上暖金、左下圣诞红、正上一点松绿，给整页一点节日温度 */
+        /* 环境光：右上圣诞红、左下深松绿，给整页一点节日温度 */
         body.theme-xmas::before {
             content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
             background:
-                radial-gradient(58vw 42vw at 94% -8%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 62%),
-                radial-gradient(46vw 38vw at 0% 102%, rgba(200, 84, 94, .13), rgba(200, 84, 94, 0) 66%),
-                radial-gradient(42vw 32vw at 46% -4%, rgba(74, 150, 110, .13), rgba(74, 150, 110, 0) 70%);
+                radial-gradient(58vw 42vw at 94% -8%, rgba(214, 74, 86, .22), rgba(214, 74, 86, 0) 62%),
+                radial-gradient(46vw 38vw at 0% 102%, rgba(58, 156, 106, .18), rgba(58, 156, 106, 0) 66%),
+                radial-gradient(42vw 32vw at 46% -4%, rgba(58, 156, 106, .12), rgba(58, 156, 106, 0) 70%);
         }
         body.theme-xmas::after {
             content: ''; position: absolute; left: 0; right: 0; top: -60px; bottom: 0; z-index: 0; pointer-events: none;
@@ -1215,7 +1215,7 @@
             body.theme-xmas .hero h1 { padding-right: 62px; }
         }
         body.theme-xmas .post-card { background: rgba(12, 23, 18, .9); }
-        body.theme-xmas .post-card:hover { background: rgba(16, 29, 22, .95); border-color: rgba(227, 184, 120, .18); }
+        body.theme-xmas .post-card:hover { background: rgba(16, 34, 24, .96); border-color: rgba(232, 98, 107, .26); }
         /* 胶囊与输入：底色从暖黑换成松绿 */
         body.theme-xmas .board-cell,
         body.theme-xmas .feed-tabs button,
@@ -1223,29 +1223,29 @@
         body.theme-xmas #search-input,
         body.theme-xmas .btn-icon,
         body.theme-xmas .online-pill,
-        body.theme-xmas .hero-btn.ghost { background: rgba(12, 23, 18, .8); }
+        body.theme-xmas .hero-btn.ghost { background: rgba(11, 29, 20, .82); }
         body.theme-xmas .board-cell:hover,
         body.theme-xmas .feed-tabs button:hover,
         body.theme-xmas .filter-btn:hover,
         body.theme-xmas .btn-icon:hover,
-        body.theme-xmas .hero-btn.ghost:hover { background: rgba(18, 33, 26, .92); }
+        body.theme-xmas .hero-btn.ghost:hover { background: rgba(17, 40, 28, .94); }
         body.theme-xmas .board-cell.active,
         body.theme-xmas .feed-tabs button.is-active,
-        body.theme-xmas .filter-btn.active { background: rgba(227, 184, 120, .15); color: var(--rose); }
-        body.theme-xmas .board-cell.active .board-name { color: var(--rose); }
-        body.theme-xmas .post-tag { background: rgba(227, 184, 120, .13) !important; color: #e9c887 !important; }
-        body.theme-xmas .days-badge::before { background: rgba(227, 184, 120, .8); }
-        /* 主按钮与顶栏发帖：跟随圣诞金 */
+        body.theme-xmas .filter-btn.active { background: rgba(232, 98, 107, .17); color: #f08a92; }
+        body.theme-xmas .board-cell.active .board-name { color: #f08a92; }
+        body.theme-xmas .post-tag { background: rgba(232, 98, 107, .16) !important; color: #f6a3a9 !important; }
+        body.theme-xmas .days-badge::before { background: rgba(232, 98, 107, .85); }
+        /* 主按钮与顶栏发帖：圣诞红实底，字用暖白 */
         body.theme-xmas .hero-btn {
-            background: linear-gradient(135deg, #f7e3bd, #e3b878 62%, #c99a55);
-            color: #2a1d0c;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 12px 26px -16px rgba(227, 184, 120, .55);
+            background: linear-gradient(135deg, #f07d85, #e8626b 58%, #bf3742);
+            color: #fff7f4;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 12px 26px -16px rgba(232, 98, 107, .6);
         }
-        body.theme-xmas .hero-btn:hover { background: linear-gradient(135deg, #fdf0d6, #ecc78c 62%, #d3a660); }
-        body.theme-xmas .hero-btn.ghost { background: rgba(12, 23, 18, .8); color: var(--ink-2); }
-        body.theme-xmas #nav-publish { background: rgba(227, 184, 120, .16) !important; color: var(--rose) !important; }
-        body.theme-xmas .hero-stats strong { color: #f7efdf; }
-        body.theme-xmas .ck-btn { background: var(--accent-color); color: #22180a; }
+        body.theme-xmas .hero-btn:hover { background: linear-gradient(135deg, #f7949b, #ef7a82 58%, #cc4550); }
+        body.theme-xmas .hero-btn.ghost { background: rgba(11, 29, 20, .82); color: var(--ink-2); }
+        body.theme-xmas #nav-publish { background: rgba(232, 98, 107, .18) !important; color: #f08a92 !important; }
+        body.theme-xmas .hero-stats strong { color: #f6f3e6; }
+        body.theme-xmas .ck-btn { background: var(--accent-color); color: #fff7f4; }
         /* 圣诞红只用在小面积点睛 */
         body.theme-xmas .logo::before {
             content: ''; width: 12px; height: 12px; border-radius: 0; margin-right: 7px; vertical-align: -2px;
@@ -1589,7 +1589,7 @@
         body.theme-xmas.light-theme {
             --bg-color: #f7f5ed;
             --bg-grad:
-                radial-gradient(1100px 620px at 88% -10%, rgba(168, 121, 47, .12) 0%, rgba(168, 121, 47, 0) 62%),
+                radial-gradient(1100px 620px at 88% -10%, rgba(214, 74, 86, .12) 0%, rgba(214, 74, 86, 0) 62%),
                 radial-gradient(900px 520px at 4% 6%, rgba(46, 104, 74, .09) 0%, rgba(46, 104, 74, 0) 60%),
                 linear-gradient(170deg, #f7f5ed 0%, #fbfaf3 58%, #f4f1e6 100%);
             --surface: #ffffff;
@@ -1597,20 +1597,20 @@
             --surface-blur: rgba(255, 255, 255, .9);
             --panel-bg: rgba(255, 255, 255, .94);
             --panel-solid: #ffffff;
-            --ink: #1c2b21;
-            --ink-2: #4a5860;
-            --ink-3: #85907f;
-            --rose: #a8792f;
-            --rose-deep: #8a6122;
-            --line: rgba(168, 121, 47, .18);
-            --line-2: rgba(168, 121, 47, .30);
-            --line-soft: rgba(168, 121, 47, .10);
-            --p50: #fbfaf3; --p100: #f5f2e6; --p200: #ece7d6;
-            --p400: #8a6122; --p500: #a8792f; --p600: #8a6122; --p700: #6d4b16;
-            --accent-color: #a8792f;
-            --accent-hover: #8a6122;
-            --accent-soft: #f5f2e6;
-            --grade: linear-gradient(135deg, #bf8f41 0%, #a8792f 48%, #7f5a1e 100%);
+            --ink: #17251b;
+            --ink-2: #46564b;
+            --ink-3: #7d8c80;
+            --rose: #2f7d52;
+            --rose-deep: #256940;
+            --line: rgba(47, 125, 82, .16);
+            --line-2: rgba(47, 125, 82, .28);
+            --line-soft: rgba(47, 125, 82, .09);
+            --p50: #f3f8f3; --p100: #e9f2ec; --p200: #d6e8dc;
+            --p400: #256940; --p500: #2f7d52; --p600: #256940; --p700: #1b5330;
+            --accent-color: #2f7d52;
+            --accent-hover: #256940;
+            --accent-soft: #eef5ee;
+            --grade: linear-gradient(135deg, #4f9b70 0%, #2f7d52 48%, #1d5c3c 100%);
             --header-bg: rgba(247, 245, 237, .88);
             --sh-sm: 0 1px 2px rgba(60, 48, 26, .06);
             --sh-md: 0 16px 36px -30px rgba(60, 48, 26, .26);
@@ -1623,19 +1623,19 @@
         /* 浅色下的环境光：暖金更亮、圣诞红更明显，别让白底太干净 */
         body.theme-xmas.light-theme::before {
             background:
-                radial-gradient(60vw 44vw at 92% -10%, rgba(226, 165, 78, .34), rgba(226, 165, 78, 0) 64%),
-                radial-gradient(48vw 40vw at 0% 102%, rgba(198, 82, 92, .20), rgba(198, 82, 92, 0) 66%),
-                radial-gradient(44vw 34vw at 46% -6%, rgba(52, 118, 84, .18), rgba(52, 118, 84, 0) 70%);
+                radial-gradient(60vw 44vw at 92% -10%, rgba(214, 74, 86, .22), rgba(214, 74, 86, 0) 64%),
+                radial-gradient(48vw 40vw at 0% 102%, rgba(47, 125, 82, .22), rgba(47, 125, 82, 0) 66%),
+                radial-gradient(44vw 34vw at 46% -6%, rgba(47, 125, 82, .14), rgba(47, 125, 82, 0) 70%);
         }
         /* 浅底上雪花要反过来画，不然全白看不见 */
         body.theme-xmas.light-theme::after {
             background-image:
                 radial-gradient(2.4px 2.4px at 30px 46px, rgba(46, 84, 62, .38), transparent 62%),
                 radial-gradient(1.5px 1.5px at 170px 130px, rgba(46, 84, 62, .26), transparent 62%),
-                radial-gradient(2.8px 2.8px at 268px 70px, rgba(168, 121, 47, .30), transparent 64%),
+                radial-gradient(2.8px 2.8px at 268px 70px, rgba(214, 74, 86, .30), transparent 64%),
                 radial-gradient(1.3px 1.3px at 96px 250px, rgba(46, 84, 62, .24), transparent 62%),
                 radial-gradient(2px 2px at 380px 300px, rgba(198, 82, 92, .22), transparent 62%),
-                radial-gradient(1.7px 1.7px at 520px 180px, rgba(168, 121, 47, .26), transparent 62%);
+                radial-gradient(1.7px 1.7px at 520px 180px, rgba(47, 125, 82, .28), transparent 62%);
             opacity: .62;
         }
         /* 浅底上松枝和灯串要更浓一点，不然白花花一片看不出圣诞 */
@@ -1647,10 +1647,10 @@
             filter: saturate(1.22) contrast(1.06);
         }
         body.theme-xmas.light-theme .post-card::after { opacity: 1; }
-        body.theme-xmas.light-theme .post-card { background: #fffdf6; border-color: rgba(168, 121, 47, .2);
-            box-shadow: 0 14px 34px -30px rgba(120, 90, 40, .38), 0 0 0 1px rgba(226, 165, 78, .1); }
-        body.theme-xmas.light-theme .post-card:hover { box-shadow: 0 18px 40px -30px rgba(120, 90, 40, .45), 0 0 0 1px rgba(226, 165, 78, .22); }
-        body.theme-xmas.light-theme .post-card:hover { background: #fff; border-color: rgba(168, 121, 47, .26); }
+        body.theme-xmas.light-theme .post-card { background: #fffdf6; border-color: rgba(47, 125, 82, .18);
+            box-shadow: 0 14px 34px -30px rgba(60, 90, 70, .34), 0 0 0 1px rgba(47, 125, 82, .08); }
+        body.theme-xmas.light-theme .post-card:hover { box-shadow: 0 18px 40px -30px rgba(60, 90, 70, .4), 0 0 0 1px rgba(214, 74, 86, .2); border-color: rgba(214, 74, 86, .24); }
+        body.theme-xmas.light-theme .post-card:hover { background: #fff; border-color: rgba(214, 74, 86, .26); }
         body.theme-xmas.light-theme .board-cell,
         body.theme-xmas.light-theme .feed-tabs button,
         body.theme-xmas.light-theme .filter-btn,
@@ -1665,11 +1665,11 @@
         body.theme-xmas.light-theme .hero-btn.ghost:hover { background: #fff; }
         body.theme-xmas.light-theme .board-cell.active,
         body.theme-xmas.light-theme .feed-tabs button.is-active,
-        body.theme-xmas.light-theme .filter-btn.active { background: rgba(168, 121, 47, .14); color: var(--rose); }
-        body.theme-xmas.light-theme .post-tag { background: rgba(168, 121, 47, .14) !important; color: #8a6122 !important; }
-        body.theme-xmas.light-theme .days-badge::before { background: rgba(168, 121, 47, .85); }
+        body.theme-xmas.light-theme .filter-btn.active { background: rgba(47, 125, 82, .14); color: var(--rose); }
+        body.theme-xmas.light-theme .post-tag { background: rgba(214, 74, 86, .12) !important; color: #b23a45 !important; }
+        body.theme-xmas.light-theme .days-badge::before { background: rgba(214, 74, 86, .8); }
         body.theme-xmas.light-theme .hero-stats strong { color: #1c2b21; }
-        body.theme-xmas.light-theme #nav-publish { background: rgba(168, 121, 47, .16) !important; color: #8a6122 !important; }
+        body.theme-xmas.light-theme #nav-publish { background: rgba(214, 74, 86, .13) !important; color: #b23a45 !important; }
         body.theme-xmas.light-theme .ck-btn { background: var(--accent-color); color: #fff; }
         /* 浅色下欢迎面板和榜单卡也换成浅底，装饰照旧挂着 */
         body.theme-xmas.light-theme .hero {
@@ -1683,10 +1683,10 @@
                 var(--xi-candy) no-repeat right 330px top 96px / 20px 20px,
                 var(--xi-nutcracker) no-repeat right 34px top 92px / 40px 40px,
                 var(--xmas-pine) repeat-x left bottom / auto 12px,
-                radial-gradient(680px 240px at 92% -30%, rgba(168, 121, 47, .16), rgba(168, 121, 47, 0) 70%),
-                radial-gradient(520px 200px at 4% 110%, rgba(46, 104, 74, .12), rgba(46, 104, 74, 0) 70%),
+                radial-gradient(680px 240px at 92% -30%, rgba(214, 74, 86, .16), rgba(214, 74, 86, 0) 70%),
+                radial-gradient(520px 200px at 4% 110%, rgba(47, 125, 82, .14), rgba(47, 125, 82, 0) 70%),
                 linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(250, 249, 242, .97));
-            border-color: rgba(168, 121, 47, .2);
+            border-color: rgba(47, 125, 82, .18);
         }
         @media (max-width: 640px) {
             body.theme-xmas.light-theme .hero {
@@ -1697,7 +1697,7 @@
                     var(--xi-holly) no-repeat right 96px top 58px / 20px 20px,
                     var(--xi-nutcracker) no-repeat right 12px top 82px / 28px 28px,
                     var(--xmas-pine) repeat-x left bottom / auto 10px,
-                    radial-gradient(420px 180px at 96% -20%, rgba(168, 121, 47, .16), rgba(168, 121, 47, 0) 70%),
+                    radial-gradient(420px 180px at 96% -20%, rgba(214, 74, 86, .16), rgba(214, 74, 86, 0) 70%),
                     linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(250, 249, 242, .97));
             }
         }
@@ -1711,7 +1711,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=7').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=8').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -4062,6 +4062,12 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
