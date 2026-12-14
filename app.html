@@ -1427,16 +1427,14 @@
         /* 欢迎面板：底部一条松枝，右侧一排雪人 / 树 / 礼物 / 胡桃夹子 / 姜饼人 / 彩球 / 冬青 / 拐杖糖 / 铃铛 */
         body.theme-xmas .hero {
             background:
-                var(--xmas-snow) no-repeat right 26px top 12px / 64px 64px,
-                var(--xi-tree) no-repeat right 160px top 22px / 40px 40px,
-                var(--xi-gift) no-repeat right 118px top 34px / 30px 30px,
-                var(--xi-snowman) no-repeat right 218px top 34px / 32px 32px,
-                var(--xi-nutcracker) no-repeat right 26px top 86px / 44px 44px,
-                var(--xi-ginger) no-repeat right 96px top 94px / 30px 30px,
-                var(--xi-bauble) no-repeat right 154px top 98px / 24px 24px,
-                var(--xi-holly) no-repeat right 204px top 96px / 28px 28px,
-                var(--xi-candy) no-repeat right 256px top 98px / 22px 22px,
-                var(--xi-bell) no-repeat right 306px top 96px / 22px 22px,
+                var(--xmas-snow) no-repeat right 28px top 14px / 62px 62px,
+                var(--xi-tree) no-repeat right 146px top 30px / 40px 40px,
+                var(--xi-gift) no-repeat right 168px top 76px / 24px 24px,
+                var(--xi-snowman) no-repeat right 214px top 22px / 30px 30px,
+                var(--xi-holly) no-repeat right 256px top 62px / 26px 26px,
+                var(--xi-bell) no-repeat right 300px top 34px / 20px 20px,
+                var(--xi-candy) no-repeat right 330px top 96px / 20px 20px,
+                var(--xi-nutcracker) no-repeat right 34px top 92px / 40px 40px,
                 var(--xmas-pine) repeat-x left bottom / auto 12px,
                 radial-gradient(680px 240px at 92% -30%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 70%),
                 radial-gradient(520px 200px at 4% 110%, rgba(74, 150, 110, .16), rgba(74, 150, 110, 0) 70%),
@@ -1445,11 +1443,11 @@
         @media (max-width: 640px) {
             body.theme-xmas .hero {
                 background:
-                    var(--xmas-snow) no-repeat right 10px top 8px / 56px 56px,
-                    var(--xi-tree) no-repeat right 70px top 14px / 28px 28px,
-                    var(--xi-gift) no-repeat right 40px top 20px / 22px 22px,
-                    var(--xi-nutcracker) no-repeat right 12px top 74px / 30px 30px,
-                    var(--xi-ginger) no-repeat right 48px top 78px / 22px 22px,
+                    var(--xmas-snow) no-repeat right 10px top 10px / 52px 52px,
+                    var(--xi-tree) no-repeat right 66px top 30px / 26px 26px,
+                    var(--xi-gift) no-repeat right 44px top 56px / 18px 18px,
+                    var(--xi-holly) no-repeat right 96px top 58px / 20px 20px,
+                    var(--xi-nutcracker) no-repeat right 12px top 82px / 28px 28px,
                     var(--xmas-pine) repeat-x left bottom / auto 10px,
                     radial-gradient(420px 180px at 96% -20%, rgba(227, 184, 120, .18), rgba(227, 184, 120, 0) 70%),
                     linear-gradient(160deg, rgba(16, 29, 22, .95), rgba(10, 19, 15, .96));
@@ -1496,6 +1494,23 @@
         body.theme-xmas .trend-card { padding-top: 44px; }
         @media (max-width: 640px) { body.theme-xmas .trend-card { padding-top: 40px; } }
         body.theme-xmas .checkin-pop { padding-top: 34px; }
+        /* 再散几件到别处，别让它们挤成一排 */
+        body.theme-xmas .section-title::after {
+            content: ''; margin-left: auto; width: 15px; height: 15px;
+            background: var(--xi-pinecone) center / 17px 17px no-repeat; opacity: .45;
+        }
+        body.theme-xmas .trend-card {
+            background-image: var(--xi-candy);
+            background-repeat: no-repeat;
+            background-position: left 16px bottom 12px;
+            background-size: 20px 20px;
+        }
+        body.theme-xmas .checkin-pop {
+            background-image: var(--xi-bell);
+            background-repeat: no-repeat;
+            background-position: left 16px bottom 14px;
+            background-size: 18px 18px;
+        }
         /* 卡片里再挂两件：左下角冬青、右下角拐杖糖（圣诞袜还在更右边） */
         body.theme-xmas .post-card {
             background-image: var(--xi-holly), var(--xi-candy);
@@ -3901,6 +3916,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 

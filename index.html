@@ -203,12 +203,12 @@
         }
         /* 右侧数据块下摆一排小物 */
         body.theme-xmas .stats::after {
-            content: ''; display: block; height: 26px; margin-top: 10px;
+            content: ''; display: block; height: 34px; margin-top: 6px;
             background-repeat: no-repeat;
-            background-image: var(--xi-snowman), var(--xi-ginger), var(--xi-candy), var(--xi-bauble2), var(--xi-nutcracker);
-            background-position: left 0 center, left 46px center, left 92px center, left 138px center, left 184px center;
-            background-size: 26px, 24px, 22px, 24px, 26px;
-            opacity: .95;
+            background-image: var(--xi-snowman), var(--xi-holly), var(--xi-ginger);
+            background-position: left 6px top 6px, left 44px top 0, left 78px top 14px;
+            background-size: 24px, 20px, 20px;
+            opacity: .9;
         }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas .logo::after { animation: none; } }
 
@@ -802,6 +802,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
 </body>
 </html>
+
 
 
 
