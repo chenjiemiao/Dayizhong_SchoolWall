@@ -110,9 +110,8 @@
             .hero { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 34px; align-items: start; }
         }
 
-        .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 11px;
-            letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 22px; }
-        .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--rose-deep); }
+        .eyebrow { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase;
+            color: var(--ink-3); margin-bottom: 20px; }
 
         h1 { margin: 0 0 20px; font-size: clamp(38px, 5.6vw, 66px); line-height: 1.06;
             letter-spacing: -.035em; font-weight: 600; color: var(--ink); }
@@ -131,36 +130,31 @@
         .btn-ghost:hover { color: var(--ink); border-color: var(--rose-deep); background: var(--surface); }
         body.light-theme .btn-primary { color: #fff; }
 
-        /* 数据面板 */
-        .panel { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
-            backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15);
-            padding: 4px 0; }
-        .panel-head { padding: 14px 20px 12px; font-size: 10.5px; letter-spacing: .18em;
-            text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line); }
-        .stat { display: flex; align-items: baseline; justify-content: space-between;
-            padding: 12px 20px; border-bottom: 1px solid var(--line); }
-        .stat:last-child { border-bottom: none; }
-        .stat span { font-size: 12.5px; color: var(--ink-3); letter-spacing: .03em; }
-        .stat b { font-size: 22px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-        .stat.live b { color: var(--ok); }
+        /* 数据条：无框，只有一条顶线 */
+        .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px;
+            border-top: 1px solid var(--line); padding-top: 22px; }
+        @media (min-width: 901px) {
+            .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; align-self: end; }
+        }
+        .stat { display: flex; flex-direction: column-reverse; gap: 7px; }
+        .stat b { font-size: 27px; line-height: 1; font-weight: 400; letter-spacing: -.035em;
+            font-variant-numeric: tabular-nums; }
+        .stat span { font-size: 10.5px; letter-spacing: .08em; color: var(--ink-3); }
+        .stat.live b { color: var(--rose); }
 
         /* ================= 分区 ================= */
-        .section { margin-top: 26px; }
-        .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-        .section-head h2 { margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+        .section { margin-top: 40px; }
+        .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+        .section-head h2 { margin: 0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
             font-weight: 500; color: var(--ink-3); }
-        .section-head .rule { flex: 1; height: 1px; background: var(--line); }
 
         .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
         @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
 
-        .card { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
-            backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15);
+        .card { border: 0; border-radius: var(--r); background: rgba(10, 8, 9, .84);
             padding: 26px 26px 24px; }
-        .card h3 { margin: 0 0 16px; font-size: 14px; font-weight: 500; letter-spacing: .01em;
-            display: flex; align-items: center; gap: 8px; }
-        .card h3::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--rose); }
-        .risk p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.9; color: var(--ink-2); }
+        .card h3 { margin: 0 0 18px; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; color: var(--ink); }
+        .risk p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.95; color: #d5c8cd; }
         .risk p:last-of-type { margin-bottom: 0; }
         .risk strong { color: var(--ink); font-weight: 600; }
         .risk .lead { color: var(--ink); }
@@ -171,23 +165,23 @@
         .contact dd { margin: 0; font-size: 13.5px; color: var(--ink-2); }
         .contact .note { margin: 14px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.8; }
 
-        .entries { display: grid; gap: 1px; border: 1px solid var(--line); border-radius: var(--r);
-            overflow: hidden; background: var(--line); }
-        .entry { display: flex; align-items: center; gap: 14px; padding: 16px 18px; cursor: pointer;
-            background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(18px);
-            border: 0; width: 100%; text-align: left; color: var(--ink); transition: background .2s var(--ease); }
-        .entry:hover { background: var(--surface-2); }
-        .entry .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-            font-size: 13px; border: 1px solid var(--line-2); background: var(--surface); flex: 0 0 auto; }
+        .entries { border-radius: var(--r); overflow: hidden; background: rgba(10, 8, 9, .62); }
+        .entry { display: flex; align-items: center; gap: 14px; padding: 15px 20px; cursor: pointer;
+            background: transparent; border: 0; width: 100%; text-align: left; color: var(--ink);
+            transition: background .2s var(--ease); }
+        .entry + .entry { border-top: 1px solid var(--line); }
+        .entry:hover { background: rgba(255, 255, 255, .03); }
+        .entry .ico { width: 18px; display: grid; place-items: center; font-size: 13px;
+            color: var(--ink-3); flex: 0 0 auto; filter: grayscale(1); opacity: .75; }
         .entry .txt { flex: 1; min-width: 0; }
         .entry .txt b { display: block; font-size: 13px; font-weight: 500; letter-spacing: .01em; }
         .entry .txt span { display: block; font-size: 11.5px; color: var(--ink-3); }
         .entry .arrow { color: var(--ink-3); font-size: 14px; transition: transform .2s var(--ease), color .2s; }
         .entry:hover .arrow { color: var(--rose); transform: translateX(3px); }
 
-        .hint { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r);
-            background: var(--surface); font-size: 12.5px; line-height: 1.9; color: var(--ink-2); }
-        .hint b { color: var(--ink); font-weight: 500; }
+        .hint { margin-top: 20px; padding: 0; border: 0; background: transparent;
+            font-size: 12px; line-height: 1.9; color: var(--ink-3); }
+        .hint b { color: var(--ink-2); font-weight: 500; }
         .hint .dim { display: block; color: var(--ink-3); font-size: 11.5px; margin-top: 4px; }
 
         .footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
@@ -333,13 +327,11 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
             </div>
         </div>
 
-        <aside class="panel">
-            <div class="panel-head">Live Stats</div>
-            <div class="stat"><span>注册成员</span><b id="st-users">—</b></div>
-            <div class="stat"><span>已上墙</span><b id="st-posts">—</b></div>
-            <div class="stat"><span>条回复</span><b id="st-comments">—</b></div>
-            <div class="stat"><span>今日新增</span><b id="st-today">—</b></div>
-            <div class="stat live"><span>当前在线</span><b id="st-online">—</b></div>
+        <aside class="stats">
+            <div class="stat"><b id="st-users">—</b><span>注册成员</span></div>
+            <div class="stat"><b id="st-posts">—</b><span>已上墙</span></div>
+            <div class="stat"><b id="st-comments">—</b><span>条回复</span></div>
+            <div class="stat live"><b id="st-online">—</b><span>当前在线</span></div>
         </aside>
     </section>
 

@@ -912,6 +912,35 @@
             .side-btn, .side-actions .music-btn { width: 36px; height: 36px; font-size: 15px; }
             #search-input { padding: 10px 15px; }
         }
+    /* ===== V15-F 极简层：去掉多余的框，只留留白与发丝线 ===== */
+        .board-grid { background: rgba(13, 11, 12, .84); gap: 0; border-radius: var(--r-md); overflow: hidden; }
+        body.light-theme .board-grid { background: rgba(255, 255, 255, .9); }
+        .board-cell { border: 0 !important; border-bottom: 1px solid var(--line) !important; background: transparent; }
+        body.light-theme .board-cell { background: transparent; }
+        .board-cell:nth-child(3n) { border-right: 0; }
+        .board-cell:hover { background: rgba(255, 255, 255, .035); }
+        .board-cell.active { background: rgba(230, 160, 183, .09); }
+        .board-ico { border: 0; background: transparent; color: var(--ink-3); border-radius: 0; }
+        .board-cell.active .board-ico { color: var(--rose); }
+        .board-grid > .board-cell:first-child { border-top-left-radius: var(--r-md); border-top-right-radius: var(--r-md); }
+        .board-cell:last-child { border-bottom: 0; border-radius: 0 0 var(--r-md) var(--r-md); }
+
+        .post-card { border: 0; background: rgba(18, 15, 16, .90); }
+        .post-card:hover { border: 0; background: rgba(24, 20, 22, .94); }
+
+        .filter-btn { border: 0; background: rgba(18, 15, 16, .82); }
+        .filter-btn.is-active, .filter-btn.active { background: var(--ink); }
+        #search-input { border: 0; background: rgba(18, 15, 16, .86); }
+        #search-input:focus { box-shadow: inset 0 0 0 1px var(--line-2); }
+        .online-pill { border: 0; }
+
+        .side-btn, .side-actions .music-btn { border: 0; }
+        .side-btn { font-size: 15px; filter: grayscale(1); opacity: .8; }
+        .side-btn:hover { filter: none; opacity: 1; }
+        .help-btn { border: 1px solid var(--line); }
+        .trend-card { border: 0; background: rgba(18, 15, 16, .90); backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .media-hint { background: rgba(18, 15, 16, .88); color: var(--ink-2); border: 1px solid var(--line);
+            font-weight: 400; font-size: 12.5px; padding: 7px 14px; }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
