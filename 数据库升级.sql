@@ -40,3 +40,10 @@ alter table posts add column if not exists tags jsonb default '[]'::jsonb;
 -- 6. 这两张新表只走 Edge Function（service_role），不需要给 anon 开权限
 alter table follows enable row level security;
 alter table dms     enable row level security;
+
+-- 7. 给后端（service_role）授权：新建的表不会自动拿到权限，
+--    不跑这段，关注 / 私信会报「这个功能要先在 SQL Editor 里跑一次升级脚本」
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.follows to service_role;
+grant select, insert, update, delete on table public.dms     to service_role;
+grant usage, select on all sequences in schema public to service_role;
