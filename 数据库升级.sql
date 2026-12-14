@@ -34,6 +34,9 @@ create index if not exists dms_to_idx   on dms (to_user, read);
 -- 4. 私信撤回（留「撤回了一条消息」的痕迹，不真删）
 alter table dms add column if not exists recalled boolean default false;
 
--- 5. 这两张新表只走 Edge Function（service_role），不需要给 anon 开权限
+-- 5. 帖子标签（发帖时选的那几个，最多 3 个，和"分类"是两回事）
+alter table posts add column if not exists tags jsonb default '[]'::jsonb;
+
+-- 6. 这两张新表只走 Edge Function（service_role），不需要给 anon 开权限
 alter table follows enable row level security;
 alter table dms     enable row level security;

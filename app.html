@@ -1988,6 +1988,12 @@
         .tag-chip:hover { background: rgba(232, 98, 107, .2); }
         body.light-theme .tag-chip { background: rgba(207, 125, 151, .12); border-color: rgba(207, 125, 151, .3); }
         .post-views { font-size: 11.5px; color: var(--ink-3); }
+        .tag-cloud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; align-items: center; }
+        .tag-cloud .tc-label { font-size: 11.5px; color: var(--ink-3); margin-right: 2px; }
+        .tag-cloud .tc-chip { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
+            color: var(--text-main); background: var(--panel-bg); border: 1px solid var(--border-color); transition: all .15s; }
+        .tag-cloud .tc-chip:hover { color: var(--accent-color); border-color: var(--accent-color); }
+        .tag-cloud .tc-chip.on { color: var(--accent-color); border-color: var(--accent-color); background: rgba(232, 98, 107, .12); }
         @media (min-width: 900px) {
             .dm-bar, .dm-send { padding-left: calc((100vw - 760px) / 2); padding-right: calc((100vw - 760px) / 2); }
             .dm-scroll { padding-left: calc((100vw - 760px) / 2); padding-right: calc((100vw - 760px) / 2); }
@@ -2001,7 +2007,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=21').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=22').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2308,6 +2314,7 @@
                     background: var(--panel-bg); color: var(--text-main); font-size: 13.5px; outline: none;
                     transition: border-color .2s, box-shadow .2s;"
                     oninput="debouncedSearch(this.value)">
+                <div class="tag-cloud" id="tag-cloud" hidden></div>
             </div>
         </div>
         <div class="filter-bar" id="filter-bar">
@@ -2905,6 +2912,8 @@
         // 搜索防抖
         function debouncedSearch(query) {
             searchQuery = query.trim().toLowerCase();
+            if (!query.trim()) activeTag = '';
+            else if (!/^#[^#]+#$/.test(query.trim())) activeTag = '';
             clearTimeout(searchTimer);
             searchTimer = setTimeout(function () {
                 renderPosts();
@@ -2961,10 +2970,15 @@
                         item.content || '',
                         item.author || '',
                         item.author_nickname || '',
-                        item.category || ''
+                        item.category || '',
+                        tagsOf(item).join(' ')
                     ].join(' ').toLowerCase();
                     return haystack.includes(searchQuery);
                 });
+            }
+            // 标签筛选
+            if (activeTag) {
+                list = list.filter(item => tagsOf(item).indexOf(activeTag) !== -1);
             }
 
             const feedCount = document.getElementById('feed-count');
@@ -2972,7 +2986,7 @@
 
             if (!list.length) {
                 container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">' +
-                    (searchQuery ? '搜不到相关内容，换个词试试' : '还没有帖子哦~') + '</div>';
+                    (activeTag ? '没有挂了「' + esc(activeTag) + '」标签的帖子' : (searchQuery ? '搜不到相关内容，换个词试试' : '还没有帖子哦~')) + '</div>';
                 return;
             }
 
@@ -3007,7 +3021,7 @@
                     </div>
                     <div class="post-title">${esc(item.title || '（无标题）')}</div>
                     <div class="post-content">${shortContent}${item.images && item.images.length ? ' <span class="img-tag">[图片' + (item.images.length > 1 ? ' ×' + item.images.length : '') + ']</span>' : ''}</div>
-                    ${tagsHtml(item.content)}
+                    ${tagsHtml(item)}
                     <div class="post-footer">
                         <span class="like-count">👍 ${(item.likes || []).length}</span>
                         ${item.views ? '<span class="post-views">👁 ' + item.views + '</span>' : ''}
@@ -3074,6 +3088,7 @@
                     </div>
                 </div>
                 <div class="detail-content">${contentHtml}</div>
+                ${tagsHtml(post)}
                 <div class="like-bar">
                     <button class="like-btn ${post.liked ? 'liked' : ''}" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
                         👍 ${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
@@ -3522,6 +3537,27 @@
         }
 
 
+        // 热门标签（从帖子 tags 统计）
+        async function loadTagCloud() {
+            const box = document.getElementById('tag-cloud');
+            if (!box) return;
+            try {
+                const res = await fetch(API_ROOT + '?action=trendingTags', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                }).then((x) => x.json()).catch(() => ({}));
+                const list = (res && res.data) || [];
+                if (!list.length) { box.hidden = true; return; }
+                box.hidden = false;
+                box.innerHTML = '<span class="tc-label">大家都在聊</span>' + list.slice(0, 10).map(function (x) {
+                    const t = typeof x === 'string' ? x : (x.tag || '');
+                    const on = activeTag === t ? ' on' : '';
+                    return '<span class="tc-chip' + on + '" onclick="searchTag(\'' + String(t).replace(/'/g, '') + '\')">#' + esc(t) + '#</span>';
+                }).join('');
+            } catch (e) { box.hidden = true; }
+        }
+
         async function loadTrend() {
             const wrap = document.getElementById('trend-wrap');
             if (!wrap) return;
@@ -3850,6 +3886,7 @@
                 refreshCheckinPill();
                 maybeShowOnboard();
                 loadTrend();
+                loadTagCloud();
             } else {
                 errorMsg.textContent = (res && res.message) || '暗号错误，请重试！';
                 errorMsg.style.display = 'block';
@@ -4883,30 +4920,45 @@
         }
 
         // ---- 话题标签 ----
-        function tagsOf(text) {
-            const m = String(text || '').replace(/<[^>]+>/g, '').match(/#[^\s#<>]{1,14}#/g) || [];
+        function tagsOf(post) {
             const out = [];
-            m.forEach(function (t) {
-                const k = t.slice(1, -1).trim();
-                if (k && out.indexOf(k) === -1) out.push(k);
-            });
-            return out.slice(0, 4);
+            const push = function (t) {
+                const k = String(t || '').replace(/[#＃]/g, '').trim();
+                // 和板块重名的标签不重复显示，上面已经有分类角标了
+                if (src && src.category && k === String(src.category).trim()) return;
+                if (k && out.indexOf(k) === -1 && out.length < 4) out.push(k);
+            };
+            const src = post && typeof post === 'object' ? post : null;
+            if (src) {
+                (Array.isArray(src.tags) ? src.tags : []).forEach(push);
+                const m = String(src.content || '').replace(/<[^>]+>/g, '').match(/#[^\s#<>]{1,14}#/g) || [];
+                m.forEach(function (t) { push(t.slice(1, -1)); });
+            } else {
+                const m = String(post || '').replace(/<[^>]+>/g, '').match(/#[^\s#<>]{1,14}#/g) || [];
+                m.forEach(function (t) { push(t.slice(1, -1)); });
+            }
+            return out;
         }
 
-        function tagsHtml(text) {
-            const list = tagsOf(text);
+        function tagsHtml(post) {
+            const list = tagsOf(post);
             if (!list.length) return '';
             return '<div class="post-tags">' + list.map(function (t) {
                 return '<span class="tag-chip" onclick="event.stopPropagation(); searchTag(\'' + t.replace(/'/g, '') + '\')">#' + esc(t) + '#</span>';
             }).join('') + '</div>';
         }
 
+        let activeTag = '';
         function searchTag(tag) {
-            const kw = '#' + tag + '#';
+            activeTag = tag;
             const input = document.getElementById('search-input');
-            if (input) input.value = kw;
-            searchQuery = kw.toLowerCase();
+            if (input) input.value = '#' + tag + '#';
+            searchQuery = '';
             renderPosts();
+            const cloud = document.getElementById('tag-cloud');
+            if (cloud) cloud.querySelectorAll('.tc-chip').forEach(function (c) {
+                c.classList.toggle('on', c.textContent === '#' + tag + '#');
+            });
             window.scrollTo({ top: document.getElementById('feed-tabs') ? document.getElementById('feed-tabs').getBoundingClientRect().top + window.scrollY - 90 : 0, behavior: 'smooth' });
         }
 
@@ -4969,7 +5021,6 @@
         document.getElementById('password-gate').style.display = 'flex';
         document.body.style.overflow = 'hidden';
 
-        // 全局头像兜底：任何位置的头像图加载失败都换成菠萝，绝不显示成空气
         (function bindAvatarFallback() {
             if (window.__avatarFbBound) return;
             window.__avatarFbBound = true;
