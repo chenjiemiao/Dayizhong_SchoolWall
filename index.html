@@ -151,7 +151,7 @@
         .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
         @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
 
-        .card { border: 0; border-radius: var(--r); background: rgba(10, 8, 9, .84);
+        .card { border: 0; border-radius: var(--r); background: rgba(10, 8, 9, .82);
             padding: 26px 26px 24px; }
         .card h3 { margin: 0 0 18px; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; color: var(--ink); }
         .risk p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.95; color: #d5c8cd; }
@@ -165,7 +165,7 @@
         .contact dd { margin: 0; font-size: 13.5px; color: var(--ink-2); }
         .contact .note { margin: 14px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.8; }
 
-        .entries { border-radius: var(--r); overflow: hidden; background: rgba(10, 8, 9, .62); }
+        .entries { border-radius: var(--r); overflow: hidden; background: rgba(10, 8, 9, .82); }
         .entry { display: flex; align-items: center; gap: 14px; padding: 15px 20px; cursor: pointer;
             background: transparent; border: 0; width: 100%; text-align: left; color: var(--ink);
             transition: background .2s var(--ease); }
@@ -275,6 +275,17 @@
             .contact dt { font-size: 10.5px; letter-spacing: .06em; }
             .footer { flex-direction: column; }
         }
+        /* ===== 极简补充 ===== */
+        .hero-main { min-width: 0; }
+        .link { background: none; border: 0; color: var(--ink-3); font-size: 13px;
+            letter-spacing: .02em; padding: 12px 4px; cursor: pointer; transition: color .2s var(--ease); }
+        .link:hover { color: var(--ink); }
+        .sec-title { margin: 0 0 14px; font-size: 11px; font-weight: 500;
+            letter-spacing: .22em; color: var(--ink-3); }
+        .contact-line { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px !important;
+            font-size: 12px !important; color: var(--ink-3) !important; letter-spacing: .02em; }
+        .risk .note { margin-top: 10px !important; font-size: 11.5px !important; color: var(--ink-3) !important; }
+        .entries .entry .txt b { font-size: 13px; }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -316,14 +327,13 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 <main class="wrap">
 
     <section class="hero">
-        <div>
-            <div class="eyebrow">Dazhou No.1 Middle School</div>
+        <div class="hero-main">
             <h1>把想说的话<br><span>留在墙上</span></h1>
-            <p class="hero-sub">实名或匿名都能说。写下来、投上去，站长审核后上墙——这里记录达一中最真实的日常。</p>
+            <p class="hero-sub">实名或匿名都能投，站长审过就上墙。</p>
             <div class="hero-btns">
                 <a class="btn btn-primary" href="./app.html">进入校园墙</a>
-                <button class="btn btn-ghost" onclick="openModal('modal-contact')">申请注册账号</button>
-                <button class="btn btn-ghost" onclick="openModal('modal-titles')">查看头衔福利</button>
+                <button class="link" onclick="openModal('modal-contact')">申请账号</button>
+                <button class="link" onclick="openModal('modal-titles')">头衔福利</button>
             </div>
         </div>
 
@@ -336,59 +346,40 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
     </section>
 
     <section class="section">
-        <div class="section-head"><h2>Before You Post</h2><span class="rule"></span></div>
+        <h2 class="sec-title">投稿须知</h2>
         <div class="cols">
             <div class="card risk">
-                <h3>投稿前必看风险提示</h3>
-                <p class="lead">本墙支持<strong>实名 / 匿名</strong>两种发帖方式，是否实名请自己权衡，<strong>建议尽量匿名</strong>。</p>
-                <p>我们<strong>绝不允许任何黄色、暴力、造谣等内容</strong>出现，一旦违规将永久封禁发帖资格。</p>
-                <p>为了安全性，请勿将暗号泄露给任何非本站成员，站长在此承诺你们的注册信息<strong>绝对安全</strong>。如果你不知道暗号，请加站长联系方式。</p>
-
-                <div class="contact">
-                    <dl>
-                        <dt>微信</dt><dd>ChenjiemiaoClient</dd>
-                        <dt>QQ</dt><dd>1961643668</dd>
-                        <dt>Discord</dt><dd>@chenjiemiao</dd>
-                    </dl>
-                    <p class="note">（想线下真实我？2025级9班陈xy👍到了直接说找菠萝）</p>
-                </div>
+                <p>实名、匿名都能发，建议匿名。</p>
+                <p>涉黄、暴力、造谣一律永久封禁发帖资格。</p>
+                <p>暗号别外传，注册信息只有站长能看到。</p>
+                <p class="contact-line">微信 ChenjiemiaoClient　·　QQ 1961643668　·　Discord @chenjiemiao</p>
+                <p class="note">想线下真实我？2025级9班陈xy，到了直接说找菠萝。</p>
             </div>
 
-            <div>
-                <div class="entries">
-                    <button class="entry" onclick="openModal('modal-titles')">
-                        <span class="ico">✨</span>
-                        <span class="txt"><b>专属头衔福利</b><span>StarsPro / 钻石 / 七彩称号</span></span>
-                        <span class="arrow">→</span>
-                    </button>
-                    <button class="entry" onclick="openModal('modal-sponsor')">
-                        <span class="ico">🍍</span>
-                        <span class="txt"><b>赞助请站长吃菠萝</b><span>全部用于服务器与域名</span></span>
-                        <span class="arrow">→</span>
-                    </button>
-                    <button class="entry" onclick="openModal('modal-help')">
-                        <span class="ico">🔑</span>
-                        <span class="txt"><b>忘了暗号 / 催审核</b><span>扫码加微信，备注「校园墙」</span></span>
-                        <span class="arrow">→</span>
-                    </button>
-                    <button class="entry" onclick="openModal('modal-help')">
-                        <span class="ico">!</span>
-                        <span class="txt"><b>举报违规帖子</b><span>涉黄、暴力、造谣优先处理</span></span>
-                        <span class="arrow">→</span>
-                    </button>
-                    <a class="entry" href="https://chenjiemiao.github.io/PineAppleStars">
-                        <span class="ico">↗</span>
-                        <span class="txt"><b>站长个人网站</b><span>chenjiemiao.github.io</span></span>
-                        <span class="arrow">→</span>
-                    </a>
-                </div>
-
-                <div class="hint">
-                    暗号每周更新，请留意<strong>系统通知页</strong>的最新帖子。
-                    <span class="dim">忘带暗号且联系不到别人，可通过站长 / 管理员联系方式或交流群询问，过期不候。</span>
-                </div>
+            <div class="entries">
+                <button class="entry" onclick="openModal('modal-titles')">
+                    <span class="ico">✨</span>
+                    <span class="txt"><b>专属头衔福利</b></span>
+                    <span class="arrow">→</span>
+                </button>
+                <button class="entry" onclick="openModal('modal-sponsor')">
+                    <span class="ico">🍍</span>
+                    <span class="txt"><b>赞助服务器</b></span>
+                    <span class="arrow">→</span>
+                </button>
+                <button class="entry" onclick="openModal('modal-help')">
+                    <span class="ico">🔑</span>
+                    <span class="txt"><b>忘了暗号 · 催审核 · 举报</b></span>
+                    <span class="arrow">→</span>
+                </button>
+                <a class="entry" href="https://chenjiemiao.github.io/PineAppleStars">
+                    <span class="ico">↗</span>
+                    <span class="txt"><b>站长个人网站</b></span>
+                    <span class="arrow">→</span>
+                </a>
             </div>
         </div>
+        <p class="hint">暗号每周更新，见系统通知页；忘了就通过上面的方式找站长。</p>
     </section>
 
     <div class="footer">

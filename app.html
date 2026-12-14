@@ -913,7 +913,7 @@
             #search-input { padding: 10px 15px; }
         }
     /* ===== V15-F 极简层：去掉多余的框，只留留白与发丝线 ===== */
-        .board-grid { background: rgba(13, 11, 12, .84); gap: 0; border-radius: var(--r-md); overflow: hidden; }
+        .board-grid { background: rgba(13, 11, 12, .93); gap: 0; border-radius: var(--r-md); overflow: hidden; }
         body.light-theme .board-grid { background: rgba(255, 255, 255, .9); }
         .board-cell { border: 0 !important; border-bottom: 1px solid var(--line) !important; background: transparent; }
         body.light-theme .board-cell { background: transparent; }
@@ -941,6 +941,10 @@
         .trend-card { border: 0; background: rgba(18, 15, 16, .90); backdrop-filter: none; -webkit-backdrop-filter: none; }
         .media-hint { background: rgba(18, 15, 16, .88); color: var(--ink-2); border: 1px solid var(--line);
             font-weight: 400; font-size: 12.5px; padding: 7px 14px; }
+        .board-desc { display: none; }
+        .board-cell { padding: 14px 16px; }
+        .section-title span { display: none; }
+        .codex-link { font-size: 11.5px !important; }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -1004,7 +1008,6 @@
                     <p id="hero-sub">问问题、找搭子、出闲置、说心事，都可以。</p>
                     <div class="hero-actions">
                         <button class="btn hero-btn" onclick="openPublish()">发布新帖</button>
-                        <button class="btn hero-btn ghost" onclick="document.getElementById('board-grid').scrollIntoView({behavior:'smooth'})">浏览板块</button>
                         <button class="btn hero-btn ghost" onclick="jumpHall()">名人堂</button>
                         <button class="btn hero-btn ghost checkin-pill" id="checkin-pill" onclick="openCheckin()">
                             <span class="ci-ico" id="checkin-pill-ico"></span>
