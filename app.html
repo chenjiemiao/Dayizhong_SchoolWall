@@ -187,7 +187,7 @@
                 .ring { position: relative; display: inline-block; line-height: 0; }
         .ring-sm { width: 26px; height: 26px; }
         .ring-lg { width: 64px; height: 64px; }
-        #pf-avatar-ring.ring-lg { width: 112px; height: 112px; }
+        #pf-avatar-ring.ring-lg { width: 96px; height: 96px; }
         .ring-xmas img { width: 92%; height: 92%; }
         .ring-xmas { overflow: visible; }
         .ring-xmas { display: inline-flex; align-items: center; justify-content: center; }
@@ -321,30 +321,59 @@
             box-shadow: 0 0 12px #ffe9a8; }
         #profile-overlay { position: fixed; inset: 0; z-index: 300; background: var(--bg-color); display: none; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
         #profile-overlay.active { display: flex; transform: translateX(0); }
-        .pf-body { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; padding: 20px; width: 100%; box-sizing: border-box; padding-bottom: 60px; }
-        .pf-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
-        .pf-top { display: flex; align-items: center; gap: 14px; }
-        .pf-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid #444; background: #161616; }
-        .pf-name { font-size: 18px; font-weight: bold; }
-        .pf-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+        .pf-body { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; width: 100%; box-sizing: border-box;
+            padding: 8px 20px 90px; }
+        .pf-card { position: relative; background: var(--panel-solid); border: 1px solid var(--line); border-radius: var(--r-md);
+            padding: 20px; margin-bottom: 12px; }
+        .pf-card h3 {
+            margin: 0 0 14px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; color: var(--ink-3);
+            display: flex; align-items: center; gap: 9px;
+        }
+        .pf-card h3::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: var(--accent-color); opacity: .85; }
+                .pf-top { display: flex; align-items: center; gap: 16px; }
+        /* 头像框（松枝花环）会画到盒子外面，这里单独收小，省得压到昵称 */
+        #profile-overlay .ring-xmas::before,
+        #profile-overlay .ring-xmas::after { inset: -24%; }
+        .pf-top:has(.ring-xmas) { gap: 34px; }
+        .pf-hero-card { padding: 22px 20px 16px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 58%), var(--panel-solid); }
+        body.light-theme .pf-hero-card { background: linear-gradient(155deg, #ffffff, #fbfaf7 58%), var(--panel-solid); }
+        .pf-id { min-width: 0; }
+        .pf-actions { display: flex; flex-wrap: wrap; margin-top: 14px; }
+        .pf-actions .pf-btn { margin-top: 0; }
+        .pf-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); background: var(--surface-2); }
+        .pf-name { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+        .pf-meta { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
         .pf-titles { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
         .pf-frame-row { display: flex; gap: 14px; flex-wrap: wrap; }
         .pf-frame-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
-        .pf-frame-wrap span { font-size: 11px; color: var(--text-muted); }
+        .pf-frame-wrap span { font-size: 11px; color: var(--ink-3); }
         .pf-frame-opt { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; opacity: .5; transition: .2s; }
         .pf-frame-opt.active { opacity: 1; transform: scale(1.08); }
-        .pf-btn { display: inline-block; margin-top: 8px; padding: 7px 12px; border-radius: 8px; border: 1px solid #555; color: var(--text-main); font-size: 13px; cursor: pointer; }
-        .pf-card h3 { margin: 0 0 12px; font-size: 15px; color: var(--accent-color); }
-        .pf-title-opt { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 14px; }
+        .pf-btn { display: inline-flex; align-items: center; gap: 6px; margin: 10px 8px 0 0; padding: 7px 14px;
+            border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04);
+            color: var(--ink-2); font-size: 12.5px; cursor: pointer; transition: color .18s, border-color .18s; }
+        body.light-theme .pf-btn { background: rgba(35, 26, 30, .04); }
+        .pf-btn:hover { color: var(--ink); border-color: var(--accent-color); }
+        .pf-title-opt { display: flex; align-items: center; gap: 9px; padding: 7px 0; font-size: 14px; }
+        @media (min-width: 560px) { #pf-titles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; } }
+        .pf-label { font-size: 11.5px; letter-spacing: .08em; color: var(--ink-3); margin: 16px 0 8px; }
         .pf-title-opt input { width: auto; }
-        .pf-save { margin-top: 12px; padding: 10px 16px; border-radius: 8px; border: none; background: var(--accent-color); color: #121212; font-weight: bold; font-size: 14px; cursor: pointer; }
-        .pf-hint { font-size: 12px; color: #777; margin: 10px 0 0; }
-        .pf-post { border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: rgba(0,0,0,0.15); }
-        .pf-post .m { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-        .pf-post .t { font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; margin-bottom: 10px; }
-        .pf-empty { color: var(--text-muted); font-size: 13px; }
-        .pf-logout { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ff6b6b; background: transparent; color: #ff6b6b; font-size: 14px; cursor: pointer; }
-        .pf-msg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+        .pf-save { margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: 0; background: var(--accent-color);
+            color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: background .18s; }
+        .pf-save:hover { background: var(--accent-hover); }
+        .pf-save.ghost { background: transparent; border: 1px solid var(--line-2); color: var(--ink-2); }
+        .pf-save.ghost:hover { border-color: var(--accent-color); color: var(--ink); background: transparent; }
+        .pf-hint { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.6; }
+        .pf-post { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: rgba(255, 255, 255, .03); }
+        body.light-theme .pf-post { background: rgba(255, 255, 255, .7); }
+        .pf-post .m { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+        .pf-post .t { font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; margin-bottom: 10px; }
+        .pf-empty { color: var(--ink-3); font-size: 13px; }
+        .pf-logout { width: 100%; padding: 12px; border-radius: 999px; border: 1px solid rgba(255, 106, 106, .42);
+            background: transparent; color: #ff6b6b; font-size: 13.5px; cursor: pointer; transition: background .18s; }
+        .pf-logout:hover { background: rgba(255, 106, 106, .1); }
+        .pf-msg { font-size: 12.5px; margin-top: 10px; min-height: 18px; color: var(--ink-3); }
         .pf-msg.ok { color: #55efc4; }
         .pf-msg.err { color: #ff6b6b; }
         body.light-theme .post-tag { background: rgba(255, 82, 82, 0.1); }
@@ -1711,7 +1740,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=8').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=9').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -1861,16 +1890,18 @@
             <button class="back-btn" onclick="closeProfile()">⬅ 返回</button>
         </div>
         <div class="pf-body">
-            <div class="pf-card">
+            <div class="pf-card pf-hero-card">
                 <div class="pf-top">
                     <span id="pf-avatar-ring" class="ring"><img id="pf-avatar" class="pf-avatar" alt=""></span>
-                    <div>
+                    <div class="pf-id">
                         <div class="pf-name" id="pf-name">未登录</div>
                         <div class="pf-meta" id="pf-meta"></div>
-                        <label class="pf-btn" for="pf-avatar-file">换头像</label>
-                        <button class="pf-btn" onclick="pfRename()">改名字</button>
-                        <input type="file" id="pf-avatar-file" accept="image/*" onchange="pfPickAvatar(event)" style="display:none">
                     </div>
+                </div>
+                <div class="pf-actions">
+                    <label class="pf-btn" for="pf-avatar-file">换头像</label>
+                    <button class="pf-btn" onclick="pfRename()">改名字</button>
+                    <input type="file" id="pf-avatar-file" accept="image/*" onchange="pfPickAvatar(event)" style="display:none">
                 </div>
                 <div class="pf-msg" id="pf-avatar-msg"></div>
             </div>
@@ -1878,8 +1909,8 @@
                 <h3>我的头衔</h3>
                 <div id="pf-titles"><div class="pf-empty">加载中…</div></div>
                 <button class="pf-save" onclick="pfSaveTitles()">保存头衔</button>
-                <button class="pf-save" style="background:transparent;border:1px solid #555;color:var(--text-main);margin-left:8px" onclick="openCodex()">头衔图鉴</button>
-                <button class="pf-save" style="background:transparent;border:1px solid #555;color:var(--text-main);margin-left:8px" onclick="openFrameCodex()">头像框图鉴</button>
+                <button class="pf-save ghost" onclick="openCodex()">头衔图鉴</button>
+                <button class="pf-save ghost" onclick="openFrameCodex()">头像框图鉴</button>
                 <p class="pf-hint" id="pf-title-hint"></p>
                 <div id="pf-frames" style="margin-top:12px"></div>
                 <div id="pf-bgs" style="margin-top:12px"></div>
@@ -3053,14 +3084,9 @@
             var owned = titlesHaveXmas((pfMe && pfMe.titles) || cachedTitles());
             if (!owned) { box.innerHTML = ''; return; }
             var on = document.body.classList.contains('theme-xmas');
-            var light = document.body.classList.contains('light-theme');
-            var btn = function (active) {
-                return 'margin:0 6px 6px 0;background:' + (active ? 'var(--accent-color)' : 'transparent') +
-                    ';border:1px solid #555;color:' + (active ? (light ? '#fff' : '#121212') : 'var(--text-main)');
-            };
-            box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">页面主题</p>' +
-                '<button class="pf-save" style="' + btn(!on) + '" onclick="pfSetXmasTheme(false)">默认</button>' +
-                '<button class="pf-save" style="' + btn(on) + '" onclick="pfSetXmasTheme(true)">🎄 圣诞</button>';
+            box.innerHTML = '<p class="pf-label">页面主题</p>' +
+                '<button class="pf-save' + (on ? ' ghost' : '') + '" onclick="pfSetXmasTheme(false)">默认</button>' +
+                '<button class="pf-save' + (on ? '' : ' ghost') + '" style="margin-left:8px" onclick="pfSetXmasTheme(true)">🎄 圣诞</button>';
         }
 
         function pfSetXmasTheme(on) {
@@ -3796,10 +3822,10 @@
             const owned = Array.isArray(pfMe.bg_owned) ? pfMe.bg_owned : [];
             const xmas = owned.indexOf('xmas') !== -1 || (pfMe.titles || []).some((t) => String(t).indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1);
             const opts = [{ id: '', label: '默认' }].concat(xmas ? [{ id: 'xmas', label: '圣诞雪夜' }] : []);
-            box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">主页背景</p>' + opts.map((o) => {
+            box.innerHTML = '<p class="pf-label">主页背景</p>' + opts.map((o) => {
                 const active = (pfMe.bg || '') === o.id;
-                return '<button class="pf-save" style="margin:0 6px 6px 0;background:' + (active ? 'var(--accent-color)' : 'transparent') +
-                    ';border:1px solid #555;color:' + (active ? '#121212' : 'var(--text-main)') + '" onclick="pfSetBg(\'' + o.id + '\')">' + o.label + '</button>';
+                return '<button class="pf-save' + (active ? '' : ' ghost') +
+                    '" style="margin:0 6px 6px 0" onclick="pfSetBg(\'' + o.id + '\')">' + o.label + '</button>';
             }).join('');
         }
 
@@ -4062,6 +4088,15 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
 
 
 
