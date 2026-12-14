@@ -1719,6 +1719,7 @@
                 <p class="pf-hint" id="pf-title-hint"></p>
                 <div id="pf-frames" style="margin-top:12px"></div>
                 <div id="pf-bgs" style="margin-top:12px"></div>
+                <div id="pf-themes" style="margin-top:12px"></div>
                 <div class="pf-msg" id="pf-title-msg"></div>
             </div>
             <div class="pf-card" id="pf-checkin-card">
@@ -2838,21 +2839,19 @@
         if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); themeBtn.innerHTML = '☀️'; }
         else { themeBtn.innerHTML = '🌙'; }
         function toggleTheme() {
-            // 有圣诞主题的账号，这个按钮就是圣诞主题的开关
-            if (titlesHaveXmas(cachedTitles())) {
-                var on = !document.body.classList.contains('theme-xmas');
-                localStorage.setItem('xmas_theme_off', on ? '0' : '1');
-                document.body.classList.toggle('theme-xmas', on);
-                if (on) {
-                    document.body.classList.remove('light-theme');
-                    localStorage.setItem('theme', 'dark');
-                }
-                renderXmasBtn();
-                return;
-            }
+            // 这个按钮只管明暗；圣诞主题在「个人主页」里单独开
             document.body.classList.toggle('light-theme');
-            if (document.body.classList.contains('light-theme')) { localStorage.setItem('theme', 'light'); themeBtn.innerHTML = '☀️'; } 
+            if (document.body.classList.contains('light-theme')) {
+                // 浅色底和圣诞深绿不搭，切到浅色时顺手退出圣诞主题
+                if (document.body.classList.contains('theme-xmas')) {
+                    localStorage.setItem('xmas_theme_off', '1');
+                    document.body.classList.remove('theme-xmas');
+                    pfRenderThemes();
+                }
+                localStorage.setItem('theme', 'light'); themeBtn.innerHTML = '☀️';
+            }
             else { localStorage.setItem('theme', 'dark'); themeBtn.innerHTML = '🌙'; }
+            renderXmasBtn();
         }
 
         function cachedTitles() {
@@ -2880,13 +2879,34 @@
         function renderXmasBtn() {
             var btn = document.getElementById('theme-toggle');
             if (!btn) return;
-            if (document.body.classList.contains('theme-xmas')) {
-                btn.innerHTML = '❄️';
-                btn.title = '圣诞主题 · 点一下换成普通主题';
-            } else {
-                btn.innerHTML = document.body.classList.contains('light-theme') ? '☀️' : '🌙';
-                btn.title = '主题';
-            }
+            // 按钮只显示明暗状态，圣诞主题的开关在个人主页里
+            var light = document.body.classList.contains('light-theme');
+            btn.innerHTML = light ? '☀️' : '🌙';
+            btn.title = light ? '切换到深色' : '切换到浅色';
+        }
+
+        /* 个人主页里的「页面主题」：拥有圣诞主题的账号才出现 */
+        function pfRenderThemes() {
+            var box = document.getElementById('pf-themes');
+            if (!box) return;
+            var owned = titlesHaveXmas((pfMe && pfMe.titles) || cachedTitles());
+            if (!owned) { box.innerHTML = ''; return; }
+            var on = document.body.classList.contains('theme-xmas');
+            var btn = function (active) {
+                return 'margin:0 6px 6px 0;background:' + (active ? 'var(--accent-color)' : 'transparent') +
+                    ';border:1px solid #555;color:' + (active ? '#121212' : 'var(--text-main)');
+            };
+            box.innerHTML = '<p class="pf-hint" style="margin:0 0 8px">页面主题</p>' +
+                '<button class="pf-save" style="' + btn(!on) + '" onclick="pfSetXmasTheme(false)">默认</button>' +
+                '<button class="pf-save" style="' + btn(on) + '" onclick="pfSetXmasTheme(true)">🎄 圣诞</button>';
+        }
+
+        function pfSetXmasTheme(on) {
+            localStorage.setItem('xmas_theme_off', on ? '0' : '1');
+            document.body.classList.toggle('theme-xmas', !!on);
+            if (on) { document.body.classList.remove('light-theme'); localStorage.setItem('theme', 'dark'); themeBtn.innerHTML = '🌙'; }
+            renderXmasBtn();
+            pfRenderThemes();
         }
         // 先用本地缓存点亮，避免登录后白闪一下
         applyXmasTheme();
@@ -3434,6 +3454,7 @@
             pfRenderTitles();
             pfRenderFrames();
             pfRenderBgs();
+            pfRenderThemes();
             pfRenderCheckin();
             pfFillEditForm();
             applyProfileBg(pfMe.bg);
@@ -3627,6 +3648,7 @@
             pfMe.bg = bg;
             applyProfileBg(pfMe.bg);
             pfRenderBgs();
+            pfRenderThemes();
         }
 
         function applyProfileBg(bg) {
@@ -3879,6 +3901,7 @@
     </script>
 </body>
 </html>
+
 
 
 
