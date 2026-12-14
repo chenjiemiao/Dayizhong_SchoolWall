@@ -1,4 +1,4 @@
-const CACHE = 'dayizhong-wall-v17';
+const CACHE = 'dayizhong-wall-v18';
 const SHELL = [
   './',
   './index.html',
@@ -77,6 +77,7 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => hit))
   );
 });
+
 
 
 
