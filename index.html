@@ -96,6 +96,11 @@
         body.theme-xmas {
             --xmas-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b878' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2.8v18.4M3.9 7.4l16.2 9.2M20.1 7.4L3.9 16.6'/%3E%3Cpath d='M12 6.4l2.2-2.2M12 6.4L9.8 4.2M12 17.6l2.2 2.2M12 17.6l-2.2 2.2M5.4 10.2l.2-3M5.4 13.8l.2 3M18.6 10.2l-.2-3M18.6 13.8l-.2 3'/%3E%3C/svg%3E");
             --xmas-snow-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d0c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2.8v18.4M3.9 7.4l16.2 9.2M20.1 7.4L3.9 16.6'/%3E%3Cpath d='M12 6.4l2.2-2.2M12 6.4L9.8 4.2M12 17.6l2.2 2.2M12 17.6l-2.2 2.2'/%3E%3C/svg%3E");
+            --xmas-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b878' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.4c1 0 1.7.8 1.7 1.7v.5c2.3.7 3.7 2.6 3.7 5.1v3.1l1.5 2.4H5.1l1.5-2.4v-3.1c0-2.5 1.4-4.4 3.7-5.1V5.1c0-.9.8-1.7 1.7-1.7z'/%3E%3Cpath d='M10 19.4a2 2 0 0 0 4 0'/%3E%3C/svg%3E");
+            --xmas-gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b878' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.2' y='10.4' width='15.6' height='9.4' rx='1.6'/%3E%3Cpath d='M4.2 13.8h15.6M12 10.4v9.4'/%3E%3Cpath d='M12 10.4c-2.6 0-4.7-1-4.7-2.5S9.4 5.1 12 10.4zM12 10.4c2.6 0 4.7-1 4.7-2.5S14.6 5.1 12 10.4z'/%3E%3C/svg%3E");
+            --xmas-candy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2747f' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M15.6 3.8a4.1 4.1 0 0 1 0 8.2H9.4a3.3 3.3 0 0 0 0 6.6h2.6'/%3E%3Cpath d='M17.6 6.4l-1.6 1.4M17.6 10.2l-1.6-1.4M11.4 12.6L9.8 14M11.4 16.2l-1.6-1.4'/%3E%3C/svg%3E");
+            --xmas-tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l4.6 6.3h-2.6l4 5.6h-4.6l3.4 4.9H7.2l3.4-4.9H6l4-5.6H7.4z' fill='%23e3b878'/%3E%3Crect x='11' y='19.1' width='2' height='2.7' rx='.6' fill='%23b98a48'/%3E%3C/svg%3E");
+            --xmas-holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386b294' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M9 13.8C6.3 12.9 4.6 10.6 4.8 8c2.7.2 4.6 1.8 5.1 4.2.1.5.1 1 0 1.5z'/%3E%3Cpath d='M15 13.8c2.7-.9 4.4-3.2 4.2-5.8-2.7.2-4.6 1.8-5.1 4.2-.1.5-.1 1 0 1.5z'/%3E%3Ccircle cx='9.6' cy='16.6' r='1.3' fill='%23e2747f' stroke='none'/%3E%3Ccircle cx='14.4' cy='16.6' r='1.3' fill='%23e2747f' stroke='none'/%3E%3C/svg%3E");
         }
         @keyframes xmasTurn { to { transform: rotate(360deg); } }
         body.theme-xmas .logo::after {
@@ -115,9 +120,27 @@
                 radial-gradient(circle 2.2px at 28px 5px, rgba(240, 203, 141, .95), rgba(240, 203, 141, 0) 72%);
             background-size: 44px 9px; background-repeat: repeat-x; opacity: .5;
         }
+        body.theme-xmas .logo::before {
+            content: ''; width: 12px; height: 12px; border-radius: 0; background: var(--xmas-bell) center / contain no-repeat;
+            margin-right: 8px; vertical-align: -2px;
+        }
+        body.theme-xmas .card::after {
+            content: ''; position: absolute; right: 18px; bottom: 16px; width: 24px; height: 24px;
+            background: var(--xmas-gift) center / contain no-repeat; opacity: .16; pointer-events: none;
+        }
         body.theme-xmas .entry::after {
-            content: ''; position: absolute; right: 46px; top: 50%; width: 11px; height: 11px; margin-top: -5px;
-            background: var(--xmas-snow) center / contain no-repeat; opacity: .3; pointer-events: none;
+            content: ''; position: absolute; right: 52px; top: 50%; width: 13px; height: 13px; margin-top: -6px;
+            background: var(--xmas-candy) center / contain no-repeat; opacity: .6; pointer-events: none;
+        }
+        body.theme-xmas .sec-title::before {
+            content: ''; width: 13px; height: 13px; border-radius: 0;
+            background: var(--xmas-holly) center / contain no-repeat;
+        }
+        body.theme-xmas .footer { position: relative; }
+        body.theme-xmas .footer::before {
+            content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+            background: repeating-linear-gradient(45deg, rgba(226, 116, 128, .5) 0 7px, rgba(255, 255, 255, .45) 7px 14px);
+            opacity: .5;
         }
         @media (prefers-reduced-motion: reduce) { body.theme-xmas .logo::after { animation: none; } }
 
