@@ -14,8 +14,8 @@
             --ink-3: #8b7c82;
             --line:  rgba(255, 255, 255, 0.075);
             --line-2: rgba(255, 255, 255, 0.14);
-            --surface: rgba(255, 255, 255, 0.028);
-            --surface-2: rgba(255, 255, 255, 0.05);
+            --surface: rgba(13, 10, 11, 0.58);
+            --surface-2: rgba(24, 20, 21, 0.72);
             --rose: #e6a0b7;
             --rose-deep: #c98299;
             --grad: linear-gradient(135deg, #f8e9ee 0%, #e9b8c9 100%);
@@ -75,12 +75,12 @@
 
         /* ================= 背景视频 ================= */
         .bg-media { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-        .bg-media video { width: 100%; height: 100%; object-fit: cover; opacity: .34; filter: saturate(.55) contrast(1.05); }
+        .bg-media video { width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: saturate(.72) contrast(1.02); }
         .bg-media .bg-mask { position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(10,8,9,.72) 0%, rgba(10,8,9,.86) 46%, rgba(10,8,9,.97) 100%); }
-        body.light-theme .bg-media video { opacity: .12; }
+            background: linear-gradient(180deg, rgba(10,8,9,.50) 0%, rgba(10,8,9,.68) 46%, rgba(10,8,9,.88) 100%); }
+        body.light-theme .bg-media video { opacity: .26; }
         body.light-theme .bg-media .bg-mask {
-            background: linear-gradient(180deg, rgba(247,244,245,.80) 0%, rgba(247,244,245,.92) 46%, rgba(247,244,245,.99) 100%); }
+            background: linear-gradient(180deg, rgba(247,244,245,.58) 0%, rgba(247,244,245,.78) 46%, rgba(247,244,245,.94) 100%); }
         @media (prefers-reduced-motion: reduce) { .bg-media { display: none; } }
 
         /* ================= 顶栏 ================= */
