@@ -170,11 +170,13 @@
         .filter-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); font-weight: bold; }
 
         /* 列表卡片 */
-        .post-card { background: var(--surface-blur); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        .post-card { background: var(--surface-blur);
             border: 1px solid var(--line-soft); border-radius: var(--r); padding: 17px 18px; margin-bottom: 14px;
             box-shadow: var(--sh-sm); transition: transform .2s var(--ease), box-shadow .25s var(--ease), border-color .2s;
             animation: fadeIn .35s ease; cursor: pointer; }
+        #posts-container.no-anim .post-card { animation: none; }
         .post-card:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: var(--p200); }
+        .post-card:active { transform: translateY(0) scale(.995); transition-duration: .05s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 12px; color: var(--text-faint); }
         .post-tag { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 7px;
@@ -506,8 +508,8 @@
         .ck-cell.done.today { color: #fff; box-shadow: inset 0 0 0 1.5px #fff, 0 2px 6px rgba(46,204,113,.35); }
         .ck-btn { width: 100%; margin-top: 12px; padding: 10px; border: none; border-radius: 10px; background: var(--accent-color); color: #121212; font-weight: bold; cursor: pointer; }
         .ck-btn:disabled { background: #444; color: #999; cursor: default; }
-        #detail-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(18,18,18,0.72); backdrop-filter: blur(10px); display: none; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
-        body.light-theme #detail-overlay { background: rgba(244,246,249,0.85); }
+        #detail-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(16,14,15,0.9); display: none; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
+        body.light-theme #detail-overlay { background: rgba(248,250,252,0.94); }
         #detail-overlay.active { display: flex; transform: translateX(0); }
         .detail-header { position: sticky; z-index: 2; top: 0; background: var(--header-bg); backdrop-filter: blur(10px); padding: 15px 20px; display: flex; align-items: center; border-bottom: 1px solid var(--border-color); z-index: 10; }
         .back-btn { background: var(--panel-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 15px; border-radius: 20px; cursor: pointer; font-size: 14px; }
@@ -640,7 +642,7 @@
         .music-btn.playing { animation: spin 3s linear infinite; color: var(--accent-color); border-color: var(--accent-color); }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        #lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        #lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.95); display: none; justify-content: center; align-items: center; }
         #lightbox img { max-width: 95vw; max-height: 95vh; object-fit: contain; }
     
         @media (max-width: 700px) {
@@ -681,7 +683,7 @@
             .page-layout { grid-template-columns: 1fr; padding: 0 10px; }
             .side-col { display: none; }
         }
-        .trend-card { background: var(--surface-blur); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        .trend-card { background: var(--surface-blur);
             border: 1px solid var(--line-soft); border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--sh-md); }
         .trend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
         .trend-label { font-size: 9px; letter-spacing: 1.4px; color: var(--text-faint); text-transform: uppercase; }
@@ -1954,8 +1956,9 @@
         .dm-last { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .dm-unread { flex: 0 0 auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
             background: #ff5252; color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
-        #dm-overlay { position: fixed; inset: 0; z-index: 220; display: none; flex-direction: column; background: var(--bg-color); overflow: hidden; }
+        #dm-overlay { position: fixed; inset: 0; z-index: 340; display: none; flex-direction: column; background: var(--bg-color); overflow: hidden; }
         #dm-overlay.active { display: flex; }
+        .dm-item:active { background: rgba(255,255,255,.07); }
         .dm-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
         .dm-bar b { font-size: 14.5px; }
         .dm-scroll { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 9px; }
@@ -2014,7 +2017,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=25').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=26').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2966,6 +2969,9 @@
         function renderPosts() {
             renderBoards();
             const container = document.getElementById('posts-container');
+            // 只有首次渲染播放淡入，之后重排不再让整屏卡片重新渐显（避免每次操作都"闪一下"）
+            container.classList.toggle('no-anim', !!window.__feedRendered);
+            window.__feedRendered = true;
             container.innerHTML = '';
             
             let list = (feedTab === 'following' && followingData) ? followingData.slice() : wallData.slice();
