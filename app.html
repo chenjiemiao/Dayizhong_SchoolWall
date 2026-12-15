@@ -2017,7 +2017,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=27').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=28').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2048,7 +2048,7 @@
     <!-- 暗号拦截 -->
     <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
         <h1 style="color: var(--accent-color); font-size: 24px; margin-bottom: 10px;">🍍 达一中 · 内部空间</h1>
-        <p style="color: var(--text-muted); margin-bottom: 30px;">请输入本周内部暗号</p>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">请输入本期内部暗号</p>
         <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" style="width: 100%; max-width: 420px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; margin-bottom: 15px; outline: none; font-size: 14px;">
         <button id="gate-btn" onclick="checkPassword()" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: none; background: var(--accent-color); color: #fff; font-weight: bold; cursor: pointer; transition:.2s;">进 入</button>
         <p id="gate-error" style="color: #ff5252; font-size: 14px; margin-top: 15px; display: none;">暗号错误，请重试！</p>
@@ -2618,7 +2618,7 @@
                 </div>
                 <div class="onboard-item">
                     <span class="onboard-ico">🔐</span>
-                    <span><b>暗号每周一换</b>：忘了去「最新」板块找置顶公告，或加站长微信（右下角🆘按钮）私聊要</span>
+                    <span><b>暗号半个月一换</b>：忘了去「最新」板块找置顶公告，或加站长微信（右下角🆘按钮）私聊要</span>
                 </div>
             </div>
             <p class="onboard-foot">记住这 4 条，你就比 90% 的新人懂了。</p>

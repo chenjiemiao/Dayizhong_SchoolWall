@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="4">
+  <sequence id="seq_promo">
+    <name>达一中校园墙_120周年_成片v4</name>
+    <duration>3609</duration>
+    <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+    <timecode><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+      <string>00:00:00:00</string><frame>0</frame><displayformat>NDF</displayformat></timecode>
+    <media>
+      <video>
+        <format><samplecharacteristics>
+          <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+          <width>1920</width><height>1080</height>
+          <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+        </samplecharacteristics></format>
+        <track>
+          <clipitem id="14_后台_头衔">
+            <name>14_后台_头衔</name>
+            <duration>121</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2165</start>
+            <end>2286</end>
+            <in>0</in><out>121</out>
+            <file id="file_14_后台_头衔">
+              <name>14_后台_头衔.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/14_后台_头衔.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>121</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="15_多端_桌面">
+            <name>15_多端_桌面</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2286</start>
+            <end>2406</end>
+            <in>0</in><out>120</out>
+            <file id="file_15_多端_桌面">
+              <name>15_多端_桌面.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/15_多端_桌面.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="16_多端_特写">
+            <name>16_多端_特写</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2406</start>
+            <end>2526</end>
+            <in>0</in><out>120</out>
+            <file id="file_16_多端_特写">
+              <name>16_多端_特写.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/16_多端_特写.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="17_账号_登录">
+            <name>17_账号_登录</name>
+            <duration>121</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2526</start>
+            <end>2647</end>
+            <in>0</in><out>121</out>
+            <file id="file_17_账号_登录">
+              <name>17_账号_登录.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/17_账号_登录.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>121</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="18_账号_表单">
+            <name>18_账号_表单</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2647</start>
+            <end>2767</end>
+            <in>0</in><out>120</out>
+            <file id="file_18_账号_表单">
+              <name>18_账号_表单.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/18_账号_表单.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="19_数据_数字">
+            <name>19_数据_数字</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2767</start>
+            <end>2887</end>
+            <in>0</in><out>120</out>
+            <file id="file_19_数据_数字">
+              <name>19_数据_数字.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/19_数据_数字.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <enabled>TRUE</enabled><locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="08_头衔_九枚">
+            <name>08_头衔_九枚</name>
+            <duration>121</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1443</start>
+            <end>1564</end>
+            <in>0</in><out>121</out>
+            <file id="file_08_头衔_九枚">
+              <name>08_头衔_九枚.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/08_头衔_九枚.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>121</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="09_头衔_图鉴">
+            <name>09_头衔_图鉴</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1564</start>
+            <end>1684</end>
+            <in>0</in><out>120</out>
+            <file id="file_09_头衔_图鉴">
+              <name>09_头衔_图鉴.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/09_头衔_图鉴.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="10_门禁_全">
+            <name>10_门禁_全</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1684</start>
+            <end>1804</end>
+            <in>0</in><out>120</out>
+            <file id="file_10_门禁_全">
+              <name>10_门禁_全.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/10_门禁_全.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="11_门禁_暗号">
+            <name>11_门禁_暗号</name>
+            <duration>121</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1804</start>
+            <end>1925</end>
+            <in>0</in><out>121</out>
+            <file id="file_11_门禁_暗号">
+              <name>11_门禁_暗号.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/11_门禁_暗号.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>121</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="12_后台_概览">
+            <name>12_后台_概览</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1925</start>
+            <end>2045</end>
+            <in>0</in><out>120</out>
+            <file id="file_12_后台_概览">
+              <name>12_后台_概览.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/12_后台_概览.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="13_后台_用户">
+            <name>13_后台_用户</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2045</start>
+            <end>2165</end>
+            <in>0</in><out>120</out>
+            <file id="file_13_后台_用户">
+              <name>13_后台_用户.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/13_后台_用户.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <enabled>TRUE</enabled><locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="02_广场_全">
+            <name>02_广场_全</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>722</start>
+            <end>842</end>
+            <in>0</in><out>120</out>
+            <file id="file_02_广场_全">
+              <name>02_广场_全.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/02_广场_全.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="03_广场_特写">
+            <name>03_广场_特写</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>842</start>
+            <end>962</end>
+            <in>0</in><out>120</out>
+            <file id="file_03_广场_特写">
+              <name>03_广场_特写.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/03_广场_特写.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="04_板块_九宫格">
+            <name>04_板块_九宫格</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>962</start>
+            <end>1082</end>
+            <in>0</in><out>120</out>
+            <file id="file_04_板块_九宫格">
+              <name>04_板块_九宫格.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/04_板块_九宫格.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="05_板块_特写">
+            <name>05_板块_特写</name>
+            <duration>121</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1082</start>
+            <end>1203</end>
+            <in>0</in><out>121</out>
+            <file id="file_05_板块_特写">
+              <name>05_板块_特写.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/05_板块_特写.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>121</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="06_内容_详情">
+            <name>06_内容_详情</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1203</start>
+            <end>1323</end>
+            <in>0</in><out>120</out>
+            <file id="file_06_内容_详情">
+              <name>06_内容_详情.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/06_内容_详情.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="07_内容_四图">
+            <name>07_内容_四图</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>1323</start>
+            <end>1443</end>
+            <in>0</in><out>120</out>
+            <file id="file_07_内容_四图">
+              <name>07_内容_四图.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/07_内容_四图.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>120</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <enabled>TRUE</enabled><locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="前奏_第一句">
+            <name>前奏_第一句</name>
+            <duration>181</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start>
+            <end>181</end>
+            <in>0</in><out>181</out>
+            <file id="file_前奏_第一句">
+              <name>前奏_第一句.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/前奏_第一句.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>181</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="前奏_第二句">
+            <name>前奏_第二句</name>
+            <duration>180</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>181</start>
+            <end>361</end>
+            <in>0</in><out>180</out>
+            <file id="file_前奏_第二句">
+              <name>前奏_第二句.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/前奏_第二句.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>180</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="印章_3D穿梭">
+            <name>印章_3D穿梭</name>
+            <duration>361</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>361</start>
+            <end>722</end>
+            <in>0</in><out>361</out>
+            <file id="file_印章_3D穿梭">
+              <name>印章_3D穿梭.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/印章_3D穿梭.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>361</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="周年">
+            <name>周年</name>
+            <duration>361</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>2887</start>
+            <end>3248</end>
+            <in>0</in><out>361</out>
+            <file id="file_周年">
+              <name>周年.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/周年.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>361</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <clipitem id="尾卡">
+            <name>尾卡</name>
+            <duration>361</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>3248</start>
+            <end>3609</end>
+            <in>0</in><out>361</out>
+            <file id="file_尾卡">
+              <name>尾卡.mp4</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/素材_场景切片/尾卡.mp4</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>361</duration>
+              <media><video><samplecharacteristics>
+                <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+                <width>1920</width><height>1080</height>
+                <anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio>
+              </samplecharacteristics></video></media>
+            </file>
+          </clipitem>
+          <enabled>TRUE</enabled><locked>FALSE</locked>
+        </track>
+      </video>
+      <audio>
+        <track>
+          <clipitem id="bgm">
+            <name>BGM_time_machine</name>
+            <duration>3609</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start><end>3609</end>
+            <in>0</in><out>3609</out>
+            <file id="file_bgm">
+              <name>BGM_120s.m4a</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/BGM_120s.m4a</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>3609</duration>
+              <media><audio><samplecharacteristics>
+                <depth>16</depth><samplerate>48000</samplerate>
+              </samplecharacteristics><channelcount>2</channelcount></audio></media>
+            </file>
+          </clipitem>
+          <enabled>TRUE</enabled><locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="sfx">
+            <name>SFX_音效</name>
+            <duration>3609</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start><end>3609</end>
+            <in>0</in><out>3609</out>
+            <file id="file_sfx">
+              <name>音效轨_SFX.m4a</name>
+              <pathurl>file://localhost/C:/Users/chenjiemiaoClient/Desktop/Dayizhong_SchoolWall/工程文件/音效轨_SFX.m4a</pathurl>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+              <duration>3609</duration>
+              <media><audio><samplecharacteristics>
+                <depth>16</depth><samplerate>48000</samplerate>
+              </samplecharacteristics><channelcount>2</channelcount></audio></media>
+            </file>
+          </clipitem>
+          <enabled>TRUE</enabled><locked>FALSE</locked>
+        </track>
+      </audio>
+    </media>
+    <marker><name>前奏_第一句</name><in>0</in><out>-1</out></marker>
+    <marker><name>前奏_第二句</name><in>181</in><out>-1</out></marker>
+    <marker><name>印章_3D穿梭</name><in>361</in><out>-1</out></marker>
+    <marker><name>02_广场_全</name><in>722</in><out>-1</out></marker>
+    <marker><name>03_广场_特写</name><in>842</in><out>-1</out></marker>
+    <marker><name>04_板块_九宫格</name><in>962</in><out>-1</out></marker>
+    <marker><name>05_板块_特写</name><in>1082</in><out>-1</out></marker>
+    <marker><name>06_内容_详情</name><in>1203</in><out>-1</out></marker>
+    <marker><name>07_内容_四图</name><in>1323</in><out>-1</out></marker>
+    <marker><name>08_头衔_九枚</name><in>1443</in><out>-1</out></marker>
+    <marker><name>09_头衔_图鉴</name><in>1564</in><out>-1</out></marker>
+    <marker><name>10_门禁_全</name><in>1684</in><out>-1</out></marker>
+    <marker><name>11_门禁_暗号</name><in>1804</in><out>-1</out></marker>
+    <marker><name>12_后台_概览</name><in>1925</in><out>-1</out></marker>
+    <marker><name>13_后台_用户</name><in>2045</in><out>-1</out></marker>
+    <marker><name>14_后台_头衔</name><in>2165</in><out>-1</out></marker>
+    <marker><name>15_多端_桌面</name><in>2286</in><out>-1</out></marker>
+    <marker><name>16_多端_特写</name><in>2406</in><out>-1</out></marker>
+    <marker><name>17_账号_登录</name><in>2526</in><out>-1</out></marker>
+    <marker><name>18_账号_表单</name><in>2647</in><out>-1</out></marker>
+    <marker><name>19_数据_数字</name><in>2767</in><out>-1</out></marker>
+    <marker><name>周年</name><in>2887</in><out>-1</out></marker>
+    <marker><name>尾卡</name><in>3248</in><out>-1</out></marker>
+  </sequence>
+</xmeml>
