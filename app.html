@@ -2050,6 +2050,7 @@
             .dm-msg { font-size: 14px; }
         }
     </style>
+<link rel="stylesheet" href="./festival-themes.css">
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
@@ -2057,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=34').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=35').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2452,7 +2453,7 @@
                     <div id="pf-bgs"></div>
                 </div>
                 <div class="pf-group">
-                    <p class="pf-label">页面主题 <span class="pf-tip">有「初雪之约」才有圣诞</span></p>
+                    <p class="pf-label">页面主题 <span class="pf-tip">拿到节日头衔解锁对应节日主题</span></p>
                     <div id="pf-themes"></div>
                 </div>
                 <div class="pf-msg" id="pf-title-msg"></div>
@@ -2770,8 +2771,23 @@
             if (name.indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1) {
                 return '<span class="badge badge-xmas"><span class="badge-txt">' + esc(name) + '</span></span>';
             }
+            for (var i = 0; i < FEST_BADGES.length; i++) {
+                if (FEST_BADGES[i][0].test(name)) {
+                    return '<span class="badge ' + FEST_BADGES[i][1] + '"><span class="badge-txt">' + esc(name) + '</span></span>';
+                }
+            }
             return '<span class="' + titleClass(name) + '">' + esc(name) + '</span>';
         }
+        // 节日限定头衔对应的徽章样式（样式在 festival-themes.css）
+        var FEST_BADGES = [
+            [/南瓜夜话/, 'badge-halloween'],
+            [/新春同庆/, 'badge-spring'],
+            [/灯宵团圆/, 'badge-lantern'],
+            [/端午安康/, 'badge-dragonboat'],
+            [/月满中秋/, 'badge-midautumn'],
+            [/彩蛋奇遇/, 'badge-easter'],
+            [/山河同庆/, 'badge-national']
+        ];
 
         function titleHtml(title) {
             if (!title) return '';
@@ -3708,24 +3724,73 @@
             try { return JSON.parse(localStorage.getItem('wall_titles') || '[]'); } catch (e) { return []; }
         }
 
-        /* ===== 圣诞主题：拥有「初雪之约」头衔自动获得 ===== */
-        function titlesHaveXmas(list) {
-            return (list || []).some(function (t) {
-                var s = String(t);
-                return s.indexOf('初雪') >= 0 || s.indexOf('圣诞') >= 0;
-            });
+        /* ===== 节日主题：拥有对应节日头衔即可解锁 =====
+           圣诞 + 万圣节 / 春节 / 元宵节 / 端午节 / 中秋节 / 复活节 / 国庆节
+           配色与装饰在 festival-themes.css，场景画在 festival-scenes.svg，BGM 在 Supabase 存储 media/ 目录 */
+        var FESTIVALS = [
+            { key: 'xmas', cls: 'theme-xmas', name: '🎄 圣诞', title: '🎄初雪之约', match: [/初雪/, /圣诞/], bgm: 'XmasBGM.mp3' },
+            { key: 'halloween', cls: 'theme-halloween', name: '🎃 万圣节', title: '🎃南瓜夜话', match: [/南瓜夜话/], bgm: 'halloween.mp3' },
+            { key: 'spring', cls: 'theme-spring', name: '🧧 春节', title: '🧧新春同庆', match: [/新春同庆/], bgm: 'spring.mp3' },
+            { key: 'lantern', cls: 'theme-lantern', name: '🏮 元宵节', title: '🏮灯宵团圆', match: [/灯宵团圆/], bgm: 'lantern.mp3' },
+            { key: 'dragonboat', cls: 'theme-dragonboat', name: '🐉 端午节', title: '🐉端午安康', match: [/端午安康/], bgm: 'dragonboat.mp3' },
+            { key: 'midautumn', cls: 'theme-midautumn', name: '🌕 中秋节', title: '🌕月满中秋', match: [/月满中秋/], bgm: 'midautumn.mp3' },
+            { key: 'easter', cls: 'theme-easter', name: '🐰 复活节', title: '🐰彩蛋奇遇', match: [/彩蛋奇遇/], bgm: 'easter.mp3' },
+            { key: 'national', cls: 'theme-national', name: '🎆 国庆节', title: '🎆山河同庆', match: [/山河同庆/], bgm: 'national.mp3' }
+        ];
+        function festByKey(key) {
+            for (var i = 0; i < FESTIVALS.length; i++) if (FESTIVALS[i].key === key) return FESTIVALS[i];
+            return null;
+        }
+        function ownedFestivals(list) {
+            if (!list) list = cachedTitles();
+            var out = [];
+            for (var i = 0; i < FESTIVALS.length; i++) {
+                var f = FESTIVALS[i], hit = false;
+                for (var j = 0; j < (list || []).length && !hit; j++) {
+                    var s = String(list[j]);
+                    for (var k = 0; k < f.match.length; k++) if (f.match[k].test(s)) { hit = true; break; }
+                }
+                if (hit) out.push(f);
+            }
+            return out;
+        }
+        function titlesHaveXmas(list) { return ownedFestivals(list).some(function (f) { return f.key === 'xmas'; }); }
+        function currentFestKey() {
+            var owned = ownedFestivals();
+            if (!owned.length) return '';
+            var saved = null;
+            try { saved = localStorage.getItem('festival_theme'); } catch (e) { }
+            if (saved === '__none__') return '';
+            var has = function (k) { return owned.some(function (f) { return f.key === k; }); };
+            if (saved && has(saved)) return saved;
+            if (saved === null) {
+                // 老版本只存了 xmas_theme_off：圣诞被关掉就保持关闭；有圣诞默认圣诞
+                if (has('xmas')) return localStorage.getItem('xmas_theme_off') === '1' ? '' : 'xmas';
+                return owned[0].key;
+            }
+            return (has('xmas') && localStorage.getItem('xmas_theme_off') !== '1') ? 'xmas' : owned[0].key;
+        }
+        function applyFestScene(key) {
+            var use = document.querySelector('.hero-scene use');
+            if (!use) return;
+            if (!key || key === 'xmas') {
+                use.setAttribute('href', document.getElementById('xmasScene') ? '#xmasScene' : './festival-scenes.svg#scene-xmas');
+            } else {
+                use.setAttribute('href', './festival-scenes.svg#scene-' + key);
+            }
         }
         function applyXmasTheme(titles) {
             if (titles) { try { localStorage.setItem('wall_titles', JSON.stringify(titles)); } catch (e) { } }
-            var list = titles;
-            if (!list) { try { list = JSON.parse(localStorage.getItem('wall_titles') || '[]'); } catch (e) { list = []; } }
-            var owned = titlesHaveXmas(list);
-            var on = owned && localStorage.getItem('xmas_theme_off') !== '1';
-            document.body.classList.toggle('theme-xmas', on);
+            var key = currentFestKey();
+            for (var i = 0; i < FESTIVALS.length; i++) document.body.classList.toggle(FESTIVALS[i].cls, FESTIVALS[i].key === key);
+            document.body.classList.toggle('fest', !!key && key !== 'xmas');
+            applyFestScene(key);
             renderXmasBtn();
             xmasFallSync();
             refreshIcons();
-            return on;
+            pfRenderThemes();
+            if (window.__festBgmSync) window.__festBgmSync();
+            return key;
         }
 
         /* 生成会往下落的雪；只在圣诞主题下、且没有开「减少动态」时挂上 */
@@ -3766,25 +3831,32 @@
             btn.title = light ? '切换到深色' : '切换到浅色';
         }
 
-        /* 个人主页里的「页面主题」：拥有圣诞主题的账号才出现 */
+        /* 个人主页里的「页面主题」：拥有哪个节日头衔就出现对应主题按钮 */
         function pfRenderThemes() {
             var box = document.getElementById('pf-themes');
             if (!box) return;
-            var owned = titlesHaveXmas((pfMe && pfMe.titles) || cachedTitles());
-            if (!owned) { box.innerHTML = ''; return; }
-            var on = document.body.classList.contains('theme-xmas');
-            box.innerHTML = '<button class="pf-save' + (on ? ' ghost' : '') + '" onclick="pfSetXmasTheme(false)">默认</button>' +
-                '<button class="pf-save' + (on ? '' : ' ghost') + '" style="margin-left:8px" onclick="pfSetXmasTheme(true)">🎄 圣诞</button>';
+            var owned = ownedFestivals((pfMe && pfMe.titles) || cachedTitles());
+            if (!owned.length) {
+                box.innerHTML = '<span class="pf-hint">还没有节日头衔，拿到节日限定头衔后这里会出现对应主题</span>';
+                return;
+            }
+            var cur = currentFestKey();
+            var html = '<button class="pf-save' + (cur ? ' ghost' : '') + '" onclick="pfSetFestTheme(\'\')">默认</button>';
+            owned.forEach(function (f) {
+                html += '<button class="pf-save' + (cur === f.key ? '' : ' ghost') + '" style="margin-left:8px" onclick="pfSetFestTheme(\'' + f.key + '\')">' + f.name + '</button>';
+            });
+            box.innerHTML = html;
         }
 
-        function pfSetXmasTheme(on) {
-            localStorage.setItem('xmas_theme_off', on ? '0' : '1');
-            document.body.classList.toggle('theme-xmas', !!on);
-            renderXmasBtn();
-            pfRenderThemes();
-            xmasFallSync();
-            refreshIcons();
+        function pfSetFestTheme(key) {
+            try {
+                localStorage.setItem('festival_theme', key || '__none__');
+                localStorage.setItem('xmas_theme_off', key && key !== 'xmas' ? '0' : (key ? '0' : '1'));
+            } catch (e) { }
+            applyXmasTheme();
         }
+        // 兼容旧调用名
+        function pfSetXmasTheme(on) { pfSetFestTheme(on ? 'xmas' : ''); }
         // 先用本地缓存点亮，避免登录后白闪一下
         applyXmasTheme();
 
@@ -3795,17 +3867,23 @@
         let mediaStarted = false;
         bgm.volume = 0.6;
 
-        // 圣诞主题换一首 BGM，切回普通主题换回来；正在放的会在新曲子上接着放
-        const BGM_NORMAL = 'https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/bgm.m4a';
-        const BGM_XMAS = 'https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/XmasBGM.mp3';
+        // 每个节日主题换一首 BGM（文件在 Supabase 存储 media/ 目录，文件名见 FESTIVALS 的 bgm 字段）；
+        // 还没传 / 加载失败时自动退回普通 BGM，正在放的会在新曲子上接着放
+        const MEDIA_BASE = 'https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/';
+        const BGM_NORMAL = MEDIA_BASE + 'bgm.m4a';
+        let bgmFallback = false; // 当前节日 BGM 加载失败，退回普通 BGM
         function applyBgmSource() {
-            const want = document.body.classList.contains('theme-xmas') ? BGM_XMAS : BGM_NORMAL;
+            const key = currentFestKey();
+            const f = key ? festByKey(key) : null;
+            let want = (f && f.bgm && !bgmFallback) ? MEDIA_BASE + f.bgm : BGM_NORMAL;
             if (bgm.getAttribute('src') === want) return;
             const wasPlaying = !bgm.paused;
             bgm.setAttribute('src', want);
             bgm.load();
             if (wasPlaying) bgm.play().catch(() => {});
         }
+        // 切换节日主题时重置退回标记，再按新主题换曲子
+        window.__festBgmSync = function () { bgmFallback = false; applyBgmSource(); };
         applyBgmSource();
         new MutationObserver(applyBgmSource).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -3823,6 +3901,14 @@
         bgm.addEventListener('pause', () => { if (!userPaused) setMusicUI(false); });
         let bgmRetried = false;
         bgm.addEventListener('error', () => {
+            // 节日 BGM 还没传 / 加载失败：退回普通 BGM，不影响其他主题
+            if (!bgmFallback && bgm.getAttribute('src') !== BGM_NORMAL) {
+                bgmFallback = true;
+                const resume = !bgm.paused || mediaStarted;
+                applyBgmSource();
+                if (resume && !userPaused) bgm.play().catch(() => {});
+                return;
+            }
             musicBtn.classList.remove('playing');
             musicBtn.innerHTML = '🚫';
             // 网络抖一下导致加载失败时自动重拉一次，别一直挂成 🚫
@@ -4107,6 +4193,13 @@
             { name: '🍍Stars++', desc: '并肩同行。赞赏五元及以上，光泽进阶为钻石。' },
             { name: '自定义七彩称号', desc: '亲手写下自己的名字。十元及以上，可指定专属文字。' },
             { name: '🎄初雪之约', desc: '圣诞限定。只在圣诞节活动期间发放，活动结束就不能再拿，平时无法申请。' },
+            { name: '🎃南瓜夜话', desc: '万圣节限定。只在万圣节活动期间发放，拿到后自动解锁万圣节主题。' },
+            { name: '🧧新春同庆', desc: '春节限定。只在春节活动期间发放，拿到后自动解锁春节主题。' },
+            { name: '🏮灯宵团圆', desc: '元宵节限定。只在元宵节活动期间发放，拿到后自动解锁元宵节主题。' },
+            { name: '🐉端午安康', desc: '端午节限定。只在端午节活动期间发放，拿到后自动解锁端午节主题。' },
+            { name: '🌕月满中秋', desc: '中秋节限定。只在中秋节活动期间发放，拿到后自动解锁中秋节主题。' },
+            { name: '🐰彩蛋奇遇', desc: '复活节限定。只在复活节活动期间发放，拿到后自动解锁复活节主题。' },
+            { name: '🎆山河同庆', desc: '国庆节限定。只在国庆节活动期间发放，拿到后自动解锁国庆节主题。' },
             { name: '🍍StarsMaster', desc: '网站建设人员，参与过建站、写代码、做设计的成员。由站长直接发放，不能申请。' },
             { name: '🍍StarsAdmin', desc: '管理员，负责审核和日常维护。由站长任命，同时会获得后台权限。' },
             { name: '🏅百日守候', desc: '每日签到累计满 100 天自动获得，断签不清零，慢慢攒就行。' },
@@ -4130,7 +4223,7 @@
             var fixedNames = TITLE_CODEX.map(function (t) { return t.name; }).filter(function (n) { return n !== '自定义七彩称号'; });
             var custom = owned.filter(function (x) {
                 if (fixedNames.indexOf(x) !== -1) return false;
-                if (/见证|初雪|圣诞|百日|名人堂|Stars/.test(x)) return false;
+                if (/见证|初雪|圣诞|百日|名人堂|Stars|南瓜夜话|新春同庆|灯宵团圆|端午安康|月满中秋|彩蛋奇遇|山河同庆/.test(x)) return false;
                 return true;
             });
             box.innerHTML = TITLE_CODEX.map(function (t) {

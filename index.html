@@ -612,6 +612,7 @@
         body.theme-xmas.light-theme .stat b { color: #17251b; }
         body.theme-xmas.light-theme::after { opacity: .2; }
     </style>
+<link rel="stylesheet" href="./festival-themes.css">
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
@@ -621,7 +622,7 @@
     <meta name="apple-mobile-web-app-title" content="校园墙">
     <script>
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
-if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=3').then(function (r) { r.update(); }).catch(function () {}); });</script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=4').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 <div class="bg-media" aria-hidden="true"><video autoplay muted loop playsinline preload="none"></video><div class="bg-mask"></div></div>
@@ -1111,17 +1112,37 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 </script>
 
 <script>
-    // 拥有「初雪之约」头衔的账号，首页也自动切成圣诞主题
+    // 节日主题：拥有对应节日头衔，首页也跟着切（圣诞 / 万圣节 / 春节 / 元宵节 / 端午节 / 中秋节 / 复活节 / 国庆节）
     (function () {
+        var FEST = [
+            { key: 'xmas', cls: 'theme-xmas', match: [/初雪/, /圣诞/] },
+            { key: 'halloween', cls: 'theme-halloween', match: [/南瓜夜话/] },
+            { key: 'spring', cls: 'theme-spring', match: [/新春同庆/] },
+            { key: 'lantern', cls: 'theme-lantern', match: [/灯宵团圆/] },
+            { key: 'dragonboat', cls: 'theme-dragonboat', match: [/端午安康/] },
+            { key: 'midautumn', cls: 'theme-midautumn', match: [/月满中秋/] },
+            { key: 'easter', cls: 'theme-easter', match: [/彩蛋奇遇/] },
+            { key: 'national', cls: 'theme-national', match: [/山河同庆/] }
+        ];
         try {
             var list = JSON.parse(localStorage.getItem('wall_titles') || '[]');
-            var owned = (list || []).some(function (t) {
-                var s = String(t);
-                return s.indexOf('初雪') >= 0 || s.indexOf('圣诞') >= 0;
+            var owned = FEST.filter(function (f) {
+                return (list || []).some(function (t) { var s = String(t); return f.match.some(function (re) { return re.test(s); }); });
             });
-            if (owned && localStorage.getItem('xmas_theme_off') !== '1') {
-                document.body.classList.add('theme-xmas');
-            }
+            if (!owned.length) return;
+            var has = function (k) { return owned.some(function (f) { return f.key === k; }); };
+            var saved = localStorage.getItem('festival_theme');
+            var key = '';
+            if (saved === '__none__') key = '';
+            else if (saved && has(saved)) key = saved;
+            else if (saved === null) key = has('xmas') ? (localStorage.getItem('xmas_theme_off') === '1' ? '' : 'xmas') : owned[0].key;
+            else key = (has('xmas') && localStorage.getItem('xmas_theme_off') !== '1') ? 'xmas' : owned[0].key;
+            if (!key) return;
+            var f0 = owned.filter(function (f) { return f.key === key; })[0];
+            document.body.classList.add(f0.cls);
+            if (key !== 'xmas') document.body.classList.add('fest');
+            var use = document.querySelector('.hero-scene use');
+            if (use && key !== 'xmas') use.setAttribute('href', './festival-scenes.svg#scene-' + key);
         } catch (e) { }
     })();
 </script>
@@ -1177,7 +1198,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
         window.wpLogout = function () {
             if (!confirm('确定退出当前账号吗？')) return;
-            ['wall_token', 'wall_user', 'wall_titles', 'xmas_theme_off'].forEach(function (k) { localStorage.removeItem(k); });
+            ['wall_token', 'wall_user', 'wall_titles', 'xmas_theme_off', 'festival_theme'].forEach(function (k) { localStorage.removeItem(k); });
             location.reload();
         };
     })();

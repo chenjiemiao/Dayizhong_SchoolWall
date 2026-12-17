@@ -1,0 +1,615 @@
+/* ============================================================
+   节日主题皮肤（万圣节 / 春节 / 元宵节 / 端午节 / 中秋节 / 复活节 / 国庆节）
+   - 每个主题：拥有对应节日头衔就解锁，可在「个人主页 → 外观 → 页面主题」里切换
+   - 每个主题只写一套配色变量，组件样式由下面的 body.fest 公共规则统一套用
+   - 圣诞主题（body.theme-xmas）保留在 app.html 内联样式里，不在这里重复
+   ============================================================ */
+
+/* ---------- 万圣节：深夜紫黑 + 南瓜橙 ---------- */
+body.theme-halloween,
+body.theme-halloween.light-theme {
+    color-scheme: dark;
+    --bg-color: #0e0916;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(255, 138, 43, .16) 0%, rgba(255, 138, 43, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(138, 92, 255, .16) 0%, rgba(138, 92, 255, 0) 60%),
+        linear-gradient(170deg, #0e0916 0%, #130b1e 58%, #080510 100%);
+    --surface: #171022;
+    --surface-2: #1e152c;
+    --panel-bg: rgba(23, 16, 34, .94);
+    --panel-solid: #171022;
+    --ink: #f6efe2;
+    --ink-2: #cfc3d8;
+    --ink-3: #93889f;
+    --rose: #ff8a2b;
+    --rose-deep: #de6a12;
+    --line: rgba(255, 138, 43, .16);
+    --line-2: rgba(255, 138, 43, .30);
+    --line-soft: rgba(255, 138, 43, .09);
+    --p50: #1a1027; --p100: #221633; --p200: #2c1d40;
+    --p400: #c25a0c; --p500: #ff9d4a; --p600: #ff8a2b; --p700: #ffb877;
+    --accent-color: #ff8a2b;
+    --accent-hover: #ffa04d;
+    --accent-soft: #2a1a10;
+    --grade: linear-gradient(135deg, #ffb347 0%, #ff8a2b 50%, #b83f0a 100%);
+    /* 首页变量 */
+    --bg: #0e0916; --bg-2: #151021;
+    --grad: linear-gradient(135deg, #ffb347 0%, #ff8a2b 55%, #b83f0a 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(255, 138, 43, .16) 0%, rgba(255, 138, 43, 0) 62%),
+        linear-gradient(180deg, #0e0916 0%, #151021 100%);
+    /* 公共组件变量 */
+    --f-card: rgba(22, 15, 33, .9);
+    --f-card-hover: rgba(31, 22, 46, .96);
+    --f-pill: rgba(24, 16, 36, .84);
+    --f-pill-hover: rgba(35, 24, 52, .94);
+    --f-accent: #ff8a2b; --f-accent-ink: #ffb172;
+    --f-active: rgba(255, 138, 43, .18);
+    --f-tag-bg: rgba(255, 138, 43, .16); --f-tag-ink: #ffc08a;
+    --f-btn: linear-gradient(135deg, #ffb347, #ff8a2b 58%, #d05a10);
+    --f-btn-hover: linear-gradient(135deg, #ffc266, #ffa04d 58%, #e06a16);
+    --f-btn-ink: #221105;
+    --f-nav-bg: rgba(255, 138, 43, .18);
+    --f-glow: rgba(255, 138, 43, .55);
+    --f-second: #8b5cf6;
+    --f-strip: repeating-linear-gradient(135deg, #ff8a2b 0 9px, #241333 9px 18px);
+    --f-lights: radial-gradient(circle 3px at 13px 10px, #ff8a2b 0 3px, transparent 3.4px), radial-gradient(circle 2px at 39px 15px, #a78bfa 0 2px, transparent 2.4px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(255, 138, 43, .20), rgba(255, 138, 43, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(138, 92, 255, .18), rgba(138, 92, 255, 0) 70%),
+        linear-gradient(160deg, rgba(26, 17, 40, .94), rgba(13, 8, 22, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(255, 138, 43, .20), rgba(255, 138, 43, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(138, 92, 255, .18), rgba(138, 92, 255, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(255, 120, 30, .22), rgba(255, 120, 30, 0) 62%),
+        linear-gradient(180deg, rgba(10, 6, 18, .34) 0%, rgba(10, 6, 18, .56) 55%, rgba(8, 5, 14, .82) 100%);
+    --f-specks:
+        radial-gradient(2px 2px at 40px 60px, rgba(255, 138, 43, .55), transparent 62%),
+        radial-gradient(2.4px 2.4px at 190px 150px, rgba(167, 139, 250, .45), transparent 62%),
+        radial-gradient(1.6px 1.6px at 310px 80px, rgba(255, 190, 120, .5), transparent 62%);
+    --f-ico: "🎃";
+}
+
+/* ---------- 春节：中国红 + 鎏金 ---------- */
+body.theme-spring,
+body.theme-spring.light-theme {
+    color-scheme: dark;
+    --bg-color: #1b0708;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(240, 182, 74, .18) 0%, rgba(240, 182, 74, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(214, 54, 48, .24) 0%, rgba(214, 54, 48, 0) 60%),
+        linear-gradient(170deg, #1b0708 0%, #240a0b 58%, #120405 100%);
+    --surface: #2a0b0c;
+    --surface-2: #341012;
+    --panel-bg: rgba(42, 11, 12, .94);
+    --panel-solid: #2a0b0c;
+    --ink: #fbf1e0;
+    --ink-2: #e0c8b4;
+    --ink-3: #a98d80;
+    --rose: #f0574d;
+    --rose-deep: #cc352d;
+    --line: rgba(240, 182, 74, .18);
+    --line-2: rgba(240, 182, 74, .34);
+    --line-soft: rgba(240, 182, 74, .10);
+    --p50: #2b0c0d; --p100: #381012; --p200: #48161a;
+    --p400: #b5281f; --p500: #f0574d; --p600: #d8362f; --p700: #ff8a7f;
+    --accent-color: #d8362f;
+    --accent-hover: #ef5248;
+    --accent-soft: #3a1012;
+    --grade: linear-gradient(135deg, #ffd98a 0%, #f0b64a 46%, #d8362f 100%);
+    --bg: #1b0708; --bg-2: #240a0b;
+    --grad: linear-gradient(135deg, #f0574d 0%, #d8362f 58%, #a3201b 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(240, 182, 74, .16) 0%, rgba(240, 182, 74, 0) 62%),
+        linear-gradient(180deg, #1b0708 0%, #240a0b 100%);
+    --f-card: rgba(44, 13, 14, .9);
+    --f-card-hover: rgba(58, 18, 19, .96);
+    --f-pill: rgba(46, 14, 15, .84);
+    --f-pill-hover: rgba(62, 19, 20, .94);
+    --f-accent: #d8362f; --f-accent-ink: #ffb0a6;
+    --f-active: rgba(240, 182, 74, .18);
+    --f-tag-bg: rgba(240, 182, 74, .16); --f-tag-ink: #ffe0a3;
+    --f-btn: linear-gradient(135deg, #f4695e, #d8362f 58%, #a3201b);
+    --f-btn-hover: linear-gradient(135deg, #ff867c, #ef5248 58%, #b82a24);
+    --f-btn-ink: #fff8ec;
+    --f-nav-bg: rgba(240, 182, 74, .18);
+    --f-glow: rgba(216, 54, 47, .55);
+    --f-second: #f0b64a;
+    --f-strip: repeating-linear-gradient(90deg, #f0b64a 0 3px, transparent 3px 11px, #c98f2c 11px 13px, transparent 13px 22px);
+    --f-lights: radial-gradient(circle 3px at 12px 11px, #f0b64a 0 3px, transparent 3.4px), radial-gradient(circle 2.2px at 34px 16px, #ff7a5c 0 2.2px, transparent 2.6px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(240, 182, 74, .22), rgba(240, 182, 74, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(216, 54, 47, .22), rgba(216, 54, 47, 0) 70%),
+        linear-gradient(160deg, rgba(50, 14, 15, .94), rgba(26, 7, 8, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(240, 182, 74, .18), rgba(240, 182, 74, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(216, 54, 47, .22), rgba(216, 54, 47, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(216, 54, 47, .26), rgba(216, 54, 47, 0) 62%),
+        linear-gradient(180deg, rgba(16, 5, 6, .34) 0%, rgba(16, 5, 6, .56) 55%, rgba(12, 4, 5, .82) 100%);
+    --f-specks:
+        radial-gradient(2px 2px at 50px 70px, rgba(240, 182, 74, .6), transparent 62%),
+        radial-gradient(2.6px 2.6px at 210px 160px, rgba(255, 138, 122, .45), transparent 62%),
+        radial-gradient(1.6px 1.6px at 320px 90px, rgba(255, 220, 150, .55), transparent 62%);
+    --f-ico: "🧧";
+}
+
+/* ---------- 元宵节：暖灯橙 + 胭脂红 ---------- */
+body.theme-lantern,
+body.theme-lantern.light-theme {
+    color-scheme: dark;
+    --bg-color: #160b18;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(255, 157, 92, .18) 0%, rgba(255, 157, 92, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(230, 72, 110, .16) 0%, rgba(230, 72, 110, 0) 60%),
+        linear-gradient(170deg, #160b18 0%, #1d0f20 58%, #0d0610 100%);
+    --surface: #231224;
+    --surface-2: #2d182e;
+    --panel-bg: rgba(35, 18, 36, .94);
+    --panel-solid: #231224;
+    --ink: #fbefe4;
+    --ink-2: #dcc6ba;
+    --ink-3: #a48c8d;
+    --rose: #ff9d5c;
+    --rose-deep: #dd7333;
+    --line: rgba(255, 170, 110, .18);
+    --line-2: rgba(255, 170, 110, .34);
+    --line-soft: rgba(255, 170, 110, .10);
+    --p50: #241225; --p100: #301931; --p200: #3d213e;
+    --p400: #b9552a; --p500: #ffb07a; --p600: #ff9d5c; --p700: #ffc79e;
+    --accent-color: #ff9d5c;
+    --accent-hover: #ffb27c;
+    --accent-soft: #2f1a14;
+    --grade: linear-gradient(135deg, #ffc078 0%, #ff9d5c 55%, #c94f2a 100%);
+    --bg: #160b18; --bg-2: #1d0f20;
+    --grad: linear-gradient(135deg, #ffc078 0%, #ff9d5c 55%, #c94f2a 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(255, 157, 92, .16) 0%, rgba(255, 157, 92, 0) 62%),
+        linear-gradient(180deg, #160b18 0%, #1d0f20 100%);
+    --f-card: rgba(33, 17, 35, .9);
+    --f-card-hover: rgba(46, 24, 48, .96);
+    --f-pill: rgba(36, 18, 38, .84);
+    --f-pill-hover: rgba(52, 27, 55, .94);
+    --f-accent: #ff9d5c; --f-accent-ink: #ffbe93;
+    --f-active: rgba(255, 157, 92, .18);
+    --f-tag-bg: rgba(255, 157, 92, .16); --f-tag-ink: #ffd0ad;
+    --f-btn: linear-gradient(135deg, #ffc078, #ff9d5c 58%, #cc5628);
+    --f-btn-hover: linear-gradient(135deg, #ffd096, #ffb27c 58%, #dd6a36);
+    --f-btn-ink: #2a1408;
+    --f-nav-bg: rgba(255, 157, 92, .18);
+    --f-glow: rgba(255, 157, 92, .55);
+    --f-second: #ff6f91;
+    --f-strip: repeating-linear-gradient(90deg, #ff9d5c 0 8px, #ffe0a3 8px 10px, #c94f2a 10px 18px, #ffe0a3 18px 20px);
+    --f-lights: radial-gradient(circle 3.2px at 13px 11px, #ffb27a 0 3.2px, transparent 3.6px), radial-gradient(circle 2.2px at 38px 16px, #ffe0a3 0 2.2px, transparent 2.6px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(255, 180, 120, .22), rgba(255, 180, 120, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(230, 72, 110, .18), rgba(230, 72, 110, 0) 70%),
+        linear-gradient(160deg, rgba(41, 21, 42, .94), rgba(20, 10, 22, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(255, 170, 110, .20), rgba(255, 170, 110, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(230, 72, 110, .16), rgba(230, 72, 110, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(255, 140, 80, .22), rgba(255, 140, 80, 0) 62%),
+        linear-gradient(180deg, rgba(12, 6, 14, .34) 0%, rgba(12, 6, 14, .56) 55%, rgba(9, 5, 11, .82) 100%);
+    --f-specks:
+        radial-gradient(2.2px 2.2px at 44px 64px, rgba(255, 178, 122, .6), transparent 62%),
+        radial-gradient(2.8px 2.8px at 200px 150px, rgba(255, 224, 163, .5), transparent 62%),
+        radial-gradient(1.6px 1.6px at 318px 86px, rgba(255, 111, 145, .45), transparent 62%);
+    --f-ico: "🏮";
+}
+
+/* ---------- 端午节：艾草青 + 竹露绿 ---------- */
+body.theme-dragonboat,
+body.theme-dragonboat.light-theme {
+    color-scheme: dark;
+    --bg-color: #07140f;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(63, 191, 138, .16) 0%, rgba(63, 191, 138, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(224, 85, 63, .12) 0%, rgba(224, 85, 63, 0) 60%),
+        linear-gradient(170deg, #07140f 0%, #0a1c15 58%, #04100b 100%);
+    --surface: #0c2018;
+    --surface-2: #11291f;
+    --panel-bg: rgba(12, 32, 24, .94);
+    --panel-solid: #0c2018;
+    --ink: #eef5ec;
+    --ink-2: #bfd1c4;
+    --ink-3: #83998c;
+    --rose: #3fbf8a;
+    --rose-deep: #2a9468;
+    --line: rgba(90, 200, 150, .16);
+    --line-2: rgba(90, 200, 150, .30);
+    --line-soft: rgba(90, 200, 150, .09);
+    --p50: #0d221a; --p100: #122e22; --p200: #193c2c;
+    --p400: #23805a; --p500: #5cd3a0; --p600: #3fbf8a; --p700: #86e3bc;
+    --accent-color: #3fbf8a;
+    --accent-hover: #57d29c;
+    --accent-soft: #102a20;
+    --grade: linear-gradient(135deg, #7fe0b4 0%, #37b07f 55%, #1d7a55 100%);
+    --bg: #07140f; --bg-2: #0a1c15;
+    --grad: linear-gradient(135deg, #7fe0b4 0%, #37b07f 55%, #1d7a55 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(63, 191, 138, .14) 0%, rgba(63, 191, 138, 0) 62%),
+        linear-gradient(180deg, #07140f 0%, #0a1c15 100%);
+    --f-card: rgba(12, 30, 22, .9);
+    --f-card-hover: rgba(18, 42, 31, .96);
+    --f-pill: rgba(13, 32, 24, .84);
+    --f-pill-hover: rgba(20, 46, 35, .94);
+    --f-accent: #3fbf8a; --f-accent-ink: #7fe0b4;
+    --f-active: rgba(63, 191, 138, .18);
+    --f-tag-bg: rgba(63, 191, 138, .16); --f-tag-ink: #9be8c6;
+    --f-btn: linear-gradient(135deg, #6fdcaf, #3fbf8a 58%, #1f8a60);
+    --f-btn-hover: linear-gradient(135deg, #8ae8c1, #57d29c 58%, #24a06f);
+    --f-btn-ink: #06241a;
+    --f-nav-bg: rgba(63, 191, 138, .18);
+    --f-glow: rgba(63, 191, 138, .5);
+    --f-second: #e0553f;
+    --f-strip: repeating-linear-gradient(90deg, #2f8f66 0 10px, #9be3c0 10px 13px, #1d6146 13px 23px);
+    --f-lights: radial-gradient(circle 3px at 13px 11px, #7fe0b4 0 3px, transparent 3.4px), radial-gradient(circle 2px at 36px 16px, #ffd98a 0 2px, transparent 2.4px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(127, 224, 180, .18), rgba(127, 224, 180, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(224, 85, 63, .14), rgba(224, 85, 63, 0) 70%),
+        linear-gradient(160deg, rgba(16, 40, 30, .94), rgba(7, 20, 15, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(63, 191, 138, .18), rgba(63, 191, 138, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(224, 85, 63, .12), rgba(224, 85, 63, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(50, 160, 110, .22), rgba(50, 160, 110, 0) 62%),
+        linear-gradient(180deg, rgba(4, 14, 10, .34) 0%, rgba(4, 14, 10, .56) 55%, rgba(3, 10, 7, .82) 100%);
+    --f-specks:
+        radial-gradient(2px 2px at 48px 66px, rgba(127, 224, 180, .5), transparent 62%),
+        radial-gradient(2.4px 2.4px at 202px 152px, rgba(255, 217, 138, .45), transparent 62%),
+        radial-gradient(1.6px 1.6px at 312px 84px, rgba(155, 227, 192, .5), transparent 62%);
+    --f-ico: "🐉";
+}
+
+/* ---------- 中秋节：夜空蓝 + 桂花金 ---------- */
+body.theme-midautumn,
+body.theme-midautumn.light-theme {
+    color-scheme: dark;
+    --bg-color: #080e20;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(242, 193, 78, .16) 0%, rgba(242, 193, 78, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(96, 132, 255, .14) 0%, rgba(96, 132, 255, 0) 60%),
+        linear-gradient(170deg, #080e20 0%, #0c1430 58%, #050918 100%);
+    --surface: #111a33;
+    --surface-2: #16213f;
+    --panel-bg: rgba(17, 26, 51, .94);
+    --panel-solid: #111a33;
+    --ink: #f3f2e8;
+    --ink-2: #c5c8d8;
+    --ink-3: #8a90a8;
+    --rose: #f2c14e;
+    --rose-deep: #d09b2a;
+    --line: rgba(242, 193, 78, .16);
+    --line-2: rgba(242, 193, 78, .30);
+    --line-soft: rgba(242, 193, 78, .09);
+    --p50: #121c38; --p100: #182446; --p200: #1f2f58;
+    --p400: #b8902f; --p500: #f6d27a; --p600: #f2c14e; --p700: #ffe3a1;
+    --accent-color: #f2c14e;
+    --accent-hover: #f7d177;
+    --accent-soft: #24202e;
+    --grade: linear-gradient(135deg, #ffe7a3 0%, #f2c14e 55%, #b4822a 100%);
+    --bg: #080e20; --bg-2: #0c1430;
+    --grad: linear-gradient(135deg, #ffe7a3 0%, #f2c14e 55%, #b4822a 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(242, 193, 78, .14) 0%, rgba(242, 193, 78, 0) 62%),
+        linear-gradient(180deg, #080e20 0%, #0c1430 100%);
+    --f-card: rgba(17, 27, 52, .9);
+    --f-card-hover: rgba(24, 37, 68, .96);
+    --f-pill: rgba(18, 28, 54, .84);
+    --f-pill-hover: rgba(27, 40, 74, .94);
+    --f-accent: #f2c14e; --f-accent-ink: #f6d580;
+    --f-active: rgba(242, 193, 78, .18);
+    --f-tag-bg: rgba(242, 193, 78, .16); --f-tag-ink: #ffe3a1;
+    --f-btn: linear-gradient(135deg, #ffe7a3, #f2c14e 58%, #bb8a2c);
+    --f-btn-hover: linear-gradient(135deg, #fff0bd, #f7d177 58%, #c9993a);
+    --f-btn-ink: #241a05;
+    --f-nav-bg: rgba(242, 193, 78, .18);
+    --f-glow: rgba(242, 193, 78, .5);
+    --f-second: #7c9cff;
+    --f-strip: repeating-linear-gradient(90deg, #f2c14e 0 2px, transparent 2px 14px, #7c9cff 14px 16px, transparent 16px 28px);
+    --f-lights: radial-gradient(circle 3px at 13px 11px, #ffe3a1 0 3px, transparent 3.4px), radial-gradient(circle 2px at 36px 16px, #9db8ff 0 2px, transparent 2.4px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(242, 193, 78, .20), rgba(242, 193, 78, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(124, 156, 255, .16), rgba(124, 156, 255, 0) 70%),
+        linear-gradient(160deg, rgba(20, 31, 60, .94), rgba(8, 14, 32, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(242, 193, 78, .18), rgba(242, 193, 78, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(124, 156, 255, .16), rgba(124, 156, 255, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(242, 193, 78, .18), rgba(242, 193, 78, 0) 62%),
+        linear-gradient(180deg, rgba(5, 9, 24, .34) 0%, rgba(5, 9, 24, .56) 55%, rgba(4, 7, 18, .82) 100%);
+    --f-specks:
+        radial-gradient(2px 2px at 46px 66px, rgba(255, 227, 161, .6), transparent 62%),
+        radial-gradient(2.6px 2.6px at 204px 150px, rgba(157, 184, 255, .5), transparent 62%),
+        radial-gradient(1.6px 1.6px at 316px 86px, rgba(255, 236, 190, .55), transparent 62%);
+    --f-ico: "🌕";
+}
+
+/* ---------- 复活节：薰衣草紫 + 彩蛋粉黄绿 ---------- */
+body.theme-easter,
+body.theme-easter.light-theme {
+    color-scheme: dark;
+    --bg-color: #141026;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(244, 143, 179, .18) 0%, rgba(244, 143, 179, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(134, 223, 176, .16) 0%, rgba(134, 223, 176, 0) 60%),
+        linear-gradient(170deg, #141026 0%, #1b1633 58%, #0e0b1c 100%);
+    --surface: #211a3a;
+    --surface-2: #2a2248;
+    --panel-bg: rgba(33, 26, 58, .94);
+    --panel-solid: #211a3a;
+    --ink: #f7f2f6;
+    --ink-2: #d3c8de;
+    --ink-3: #9a8fae;
+    --rose: #f48fb3;
+    --rose-deep: #d96b94;
+    --line: rgba(247, 168, 196, .18);
+    --line-2: rgba(247, 168, 196, .34);
+    --line-soft: rgba(247, 168, 196, .10);
+    --p50: #221b3d; --p100: #2c244d; --p200: #382e5e;
+    --p400: #c25c86; --p500: #f7a8c4; --p600: #f48fb3; --p700: #ffc4da;
+    --accent-color: #f48fb3;
+    --accent-hover: #f7a8c4;
+    --accent-soft: #2c1e3a;
+    --grade: linear-gradient(135deg, #ffd1e0 0%, #f48fb3 50%, #b85c88 100%);
+    --bg: #141026; --bg-2: #1b1633;
+    --grad: linear-gradient(135deg, #ffd1e0 0%, #f48fb3 50%, #b85c88 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(244, 143, 179, .16) 0%, rgba(244, 143, 179, 0) 62%),
+        linear-gradient(180deg, #141026 0%, #1b1633 100%);
+    --f-card: rgba(31, 25, 56, .9);
+    --f-card-hover: rgba(43, 35, 74, .96);
+    --f-pill: rgba(34, 27, 60, .84);
+    --f-pill-hover: rgba(48, 39, 82, .94);
+    --f-accent: #f48fb3; --f-accent-ink: #ffbfd7;
+    --f-active: rgba(244, 143, 179, .18);
+    --f-tag-bg: rgba(244, 143, 179, .16); --f-tag-ink: #ffd0e2;
+    --f-btn: linear-gradient(135deg, #ffc4da, #f48fb3 58%, #bd5f8c);
+    --f-btn-hover: linear-gradient(135deg, #ffd6e5, #f7a8c4 58%, #cc709c);
+    --f-btn-ink: #2a0f1c;
+    --f-nav-bg: rgba(244, 143, 179, .18);
+    --f-glow: rgba(244, 143, 179, .5);
+    --f-second: #86dfb0;
+    --f-strip: repeating-linear-gradient(90deg, #f48fb3 0 8px, #ffe9a8 8px 16px, #86dfb0 16px 24px, #8fc7f2 24px 32px);
+    --f-lights: radial-gradient(circle 3px at 13px 11px, #ffd0e2 0 3px, transparent 3.4px), radial-gradient(circle 2px at 36px 16px, #a8ecc9 0 2px, transparent 2.4px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(244, 143, 179, .20), rgba(244, 143, 179, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(134, 223, 176, .18), rgba(134, 223, 176, 0) 70%),
+        linear-gradient(160deg, rgba(40, 31, 70, .94), rgba(19, 15, 37, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(244, 143, 179, .18), rgba(244, 143, 179, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(134, 223, 176, .16), rgba(134, 223, 176, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(244, 143, 179, .2), rgba(244, 143, 179, 0) 62%),
+        linear-gradient(180deg, rgba(11, 8, 24, .34) 0%, rgba(11, 8, 24, .56) 55%, rgba(8, 6, 18, .82) 100%);
+    --f-specks:
+        radial-gradient(2.2px 2.2px at 46px 66px, rgba(255, 233, 168, .6), transparent 62%),
+        radial-gradient(2.6px 2.6px at 204px 150px, rgba(244, 143, 179, .5), transparent 62%),
+        radial-gradient(1.8px 1.8px at 316px 86px, rgba(134, 223, 176, .5), transparent 62%);
+    --f-ico: "🐰";
+}
+
+/* ---------- 国庆节：中国红 + 礼花金 ---------- */
+body.theme-national,
+body.theme-national.light-theme {
+    color-scheme: dark;
+    --bg-color: #1a0707;
+    --bg-grad:
+        radial-gradient(1100px 620px at 88% -10%, rgba(242, 193, 78, .18) 0%, rgba(242, 193, 78, 0) 62%),
+        radial-gradient(900px 520px at 4% 6%, rgba(217, 45, 36, .24) 0%, rgba(217, 45, 36, 0) 60%),
+        linear-gradient(170deg, #1a0707 0%, #230a09 58%, #110404 100%);
+    --surface: #2a0c0b;
+    --surface-2: #351110;
+    --panel-bg: rgba(42, 12, 11, .94);
+    --panel-solid: #2a0c0b;
+    --ink: #fdf3e2;
+    --ink-2: #e3cbb4;
+    --ink-3: #ad9182;
+    --rose: #f2c14e;
+    --rose-deep: #d49c28;
+    --line: rgba(242, 193, 78, .18);
+    --line-2: rgba(242, 193, 78, .34);
+    --line-soft: rgba(242, 193, 78, .10);
+    --p50: #2c0c0b; --p100: #3a100f; --p200: #4b1716;
+    --p400: #b0261e; --p500: #e2453a; --p600: #d92d24; --p700: #ff8a7f;
+    --accent-color: #d92d24;
+    --accent-hover: #ea4238;
+    --accent-soft: #3a1012;
+    --grade: linear-gradient(135deg, #ffe08a 0%, #f2c14e 44%, #d92d24 100%);
+    --bg: #1a0707; --bg-2: #230a09;
+    --grad: linear-gradient(135deg, #ffe08a 0%, #f2c14e 44%, #d92d24 100%);
+    --f-idx-bg:
+        radial-gradient(1200px 600px at 78% -10%, rgba(242, 193, 78, .16) 0%, rgba(242, 193, 78, 0) 62%),
+        linear-gradient(180deg, #1a0707 0%, #230a09 100%);
+    --f-card: rgba(44, 13, 12, .9);
+    --f-card-hover: rgba(58, 18, 16, .96);
+    --f-pill: rgba(46, 14, 13, .84);
+    --f-pill-hover: rgba(64, 20, 18, .94);
+    --f-accent: #f2c14e; --f-accent-ink: #f7d480;
+    --f-active: rgba(242, 193, 78, .18);
+    --f-tag-bg: rgba(242, 193, 78, .16); --f-tag-ink: #ffe3a1;
+    --f-btn: linear-gradient(135deg, #f4695e, #d92d24 58%, #9e1c16);
+    --f-btn-hover: linear-gradient(135deg, #ff867c, #ea4238 58%, #b0251e);
+    --f-btn-ink: #fff8ec;
+    --f-nav-bg: rgba(242, 193, 78, .18);
+    --f-glow: rgba(217, 45, 36, .55);
+    --f-second: #f2c14e;
+    --f-strip: repeating-linear-gradient(90deg, #f2c14e 0 3px, transparent 3px 10px, #d92d24 10px 21px, #f2c14e 21px 23px, transparent 23px 30px);
+    --f-lights: radial-gradient(circle 3px at 13px 11px, #ffe08a 0 3px, transparent 3.4px), radial-gradient(circle 2.2px at 36px 16px, #ff7a6c 0 2.2px, transparent 2.6px);
+    --f-hero:
+        radial-gradient(680px 240px at 92% -30%, rgba(242, 193, 78, .22), rgba(242, 193, 78, 0) 70%),
+        radial-gradient(520px 200px at 4% 110%, rgba(217, 45, 36, .24), rgba(217, 45, 36, 0) 70%),
+        linear-gradient(160deg, rgba(50, 15, 14, .94), rgba(26, 7, 7, .96));
+    --f-ambient:
+        radial-gradient(58vw 42vw at 94% -8%, rgba(242, 193, 78, .18), rgba(242, 193, 78, 0) 62%),
+        radial-gradient(46vw 38vw at 0% 102%, rgba(217, 45, 36, .22), rgba(217, 45, 36, 0) 66%);
+    --f-mask:
+        radial-gradient(70vw 55vw at 88% -6%, rgba(217, 45, 36, .26), rgba(217, 45, 36, 0) 62%),
+        linear-gradient(180deg, rgba(16, 5, 5, .34) 0%, rgba(16, 5, 5, .56) 55%, rgba(12, 4, 4, .82) 100%);
+    --f-specks:
+        radial-gradient(2.2px 2.2px at 48px 66px, rgba(255, 224, 138, .6), transparent 62%),
+        radial-gradient(2.6px 2.6px at 202px 152px, rgba(255, 122, 108, .5), transparent 62%),
+        radial-gradient(1.6px 1.6px at 316px 86px, rgba(255, 236, 170, .55), transparent 62%);
+    --f-ico: "🎆";
+}
+
+/* ============================================================
+   公共组件规则：所有非圣诞节日主题共用
+   ============================================================ */
+body.fest {
+    position: relative;
+    background: var(--bg-grad) !important;
+    color: var(--ink);
+}
+body.fest .bg-media video { opacity: .6; filter: saturate(.82) brightness(.74) contrast(1.06); }
+body.fest .bg-media .bg-mask { background: var(--f-mask); }
+body.fest::before {
+    content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: var(--f-ambient);
+}
+body.fest::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none;
+    background-image: var(--f-specks); background-size: 380px 380px; opacity: .65;
+}
+@media (max-width: 768px) {
+    /* 手机端不套视频滤镜，省一层每帧合成 */
+    .bg-media video, body.fest .bg-media video { filter: none !important; }
+}
+
+/* 顶栏：底边压一条节日彩边 */
+body.fest .header { position: sticky; }
+body.fest .header::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 13px; margin-top: -1px;
+    background: var(--f-strip) repeat-x left top / auto 12px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .35); opacity: .95; pointer-events: none; z-index: 2;
+}
+body.fest .logo::before {
+    content: var(--f-ico); display: inline-block; width: auto; height: auto; margin-right: 6px;
+    background: none; border-radius: 0; font-size: 15px; line-height: 1; vertical-align: -2px;
+}
+
+/* 欢迎面板 / 首页 hero */
+body.fest .hero { background: var(--f-hero); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 22px 60px rgba(0,0,0,.45); }
+body.fest .hero::after { display: none; }
+body.fest .hero::before {
+    content: ''; display: block; position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 1; pointer-events: none;
+    background-image: var(--f-lights); background-repeat: repeat-x; background-position: left top; background-size: 56px 26px; opacity: .95;
+}
+body.fest .hero:not(.hero-slim) { padding-top: 40px; }
+@media (max-width: 640px) { body.fest .hero:not(.hero-slim) { padding-top: 28px; } }
+body.fest .hero h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box;
+    -webkit-text-fill-color: currentColor; color: var(--rose); }
+
+/* 帖子卡片 */
+body.fest .post-card { background: var(--f-card); overflow: hidden; position: relative; padding-top: 44px; }
+body.fest .post-card:hover { background: var(--f-card-hover); border-color: var(--line-2); }
+body.fest .post-card::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px; pointer-events: none; z-index: 2;
+    background: var(--f-strip) repeat-x left top / auto 7px; opacity: .92;
+}
+@media (max-width: 640px) {
+    body.fest .post-card { padding: 24px 16px 18px; }
+}
+
+/* 胶囊 / 输入框 / 图标按钮 */
+body.fest .board-cell,
+body.fest .feed-tabs button,
+body.fest .filter-btn,
+body.fest #search-input,
+body.fest .btn-icon,
+body.fest .online-pill,
+body.fest .hero-btn.ghost { background: var(--f-pill); }
+body.fest .board-cell:hover,
+body.fest .feed-tabs button:hover,
+body.fest .filter-btn:hover,
+body.fest .btn-icon:hover,
+body.fest .hero-btn.ghost:hover { background: var(--f-pill-hover); }
+body.fest .board-cell.active,
+body.fest .feed-tabs button.is-active,
+body.fest .filter-btn.active { background: var(--f-active); color: var(--f-accent-ink); }
+body.fest .board-cell.active .board-name { color: var(--f-accent-ink); }
+body.fest .post-tag { background: var(--f-tag-bg) !important; color: var(--f-tag-ink) !important; }
+body.fest .days-badge::before { background: var(--f-accent); }
+body.fest .hero-btn { background: var(--f-btn); color: var(--f-btn-ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 12px 26px -16px var(--f-glow); }
+body.fest .hero-btn:hover { background: var(--f-btn-hover); }
+body.fest .hero-btn.ghost { color: var(--ink-2); box-shadow: none; }
+body.fest #nav-publish { background: var(--f-nav-bg) !important; color: var(--f-accent-ink) !important; }
+body.fest .ck-btn { background: var(--accent-color); color: var(--f-btn-ink); }
+body.fest .section-title h2::before {
+    content: var(--f-ico); display: inline-block; width: auto; height: auto; margin-right: 7px;
+    background: none; font-size: 15px; vertical-align: -2px;
+}
+/* 首页按钮 */
+body.fest .btn-primary { background: var(--f-btn); color: var(--f-btn-ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 30px -16px var(--f-glow); }
+body.fest .btn-primary:hover { background: var(--f-btn-hover); }
+body.fest .card, body.fest .entries { border-color: var(--line); }
+
+/* 欢迎条右侧的节日场景画（app 精简条 + 首页欢迎面板） */
+body.fest .hero-scene {
+    display: block; position: absolute; right: 30px; bottom: 24px; width: 390px; pointer-events: none; z-index: 1;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 95%, transparent 100%);
+}
+body.fest .hero-scene svg { display: block; width: 100%; height: auto; overflow: visible;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 90%, transparent 100%); }
+@media (max-width: 1100px) { body.fest .hero-scene { width: 320px; right: 18px; } }
+@media (max-width: 900px) { body.fest .hero-scene { width: 280px; right: 12px; } }
+@media (max-width: 760px) { body.fest .hero-scene { display: none; } }
+/* 首页欢迎面板里的场景画位置（在统计数字上方） */
+body.fest .hero:not(.hero-slim) .hero-scene { right: 0; bottom: 205px; width: 400px; z-index: 0; }
+@media (max-width: 1100px) { body.fest .hero:not(.hero-slim) .hero-scene { width: 320px; right: 0; } }
+@media (max-width: 900px) { body.fest .hero:not(.hero-slim) .hero-scene { display: none; } }
+/* 精简欢迎条：节日主题下与圣诞同高、按钮居中 */
+body.fest .hero-slim { min-height: 0; }
+@media (min-width: 761px) { body.fest .hero-slim { min-height: 196px; } }
+
+/* ============================================================
+   七个节日头衔的徽章
+   ============================================================ */
+.badge-halloween, .badge-spring, .badge-lantern, .badge-dragonboat, .badge-midautumn, .badge-easter, .badge-national {
+    position: relative; overflow: hidden; padding-left: 20px; text-shadow: 0 1px 2px rgba(0,0,0,.45);
+    border: 1px solid rgba(255,255,255,.4);
+}
+.badge-halloween::before, .badge-spring::before, .badge-lantern::before, .badge-dragonboat::before,
+.badge-midautumn::before, .badge-easter::before, .badge-national::before {
+    position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 11px; z-index: 2;
+}
+.badge-halloween { background: linear-gradient(135deg, #3a1b5e 0%, #1c0d2e 100%); color: #ffd0a1; }
+.badge-halloween::before { content: "🎃"; }
+.badge-halloween::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(circle, rgba(255,138,43,.75) 1px, transparent 1.3px); background-size: 9px 9px; }
+.badge-spring { background: linear-gradient(180deg, #e5433a 0%, #a8201b 100%); color: #ffe8b0; }
+.badge-spring::before { content: "🧧"; }
+.badge-spring::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45;
+    background-image: repeating-linear-gradient(90deg, rgba(255,224,138,.8) 0 1px, transparent 1px 8px); }
+.badge-lantern { background: linear-gradient(180deg, #b8401f 0%, #6b1a0e 100%); color: #ffe2b8; }
+.badge-lantern::before { content: "🏮"; }
+.badge-lantern::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 80% 20%, rgba(255,200,120,.5), transparent 55%); }
+.badge-dragonboat { background: linear-gradient(180deg, #2f8f66 0%, #154a34 100%); color: #d6f6e2; }
+.badge-dragonboat::before { content: "🐉"; }
+.badge-dragonboat::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 1px, transparent 1px 7px); }
+.badge-midautumn { background: linear-gradient(180deg, #3b4f8f 0%, #1a2450 100%); color: #ffe7a3; }
+.badge-midautumn::before { content: "🌕"; }
+.badge-midautumn::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 85% 30%, rgba(255,227,161,.55), transparent 50%); }
+.badge-easter { background: linear-gradient(135deg, #f48fb3 0%, #a05b86 48%, #4e9c86 100%); color: #fff8fc; }
+.badge-easter::before { content: "🐰"; }
+.badge-easter::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1.3px); background-size: 10px 10px; }
+.badge-national { background: linear-gradient(180deg, #d92d24 0%, #8e1611 100%); color: #ffe08a; }
+.badge-national::before { content: "🎆"; }
+.badge-national::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,224,138,.3) 50%, transparent 65%); }
+.badge-halloween .badge-txt, .badge-spring .badge-txt, .badge-lantern .badge-txt, .badge-dragonboat .badge-txt,
+.badge-midautumn .badge-txt, .badge-easter .badge-txt, .badge-national .badge-txt { position: relative; z-index: 1; }
+@media (max-width: 768px) {
+    .badge-halloween::after, .badge-spring::after, .badge-lantern::after, .badge-dragonboat::after,
+    .badge-midautumn::after, .badge-easter::after, .badge-national::after { display: none; }
+}
