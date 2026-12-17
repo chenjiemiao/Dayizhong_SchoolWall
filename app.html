@@ -2058,13 +2058,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=35').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=36').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
     <!-- 圣诞氛围：满屏暖色光斑 + 两侧散落的挂件，只在圣诞主题下显示 -->
     <div class="xmas-bokeh" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="xmas-fall" id="xmas-fall" aria-hidden="true"></div>
+    <div class="fest-fall" id="fest-fall" aria-hidden="true"></div>
     <div class="xmas-gutter" aria-hidden="true">
         <span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span>
         <span class="g5"></span><span class="g6"></span><span class="g7"></span><span class="g8"></span>
@@ -2780,7 +2781,7 @@
         }
         // 节日限定头衔对应的徽章样式（样式在 festival-themes.css）
         var FEST_BADGES = [
-            [/南瓜夜话/, 'badge-halloween'],
+            [/不给糖|捣蛋|南瓜夜话/, 'badge-halloween'],
             [/新春同庆/, 'badge-spring'],
             [/灯宵团圆/, 'badge-lantern'],
             [/端午安康/, 'badge-dragonboat'],
@@ -3729,7 +3730,7 @@
            配色与装饰在 festival-themes.css，场景画在 festival-scenes.svg，BGM 在 Supabase 存储 media/ 目录 */
         var FESTIVALS = [
             { key: 'xmas', cls: 'theme-xmas', name: '🎄 圣诞', title: '🎄初雪之约', match: [/初雪/, /圣诞/], bgm: 'XmasBGM.mp3' },
-            { key: 'halloween', cls: 'theme-halloween', name: '🎃 万圣节', title: '🎃南瓜夜话', match: [/南瓜夜话/], bgm: 'halloween.mp3' },
+            { key: 'halloween', cls: 'theme-halloween', name: '🎃 万圣节', title: '🎃不给糖就捣蛋！', match: [/不给糖/, /捣蛋/, /南瓜夜话/], bgm: 'halloween.mp3' },
             { key: 'spring', cls: 'theme-spring', name: '🧧 春节', title: '🧧新春同庆', match: [/新春同庆/], bgm: 'spring.mp3' },
             { key: 'lantern', cls: 'theme-lantern', name: '🏮 元宵节', title: '🏮灯宵团圆', match: [/灯宵团圆/], bgm: 'lantern.mp3' },
             { key: 'dragonboat', cls: 'theme-dragonboat', name: '🐉 端午节', title: '🐉端午安康', match: [/端午安康/], bgm: 'dragonboat.mp3' },
@@ -3787,6 +3788,7 @@
             applyFestScene(key);
             renderXmasBtn();
             xmasFallSync();
+            festFallSync(key);
             refreshIcons();
             pfRenderThemes();
             if (window.__festBgmSync) window.__festBgmSync();
@@ -3821,6 +3823,50 @@
             }
             box.innerHTML = html;
             xmasFallCount = n;
+        }
+        /* 节日氛围动画层（对应圣诞落雪）：万圣节小幽灵飞、春节落花瓣、元宵升灯点、端午飘粽叶、中秋落桂花、复活节彩纸、国庆金火星 */
+        var festFallCount = 0, festFallKey = '';
+        function festFallSync(key) {
+            if (key === undefined) key = currentFestKey();
+            var box = document.getElementById('fest-fall');
+            if (!box) return;
+            var on = !!key && key !== 'xmas';
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!on || reduce) {
+                if (festFallCount) { box.innerHTML = ''; festFallCount = 0; festFallKey = ''; }
+                return;
+            }
+            if (festFallCount && festFallKey === key) return;
+            festFallKey = key;
+            var counts = { halloween: [5, 7, 10], spring: [12, 18, 26], lantern: [8, 12, 16], dragonboat: [10, 16, 22], midautumn: [12, 18, 24], easter: [10, 16, 22], national: [10, 14, 20] }[key] || [8, 12, 16];
+            var w = window.innerWidth;
+            // 手机端颗数减半，幽灵也少飞两只，免得卡
+            var n = w < 768 ? counts[0] : (w < 1100 ? counts[1] : counts[2]);
+            var html = '';
+            for (var i = 0; i < n; i++) {
+                if (key === 'halloween') {
+                    var gs = (Math.random() * 18 + 16).toFixed(0);
+                    var gd = (Math.random() * 16 + 20).toFixed(1);
+                    var gdelay = (-Math.random() * 36).toFixed(1);
+                    var go = (Math.random() * .28 + .42).toFixed(2);
+                    var gy = (Math.random() * 62 + 6).toFixed(0);
+                    var gdx = (Math.random() * 70 - 35).toFixed(0);
+                    var gsw = (Math.random() * 2 + 2).toFixed(1);
+                    html += '<i style="--s:' + gs + 'px;--d:' + gd + 's;--delay:' + gdelay + 's;--o:' + go + ';--y:' + gy + 'vh;--dx:' + gdx + 'px;--sw:' + gsw + 's"><b></b></i>';
+                } else {
+                    var s = (Math.random() * 4.4 + 2.6).toFixed(1);
+                    var d = (Math.random() * 10 + 10).toFixed(1);
+                    var delay = (-Math.random() * 20).toFixed(1);
+                    var o = (Math.random() * .5 + .4).toFixed(2);
+                    var amp = (Math.random() * 24 + 8).toFixed(0);
+                    var dx = (Math.random() * 140 - 70).toFixed(0);
+                    var sw = (Math.random() * 3 + 2.6).toFixed(1);
+                    html += '<i style="--x:' + (Math.random() * 100).toFixed(2) + 'vw;--s:' + s + 'px;--d:' + d +
+                        's;--delay:' + delay + 's;--o:' + o + ';--amp:' + amp + 'px;--dx:' + dx + 'px;--sw:' + sw + 's"><b></b></i>';
+                }
+            }
+            box.innerHTML = html;
+            festFallCount = n;
         }
         function renderXmasBtn() {
             var btn = document.getElementById('theme-toggle');
@@ -4193,7 +4239,7 @@
             { name: '🍍Stars++', desc: '并肩同行。赞赏五元及以上，光泽进阶为钻石。' },
             { name: '自定义七彩称号', desc: '亲手写下自己的名字。十元及以上，可指定专属文字。' },
             { name: '🎄初雪之约', desc: '圣诞限定。只在圣诞节活动期间发放，活动结束就不能再拿，平时无法申请。' },
-            { name: '🎃南瓜夜话', desc: '万圣节限定。只在万圣节活动期间发放，拿到后自动解锁万圣节主题。' },
+            { name: '🎃不给糖就捣蛋！', desc: '万圣节限定。只在万圣节活动期间发放，拿到后自动解锁万圣节主题和会飞的小幽灵。' },
             { name: '🧧新春同庆', desc: '春节限定。只在春节活动期间发放，拿到后自动解锁春节主题。' },
             { name: '🏮灯宵团圆', desc: '元宵节限定。只在元宵节活动期间发放，拿到后自动解锁元宵节主题。' },
             { name: '🐉端午安康', desc: '端午节限定。只在端午节活动期间发放，拿到后自动解锁端午节主题。' },
@@ -4223,7 +4269,7 @@
             var fixedNames = TITLE_CODEX.map(function (t) { return t.name; }).filter(function (n) { return n !== '自定义七彩称号'; });
             var custom = owned.filter(function (x) {
                 if (fixedNames.indexOf(x) !== -1) return false;
-                if (/见证|初雪|圣诞|百日|名人堂|Stars|南瓜夜话|新春同庆|灯宵团圆|端午安康|月满中秋|彩蛋奇遇|山河同庆/.test(x)) return false;
+                if (/见证|初雪|圣诞|百日|名人堂|Stars|不给糖|捣蛋|新春同庆|灯宵团圆|端午安康|月满中秋|彩蛋奇遇|山河同庆/.test(x)) return false;
                 return true;
             });
             box.innerHTML = TITLE_CODEX.map(function (t) {

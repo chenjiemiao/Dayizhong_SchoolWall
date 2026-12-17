@@ -1,4 +1,4 @@
-const CACHE = 'dayizhong-wall-v37';
+const CACHE = 'dayizhong-wall-v38';
 const SHELL = [
   './',
   './index.html',

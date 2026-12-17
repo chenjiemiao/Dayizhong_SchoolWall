@@ -579,37 +579,191 @@ body.fest .hero-slim { min-height: 0; }
 .badge-midautumn::before, .badge-easter::before, .badge-national::before {
     position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 11px; z-index: 2;
 }
+/* 每个节日头衔的徽章都带一点小动效：圣诞下雪 → 万圣飘小幽灵、春节落金粉、元宵升灯点…… */
 .badge-halloween { background: linear-gradient(135deg, #3a1b5e 0%, #1c0d2e 100%); color: #ffd0a1; }
 .badge-halloween::before { content: "🎃"; }
-.badge-halloween::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background-image: radial-gradient(circle, rgba(255,138,43,.75) 1px, transparent 1.3px); background-size: 9px 9px; }
+.badge-halloween::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .85;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.6 2 5 5.4 5 9.2V20l2.4-1.8L9.8 20l2.2-1.8L14.2 20l2.4-1.8L19 20V9.2C19 5.4 16.4 2 12 2z' fill='%23ffffff' fill-opacity='.82'/%3E%3Ccircle cx='9.3' cy='10' r='1.5' fill='%232a163a'/%3E%3Ccircle cx='14.7' cy='10' r='1.5' fill='%232a163a'/%3E%3Cellipse cx='12' cy='13.4' rx='1.5' ry='1.1' fill='%232a163a'/%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-size: 15px 15px; background-position: 0 4px;
+    animation: badgeGhost 5.5s linear infinite;
+}
+@keyframes badgeGhost {
+    from { background-position: 0 4px; }
+    to { background-position: 30px 2px; }
+}
 .badge-spring { background: linear-gradient(180deg, #e5433a 0%, #a8201b 100%); color: #ffe8b0; }
 .badge-spring::before { content: "🧧"; }
-.badge-spring::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45;
-    background-image: repeating-linear-gradient(90deg, rgba(255,224,138,.8) 0 1px, transparent 1px 8px); }
+.badge-spring::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+    background-image:
+        radial-gradient(circle, rgba(255, 224, 138, .95) 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(255, 196, 196, .85) .9px, transparent 1.2px);
+    background-size: 8px 8px, 12px 12px;
+    animation: badgeDrop 2.4s linear infinite;
+}
+@keyframes badgeDrop {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 8px, 0 12px; }
+}
 .badge-lantern { background: linear-gradient(180deg, #b8401f 0%, #6b1a0e 100%); color: #ffe2b8; }
 .badge-lantern::before { content: "🏮"; }
-.badge-lantern::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(circle at 80% 20%, rgba(255,200,120,.5), transparent 55%); }
+.badge-lantern::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+    background-image:
+        radial-gradient(circle, rgba(255, 214, 150, .95) 1.1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 170, 100, .75) .9px, transparent 1.2px);
+    background-size: 10px 10px, 14px 14px;
+    animation: badgeRise 3s linear infinite;
+}
+@keyframes badgeRise {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 -10px, 0 -14px; }
+}
 .badge-dragonboat { background: linear-gradient(180deg, #2f8f66 0%, #154a34 100%); color: #d6f6e2; }
 .badge-dragonboat::before { content: "🐉"; }
-.badge-dragonboat::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
-    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 1px, transparent 1px 7px); }
+.badge-dragonboat::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: repeating-linear-gradient(120deg, rgba(214, 246, 226, .75) 0 1px, transparent 1px 6px);
+    background-size: 12px 12px;
+    animation: badgeSlide 2.8s linear infinite;
+}
+@keyframes badgeSlide {
+    from { background-position: 0 0; }
+    to { background-position: 12px 0; }
+}
 .badge-midautumn { background: linear-gradient(180deg, #3b4f8f 0%, #1a2450 100%); color: #ffe7a3; }
 .badge-midautumn::before { content: "🌕"; }
-.badge-midautumn::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(circle at 85% 30%, rgba(255,227,161,.55), transparent 50%); }
+.badge-midautumn::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 227, 161, .95) 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(255, 255, 255, .7) .8px, transparent 1.1px);
+    background-size: 7px 7px, 11px 11px;
+    animation: badgeTwinkle 1.8s ease-in-out infinite alternate;
+}
+@keyframes badgeTwinkle {
+    from { opacity: .35; }
+    to { opacity: .95; }
+}
 .badge-easter { background: linear-gradient(135deg, #f48fb3 0%, #a05b86 48%, #4e9c86 100%); color: #fff8fc; }
 .badge-easter::before { content: "🐰"; }
-.badge-easter::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
-    background-image: radial-gradient(circle, #fff 1px, transparent 1.3px); background-size: 10px 10px; }
+.badge-easter::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .95) 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(255, 233, 168, .95) .9px, transparent 1.2px),
+        radial-gradient(circle, rgba(160, 236, 201, .9) .9px, transparent 1.2px);
+    background-size: 9px 9px, 13px 13px, 15px 15px;
+    animation: badgeDrop 2.6s linear infinite;
+}
 .badge-national { background: linear-gradient(180deg, #d92d24 0%, #8e1611 100%); color: #ffe08a; }
 .badge-national::before { content: "🎆"; }
-.badge-national::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(110deg, transparent 35%, rgba(255,224,138,.3) 50%, transparent 65%); }
+.badge-national::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+    background-image:
+        radial-gradient(circle, rgba(255, 224, 138, .95) 1.1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 150, 120, .8) .9px, transparent 1.2px);
+    background-size: 9px 9px, 13px 13px;
+    animation: badgeRise 2.2s linear infinite;
+}
 .badge-halloween .badge-txt, .badge-spring .badge-txt, .badge-lantern .badge-txt, .badge-dragonboat .badge-txt,
 .badge-midautumn .badge-txt, .badge-easter .badge-txt, .badge-national .badge-txt { position: relative; z-index: 1; }
 @media (max-width: 768px) {
     .badge-halloween::after, .badge-spring::after, .badge-lantern::after, .badge-dragonboat::after,
     .badge-midautumn::after, .badge-easter::after, .badge-national::after { display: none; }
 }
+
+/* ============================================================
+   页面氛围动画层（对应圣诞的落雪）：万圣节小幽灵飞过、春节落花瓣、元宵升灯点、
+   端午飘粽叶、中秋落桂花、复活节撒彩纸、国庆升金火星；雪花只在圣诞主题下出现
+   ============================================================ */
+.fest-fall { display: none; }
+body.fest .fest-fall { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.fest-fall i { position: absolute; will-change: transform; }
+.fest-fall i b { display: block; width: 100%; height: 100%; }
+
+/* —— 飘落型：春节花瓣 / 端午粽叶 / 中秋桂花 / 复活节彩纸 —— */
+body.theme-spring .fest-fall i,
+body.theme-dragonboat .fest-fall i,
+body.theme-midautumn .fest-fall i,
+body.theme-easter .fest-fall i {
+    top: 0; left: var(--x, 50vw); width: var(--s, 4px); height: var(--s, 4px); margin-top: -8vh;
+    animation: ffFall var(--d, 14s) linear var(--delay, 0s) infinite;
+}
+body.theme-spring .fest-fall i b,
+body.theme-dragonboat .fest-fall i b,
+body.theme-midautumn .fest-fall i b,
+body.theme-easter .fest-fall i b { opacity: var(--o, .6); animation: ffSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
+body.theme-spring .fest-fall i b {
+    background: linear-gradient(135deg, #ffc4bc, #e0362f);
+    border-radius: 72% 8% 72% 8%;
+}
+body.theme-dragonboat .fest-fall i b {
+    background: linear-gradient(135deg, #a8ecc9, #2f9468);
+    border-radius: 0 100% 0 100%;
+}
+body.theme-midautumn .fest-fall i b {
+    background: radial-gradient(circle at 45% 45%, #fff4cf, #f2c14e 72%);
+    border-radius: 50%; box-shadow: 0 0 6px rgba(255, 225, 150, .75);
+}
+body.theme-easter .fest-fall i b {
+    background: linear-gradient(135deg, #f7a8c4, #8fc7f2);
+    border-radius: 2px;
+    animation: ffSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate, ffSpin var(--sw, 4s) linear infinite;
+}
+@keyframes ffFall {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(var(--dx, 0px), 118vh, 0); }
+}
+@keyframes ffSway {
+    from { transform: translateX(calc(var(--amp, 10px) * -1)); }
+    to { transform: translateX(var(--amp, 10px)); }
+}
+@keyframes ffSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* —— 上升型：元宵孔明灯 / 国庆金火星 —— */
+body.theme-lantern .fest-fall i,
+body.theme-national .fest-fall i {
+    bottom: -8vh; left: var(--x, 50vw); width: var(--s, 4px); height: var(--s, 4px);
+    animation: ffRise var(--d, 14s) linear var(--delay, 0s) infinite;
+}
+body.theme-lantern .fest-fall i b,
+body.theme-national .fest-fall i b { opacity: var(--o, .6); animation: ffSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
+body.theme-lantern .fest-fall i b {
+    background: radial-gradient(circle at 50% 45%, #fff0c8, #ff9d5c 55%, rgba(255, 157, 92, 0) 74%);
+    border-radius: 50%; box-shadow: 0 0 10px rgba(255, 170, 100, .8);
+}
+body.theme-national .fest-fall i b {
+    background: radial-gradient(circle, #fff3c4, #ffe08a 45%, rgba(255, 180, 90, 0) 74%);
+    border-radius: 50%; box-shadow: 0 0 8px rgba(255, 210, 120, .85);
+}
+@keyframes ffRise {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(var(--dx, 0px), -118vh, 0); }
+}
+
+/* —— 横飞型：万圣节小幽灵 —— */
+body.theme-halloween .fest-fall i {
+    left: 0; top: var(--y, 20vh); width: var(--s, 30px); height: var(--s, 30px); margin-left: -90px;
+    animation: ffGhostFly var(--d, 28s) linear var(--delay, 0s) infinite;
+}
+body.theme-halloween .fest-fall i b {
+    opacity: var(--o, .6);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.6 2 5 5.4 5 9.2V20l2.4-1.8L9.8 20l2.2-1.8L14.2 20l2.4-1.8L19 20V9.2C19 5.4 16.4 2 12 2z' fill='%23ffffff' fill-opacity='.88'/%3E%3Ccircle cx='9.3' cy='10' r='1.5' fill='%232a163a'/%3E%3Ccircle cx='14.7' cy='10' r='1.5' fill='%232a163a'/%3E%3Cellipse cx='12' cy='13.4' rx='1.5' ry='1.1' fill='%232a163a'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: ffGhostBob var(--sw, 3s) ease-in-out infinite alternate;
+}
+@keyframes ffGhostFly {
+    from { transform: translateX(0) translateY(0); }
+    50%  { transform: translateX(52vw) translateY(var(--dx, 20px)); }
+    to   { transform: translateX(108vw) translateY(0); }
+}
+@keyframes ffGhostBob {
+    from { transform: translateY(-5px) rotate(-5deg); }
+    to   { transform: translateY(5px) rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) { body.fest .fest-fall { display: none; } }

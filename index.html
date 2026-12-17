@@ -622,9 +622,10 @@
     <meta name="apple-mobile-web-app-title" content="校园墙">
     <script>
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
-if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=4').then(function (r) { r.update(); }).catch(function () {}); });</script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=5').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
+<div class="fest-fall" id="fest-fall" aria-hidden="true"></div>
 <div class="bg-media" aria-hidden="true"><video autoplay muted loop playsinline preload="none"></video><div class="bg-mask"></div></div>
 <script>
 (function () {
@@ -1116,7 +1117,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
     (function () {
         var FEST = [
             { key: 'xmas', cls: 'theme-xmas', match: [/初雪/, /圣诞/] },
-            { key: 'halloween', cls: 'theme-halloween', match: [/南瓜夜话/] },
+            { key: 'halloween', cls: 'theme-halloween', match: [/不给糖就捣蛋|南瓜夜话/] },
             { key: 'spring', cls: 'theme-spring', match: [/新春同庆/] },
             { key: 'lantern', cls: 'theme-lantern', match: [/灯宵团圆/] },
             { key: 'dragonboat', cls: 'theme-dragonboat', match: [/端午安康/] },
@@ -1143,6 +1144,21 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
             if (key !== 'xmas') document.body.classList.add('fest');
             var use = document.querySelector('.hero-scene use');
             if (use && key !== 'xmas') use.setAttribute('href', './festival-scenes.svg#scene-' + key);
+            // 节日氛围层（和墙主页同款）：万圣节小幽灵飞、其余节日飘花/彩纸/升灯点
+            var box = document.getElementById('fest-fall');
+            if (box && key !== 'xmas' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                var counts = { halloween: [5, 7, 10], spring: [12, 18, 26], lantern: [8, 12, 16], dragonboat: [10, 16, 22], midautumn: [12, 18, 24], easter: [10, 16, 22], national: [10, 14, 20] }[key] || [8, 12, 16];
+                var n = window.innerWidth < 768 ? counts[0] : (window.innerWidth < 1100 ? counts[1] : counts[2]);
+                var html = '';
+                for (var i = 0; i < n; i++) {
+                    if (key === 'halloween') {
+                        html += '<i style="--s:' + (Math.random() * 18 + 16).toFixed(0) + 'px;--d:' + (Math.random() * 16 + 20).toFixed(1) + 's;--delay:' + (-Math.random() * 36).toFixed(1) + 's;--o:' + (Math.random() * .28 + .42).toFixed(2) + ';--y:' + (Math.random() * 62 + 6).toFixed(0) + 'vh;--dx:' + (Math.random() * 70 - 35).toFixed(0) + 'px;--sw:' + (Math.random() * 2 + 2).toFixed(1) + 's"><b></b></i>';
+                    } else {
+                        html += '<i style="--x:' + (Math.random() * 100).toFixed(2) + 'vw;--s:' + (Math.random() * 4.4 + 2.6).toFixed(1) + 'px;--d:' + (Math.random() * 10 + 10).toFixed(1) + 's;--delay:' + (-Math.random() * 20).toFixed(1) + 's;--o:' + (Math.random() * .5 + .4).toFixed(2) + ';--amp:' + (Math.random() * 24 + 8).toFixed(0) + 'px;--dx:' + (Math.random() * 140 - 70).toFixed(0) + 'px;--sw:' + (Math.random() * 3 + 2.6).toFixed(1) + 's"><b></b></i>';
+                    }
+                }
+                box.innerHTML = html;
+            }
         } catch (e) { }
     })();
 </script>
