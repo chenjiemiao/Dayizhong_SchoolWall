@@ -4091,7 +4091,8 @@
         // 个人主页（内置，不跳页，免得重输暗号）
         // ==========================================
         const PF_DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23202020'/><text x='50' y='70' font-size='54' text-anchor='middle'>🍍</text></svg>";
-        let pfMe = null;
+        // 用 var：初始化时 applyXmasTheme 会先调 pfRenderThemes，let 会触发暂时性死区报错导致整页脚本挂掉
+        var pfMe = null;
 
         function pfApi(action, data) {
             const token = localStorage.getItem('wall_token');
