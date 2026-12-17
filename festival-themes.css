@@ -570,19 +570,24 @@ body.fest .hero-slim { min-height: 0; }
 
 /* ============================================================
    七个节日头衔的徽章
+   圣诞头衔落雪；万圣节一只小幽灵横飞；中秋有月亮和跳来跳去的兔子；
+   端午是龙舟划水；春节红包灯笼落金粉；元宵灯笼摇光点升；复活节兔子和蛋撒彩纸；国庆烟花小旗升金火星
    ============================================================ */
 .badge-halloween, .badge-spring, .badge-lantern, .badge-dragonboat, .badge-midautumn, .badge-easter, .badge-national {
-    position: relative; overflow: hidden; padding-left: 20px; text-shadow: 0 1px 2px rgba(0,0,0,.45);
+    position: relative; overflow: hidden; padding-left: 22px; text-shadow: 0 1px 2px rgba(0,0,0,.45);
     border: 1px solid rgba(255,255,255,.4);
 }
+.badge-spring, .badge-dragonboat, .badge-easter, .badge-national { padding-left: 36px; }
 .badge-halloween::before, .badge-spring::before, .badge-lantern::before, .badge-dragonboat::before,
 .badge-midautumn::before, .badge-easter::before, .badge-national::before {
-    position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 11px; z-index: 2;
+    position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 11px; z-index: 2; white-space: nowrap; letter-spacing: 1px;
 }
-/* 每个节日头衔的徽章都带一点小动效：圣诞下雪 → 万圣飘小幽灵、春节落金粉、元宵升灯点…… */
-.badge-halloween { background: linear-gradient(135deg, #3a1b5e 0%, #1c0d2e 100%); color: #ffd0a1; overflow: hidden; }
+.badge-halloween .badge-txt, .badge-spring .badge-txt, .badge-lantern .badge-txt, .badge-dragonboat .badge-txt,
+.badge-midautumn .badge-txt, .badge-easter .badge-txt, .badge-national .badge-txt { position: relative; z-index: 1; }
+
+/* —— 万圣节：🎃 + 一只小幽灵从左飞到右 —— */
+.badge-halloween { background: linear-gradient(135deg, #3a1b5e 0%, #1c0d2e 100%); color: #ffd0a1; }
 .badge-halloween::before { content: "🎃"; }
-/* 圣诞头衔下雪 → 万圣节头衔里只有一只小幽灵从左飞到右 */
 .badge-halloween::after {
     content: ""; position: absolute; top: 2px; left: -20px; width: 16px; height: 16px; pointer-events: none; opacity: .92;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.6 2 5 5.4 5 9.2V20l2.4-1.8L9.8 20l2.2-1.8L14.2 20l2.4-1.8L19 20V9.2C19 5.4 16.4 2 12 2z' fill='%23ffffff' fill-opacity='.85'/%3E%3Ccircle cx='9.3' cy='10' r='1.5' fill='%232a163a'/%3E%3Ccircle cx='14.7' cy='10' r='1.5' fill='%232a163a'/%3E%3Cellipse cx='12' cy='13.4' rx='1.5' ry='1.1' fill='%232a163a'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -592,8 +597,11 @@ body.fest .hero-slim { min-height: 0; }
     0%   { left: -20px; transform: translateY(0) rotate(-4deg); }
     50%  { transform: translateY(2px) rotate(4deg); }
     100% { left: 100%; transform: translateY(0) rotate(-4deg); }
-}.badge-spring { background: linear-gradient(180deg, #e5433a 0%, #a8201b 100%); color: #ffe8b0; }
-.badge-spring::before { content: "🧧"; }
+}
+
+/* —— 春节：🧧🏮 + 金粉、红屑往下落 —— */
+.badge-spring { background: linear-gradient(180deg, #e5433a 0%, #a8201b 100%); color: #ffe8b0; }
+.badge-spring::before { content: "🧧🏮"; }
 .badge-spring::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
     background-image:
@@ -606,8 +614,14 @@ body.fest .hero-slim { min-height: 0; }
     from { background-position: 0 0, 0 0; }
     to { background-position: 0 8px, 0 12px; }
 }
+
+/* —— 元宵节：🏮 轻轻晃 + 暖色灯点往上浮 —— */
 .badge-lantern { background: linear-gradient(180deg, #b8401f 0%, #6b1a0e 100%); color: #ffe2b8; }
-.badge-lantern::before { content: "🏮"; }
+.badge-lantern::before { content: "🏮"; transform-origin: 50% 0; animation: badgeSwing 2.4s ease-in-out infinite alternate; }
+@keyframes badgeSwing {
+    from { transform: translateY(-50%) rotate(-10deg); }
+    to   { transform: translateY(-50%) rotate(10deg); }
+}
 .badge-lantern::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
     background-image:
@@ -620,34 +634,54 @@ body.fest .hero-slim { min-height: 0; }
     from { background-position: 0 0, 0 0; }
     to { background-position: 0 -10px, 0 -14px; }
 }
+
+/* —— 端午节：🐉🛶 龙舟浮着划 + 水波流动 —— */
 .badge-dragonboat { background: linear-gradient(180deg, #2f8f66 0%, #154a34 100%); color: #d6f6e2; }
-.badge-dragonboat::before { content: "🐉"; }
+.badge-dragonboat::before { content: "🐉🛶"; animation: badgeBob 1.8s ease-in-out infinite alternate; }
+@keyframes badgeBob {
+    from { transform: translateY(-50%) translateY(0) rotate(-2deg); }
+    to   { transform: translateY(-50%) translateY(1.5px) rotate(2deg); }
+}
 .badge-dragonboat::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-    background-image: repeating-linear-gradient(120deg, rgba(214, 246, 226, .75) 0 1px, transparent 1px 6px);
-    background-size: 12px 12px;
-    animation: badgeSlide 2.8s linear infinite;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; pointer-events: none; opacity: .75;
+    background-image: repeating-linear-gradient(115deg, rgba(214, 246, 226, .85) 0 1.5px, transparent 1.5px 6px);
+    background-size: 12px 7px;
+    animation: badgeSlide 2.2s linear infinite;
 }
 @keyframes badgeSlide {
     from { background-position: 0 0; }
     to { background-position: 12px 0; }
 }
-.badge-midautumn { background: linear-gradient(180deg, #3b4f8f 0%, #1a2450 100%); color: #ffe7a3; }
-.badge-midautumn::before { content: "🌕"; }
+
+/* —— 中秋节：🌕 月亮 + 🐇 小兔子蹦蹦跳跳穿过徽章 + 星光流动 —— */
+.badge-midautumn {
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, .85) 1px, transparent 1.4px),
+        linear-gradient(180deg, #3b4f8f 0%, #1a2450 100%);
+    background-size: 12px 12px, auto;
+    color: #ffe7a3;
+    animation: badgeStars 2.2s linear infinite;
+}
+@keyframes badgeStars {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 12px, 0 0; }
+}
+.badge-midautumn::before { content: "🌕"; filter: drop-shadow(0 0 3px rgba(255, 224, 130, .8)); }
 .badge-midautumn::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image:
-        radial-gradient(circle, rgba(255, 227, 161, .95) 1px, transparent 1.4px),
-        radial-gradient(circle, rgba(255, 255, 255, .7) .8px, transparent 1.1px);
-    background-size: 7px 7px, 11px 11px;
-    animation: badgeTwinkle 1.8s ease-in-out infinite alternate;
+    content: "🐇"; position: absolute; top: 1px; left: -20px; font-size: 13px; line-height: 16px; pointer-events: none;
+    animation: badgeHop 4.4s linear infinite;
 }
-@keyframes badgeTwinkle {
-    from { opacity: .35; }
-    to { opacity: .95; }
+@keyframes badgeHop {
+    0%   { left: -20px; transform: translateY(0); }
+    25%  { transform: translateY(-3px); }
+    50%  { transform: translateY(0); }
+    75%  { transform: translateY(-2px); }
+    100% { left: 100%; transform: translateY(0); }
 }
+
+/* —— 复活节：🐰🥚 + 彩纸屑飘落 —— */
 .badge-easter { background: linear-gradient(135deg, #f48fb3 0%, #a05b86 48%, #4e9c86 100%); color: #fff8fc; }
-.badge-easter::before { content: "🐰"; }
+.badge-easter::before { content: "🐰🥚"; }
 .badge-easter::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
     background-image:
@@ -657,8 +691,10 @@ body.fest .hero-slim { min-height: 0; }
     background-size: 9px 9px, 13px 13px, 15px 15px;
     animation: badgeDrop 2.6s linear infinite;
 }
+
+/* —— 国庆节：🎆🚩 + 金红火星往上冲 —— */
 .badge-national { background: linear-gradient(180deg, #d92d24 0%, #8e1611 100%); color: #ffe08a; }
-.badge-national::before { content: "🎆"; }
+.badge-national::before { content: "🎆🚩"; }
 .badge-national::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
     background-image:
@@ -667,13 +703,6 @@ body.fest .hero-slim { min-height: 0; }
     background-size: 9px 9px, 13px 13px;
     animation: badgeRise 2.2s linear infinite;
 }
-.badge-halloween .badge-txt, .badge-spring .badge-txt, .badge-lantern .badge-txt, .badge-dragonboat .badge-txt,
-.badge-midautumn .badge-txt, .badge-easter .badge-txt, .badge-national .badge-txt { position: relative; z-index: 1; }
-@media (max-width: 768px) {
-    .badge-halloween::after, .badge-spring::after, .badge-lantern::after, .badge-dragonboat::after,
-    .badge-midautumn::after, .badge-easter::after, .badge-national::after { display: none; }
-}
-
 /* ============================================================
    页面氛围动画层（对应圣诞的落雪）：万圣节小幽灵飞过、春节落花瓣、元宵升灯点、
    端午飘粽叶、中秋落桂花、复活节撒彩纸、国庆升金火星；雪花只在圣诞主题下出现
