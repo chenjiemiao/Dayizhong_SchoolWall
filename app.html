@@ -1366,6 +1366,24 @@
         @media (prefers-reduced-motion: reduce) { .xmas-bokeh i, .xmas-gutter span { animation: none; } }
         /* 浅色版：光斑收一点，别在白底上变成彩色小脏点 */
         body.theme-xmas.light-theme .xmas-bokeh i { animation: none; opacity: .26; }
+        /* 移动端减负：关掉最吃性能的大范围动画和全屏模糊，静态的圣诞氛围都保留 */
+        @media (max-width: 768px) {
+            /* 整页高的那层静态雪点不再逐帧重绘整页 */
+            body.theme-xmas::after { animation: none; }
+            /* 三张满屏彩灯光斑停止呼吸，固定亮度 */
+            body.theme-xmas .xmas-bokeh i { animation: none; }
+            /* 视频不再套滤镜（每帧都要过一遍 GPU 合成），靠遮罩压暗 */
+            .bg-media video, body.theme-xmas .bg-media video { filter: none !important; }
+            /* 顶栏、二级栏、顶部 tab 等每帧都要重算的毛玻璃改成实底 */
+            .header, .detail-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg-color); }
+            .pf-tabs, .checkin-pop, .hero { backdrop-filter: none; -webkit-backdrop-filter: none; }
+            /* 雪片去掉发光和模糊，只留一层下落位移，不再内外两层一起动 */
+            body.theme-xmas .xmas-fall i b { filter: none; box-shadow: none; animation: none; }
+            /* 头像圣诞框的光晕呼吸、框内雪点、个人主页雪景改静态 */
+            .ring-xmas::before { animation: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+            .ring-xmas::after { animation: none; }
+            .pf-bg .snow::before, .pf-bg .snow::after { animation: none; }
+        }
         /* 面板与卡片：深绿玻璃 + 一道金色发丝高光 */
         body.theme-xmas .hero {
             background:
@@ -2017,7 +2035,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=28').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=29').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -3709,7 +3727,8 @@
             if (!on || reduce) { if (xmasFallCount) { box.innerHTML = ''; xmasFallCount = 0; } return; }
             if (xmasFallCount) return;
             var w = window.innerWidth;
-            var n = w < 640 ? 40 : (w < 1100 ? 62 : 88);
+            // 手机只放 20 片（原来 40 片，每片两层动画，中低端机扛不住）
+            var n = w < 768 ? 20 : (w < 1100 ? 48 : 88);
             var html = '';
             for (var i = 0; i < n; i++) {
                 var s = (Math.random() * 4.2 + 1.8).toFixed(1);
