@@ -47,3 +47,27 @@ grant usage on schema public to service_role;
 grant select, insert, update, delete on table public.follows to service_role;
 grant select, insert, update, delete on table public.dms     to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- ============================================================
+-- v22：圣诞翻翻乐排行榜
+-- ============================================================
+
+create table if not exists public.xmas_game_scores (
+  id          bigserial primary key,
+  year        int  not null,
+  username    text not null,
+  time_ms     int  not null,
+  moves       int  not null,
+  created_at  bigint,
+  updated_at  bigint,
+  unique (year, username)
+);
+
+create index if not exists xmas_game_scores_year_time_idx
+  on public.xmas_game_scores (year, time_ms, moves);
+
+alter table public.xmas_game_scores enable row level security;
+
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.xmas_game_scores to service_role;
+grant usage, select on all sequences in schema public to service_role;

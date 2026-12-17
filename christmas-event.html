@@ -294,6 +294,39 @@
     .game-stats span { padding: 4px 7px; }
   }
 
+  .game-rank-note { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.16); font-size: 12px; font-weight: 600; line-height: 1.55; color: var(--ink-2); }
+  .game-rank-note.ok { color: #ffe0a0; }
+  .game-rank-note.err { color: #ffc2c2; }
+  .rank-box { width: min(500px, 100%); }
+  .rank-season { font-size: 11.5px; color: var(--muted); margin-left: auto; padding-right: 2px; }
+  .rank-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: min(52vh, 430px); overflow: auto; padding-right: 2px; }
+  .rank-row { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 13px; }
+  .rank-row.me { background: rgba(255,209,102,.13); border-color: rgba(255,209,102,.55); }
+  .rank-no { text-align: center; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rank-no.r1, .rank-no.r2, .rank-no.r3 { font-size: 19px; line-height: 1; }
+  .rank-no.r1 { color: #ffd166; }
+  .rank-no.r2 { color: #d8e3ea; }
+  .rank-no.r3 { color: #eba67a; }
+  .rank-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink); }
+  .rank-name em { display: inline-block; font-style: normal; font-size: 10px; font-weight: 800; color: #2a1706; background: linear-gradient(135deg, #ffd166, #f4a62a); border-radius: 999px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
+  .rank-time { font-weight: 800; color: #ffe7b3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank-moves { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rank-empty { margin: 0; padding: 26px 12px; text-align: center; color: var(--ink-2); font-size: 13px; line-height: 1.8; }
+  .rank-err { padding: 18px 8px; text-align: center; color: #ffc2c2; font-size: 13px; line-height: 1.7; }
+  .rank-err p { margin: 0 0 10px; }
+  .rank-sep { text-align: center; color: var(--muted); font-size: 12px; line-height: 1; padding: 1px 0; }
+  .rank-me { margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255,209,102,.08); border: 1px dashed rgba(255,209,102,.35); font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+  .rank-me b { color: #ffe7b3; }
+  .rank-me .rank-note { color: var(--gold); }
+  .rank-box .game-tip { margin-bottom: 8px; }
+  @media (max-width: 560px) {
+    .rank-box { padding: 14px; }
+    .rank-row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; padding: 8px 10px; font-size: 12.5px; }
+    .rank-moves { display: none; }
+    .rank-no.r1, .rank-no.r2, .rank-no.r3 { font-size: 17px; }
+    .rank-head h2 { font-size: 17px; }
+  }
+
   .claim-box { width: min(460px, 100%); text-align: center; }
   .claim-box .big-ico { font-size: 44px; margin-bottom: 4px; }
   .claim-box h2 { margin: 0 0 8px; font-size: 20px; }
@@ -480,12 +513,31 @@
         <span>配对 <b id="game-pairs">0</b>/18</span>
       </div>
     </div>
-    <p class="game-tip">120 秒内翻开并配对 18 组圣诞图案（6×6 共 36 张卡，每种图案 3 对）。成功即点亮「记忆雪章」，失败可以无限重来。</p>
+    <p class="game-tip">120 秒内翻开并配对 18 组圣诞图案（6×6 共 36 张卡，每种图案 3 对）。成功即点亮「记忆雪章」，每局成绩会自动记入排行榜（需登录）。</p>
     <div class="game-grid" id="game-grid"></div>
     <div class="game-result" id="game-result" hidden></div>
     <div class="game-foot">
+      <button type="button" class="btn ghost" onclick="openRank()">🏆 排行榜</button>
       <button type="button" class="btn ghost" onclick="startGame()">重新开始</button>
       <button type="button" class="btn primary" id="game-back-btn" onclick="closeGame()">回到集章</button>
+    </div>
+  </div>
+</div>
+
+<!-- 翻翻乐排行榜 -->
+<div class="modal" id="rank-modal" aria-hidden="true">
+  <div class="modal-box rank-box" role="dialog" aria-modal="true" aria-labelledby="rank-title">
+    <button type="button" class="modal-x" onclick="closeRank()" aria-label="关闭">×</button>
+    <div class="game-head rank-head">
+      <h2 id="rank-title">🏆 翻翻乐排行榜</h2>
+      <span class="rank-season" id="rank-season"></span>
+    </div>
+    <p class="game-tip" id="rank-tip">按用时从短到长排名，同用时比步数；每年圣诞季单独排名。</p>
+    <div class="rank-list" id="rank-list"><p class="rank-empty">正在读取排行榜…</p></div>
+    <div class="rank-me" id="rank-me"></div>
+    <div class="game-foot">
+      <button type="button" class="btn ghost" onclick="loadRank()">刷新</button>
+      <button type="button" class="btn primary" onclick="closeRank()">关闭</button>
     </div>
   </div>
 </div>
@@ -572,7 +624,7 @@ const TASKS = [
   },
   {
     id: 'game', name: '记忆雪章', short: '翻翻乐',
-    desc: '玩「姜饼翻翻乐」，120 秒内把 18 对（6×6 共 36 张）圣诞图案全部配对成功，可无限重试。',
+    desc: '玩「姜饼翻翻乐」，120 秒内把 18 对（6×6 共 36 张）圣诞图案全部配对成功；成绩会记入排行榜（需登录），可无限重试。',
     asset: 'snowman.png',
     actions: 'game'
   }
@@ -851,6 +903,7 @@ function actionButtons(t) {
   }
   if (t.actions === 'game') {
     return '<button type="button" class="btn primary" onclick="openGame()"' + dis + disAttr + '>开始翻翻乐</button>'
+      + '<button type="button" class="btn ghost" onclick="openRank()">🏆 排行榜</button>'
       + (progress.gameBest ? '<span class="task-mini">最佳用时 <b>' + Number(progress.gameBest).toFixed(1) + 's</b></span>' : '');
   }
   return '';
@@ -953,7 +1006,7 @@ function showClaimModal() {
 function closeClaimModal() {
   $('claim-modal').classList.remove('open');
   $('claim-modal').setAttribute('aria-hidden', 'true');
-  if (!$('game-modal').classList.contains('open')) document.body.style.overflow = '';
+  if (!$('game-modal').classList.contains('open') && !$('rank-modal').classList.contains('open')) document.body.style.overflow = '';
 }
 function copyClaimCode() {
   const code = progress.claimCode || '';
@@ -997,7 +1050,7 @@ function closeGame() {
   clearInterval(game.timer);
   $('game-modal').classList.remove('open');
   $('game-modal').setAttribute('aria-hidden', 'true');
-  if (!$('claim-modal').classList.contains('open')) document.body.style.overflow = '';
+  if (!$('claim-modal').classList.contains('open') && !$('rank-modal').classList.contains('open')) document.body.style.overflow = '';
   render();
 }
 function startGame() {
@@ -1058,19 +1111,27 @@ function winGame() {
   if (!game.active) return;
   game.active = false;
   clearInterval(game.timer);
-  const used = Math.max(0.1, Math.min(GAME_MS, Date.now() - game.startedAt) / 1000);
-  const pairs = game.matched;
+  const usedMs = Math.max(1, Math.round(Math.min(GAME_MS, Date.now() - game.startedAt)));
+  const used = Math.max(0.1, usedMs / 1000);
+  const moves = game.moves;
   // 解锁全部卡片（防止超时前最后一刻还有未配对揭开的）
   document.querySelectorAll('#game-grid .gcard').forEach(function (c) { c.disabled = true; });
   $('game-result').hidden = false;
   $('game-result').className = 'game-result win';
-  $('game-result').innerHTML = '🎉 全部配对成功！用时 <b>' + used.toFixed(1) + '</b> 秒 · ' + game.moves + ' 步<br>「记忆雪章」已点亮，你的圣诞树又亮了一枚挂饰！';
+  $('game-result').innerHTML = '🎉 全部配对成功！用时 <b>' + used.toFixed(1) + '</b> 秒 · ' + moves + ' 步<br>「记忆雪章」已点亮，你的圣诞树又亮了一枚挂饰！';
   $('game-back-btn').textContent = '去看我的圣诞树';
   if (!progress.gameBest || used < progress.gameBest) progress.gameBest = Math.round(used * 10) / 10;
   progress.stamps.game = true;
   saveProgress();
   render();
   toast('✨ 记忆雪章点亮！', 'ok');
+  if (DEV) {
+    setGameRankNote('🧪 测试模式：成绩只保存在本机，不会写入真实排行榜');
+  } else if (!user || !localStorage.getItem('wall_token')) {
+    setGameRankNote('未登录校园墙，本次成绩不会上榜；登录后再玩一局即可上榜');
+  } else {
+    submitGameScore(usedMs, moves);
+  }
 }
 function failGame() {
   if (!game.active) return;
@@ -1090,6 +1151,156 @@ function devGameWin() {
   saveProgress();
   render();
   toast('🧪 已直接点亮「记忆雪章」', 'ok');
+}
+
+
+/* ================= 翻翻乐排行榜 ================= */
+let rankReqId = 0;
+function setGameRankNote(html, kind) {
+  const box = $('game-result');
+  let el = $('game-rank-note');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'game-rank-note';
+    box.appendChild(el);
+  }
+  el.className = 'game-rank-note' + (kind ? ' ' + kind : '');
+  el.innerHTML = html;
+}
+function pendingScoreKey() {
+  return 'xmas_pending_score_' + EVENT.year + '_' + (user ? user.username : 'guest');
+}
+function queuePendingScore(timeMs, moves) {
+  try {
+    const old = JSON.parse(localStorage.getItem(pendingScoreKey()) || 'null');
+    if (!old || Number(timeMs) < Number(old.timeMs)) {
+      localStorage.setItem(pendingScoreKey(), JSON.stringify({ timeMs: Math.round(timeMs), moves: Math.round(moves) }));
+    }
+  } catch (e) {}
+}
+function clearPendingScore() {
+  try { localStorage.removeItem(pendingScoreKey()); } catch (e) {}
+}
+function flushPendingScore() {
+  if (DEV || !user || getPhase() !== 'live' || !localStorage.getItem('wall_token')) return;
+  let pending = null;
+  try { pending = JSON.parse(localStorage.getItem(pendingScoreKey()) || 'null'); } catch (e) {}
+  if (!pending || !pending.timeMs || !pending.moves) return;
+  api('xmasScoreSubmit', { timeMs: pending.timeMs, moves: pending.moves }).then(function (res) {
+    if (res && res.code === 200) clearPendingScore();
+  }).catch(function () {});
+}
+async function submitGameScore(timeMs, moves) {
+  if (DEV || !user || getPhase() !== 'live') return;
+  setGameRankNote('正在提交成绩到排行榜…');
+  try {
+    const res = await api('xmasScoreSubmit', { timeMs: timeMs, moves: moves });
+    if (!res || res.code !== 200) {
+      if (res && res.code === 401) { setGameRankNote('登录状态已过期，重新登录后成绩才会上榜'); return; }
+      throw new Error(apiFailMessage(res, '提交成绩失败'));
+    }
+    clearPendingScore();
+    setGameRankNote('🏆 已上榜：第 <b>' + res.rank + '</b> 名 / 共 ' + res.total + ' 人'
+      + (res.improved === false ? '（这次没有超过你的最佳成绩）' : ''), 'ok');
+  } catch (e) {
+    queuePendingScore(timeMs, moves);
+    setGameRankNote('排行榜提交失败：' + esc((e && e.message) || '网络不太稳')
+      + '<br>成绩已暂存在本机，开放时段打开排行榜会自动重试。', 'err');
+  }
+}
+function fmtScoreTime(ms) { return (Math.max(0, Number(ms) || 0) / 1000).toFixed(1) + 's'; }
+function rankRowHtml(r) {
+  const n = Number(r.rank) || 0;
+  const medal = n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : String(n);
+  const cls = n <= 3 ? ' r' + n : '';
+  return '<div class="rank-row' + (r.isMe ? ' me' : '') + '">'
+    + '<span class="rank-no' + cls + '">' + medal + '</span>'
+    + '<span class="rank-name">' + esc(r.nickname || '同学') + (r.isMe ? '<em>我</em>' : '') + '</span>'
+    + '<span class="rank-time">' + fmtScoreTime(r.time_ms) + '</span>'
+    + '<span class="rank-moves">' + (Number(r.moves) || 0) + ' 步</span>'
+    + '</div>';
+}
+function renderRank(res, sample) {
+  const listEl = $('rank-list'), meEl = $('rank-me');
+  const rows = Array.isArray(res.list) ? res.list : [];
+  const total = Number(res.total) || rows.length;
+  $('rank-season').textContent = (res.year || EVENT.year) + ' 圣诞季 · 共 ' + total + ' 人';
+  if (!rows.length) {
+    const emptyText = (getPhase() === 'pre' || getPhase() === 'waiting')
+      ? '🏆 还没有人上榜。12.24 正式开放后，来抢第一吧！'
+      : '🏆 还没有人上榜。完成一局翻翻乐就能登榜！';
+    listEl.innerHTML = '<p class="rank-empty">' + emptyText + '</p>';
+  } else {
+    let html = rows.map(rankRowHtml).join('');
+    if (res.me && Number(res.me.rank) > rows.length) {
+      html += '<div class="rank-sep">…</div>' + rankRowHtml(Object.assign({}, res.me, { isMe: true }));
+    }
+    listEl.innerHTML = html;
+  }
+  if (sample) {
+    meEl.innerHTML = '<span class="rank-note">🧪 测试模式示例数据，不会写入真实排行榜</span>';
+    return;
+  }
+  if (res.me) {
+    meEl.innerHTML = '<span>我的成绩：第 <b>' + res.me.rank + '</b> 名 · ' + fmtScoreTime(res.me.time_ms) + ' · ' + (Number(res.me.moves) || 0) + ' 步</span>';
+  } else if (!user) {
+    meEl.innerHTML = '<span>登录校园墙后玩一局，就能出现在排行榜上。</span>';
+  } else if (progress.gameBest) {
+    const liveNow = getPhase() === 'live';
+    meEl.innerHTML = '<span>我的本机最佳：<b>' + Number(progress.gameBest).toFixed(1) + 's</b>'
+      + (liveNow ? '（排行榜里还没看到你的成绩，可能还没同步成功，刷新或再玩一局试试）' : '（12.24 开放后赢一局就会提交上榜）') + '</span>';
+  } else {
+    meEl.innerHTML = '<span>你还没上榜，完成一局翻翻乐就可以记录成绩。</span>';
+  }
+}
+function renderRankSample() {
+  const rows = [
+    { nickname: '姜饼小达人', time_ms: 23400, moves: 27 },
+    { nickname: '雪夜赶路人', time_ms: 28700, moves: 32 },
+    { nickname: '驯鹿不打盹', time_ms: 31500, moves: 30 }
+  ];
+  if (progress.gameBest) {
+    rows.push({ nickname: user ? (user.nickname || user.username) : '测试同学', time_ms: Math.max(3000, Math.round(progress.gameBest * 1000)), moves: 34, _me: true });
+  }
+  rows.sort(function (a, b) { return a.time_ms - b.time_ms || a.moves - b.moves; });
+  let me = null;
+  rows.forEach(function (r, i) {
+    r.rank = i + 1;
+    if (r._me) { r.isMe = true; me = { rank: r.rank, nickname: r.nickname, time_ms: r.time_ms, moves: r.moves }; }
+  });
+  $('rank-tip').textContent = '🧪 测试模式：以下是示例榜单，不会读取或写入真实排行榜数据。';
+  renderRank({ year: EVENT.year, total: rows.length, list: rows, me: me }, true);
+}
+function openRank() {
+  const m = $('rank-modal');
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  $('rank-tip').textContent = '按用时从短到长排名，同用时比步数；每年圣诞季单独排名。';
+  loadRank();
+}
+function closeRank() {
+  $('rank-modal').classList.remove('open');
+  $('rank-modal').setAttribute('aria-hidden', 'true');
+  if (!$('game-modal').classList.contains('open') && !$('claim-modal').classList.contains('open')) document.body.style.overflow = '';
+}
+async function loadRank() {
+  const listEl = $('rank-list'), meEl = $('rank-me');
+  if (DEV) { renderRankSample(); return; }
+  flushPendingScore();
+  const req = ++rankReqId;
+  listEl.innerHTML = '<p class="rank-empty">正在读取排行榜…</p>';
+  meEl.innerHTML = '';
+  try {
+    const res = await api('xmasScoreList', { year: EVENT.year });
+    if (req !== rankReqId) return;
+    if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取排行榜失败'));
+    renderRank(res, false);
+  } catch (e) {
+    if (req !== rankReqId) return;
+    listEl.innerHTML = '<div class="rank-err"><p>' + esc((e && e.message) || '读取排行榜失败') + '</p>'
+      + '<button type="button" class="btn ghost" onclick="loadRank()">重新加载</button></div>';
+  }
 }
 
 /* ================= 测试面板 ================= */
@@ -1174,14 +1385,17 @@ document.querySelectorAll('.ornament').forEach(function (el) {
 });
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
-    if ($('game-modal').classList.contains('open')) closeGame();
+    if ($('rank-modal').classList.contains('open')) closeRank();
+    else if ($('game-modal').classList.contains('open')) closeGame();
     else if ($('claim-modal').classList.contains('open')) closeClaimModal();
   }
 });
 document.querySelectorAll('.modal').forEach(function (m) {
   m.addEventListener('click', function (e) {
     if (e.target !== m) return;
-    if (m.id === 'game-modal') closeGame(); else closeClaimModal();
+    if (m.id === 'game-modal') closeGame();
+    else if (m.id === 'rank-modal') closeRank();
+    else closeClaimModal();
   });
 });
 
@@ -1198,6 +1412,8 @@ function init() {
   setInterval(updateClock, 1000);
   if (DEV && params.get('autofill') === '1') devFillAll();
   if (DEV && params.get('game') === '1') setTimeout(openGame, 250);
+  if (DEV && params.get('rank') === '1') setTimeout(openRank, 300);
+  if (!DEV) flushPendingScore();
   if (DEV && params.get('claim') === '1') setTimeout(function () { devFillAll(); onClaimClick(); }, 300);
   if (DEV && params.get('panel') === '1') $('dev-panel').hidden = false;
 }
