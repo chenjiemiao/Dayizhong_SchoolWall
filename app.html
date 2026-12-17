@@ -2058,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=41', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=42', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -3838,14 +3838,14 @@
             }
             if (festFallCount && festFallKey === key) return;
             festFallKey = key;
-            var counts = { halloween: [5, 7, 10], spring: [12, 18, 26], lantern: [8, 12, 16], dragonboat: [10, 16, 22], midautumn: [12, 18, 24], easter: [10, 16, 22], national: [10, 14, 20] }[key] || [8, 12, 16];
+            var counts = { halloween: [1, 1, 1], spring: [12, 18, 26], lantern: [8, 12, 16], dragonboat: [10, 16, 22], midautumn: [12, 18, 24], easter: [10, 16, 22], national: [10, 14, 20] }[key] || [8, 12, 16];
             var w = window.innerWidth;
             // 手机端颗数减半，幽灵也少飞两只，免得卡
             var n = w < 768 ? counts[0] : (w < 1100 ? counts[1] : counts[2]);
             var html = '';
             for (var i = 0; i < n; i++) {
                 if (key === 'halloween') {
-                    var gs = (Math.random() * 18 + 16).toFixed(0);
+                    var gs = (Math.random() * 10 + 26).toFixed(0);
                     var gd = (Math.random() * 16 + 20).toFixed(1);
                     var gdelay = (-Math.random() * 36).toFixed(1);
                     var go = (Math.random() * .28 + .42).toFixed(2);
