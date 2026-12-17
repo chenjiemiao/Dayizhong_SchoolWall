@@ -241,6 +241,16 @@
     }
 
     const EDIT_ID = new URLSearchParams(location.search).get('edit') || '';
+    // 在墙主页的弹层里打开时：左上角「返回」只关闭弹层，不要把整页套娃加载进 iframe
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+        var backEl = document.querySelector('.back');
+        if (backEl) {
+            backEl.addEventListener('click', function (e) {
+                e.preventDefault();
+                try { window.parent.closePublish(); } catch (err) { location.href = './app.html'; }
+            });
+        }
+    }
 
     async function submitPost() {
         const anonymous = document.getElementById('anonymous').checked;
