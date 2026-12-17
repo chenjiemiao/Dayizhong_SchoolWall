@@ -1682,16 +1682,16 @@
         @media (max-width: 1100px) { body.theme-xmas .hero-scene { width: 320px; right: 286px; } }
         @media (max-width: 900px) { body.theme-xmas .hero-scene { width: 260px; right: 232px; } }
         @media (max-width: 760px) { body.theme-xmas .hero-scene { display: none; } }
-        /* 精简版欢迎条：只放四个快捷按钮，圣诞夜景画挪到面板最右边 */
-        .hero-slim { padding: 24px 32px; }
-        .hero-slim .hero-inner { position: static; align-items: center; }
+        /* 精简版欢迎条：只放四个快捷按钮，圣诞夜景画挪到面板最右边；按钮在面板里上下居中，不留一截空 */
+        body .hero.hero-slim { display: flex; align-items: center; box-sizing: border-box; padding: 20px 32px; }
+        .hero-slim .hero-inner { position: static; flex: 1; align-items: center; }
         .hero-slim .hero-actions { position: relative; z-index: 2; margin-top: 0; }
         body.theme-xmas .hero-slim { min-height: 0; }
-        @media (min-width: 761px) { body.theme-xmas .hero-slim { min-height: 206px; } }
-        body.theme-xmas .hero-slim .hero-scene { z-index: 1; right: 30px; bottom: 28px; width: 390px; }
+        @media (min-width: 761px) { body.theme-xmas .hero-slim { min-height: 196px; } }
+        body.theme-xmas .hero-slim .hero-scene { z-index: 1; right: 30px; bottom: 24px; width: 390px; }
         @media (max-width: 1100px) { body.theme-xmas .hero-slim .hero-scene { width: 320px; right: 18px; } }
         @media (max-width: 900px) { body.theme-xmas .hero-slim .hero-scene { width: 280px; right: 12px; } }
-        @media (max-width: 640px) { .hero-slim { padding: 14px 12px; } .hero-slim .hero-actions { gap: 8px; } .hero-slim .hero-btn { padding: 7px 10px; } }
+        @media (max-width: 640px) { body .hero.hero-slim { padding: 12px; } .hero-slim .hero-actions { gap: 8px; } .hero-slim .hero-btn { padding: 7px 10px; } }
         /* 拉雪橇的驯鹿：从左侧飞进来、绕到右边，一路上下轻颠 */
         .hs-sleigh { animation: sleighPath 46s linear infinite; }
         .hs-sleigh-bob { animation: sleighBob 3.2s ease-in-out infinite alternate; }
@@ -2057,7 +2057,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=32').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=33').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
