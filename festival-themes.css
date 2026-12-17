@@ -580,19 +580,19 @@ body.fest .hero-slim { min-height: 0; }
     position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 11px; z-index: 2;
 }
 /* 每个节日头衔的徽章都带一点小动效：圣诞下雪 → 万圣飘小幽灵、春节落金粉、元宵升灯点…… */
-.badge-halloween { background: linear-gradient(135deg, #3a1b5e 0%, #1c0d2e 100%); color: #ffd0a1; }
+.badge-halloween { background: linear-gradient(135deg, #3a1b5e 0%, #1c0d2e 100%); color: #ffd0a1; overflow: hidden; }
 .badge-halloween::before { content: "🎃"; }
+/* 圣诞头衔下雪 → 万圣节头衔里只有一只小幽灵从左飞到右 */
 .badge-halloween::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .85;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.6 2 5 5.4 5 9.2V20l2.4-1.8L9.8 20l2.2-1.8L14.2 20l2.4-1.8L19 20V9.2C19 5.4 16.4 2 12 2z' fill='%23ffffff' fill-opacity='.82'/%3E%3Ccircle cx='9.3' cy='10' r='1.5' fill='%232a163a'/%3E%3Ccircle cx='14.7' cy='10' r='1.5' fill='%232a163a'/%3E%3Cellipse cx='12' cy='13.4' rx='1.5' ry='1.1' fill='%232a163a'/%3E%3C/svg%3E");
-    background-repeat: repeat-x; background-size: 15px 15px; background-position: 0 4px;
-    animation: badgeGhost 5.5s linear infinite;
+    content: ""; position: absolute; top: 2px; left: -20px; width: 16px; height: 16px; pointer-events: none; opacity: .92;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.6 2 5 5.4 5 9.2V20l2.4-1.8L9.8 20l2.2-1.8L14.2 20l2.4-1.8L19 20V9.2C19 5.4 16.4 2 12 2z' fill='%23ffffff' fill-opacity='.85'/%3E%3Ccircle cx='9.3' cy='10' r='1.5' fill='%232a163a'/%3E%3Ccircle cx='14.7' cy='10' r='1.5' fill='%232a163a'/%3E%3Cellipse cx='12' cy='13.4' rx='1.5' ry='1.1' fill='%232a163a'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: badgeGhost 4.2s linear infinite;
 }
 @keyframes badgeGhost {
-    from { background-position: 0 4px; }
-    to { background-position: 30px 2px; }
-}
-.badge-spring { background: linear-gradient(180deg, #e5433a 0%, #a8201b 100%); color: #ffe8b0; }
+    0%   { left: -20px; transform: translateY(0) rotate(-4deg); }
+    50%  { transform: translateY(2px) rotate(4deg); }
+    100% { left: 100%; transform: translateY(0) rotate(-4deg); }
+}.badge-spring { background: linear-gradient(180deg, #e5433a 0%, #a8201b 100%); color: #ffe8b0; }
 .badge-spring::before { content: "🧧"; }
 .badge-spring::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;

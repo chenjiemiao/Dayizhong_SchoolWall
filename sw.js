@@ -1,4 +1,4 @@
-const CACHE = 'dayizhong-wall-v44';
+const CACHE = 'dayizhong-wall-v45';
 const SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const SHELL = [
   './title.html',
   './festival-themes.css',
   './festival-themes.css?v=2',
+  './festival-themes.css?v=3',
   './festival-scenes.svg',
   './images/icon-192.png',
   './images/icon-512.png',
