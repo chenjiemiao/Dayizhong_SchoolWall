@@ -2058,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js?v=39', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__swReloaded) { window.__swReloaded = true; location.reload(); } }); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js?v=40', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__swReloaded) { window.__swReloaded = true; location.reload(); } }); });</script>
 </head>
 <body>
 
@@ -2088,7 +2088,7 @@
     </script>
 
     <!-- 暗号拦截 -->
-    <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
+    <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
         <h1 style="color: var(--accent-color); font-size: 24px; margin-bottom: 10px;">🍍 达一中 · 内部空间</h1>
         <p style="color: var(--text-muted); margin-bottom: 30px;">请输入本期内部暗号</p>
         <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" style="width: 100%; max-width: 420px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; margin-bottom: 15px; outline: none; font-size: 14px;">
@@ -4072,23 +4072,35 @@
                 return v ? decodeURIComponent(escape(atob(v))) : '';
             } catch (e) { return ''; }
         }
-        function autoEnterWall() {
+        function showGate(msg) {
+            var gate = document.getElementById('password-gate');
+            gate.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            var hint = document.getElementById('gate-error');
+            if (hint && msg) { hint.textContent = msg; hint.style.display = 'block'; }
+        }
+        // 有记住的暗号时：暗号层一直不出现，后台校验通过直接进墙；只有暗号真的被换了 / 网络重试也失败才把暗号层亮出来
+        function autoEnterWall(tries) {
             var saved = readGatePass();
-            if (!saved) return;
-            var hint = document.getElementById('gate-hint') || document.getElementById('gate-error');
-            if (hint) { hint.style.display = 'block'; hint.style.color = ''; hint.textContent = '正在验证…'; }
+            if (!saved) { showGate(''); return; }
+            tries = tries || 0;
             verifyGate(saved).then(function (res) {
                 if (res && res.code === 200) {
                     startWall(false);
-                } else if (res && res.code === 429) {
-                    if (hint) { hint.style.display = 'block'; hint.textContent = res.message || '尝试次数过多，请稍后再试'; }
-                } else {
+                } else if (res && res.code === 403) {
                     try { localStorage.removeItem('wall_gate_pass'); } catch (e) {}
-                    if (hint) { hint.style.display = 'none'; hint.textContent = ''; }
+                    showGate('暗号已经更新，请输入新暗号');
+                    var gi = document.getElementById('gate-input');
+                    if (gi) gi.value = '';
+                } else if (res && res.code === 429) {
+                    showGate(res.message || '尝试次数过多，请稍后再试');
+                } else if (tries < 2) {
+                    setTimeout(function () { autoEnterWall(tries + 1); }, 1200);
+                } else {
+                    showGate('网络不太稳，请重新输入暗号');
                 }
             });
-        }
-        async function checkPassword() {
+        }        async function checkPassword() {
             const input = document.getElementById('gate-input').value.trim();
             const errorMsg = document.getElementById('gate-error');
             const btn = document.getElementById('gate-btn');
@@ -5286,9 +5298,13 @@
         }
 
 
-        document.getElementById('password-gate').style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-        autoEnterWall();
+        if (readGatePass()) {
+            // 之前输过暗号：不要弹出暗号层，后台验证通过直接进墙
+            autoEnterWall();
+        } else {
+            document.getElementById('password-gate').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
 
         (function bindAvatarFallback() {
             if (window.__avatarFbBound) return;
