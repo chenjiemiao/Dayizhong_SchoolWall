@@ -564,6 +564,32 @@
         .hero-btn.ghost:hover { background: rgba(255,158,198,.1); color: var(--p600); }
   .hero-btn.xmas-entry { background: linear-gradient(135deg, #ffd166, #f4a62a); color: #2a1706; font-weight: 800; box-shadow: 0 6px 18px rgba(255,193,74,.28); }
   .hero-btn.xmas-entry:hover { background: linear-gradient(135deg, #ffe08a, #ffb843); color: #2a1706; }
+        /* ===== 圣诞活动醒目横幅入口 ===== */
+        .xmas-event-banner { position: relative; display: flex; align-items: center; gap: 16px; max-width: 1180px; margin: 0 auto 22px; padding: 16px 22px; border-radius: var(--r-lg, 22px); text-decoration: none; color: #fff; overflow: hidden; background: linear-gradient(105deg, #0f3c2b 0%, #165941 48%, #7b2230 100%); border: 1px solid rgba(255,209,102,.58); box-shadow: 0 10px 26px rgba(9,24,18,.28), inset 0 0 0 1px rgba(255,255,255,.06); transition: transform .2s ease, box-shadow .2s ease; }
+        .xmas-event-banner::before { content: ''; position: absolute; right: -40px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,.30), rgba(255,143,163,.12) 45%, transparent 70%); pointer-events: none; }
+        .xmas-event-banner::after { content: ''; position: absolute; left: 12%; bottom: -22px; width: 180px; height: 70px; background: radial-gradient(ellipse, rgba(255,255,255,.12), transparent 70%); pointer-events: none; }
+        .xmas-event-banner:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(9,24,18,.34); }
+        .xeb-icon { position: relative; z-index: 1; flex: 0 0 auto; width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,209,102,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+        .xeb-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+        .xeb-copy strong { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 17px; font-weight: 800; color: #ffe6a8; letter-spacing: .01em; line-height: 1.35; }
+        .xeb-copy strong em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #2a1706; background: linear-gradient(135deg, #ffd166, #f4a62a); padding: 2px 8px; border-radius: 999px; letter-spacing: .04em; }
+        .xeb-copy small { font-size: 12.5px; color: rgba(255,255,255,.82); line-height: 1.55; }
+        .xeb-cta { position: relative; z-index: 1; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, #ffd166, #f4a62a); color: #2a1706; font-size: 13.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 5px 14px rgba(0,0,0,.22); }
+        @media (min-width: 1025px) {
+            .xmas-event-banner { max-width: 1320px; padding: 18px 26px; }
+            .xeb-icon { width: 58px; height: 58px; font-size: 34px; }
+            .xeb-copy strong { font-size: 19px; }
+            .xeb-copy small { font-size: 13.5px; }
+            .xeb-cta { font-size: 14.5px; padding: 12px 22px; }
+        }
+        @media (max-width: 640px) {
+            .xmas-event-banner { padding: 13px 14px; gap: 11px; border-radius: 18px; flex-wrap: wrap; }
+            .xeb-icon { width: 42px; height: 42px; font-size: 24px; border-radius: 13px; }
+            .xeb-copy strong { font-size: 14.5px; gap: 6px; }
+            .xeb-copy small { font-size: 11.5px; }
+            .xeb-cta { width: 100%; padding: 9px 14px; font-size: 13px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .xmas-event-banner { transition: none; } }
         .hero-stats { display: flex; gap: 28px; position: relative; flex-wrap: wrap; }
         .hero-stats strong { display: block; font-size: 21px; font-weight: 700; }
         .hero-stats small { font-size: 11px; color: var(--ink-3); letter-spacing: .05em; }
@@ -2063,7 +2089,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=50', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=51', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2341,6 +2367,16 @@
                 </div>
             </div>
         </section>
+
+        <!-- 圣诞活动醒目入口 -->
+        <a class="xmas-event-banner" href="./christmas-event.html" aria-label="进入圣诞集章活动">
+            <span class="xeb-icon" aria-hidden="true">🎄</span>
+            <span class="xeb-copy">
+                <strong>初雪集章 · 点亮圣诞树 <em>圣诞限定</em></strong>
+                <small>12.18 预告 · 12.24–12.31 正式开放 · 6 枚雪章赢限定头衔与圣诞装扮</small>
+            </span>
+            <span class="xeb-cta">进入活动 →</span>
+        </a>
 
         <div class="section-title">
             <h2>板块广场</h2>
