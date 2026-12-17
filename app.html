@@ -2058,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=45', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=46', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -3884,18 +3884,37 @@
         const MEDIA_BASE = 'https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/';
         const BGM_NORMAL = MEDIA_BASE + 'bgm.m4a';
         let bgmFallback = false; // 当前节日 BGM 加载失败，退回普通 BGM
+        let bgmAppliedKey = null; // 上一次真正应用过的主题，没换主题就别动音源
+        let bgmLastTime = 0;      // 当前播放进度，换源/退回时接着放，不从头开始
+        let bgmResumeAt = 0;
+        bgm.addEventListener('timeupdate', function () {
+            if (!bgm.paused && bgm.currentTime > 0) bgmLastTime = bgm.currentTime;
+        });
+        bgm.addEventListener('loadedmetadata', function () {
+            if (bgmResumeAt > 0.3 && isFinite(bgm.duration) && bgm.duration > 0) {
+                try { bgm.currentTime = Math.min(bgmResumeAt, Math.max(0, bgm.duration - 0.6)); } catch (e) { }
+            }
+            bgmResumeAt = 0;
+        });
         function applyBgmSource() {
             const key = currentFestKey();
             const f = key ? festByKey(key) : null;
             let want = (f && f.bgm && !bgmFallback) ? MEDIA_BASE + f.bgm : BGM_NORMAL;
-            if (bgm.getAttribute('src') === want) return;
-            const wasPlaying = !bgm.paused;
+            if (bgm.getAttribute('src') === want) { bgmAppliedKey = key; return; }
+            const wasActive = !bgm.paused || (mediaStarted && !userPaused);
+            if (bgmLastTime > 0.3) bgmResumeAt = bgmLastTime;
+            bgmAppliedKey = key;
             bgm.setAttribute('src', want);
             bgm.load();
-            if (wasPlaying) bgm.play().catch(() => {});
+            if (wasActive && !userPaused) bgm.play().catch(() => {});
         }
-        // 切换节日主题时重置退回标记，再按新主题换曲子
-        window.__festBgmSync = function () { bgmFallback = false; applyBgmSource(); };
+        // 只有真的换了节日主题才换曲；个人主页刷新资料等重复调用时什么都不做，避免音乐重头播
+        window.__festBgmSync = function () {
+            const key = currentFestKey();
+            if (key === bgmAppliedKey) return;
+            bgmFallback = false;
+            applyBgmSource();
+        };
         applyBgmSource();
         new MutationObserver(applyBgmSource).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
