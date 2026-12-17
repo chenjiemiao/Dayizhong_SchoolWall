@@ -381,7 +381,7 @@
 
 <main class="wrap">
   <section class="hero">
-    <span class="kicker">🎄 12.20 00:00 — 12.24 22:00 · 圣诞限定</span>
+    <span class="kicker">🎄 平安夜 12.24 全天 · 圣诞限定</span>
     <h1>初雪集章 · 点亮圣诞树</h1>
     <p>完成 6 枚雪章任务，点亮属于你的圣诞树。集满后领取「🎄初雪之约」限定头衔，同时解锁专属头像框、个人主页背景和圣诞主题。</p>
     <div class="status-line">
@@ -454,7 +454,7 @@
         </div>
         <div class="claim-bar"><i id="claim-bar"></i></div>
         <button type="button" class="btn gold wide" id="claim-btn" onclick="onClaimClick()" disabled>还差 6 枚雪章</button>
-        <p class="claim-note" id="claim-note">活动截止 12.24 22:00，12.25 统一发放；领取需站长核对集章记录。</p>
+        <p class="claim-note" id="claim-note">活动仅平安夜 12.24 当天开放（00:00–23:59），12.25 统一发放；领取需站长核对集章记录。</p>
       </div>
     </section>
   </div>
@@ -514,9 +514,9 @@
 <script>
 /* ================= 活动配置 ================= */
 const EVENT = {
-  start: '2026-12-20T00:00:00+08:00',
-  end: '2026-12-24T22:00:00+08:00',
-  startDate: '2026-12-20',
+  start: '2026-12-24T00:00:00+08:00',
+  end: '2026-12-24T23:59:59+08:00',
+  startDate: '2026-12-24',
   endDate: '2026-12-24',
   tag: '初雪许愿'
 };
@@ -539,7 +539,7 @@ const TASKS = [
   },
   {
     id: 'checkin', name: '相伴章', short: '签到',
-    desc: '活动期间（12.20–12.24）累计签到满 3 天，每天来校园墙打个卡。',
+    desc: '平安夜当天（12.24）在校园墙完成 1 次签到，打个圣诞卡。',
     asset: 'sock.png',
     actions: 'checkin'
   },
@@ -576,9 +576,9 @@ let toastTimer = 0;
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 function loadUser() {
-  if (DEV) { user = { username: 'devtester', nickname: '测试同学' }; return; }
   try { user = JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { user = null; }
   if (user && !user.username) user = null;
+  if (DEV && !user) user = { username: 'devtester', nickname: '测试同学' };
 }
 function storageKey() {
   return STORE_PREFIX + (DEV ? 'dev_' : '') + (user ? user.username : 'guest');
@@ -662,7 +662,7 @@ function requireLoginAndLive() {
     return false;
   }
   if (getPhase() !== 'live') {
-    toast(getPhase() === 'pre' ? '活动还没开始，12.20 00:00 开放集章' : '活动已经结束啦，下次早点来', 'err');
+    toast(getPhase() === 'pre' ? '活动还没开始，平安夜 12.24 00:00 开放集章' : '活动已经结束啦，下次早点来', 'err');
     return false;
   }
   return true;
@@ -671,18 +671,31 @@ function cleanLen(s) { return String(s || '').replace(/#?初雪许愿#?/g, '').r
 function findByCreated(posts) {
   const s = eventStart(), e = eventEnd();
   const uname = user ? user.username : '';
-  return posts.find(function (p) {
-    if (p.created_by !== uname) return false;
+  const list = (posts || []).filter(function (p) {
+    if (!p || p.created_by !== uname) return false;
     const t = Number(p.created_at || 0);
     if (t < s || t > e) return false;
     const text = (p.title || '') + ' ' + (p.content || '');
     const tags = Array.isArray(p.tags) ? p.tags : [];
     return tags.indexOf(EVENT.tag) !== -1 || text.indexOf(EVENT.tag) !== -1;
-  }) || null;
+  });
+  if (!list.length) return null;
+  // 多条许愿帖时优先取正文最长的，避免第一条字数不够导致后面合格的帖被漏掉
+  list.sort(function (a, b) {
+    const la = cleanLen((a.title || '') + (a.content || ''));
+    const lb = cleanLen((b.title || '') + (b.content || ''));
+    if (lb !== la) return lb - la;
+    return ((b.likes && b.likes.length) || 0) - ((a.likes && a.likes.length) || 0);
+  });
+  return list[0];
+}
+function apiFailMessage(res, fallback) {
+  if (res && res.code === 503) return '校园墙现在不在开放时段，等到开放时间再来验证吧（' + (res.message || '非开放时间') + '）';
+  return (res && res.message) || fallback;
 }
 async function fetchMyWishPost() {
   const res = await api('wall', {});
-  if (!res || res.code !== 200) throw new Error((res && res.message) || '读取许愿帖失败');
+  if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取许愿帖失败'));
   const posts = res.data || [];
   return findByCreated(posts);
 }
@@ -694,7 +707,7 @@ async function verifyWish() {
   toast('正在检查你的许愿帖…');
   try {
     const post = await fetchMyWishPost();
-    if (!post) { toast('还没找到你带 #初雪许愿 的帖子。发帖时正文写清愿望或祝福，别忘了带上 #初雪许愿 标签（12.20 之后发布的有效）。', 'err'); return; }
+    if (!post) { toast('还没找到你带 #初雪许愿 的帖子。发帖时正文写清愿望或祝福，别忘了带上 #初雪许愿 标签（12.24 平安夜当天发布的有效）。', 'err'); return; }
     const len = cleanLen((post.title || '') + (post.content || ''));
     if (len < 20) { toast('找到你的许愿帖了，不过正文只有 ' + len + ' 字，再补到 20 字以上才算哦。', 'err'); return; }
     setStamp('wish', true, true);
@@ -716,14 +729,14 @@ async function verifyCheckin() {
   toast('正在核对签到记录…');
   try {
     const res = await api('me', {});
-    if (!res || res.code !== 200) throw new Error((res && res.message) || '读取签到记录失败');
+    if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取签到记录失败'));
     const days = (res.user && Array.isArray(res.user.checkin_days)) ? res.user.checkin_days : [];
     const hit = days.filter(function (d) { return d >= EVENT.startDate && d <= EVENT.endDate; });
-    if (hit.length >= 3) {
+    if (hit.length >= 1) {
       setStamp('checkin', true, true);
-      toast('✨ 相伴章点亮！活动期间已签到 ' + hit.length + ' 天', 'ok');
+      toast('✨ 相伴章点亮！平安夜已签到', 'ok');
     } else {
-      toast('活动期间（12.20–12.24）你已签到 ' + hit.length + ' 天，还差 ' + (3 - hit.length) + ' 天。', 'err');
+      toast('平安夜当天（12.24）还没签到，先去校园墙签到，再回来点检查。', 'err');
     }
   } catch (e) {
     toast((e && e.message) || '网络不太稳，稍后再试', 'err');
@@ -866,10 +879,10 @@ function render() {
     btn.disabled = true;
     btn.className = 'btn ghost wide';
     btn.textContent = '还差 ' + (ORDER.length - count) + ' 枚雪章';
-    $('claim-note').textContent = '活动截止 12.24 22:00，12.25 统一发放；领取需站长核对集章记录。';
+    $('claim-note').textContent = '活动仅平安夜 12.24 当天开放（00:00–23:59），12.25 统一发放；领取需站长核对集章记录。';
   }
   if (phase === 'pre' && !DEV) {
-    $('claim-note').textContent = '活动 12.20 00:00 开始，现在可以先看看任务规则。';
+    $('claim-note').textContent = '活动平安夜 12.24 00:00 开始，现在可以先看看任务规则。';
   }
   if (DEV) renderDev();
 }
@@ -937,7 +950,7 @@ function shuffle(arr) {
   return arr;
 }
 function openGame() {
-  if (!DEV && getPhase() !== 'live') { toast(getPhase() === 'pre' ? '活动还没开始，12.20 00:00 再来玩吧' : '活动已经结束啦', 'err'); return; }
+  if (!DEV && getPhase() !== 'live') { toast(getPhase() === 'pre' ? '活动还没开始，平安夜 12.24 00:00 再来玩吧' : '活动已经结束啦', 'err'); return; }
   const m = $('game-modal');
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
@@ -996,6 +1009,7 @@ function flipCard(btn) {
   } else {
     game.locked = true;
     setTimeout(function () {
+      if (!game.active) return;
       a.classList.remove('flipped');
       b.classList.remove('flipped');
       game.flipped = [];
