@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>初雪集章 · 点亮圣诞树 | 达一中校园墙</title>
+<meta name="theme-color" content="#081812">
+<style>
+  :root {
+    --bg: #07130f;
+    --panel: rgba(255,255,255,.055);
+    --panel-2: rgba(255,255,255,.085);
+    --line: rgba(255,255,255,.11);
+    --line-2: rgba(255,255,255,.18);
+    --ink: #f3f7f4;
+    --ink-2: #b8c9c0;
+    --muted: #8ba297;
+    --red: #ff6b6b;
+    --red-2: #e14c52;
+    --gold: #ffd166;
+    --green: #59e0a4;
+    --green-2: #1f8f67;
+    --radius: 22px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(255,107,107,.18), transparent 60%),
+      radial-gradient(760px 520px at 4% 10%, rgba(51,160,120,.2), transparent 62%),
+      radial-gradient(700px 460px at 50% 108%, rgba(255,209,102,.09), transparent 65%),
+      linear-gradient(180deg, #081a13 0%, #07130f 48%, #050d0a 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font-family: inherit; }
+  a { color: inherit; }
+
+  /* ===== 飘雪 ===== */
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .snow i {
+    position: absolute; top: -12px; display: block; border-radius: 50%;
+    background: #fff; opacity: .55;
+    animation-name: sf; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes sf { to { transform: translate3d(var(--dx, 20px), 108vh, 0); } }
+
+  .topbar {
+    position: relative; z-index: 5;
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px clamp(14px, 4vw, 40px);
+    max-width: 1180px; margin: 0 auto;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    text-decoration: none; font-size: 13.5px; color: var(--ink-2);
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    transition: .18s;
+  }
+  .back:hover { color: #fff; border-color: var(--line-2); background: rgba(255,255,255,.08); }
+  .brand { font-size: 13.5px; color: var(--muted); letter-spacing: .4px; margin-left: auto; white-space: nowrap; }
+  .dev-chip {
+    font-size: 12px; font-weight: 700; color: #28170b;
+    background: linear-gradient(135deg, #ffe08a, #ffc04d);
+    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(255,190,80,.25);
+  }
+
+  .wrap { position: relative; z-index: 3; max-width: 1180px; margin: 0 auto; padding: 8px clamp(14px, 4vw, 40px) 64px; }
+
+  .hero { padding: 14px 2px 22px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--gold); letter-spacing: 1px;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.25);
+  }
+  .hero h1 {
+    margin: 14px 0 8px; font-size: clamp(27px, 5vw, 44px); line-height: 1.18;
+    letter-spacing: .5px; font-weight: 800;
+    background: linear-gradient(120deg, #ffffff 10%, #ffe6e6 45%, #ffd166 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 0; color: var(--ink-2); font-size: clamp(13.5px, 2.2vw, 15px); line-height: 1.8; max-width: 680px; }
+  .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.08); color: var(--ink-2); border: 1px solid var(--line);
+  }
+  .pill.live { color: #7af0bb; background: rgba(89,224,164,.12); border-color: rgba(89,224,164,.32); }
+  .pill.pre { color: var(--gold); background: rgba(255,209,102,.12); border-color: rgba(255,209,102,.3); }
+  .pill.ended { color: #ffb3b3; background: rgba(255,107,107,.12); border-color: rgba(255,107,107,.3); }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .countdown { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .countdown b { color: #fff; font-size: 14px; }
+
+  .login-tip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    padding: 12px 16px; margin-bottom: 16px;
+    border-radius: 16px; border: 1px solid rgba(255,209,102,.28);
+    background: rgba(255,209,102,.08); color: #ffe8b0; font-size: 13px;
+  }
+  .login-tip a { color: #fff; font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); }
+
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.035));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 50px rgba(0,0,0,.22);
+  }
+  .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 22px; align-items: start; }
+
+  /* ===== 圣诞树卡片 ===== */
+  .tree-card { padding: 18px 16px 16px; position: sticky; top: 16px; overflow: hidden; }
+  .tree-card::before {
+    content: ""; position: absolute; inset: -30% -20% auto; height: 70%;
+    background: radial-gradient(closest-side, rgba(89,224,164,.16), transparent);
+    pointer-events: none;
+  }
+  .tree-head { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 8px; }
+  .tree-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: .3px; }
+  .tree-count { font-size: 12.5px; font-weight: 700; color: var(--gold); padding: 4px 10px; border-radius: 999px; background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.22); }
+  .tree-wrap { position: relative; width: min(100%, 310px); aspect-ratio: 260 / 330; margin: 4px auto 0; }
+  .tree-svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 18px 26px rgba(0,0,0,.32)); }
+  .tree-star { transition: .4s; }
+  .tree-wrap.all-lit .tree-star { filter: drop-shadow(0 0 12px rgba(255,209,102,.95)); animation: starPop .7s ease; }
+  @keyframes starPop { 0% { transform: scale(.8); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .tree-lights { fill: none; stroke: rgba(255,209,102,.36); stroke-width: 1.3; stroke-dasharray: 2 7; stroke-linecap: round; }
+
+  .ornament {
+    position: absolute; width: clamp(40px, 13%, 50px); aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 1px solid rgba(255,255,255,.16); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 7px;
+    background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.14), rgba(7,23,17,.9) 68%);
+    box-shadow: 0 6px 14px rgba(0,0,0,.34), inset 0 0 0 1px rgba(0,0,0,.25);
+    transition: transform .25s, box-shadow .25s, border-color .25s, background .25s;
+    z-index: 2;
+  }
+  .ornament img { width: 100%; height: 100%; object-fit: contain; opacity: .26; filter: grayscale(.9) brightness(.7); transition: .3s; pointer-events: none; }
+  .ornament:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .ornament.on {
+    border-color: rgba(255,209,102,.75);
+    background: radial-gradient(circle at 34% 28%, rgba(255,246,214,.34), rgba(255,107,107,.22) 46%, rgba(13,48,34,.94) 78%);
+    box-shadow: 0 0 0 3px rgba(255,209,102,.12), 0 8px 20px rgba(0,0,0,.38), 0 0 22px rgba(255,196,107,.34);
+  }
+  .ornament.on img { opacity: 1; filter: none; }
+  .ornament.on::after {
+    content: ""; position: absolute; right: -2px; top: -2px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--green); border: 2px solid #0b1f17; box-shadow: 0 0 8px rgba(89,224,164,.8);
+  }
+  .ornament.off::after {
+    content: ""; position: absolute; right: -2px; top: -2px; width: 14px; height: 14px; border-radius: 50%;
+    background: #21362d; border: 2px solid #0b1f17;
+  }
+  .tree-tip { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== 任务列表 ===== */
+  .tasks-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 12px; }
+  .tasks-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .user-chip { font-size: 12px; color: var(--ink-2); padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .task-list { display: flex; flex-direction: column; gap: 12px; }
+  .task {
+    display: flex; gap: 14px; padding: 15px 16px;
+    transition: border-color .25s, background .25s, transform .2s;
+    position: relative;
+  }
+  .task.done { border-color: rgba(89,224,164,.38); background: linear-gradient(180deg, rgba(89,224,164,.09), rgba(255,255,255,.035)); }
+  .task.flash { animation: taskFlash .9s ease; }
+  @keyframes taskFlash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,209,102,0); } 35% { box-shadow: 0 0 0 4px rgba(255,209,102,.35); } }
+  .task-ico {
+    width: 46px; height: 46px; flex: 0 0 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; padding: 8px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09);
+  }
+  .task-ico img { width: 100%; height: 100%; object-fit: contain; }
+  .task.done .task-ico { background: rgba(89,224,164,.12); border-color: rgba(89,224,164,.3); }
+  .task-main { flex: 1; min-width: 0; }
+  .task-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .task-top h3 { margin: 0; font-size: 15px; font-weight: 800; }
+  .task-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .task-badge.todo { color: var(--muted); background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .task-badge.done { color: #7af0bb; background: rgba(89,224,164,.12); border: 1px solid rgba(89,224,164,.3); }
+  .task p { margin: 5px 0 0; font-size: 12.8px; line-height: 1.65; color: var(--ink-2); }
+  .task-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 15px; border-radius: 999px; font-size: 12.8px; font-weight: 700;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: var(--ink);
+    cursor: pointer; text-decoration: none; transition: .18s; white-space: nowrap;
+  }
+  .btn:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn.primary { background: linear-gradient(135deg, #ff8282, #e14c52); border-color: transparent; color: #fff; box-shadow: 0 6px 18px rgba(225,76,82,.28); }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.gold { background: linear-gradient(135deg, #ffe08a, #ffc04d); border-color: transparent; color: #2a1908; box-shadow: 0 8px 20px rgba(255,190,80,.25); }
+  .btn.ghost { background: rgba(255,255,255,.04); }
+  .btn.wide { width: 100%; padding: 12px 18px; font-size: 14px; border-radius: 14px; }
+  .btn:disabled, .btn.disabled { opacity: .42; cursor: not-allowed; transform: none !important; filter: none !important; }
+  .task-mini { font-size: 11.5px; color: var(--muted); }
+  .task-mini b { color: var(--gold); }
+
+  /* ===== 领取卡片 ===== */
+  .claim { margin-top: 16px; padding: 18px 18px 16px; }
+  .claim-top { display: flex; gap: 14px; align-items: center; }
+  .badge-preview {
+    flex: 0 0 auto; width: 66px; height: 66px; border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.3), rgba(255,107,107,.26) 42%, rgba(20,60,44,.96));
+    border: 1px solid rgba(255,209,102,.36); font-size: 22px; line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 8px 20px rgba(0,0,0,.25);
+  }
+  .badge-preview span { font-size: 9px; font-weight: 700; color: #ffe6ad; letter-spacing: .3px; }
+  .claim h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
+  .claim p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+  .claim-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin: 14px 0 12px; }
+  .claim-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #59e0a4, #ffd166, #ff7b7b); transition: width .45s ease; }
+  .claim-note { margin-top: 10px !important; font-size: 11.5px !important; color: var(--muted) !important; }
+
+  /* ===== 弹窗 ===== */
+  .modal {
+    position: fixed; inset: 0; z-index: 150; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(3,9,7,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    position: relative; width: min(540px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+    background: linear-gradient(180deg, #102b20, #0a1d16);
+    border: 1px solid rgba(255,255,255,.16); border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5); padding: 20px;
+  }
+  .modal-x {
+    position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink);
+    font-size: 19px; line-height: 1; cursor: pointer; z-index: 2;
+  }
+  .modal-x:hover { background: rgba(255,255,255,.14); }
+  .game-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-right: 42px; }
+  .game-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .game-stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-left: auto; }
+  .game-stats span { padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .game-stats b { color: #fff; }
+  .game-tip { margin: 9px 0 14px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+  .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .gcard {
+    appearance: none; border: 0; padding: 0; background: transparent; cursor: pointer;
+    aspect-ratio: 3 / 4; perspective: 700px; min-width: 0;
+  }
+  .gcard:disabled { cursor: default; }
+  .gcard-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .32s ease; }
+  .gcard.flipped .gcard-inner { transform: rotateY(180deg); }
+  .gcard-face {
+    position: absolute; inset: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+  }
+  .gcard-back {
+    background:
+      radial-gradient(circle at 30% 22%, rgba(255,255,255,.16), transparent 42%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px),
+      linear-gradient(155deg, #1f5a42, #133b2c 55%, #0f2d22);
+    border: 1px solid rgba(255,209,102,.34); color: #ffe2a3; font-size: 26px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.05), 0 6px 14px rgba(0,0,0,.22);
+  }
+  .gcard-front {
+    transform: rotateY(180deg); padding: 10px;
+    background: linear-gradient(160deg, #264d3d, #173327);
+    border: 1px solid rgba(89,224,164,.36); box-shadow: inset 0 0 0 2px rgba(255,255,255,.05);
+  }
+  .gcard-front img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .gcard.matched .gcard-front { border-color: rgba(255,209,102,.78); background: linear-gradient(160deg, #36583e, #1d3d2c); }
+  .gcard.matched { animation: matchPop .36s ease; }
+  @keyframes matchPop { 50% { transform: scale(.94); } }
+  .game-result { margin-top: 13px; padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 700; line-height: 1.6; }
+  .game-result.win { color: #8ff5c4; background: rgba(89,224,164,.12); border: 1px solid rgba(89,224,164,.35); }
+  .game-result.fail { color: #ffc2c2; background: rgba(255,107,107,.12); border: 1px solid rgba(255,107,107,.32); }
+  .game-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .game-box { width: min(500px, 100%); }
+  @media (max-width: 560px) {
+    .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .game-head h2 { font-size: 17px; }
+  }
+
+  .claim-box { width: min(460px, 100%); text-align: center; }
+  .claim-box .big-ico { font-size: 44px; margin-bottom: 4px; }
+  .claim-box h2 { margin: 0 0 8px; font-size: 20px; }
+  .claim-code {
+    margin: 12px auto; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(255,209,102,.45);
+    background: rgba(255,209,102,.08); color: #ffe7b3; font-size: 16px; font-weight: 800; letter-spacing: 1px;
+    word-break: break-all; user-select: all;
+  }
+  .claim-box p { color: var(--ink-2); font-size: 13px; line-height: 1.75; margin: 8px 0; }
+  .claim-box .dev-warn { color: var(--gold); font-size: 12px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px);
+    max-width: min(92vw, 460px); padding: 11px 16px; border-radius: 14px;
+    background: rgba(12, 30, 23, .96); color: #fff; font-size: 13px; line-height: 1.55;
+    border: 1px solid rgba(255,255,255,.16); box-shadow: 0 14px 40px rgba(0,0,0,.42);
+    opacity: 0; pointer-events: none; transition: .25s; z-index: 300; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.ok { border-color: rgba(89,224,164,.45); color: #b8ffe0; }
+  .toast.err { border-color: rgba(255,107,107,.45); color: #ffd0d0; }
+
+  /* ===== 测试面板 ===== */
+  .dev-fab {
+    position: fixed; left: 14px; bottom: 14px; z-index: 140;
+    padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,209,102,.5);
+    background: rgba(28, 22, 10, .92); color: #ffe2a3; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.4);
+  }
+  .dev-panel {
+    position: fixed; left: 14px; bottom: 60px; z-index: 201;
+    width: min(360px, calc(100vw - 28px)); max-height: min(70vh, 560px); overflow: auto;
+    padding: 14px; border-radius: 18px;
+    background: rgba(14, 25, 20, .97); border: 1px solid rgba(255,209,102,.38);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5); color: var(--ink); font-size: 12px;
+  }
+  .dev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .dev-head b { font-size: 13px; color: var(--gold); }
+  .dev-head button { border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); border-radius: 8px; padding: 3px 8px; cursor: pointer; font-size: 11.5px; }
+  .dev-note { color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .dev-row { margin: 9px 0; }
+  .dev-row > span { display: block; color: var(--ink-2); margin-bottom: 5px; font-size: 11.5px; }
+  .dev-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dev-btns button {
+    border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink);
+    padding: 5px 9px; border-radius: 8px; cursor: pointer; font-size: 11.5px;
+  }
+  .dev-btns button.active { background: rgba(255,209,102,.22); border-color: rgba(255,209,102,.55); color: #ffe7b3; font-weight: 700; }
+  .dev-btns button.on { background: rgba(89,224,164,.18); border-color: rgba(89,224,164,.5); color: #a8ffd8; }
+  .dev-dump { margin: 10px 0 0; padding: 8px; border-radius: 10px; background: rgba(0,0,0,.32); color: #a8c7b8; font-size: 10.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; max-height: 110px; overflow: auto; }
+
+  .footnote { margin-top: 26px; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.8; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 16px; }
+    .tree-card { position: relative; top: 0; }
+    .tree-wrap { width: min(100%, 280px); }
+    .hero { padding-top: 6px; }
+  }
+  @media (max-width: 560px) {
+    .topbar { padding: 12px 14px; gap: 8px; }
+    .brand { display: none; }
+    .dev-chip { margin-left: auto; }
+    .wrap { padding: 4px 12px 120px; }
+    .hero h1 { margin-top: 10px; }
+    .tree-card { padding: 14px 12px 12px; }
+    .tree-wrap { width: min(100%, 250px); }
+    .task { padding: 13px 12px; gap: 11px; }
+    .task-ico { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; padding: 7px; }
+    .task-top h3 { font-size: 14.5px; }
+    .task p { font-size: 12.5px; }
+    .btn { padding: 8px 13px; font-size: 12.3px; }
+    .claim { padding: 15px 14px 13px; }
+    .claim-top { gap: 11px; }
+    .badge-preview { width: 58px; height: 58px; border-radius: 17px; font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="./app.html">← 返回校园墙</a>
+  <span class="brand">达一中校园墙 · 圣诞限定活动</span>
+  <span class="dev-chip" id="dev-chip" hidden>🧪 测试模式</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">🎄 12.20 00:00 — 12.24 22:00 · 圣诞限定</span>
+    <h1>初雪集章 · 点亮圣诞树</h1>
+    <p>完成 6 枚雪章任务，点亮属于你的圣诞树。集满后领取「🎄初雪之约」限定头衔，同时解锁专属头像框、个人主页背景和圣诞主题。</p>
+    <div class="status-line">
+      <span class="pill" id="phase-pill"><span class="dot"></span><span id="phase-text">加载中</span></span>
+      <span class="countdown" id="countdown"></span>
+    </div>
+  </section>
+
+  <div class="login-tip" id="login-tip" hidden>
+    <span>你还没登录校园墙账号，登录后才能完成任务和领取奖励。</span>
+    <a href="./account.html?next=%2Fchristmas-event.html">去登录 →</a>
+  </div>
+
+  <div class="layout">
+    <aside class="tree-card card" aria-label="我的圣诞树">
+      <div class="tree-head">
+        <h2>我的圣诞树</h2>
+        <span class="tree-count" id="tree-count">0 / 6 照亮</span>
+      </div>
+      <div class="tree-wrap" id="tree-wrap">
+        <svg class="tree-svg" viewBox="0 0 260 330" role="img" aria-label="圣诞树">
+          <defs>
+            <linearGradient id="treeG1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1f7a56"/><stop offset="1" stop-color="#0d3d2c"/>
+            </linearGradient>
+            <linearGradient id="treeG2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a8f66"/><stop offset="1" stop-color="#0e4934"/>
+            </linearGradient>
+            <linearGradient id="treeG3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#176147"/><stop offset="1" stop-color="#0a3324"/>
+            </linearGradient>
+          </defs>
+          <rect x="115" y="286" width="30" height="34" rx="6" fill="#5a3b28"/>
+          <polygon points="130,118 220,242 40,242" fill="url(#treeG3)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <polygon points="130,74 202,188 58,188" fill="url(#treeG2)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <polygon points="130,32 186,130 74,130" fill="url(#treeG1)" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+          <path d="M72 236 Q130 260 188 236" class="tree-lights"/>
+          <path d="M84 184 Q130 204 176 184" class="tree-lights"/>
+          <path d="M96 128 Q130 144 164 128" class="tree-lights"/>
+          <polygon class="tree-star" points="130,4 137,19 153,21 141,32 144,49 130,41 116,49 119,32 107,21 123,19" fill="#ffd166" opacity=".92"/>
+          <circle cx="130" cy="274" r="4" fill="#ffd166" opacity=".7"/>
+          <circle cx="130" cy="304" r="4" fill="#ff6b6b" opacity=".7"/>
+          <circle cx="90" cy="308" r="3" fill="#59e0a4" opacity=".7"/>
+          <circle cx="170" cy="308" r="3" fill="#59e0a4" opacity=".7"/>
+        </svg>
+        <button type="button" class="ornament off" data-task="wish" style="left:50%;top:25%" title="许愿章" aria-label="许愿章"><img src="./assets/star.png" alt=""></button>
+        <button type="button" class="ornament off" data-task="bless" style="left:29%;top:46%" title="祝福章" aria-label="祝福章"><img src="./assets/bell.png" alt=""></button>
+        <button type="button" class="ornament off" data-task="checkin" style="left:72%;top:46%" title="相伴章" aria-label="相伴章"><img src="./assets/sock.png" alt=""></button>
+        <button type="button" class="ornament off" data-task="share" style="left:22%;top:68%" title="分享章" aria-label="分享章"><img src="./assets/gift.png" alt=""></button>
+        <button type="button" class="ornament off" data-task="echo" style="left:51%;top:64%" title="回响章" aria-label="回响章"><img src="./assets/ginger.png" alt=""></button>
+        <button type="button" class="ornament off" data-task="game" style="left:78%;top:71%" title="记忆雪章" aria-label="记忆雪章"><img src="./assets/snowman.png" alt=""></button>
+      </div>
+      <div class="tree-tip" id="tree-tip">每完成一项任务，点亮一枚挂饰</div>
+    </aside>
+
+    <section class="tasks-col">
+      <div class="tasks-head">
+        <h2>集章任务</h2>
+        <span class="user-chip" id="user-chip">加载中…</span>
+      </div>
+      <div class="task-list" id="task-list"></div>
+
+      <div class="claim card" id="claim-card">
+        <div class="claim-top">
+          <div class="badge-preview">🎄<span>初雪之约</span></div>
+          <div>
+            <h3>集满 6 枚雪章即可领取</h3>
+            <p>圣诞限定头衔 · 专属头像框 · 个人主页背景 · 圣诞主题</p>
+          </div>
+        </div>
+        <div class="claim-bar"><i id="claim-bar"></i></div>
+        <button type="button" class="btn gold wide" id="claim-btn" onclick="onClaimClick()" disabled>还差 6 枚雪章</button>
+        <p class="claim-note" id="claim-note">活动截止 12.24 22:00，12.25 统一发放；领取需站长核对集章记录。</p>
+      </div>
+    </section>
+  </div>
+
+  <p class="footnote">进度保存在当前设备，请勿清理浏览器缓存；领奖时出示领取凭证即可。祝你在初雪里玩得开心 ❄</p>
+</main>
+
+<!-- 姜饼翻翻乐 -->
+<div class="modal" id="game-modal" aria-hidden="true">
+  <div class="modal-box game-box" role="dialog" aria-modal="true" aria-labelledby="game-title">
+    <button type="button" class="modal-x" onclick="closeGame()" aria-label="关闭">×</button>
+    <div class="game-head">
+      <h2 id="game-title">🍪 姜饼翻翻乐</h2>
+      <div class="game-stats">
+        <span>⏱ <b id="game-time">40.0</b>s</span>
+        <span>步数 <b id="game-moves">0</b></span>
+        <span>配对 <b id="game-pairs">0</b>/6</span>
+      </div>
+    </div>
+    <p class="game-tip">40 秒内翻开并配对 6 组圣诞图案（12 张卡）。成功即点亮「记忆雪章」，失败可以无限重来。</p>
+    <div class="game-grid" id="game-grid"></div>
+    <div class="game-result" id="game-result" hidden></div>
+    <div class="game-foot">
+      <button type="button" class="btn ghost" onclick="startGame()">重新开始</button>
+      <button type="button" class="btn primary" id="game-back-btn" onclick="closeGame()">回到集章</button>
+    </div>
+  </div>
+</div>
+
+<!-- 领取凭证 -->
+<div class="modal" id="claim-modal" aria-hidden="true">
+  <div class="modal-box claim-box" role="dialog" aria-modal="true" aria-labelledby="claim-title">
+    <button type="button" class="modal-x" onclick="closeClaimModal()" aria-label="关闭">×</button>
+    <div class="big-ico">🎁</div>
+    <h2 id="claim-title">已登记领取</h2>
+    <div id="claim-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 测试面板 -->
+<button type="button" class="dev-fab" id="dev-fab" onclick="toggleDevPanel()" hidden>🧪 测试面板</button>
+<div class="dev-panel" id="dev-panel" hidden>
+  <div class="dev-head"><b>🧪 测试面板（仅 ?dev=1 可见）</b><button type="button" onclick="toggleDevPanel()">收起</button></div>
+  <div class="dev-note">测试进度存在独立 dev 区，不影响正式进度。正式入口不要带 ?dev=1。</div>
+  <div class="dev-row"><span>时间状态（模拟活动阶段）</span><div class="dev-btns" id="dev-phases"></div></div>
+  <div class="dev-row"><span>任务章（可单独点亮 / 熄灭）</span><div class="dev-btns" id="dev-stamps"></div></div>
+  <div class="dev-row"><span>快捷操作</span><div class="dev-btns">
+    <button type="button" onclick="devFillAll()">一键全部点亮</button>
+    <button type="button" onclick="devReset()">全部重置</button>
+    <button type="button" onclick="devGameWin()">游戏直接通关</button>
+  </div></div>
+  <pre class="dev-dump" id="dev-dump"></pre>
+</div>
+
+<script>
+/* ================= 活动配置 ================= */
+const EVENT = {
+  start: '2026-12-20T00:00:00+08:00',
+  end: '2026-12-24T22:00:00+08:00',
+  startDate: '2026-12-20',
+  endDate: '2026-12-24',
+  tag: '初雪许愿'
+};
+const API_ROOT = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
+const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
+const STORE_PREFIX = 'xmas_event_2026_';
+
+const TASKS = [
+  {
+    id: 'wish', name: '许愿章', short: '许愿',
+    desc: '带 #初雪许愿 发一条圣诞愿望或给某人的祝福，正文不少于 20 字。',
+    asset: 'star.png',
+    actions: 'wish'
+  },
+  {
+    id: 'bless', name: '祝福章', short: '祝福',
+    desc: '去许愿帖下给 3 位同学各写一条走心评论（每条不少于 10 字，不能复制同一句）。',
+    asset: 'bell.png',
+    actions: 'bless'
+  },
+  {
+    id: 'checkin', name: '相伴章', short: '签到',
+    desc: '活动期间（12.20–12.24）累计签到满 3 天，每天来校园墙打个卡。',
+    asset: 'sock.png',
+    actions: 'checkin'
+  },
+  {
+    id: 'share', name: '分享章', short: '分享',
+    desc: '把校园墙或本活动页分享给至少 1 位同学，让更多人一起过圣诞。',
+    asset: 'gift.png',
+    actions: 'share'
+  },
+  {
+    id: 'echo', name: '回响章', short: '回响',
+    desc: '你的许愿帖收到至少 2 个赞，让愿望被同学看见。',
+    asset: 'ginger.png',
+    actions: 'echo'
+  },
+  {
+    id: 'game', name: '记忆雪章', short: '翻翻乐',
+    desc: '玩「姜饼翻翻乐」，40 秒内把 6 对圣诞图案全部配对成功，可无限重试。',
+    asset: 'snowman.png',
+    actions: 'game'
+  }
+];
+const ORDER = TASKS.map(t => t.id);
+
+/* ================= 基础状态 ================= */
+const params = new URLSearchParams(location.search);
+const DEV = params.get('dev') === '1';
+let devPhase = ['pre', 'live', 'ended'].indexOf(params.get('phase')) >= 0 ? params.get('phase') : 'auto';
+let user = null;
+let progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' };
+let lastPhase = '';
+let toastTimer = 0;
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+function loadUser() {
+  if (DEV) { user = { username: 'devtester', nickname: '测试同学' }; return; }
+  try { user = JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { user = null; }
+  if (user && !user.username) user = null;
+}
+function storageKey() {
+  return STORE_PREFIX + (DEV ? 'dev_' : '') + (user ? user.username : 'guest');
+}
+function loadProgress() {
+  progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' };
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey()) || 'null');
+    if (raw && typeof raw === 'object') {
+      progress = Object.assign(progress, raw);
+      if (!progress.stamps || typeof progress.stamps !== 'object') progress.stamps = {};
+    }
+  } catch (e) {}
+  ORDER.forEach(function (k) { if (progress.stamps[k] !== true) delete progress.stamps[k]; });
+}
+function saveProgress() {
+  try { localStorage.setItem(storageKey(), JSON.stringify(progress)); } catch (e) {}
+}
+function stampCount() { return ORDER.filter(function (k) { return progress.stamps[k] === true; }).length; }
+function isDone(id) { return progress.stamps[id] === true; }
+function setStamp(id, on, silent) {
+  if (on) progress.stamps[id] = true; else delete progress.stamps[id];
+  if (!on && id === 'game') progress.gameBest = 0;
+  saveProgress();
+  render();
+  if (!silent) toast(on ? '✨ 已点亮「' + taskName(id) + '」' : '已熄灭「' + taskName(id) + '」', on ? 'ok' : '');
+}
+function taskName(id) { const t = TASKS.find(function (x) { return x.id === id; }); return t ? t.name : id; }
+
+/* ================= 活动阶段 ================= */
+function eventStart() { return new Date(EVENT.start).getTime(); }
+function eventEnd() { return new Date(EVENT.end).getTime(); }
+function getPhase() {
+  if (DEV && devPhase !== 'auto') return devPhase;
+  const now = Date.now();
+  if (now < eventStart()) return 'pre';
+  if (now > eventEnd()) return 'ended';
+  return 'live';
+}
+function fmtLeft(ms) {
+  ms = Math.max(0, ms);
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  if (d > 0) return d + ' 天 ' + String(h).padStart(2, '0') + ' 小时 ' + String(m).padStart(2, '0') + ' 分';
+  return String(h).padStart(2, '0') + ' 小时 ' + String(m).padStart(2, '0') + ' 分 ' + String(ss).padStart(2, '0') + ' 秒';
+}
+function updateClock() {
+  const phase = getPhase();
+  const pill = $('phase-pill'), ptext = $('phase-text'), cd = $('countdown');
+  pill.classList.remove('pre', 'live', 'ended');
+  pill.classList.add(phase);
+  if (phase === 'pre') {
+    ptext.textContent = '活动尚未开始';
+    cd.innerHTML = '距活动开始 <b>' + fmtLeft(eventStart() - Date.now()) + '</b>';
+  } else if (phase === 'live') {
+    ptext.textContent = '活动进行中';
+    cd.innerHTML = '距截止还有 <b>' + fmtLeft(eventEnd() - Date.now()) + '</b>';
+  } else {
+    ptext.textContent = '活动已结束';
+    cd.innerHTML = '感谢参与，等待站长发放奖励';
+  }
+  if (phase !== lastPhase) {
+    lastPhase = phase;
+    render();
+  }
+}
+
+/* ================= 接口 ================= */
+async function api(action, data) {
+  const token = localStorage.getItem('wall_token') || '';
+  const r = await fetch(API_ROOT + '?action=' + action, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.assign({ token: token }, data || {}))
+  });
+  return r.json();
+}
+function requireLoginAndLive() {
+  if (!DEV && !user) {
+    toast('请先登录校园墙账号再完成任务', 'err');
+    return false;
+  }
+  if (getPhase() !== 'live') {
+    toast(getPhase() === 'pre' ? '活动还没开始，12.20 00:00 开放集章' : '活动已经结束啦，下次早点来', 'err');
+    return false;
+  }
+  return true;
+}
+function cleanLen(s) { return String(s || '').replace(/#?初雪许愿#?/g, '').replace(/\s+/g, '').length; }
+function findByCreated(posts) {
+  const s = eventStart(), e = eventEnd();
+  const uname = user ? user.username : '';
+  return posts.find(function (p) {
+    if (p.created_by !== uname) return false;
+    const t = Number(p.created_at || 0);
+    if (t < s || t > e) return false;
+    const text = (p.title || '') + ' ' + (p.content || '');
+    const tags = Array.isArray(p.tags) ? p.tags : [];
+    return tags.indexOf(EVENT.tag) !== -1 || text.indexOf(EVENT.tag) !== -1;
+  }) || null;
+}
+async function fetchMyWishPost() {
+  const res = await api('wall', {});
+  if (!res || res.code !== 200) throw new Error((res && res.message) || '读取许愿帖失败');
+  const posts = res.data || [];
+  return findByCreated(posts);
+}
+
+/* ================= 任务操作 ================= */
+async function verifyWish() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('wish')) { toast('许愿章已经点亮啦', 'ok'); return; }
+  toast('正在检查你的许愿帖…');
+  try {
+    const post = await fetchMyWishPost();
+    if (!post) { toast('还没找到你带 #初雪许愿 的帖子。发帖时正文写清愿望或祝福，别忘了带上 #初雪许愿 标签（12.20 之后发布的有效）。', 'err'); return; }
+    const len = cleanLen((post.title || '') + (post.content || ''));
+    if (len < 20) { toast('找到你的许愿帖了，不过正文只有 ' + len + ' 字，再补到 20 字以上才算哦。', 'err'); return; }
+    setStamp('wish', true, true);
+    toast('✨ 许愿章点亮！你的愿望已经被初雪记下了', 'ok');
+  } catch (e) {
+    toast((e && e.message) || '网络不太稳，稍后再点一次验证', 'err');
+  }
+}
+function confirmBless() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('bless')) { toast('祝福章已经点亮啦', 'ok'); return; }
+  if (!window.confirm('确认已经在 3 条许愿帖下各写了一条走心评论吗？\n（站长会抽查，复制粘贴和纯表情不算哦）')) return;
+  setStamp('bless', true, true);
+  toast('✨ 祝福章点亮！谢谢你把好话送给大家', 'ok');
+}
+async function verifyCheckin() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('checkin')) { toast('相伴章已经点亮啦', 'ok'); return; }
+  toast('正在核对签到记录…');
+  try {
+    const res = await api('me', {});
+    if (!res || res.code !== 200) throw new Error((res && res.message) || '读取签到记录失败');
+    const days = (res.user && Array.isArray(res.user.checkin_days)) ? res.user.checkin_days : [];
+    const hit = days.filter(function (d) { return d >= EVENT.startDate && d <= EVENT.endDate; });
+    if (hit.length >= 3) {
+      setStamp('checkin', true, true);
+      toast('✨ 相伴章点亮！活动期间已签到 ' + hit.length + ' 天', 'ok');
+    } else {
+      toast('活动期间（12.20–12.24）你已签到 ' + hit.length + ' 天，还差 ' + (3 - hit.length) + ' 天。', 'err');
+    }
+  } catch (e) {
+    toast((e && e.message) || '网络不太稳，稍后再试', 'err');
+  }
+}
+function copyShare() {
+  const url = location.origin && location.origin !== 'null'
+    ? location.href.split('?')[0]
+    : location.href.split('?')[0];
+  const text = '来达一中校园墙一起过圣诞！集章点亮圣诞树，领限定头衔和圣诞装扮：' + url;
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    toast(ok ? '链接已复制，快去发给同学吧！记得再点「我已分享」哦' : '复制失败，请手动复制地址栏链接分享给同学', ok ? 'ok' : 'err');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      toast('链接已复制，快去发给同学吧！记得再点「我已分享」哦', 'ok');
+    }).catch(fallback);
+  } else fallback();
+}
+function confirmShare() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('share')) { toast('分享章已经点亮啦', 'ok'); return; }
+  if (!window.confirm('确认已经把校园墙或活动页分享给至少 1 位同学了吗？')) return;
+  setStamp('share', true, true);
+  toast('✨ 分享章点亮！圣诞快乐要一起分享', 'ok');
+}
+async function verifyEcho() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('echo')) { toast('回响章已经点亮啦', 'ok'); return; }
+  toast('正在看你的许愿帖收到了多少赞…');
+  try {
+    const post = await fetchMyWishPost();
+    if (!post) { toast('先完成许愿章：发一条带 #初雪许愿 的帖子，再来检查点赞。', 'err'); return; }
+    const likes = Array.isArray(post.likes) ? post.likes.length : 0;
+    if (likes >= 2) {
+      setStamp('echo', true, true);
+      toast('✨ 回响章点亮！你的许愿帖收到了 ' + likes + ' 个赞', 'ok');
+    } else {
+      toast('你的许愿帖目前有 ' + likes + ' 个赞，还差 ' + (2 - likes) + ' 个，去邀请同学看看吧。', 'err');
+    }
+  } catch (e) {
+    toast((e && e.message) || '网络不太稳，稍后再试', 'err');
+  }
+}
+
+/* ================= 渲染 ================= */
+function actionButtons(t) {
+  const done = isDone(t.id);
+  const live = getPhase() === 'live';
+  const dis = live ? '' : ' disabled';
+  const disAttr = live ? '' : ' title="活动未在进行中"';
+  if (t.actions === 'wish') {
+    return (live
+      ? '<a class="btn primary" href="./app.html?go=publish" target="_blank" rel="noopener">去发帖</a>'
+      : '<button type="button" class="btn primary" disabled>去发帖</button>')
+      + '<button type="button" class="btn ghost" onclick="verifyWish()"' + dis + disAttr + '>我已发布，验证</button>';
+  }
+  if (t.actions === 'bless') {
+    return (live
+      ? '<a class="btn primary" href="./app.html" target="_blank" rel="noopener">去许愿墙</a>'
+      : '<button type="button" class="btn primary" disabled>去许愿墙</button>')
+      + (done ? '' : '<button type="button" class="btn ghost" onclick="confirmBless()"' + dis + disAttr + '>我评论完 3 条了</button>');
+  }
+  if (t.actions === 'checkin') {
+    return (live
+      ? '<a class="btn primary" href="./app.html?go=checkin" target="_blank" rel="noopener">去签到</a>'
+      : '<button type="button" class="btn primary" disabled>去签到</button>')
+      + '<button type="button" class="btn ghost" onclick="verifyCheckin()"' + dis + disAttr + '>检查签到记录</button>';
+  }
+  if (t.actions === 'share') {
+    return '<button type="button" class="btn primary" onclick="copyShare()">复制活动链接</button>'
+      + (done ? '' : '<button type="button" class="btn ghost" onclick="confirmShare()"' + dis + disAttr + '>我已分享给同学</button>');
+  }
+  if (t.actions === 'echo') {
+    return (live
+      ? '<a class="btn ghost" href="./app.html" target="_blank" rel="noopener">看看我的帖子</a>'
+      : '')
+      + '<button type="button" class="btn ghost" onclick="verifyEcho()"' + dis + disAttr + '>检查许愿帖点赞</button>';
+  }
+  if (t.actions === 'game') {
+    return '<button type="button" class="btn primary" onclick="openGame()"' + dis + disAttr + '>开始翻翻乐</button>'
+      + (progress.gameBest ? '<span class="task-mini">最佳用时 <b>' + Number(progress.gameBest).toFixed(1) + 's</b></span>' : '');
+  }
+  return '';
+}
+function render() {
+  const phase = getPhase();
+  const count = stampCount();
+  const doneAll = count === ORDER.length;
+
+  // 控制 chip
+  if (DEV) $('dev-chip').hidden = false;
+
+  // 用户
+  $('user-chip').textContent = user ? (DEV ? '🧪 ' : '') + (user.nickname || user.username) : '未登录';
+  $('login-tip').hidden = !!(user || DEV);
+
+  // 树
+  let lit = 0;
+  document.querySelectorAll('.ornament').forEach(function (el) {
+    const on = isDone(el.getAttribute('data-task'));
+    if (on) lit++;
+    el.classList.toggle('on', on);
+    el.classList.toggle('off', !on);
+  });
+  $('tree-count').textContent = lit + ' / ' + ORDER.length + ' 照亮';
+  $('tree-wrap').classList.toggle('all-lit', doneAll);
+  $('tree-tip').textContent = doneAll ? '🎉 圣诞树全部点亮！快去领取你的圣诞装扮' : '每完成一项任务，点亮一枚挂饰';
+
+  // 任务列表
+  $('task-list').innerHTML = TASKS.map(function (t) {
+    const done = isDone(t.id);
+    return '<article class="task card' + (done ? ' done' : '') + '" id="task-' + t.id + '">'
+      + '<div class="task-ico"><img src="./assets/' + t.asset + '" alt=""></div>'
+      + '<div class="task-main">'
+      + '<div class="task-top"><h3>' + esc(t.name) + '</h3>'
+      + '<span class="task-badge ' + (done ? 'done' : 'todo') + '">' + (done ? '✓ 已点亮' : '未完成') + '</span></div>'
+      + '<p>' + esc(t.desc) + '</p>'
+      + '<div class="task-actions">' + actionButtons(t) + '</div>'
+      + '</div></article>';
+  }).join('');
+
+  // 领取卡
+  $('claim-bar').style.width = Math.round(count / ORDER.length * 100) + '%';
+  const btn = $('claim-btn');
+  if (doneAll) {
+    btn.disabled = false;
+    btn.className = 'btn gold wide';
+    btn.textContent = progress.claimed ? '已领取 · 查看领取凭证' : '🎁 领取我的圣诞装扮';
+    $('claim-note').textContent = progress.claimed
+      ? '你已在 ' + new Date(progress.claimedAt).toLocaleString('zh-CN', { hour12: false }) + ' 登记领取，等待站长核对发放。'
+      : '6 枚雪章已集齐！点击领取生成凭证，凭凭证找站长领取奖励。';
+  } else {
+    btn.disabled = true;
+    btn.className = 'btn ghost wide';
+    btn.textContent = '还差 ' + (ORDER.length - count) + ' 枚雪章';
+    $('claim-note').textContent = '活动截止 12.24 22:00，12.25 统一发放；领取需站长核对集章记录。';
+  }
+  if (phase === 'pre' && !DEV) {
+    $('claim-note').textContent = '活动 12.20 00:00 开始，现在可以先看看任务规则。';
+  }
+  if (DEV) renderDev();
+}
+
+/* ================= 领取 ================= */
+function onClaimClick() {
+  if (stampCount() < ORDER.length) return;
+  if (!progress.claimed) {
+    progress.claimed = true;
+    progress.claimedAt = Date.now();
+    const suffix = (user && user.username ? user.username : 'guest').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase() || 'GUEST';
+    progress.claimCode = '初雪-' + suffix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    saveProgress();
+    render();
+  }
+  showClaimModal();
+}
+function showClaimModal() {
+  const m = $('claim-modal');
+  const code = progress.claimCode || '——';
+  $('claim-body').innerHTML =
+    '<p>你的 6 枚雪章已经全部集齐，圣诞树已被点亮！</p>'
+    + '<div class="claim-code" id="claim-code">' + esc(code) + '</div>'
+    + '<p>请截图或复制上面的凭证，私信 / 找到站长核对，即可领取：<br><b>🎄 圣诞限定头衔「初雪之约」+ 头像框 + 个人主页背景 + 圣诞主题</b></p>'
+    + '<p>预计 12.25 统一发放；发放前请保留本页进度。</p>'
+    + (DEV ? '<p class="dev-warn">🧪 当前是测试模式，此凭证仅用于走通流程，不会真的发放奖励。</p>' : '')
+    + '<div class="dev-btns" style="justify-content:center;margin-top:14px">'
+    + '<button type="button" class="btn primary" onclick="copyClaimCode()">复制凭证</button>'
+    + '<button type="button" class="btn ghost" onclick="closeClaimModal()">关闭</button>'
+    + '</div>';
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeClaimModal() {
+  $('claim-modal').classList.remove('open');
+  $('claim-modal').setAttribute('aria-hidden', 'true');
+  if (!$('game-modal').classList.contains('open')) document.body.style.overflow = '';
+}
+function copyClaimCode() {
+  const code = progress.claimCode || '';
+  if (!code) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(function () { toast('凭证已复制', 'ok'); }).catch(function () { toast('请长按 / 手动复制凭证', ''); });
+  } else toast('请长按 / 手动复制凭证', '');
+}
+
+/* ================= 姜饼翻翻乐 ================= */
+const GAME_MS = 40000;
+const CARD_KEYS = ['ginger', 'sock', 'gift', 'bell', 'snowman', 'star'];
+const CARD_SRC = {
+  ginger: './assets/ginger.png', sock: './assets/sock.png', gift: './assets/gift.png',
+  bell: './assets/bell.png', snowman: './assets/snowman.png', star: './assets/star.png'
+};
+const CARD_NAME = { ginger: '姜饼人', sock: '圣诞袜', gift: '礼物盒', bell: '铃铛', snowman: '雪人', star: '星星' };
+let game = {
+  active: false, locked: false, deck: [], flipped: [], matched: 0, moves: 0,
+  deadline: 0, timer: 0, startedAt: 0
+};
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+function openGame() {
+  if (!DEV && getPhase() !== 'live') { toast(getPhase() === 'pre' ? '活动还没开始，12.20 00:00 再来玩吧' : '活动已经结束啦', 'err'); return; }
+  const m = $('game-modal');
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  startGame();
+}
+function closeGame() {
+  game.active = false;
+  clearInterval(game.timer);
+  $('game-modal').classList.remove('open');
+  $('game-modal').setAttribute('aria-hidden', 'true');
+  if (!$('claim-modal').classList.contains('open')) document.body.style.overflow = '';
+  render();
+}
+function startGame() {
+  clearInterval(game.timer);
+  const deck = [];
+  CARD_KEYS.forEach(function (k) { deck.push(k); deck.push(k); });
+  shuffle(deck);
+  game = { active: true, locked: false, deck: deck, flipped: [], matched: 0, moves: 0, deadline: Date.now() + GAME_MS, timer: 0, startedAt: Date.now() };
+  $('game-grid').innerHTML = deck.map(function (k, i) {
+    return '<button type="button" class="gcard" data-idx="' + i + '" data-key="' + k + '" onclick="flipCard(this)" aria-label="卡片 ' + (i + 1) + '">'
+      + '<span class="gcard-inner">'
+      + '<span class="gcard-face gcard-back" aria-hidden="true">❄</span>'
+      + '<span class="gcard-face gcard-front"><img src="' + CARD_SRC[k] + '" alt="' + CARD_NAME[k] + '"></span>'
+      + '</span></button>';
+  }).join('');
+  $('game-time').textContent = '40.0';
+  $('game-moves').textContent = '0';
+  $('game-pairs').textContent = '0';
+  $('game-result').hidden = true;
+  $('game-result').className = 'game-result';
+  $('game-back-btn').textContent = '回到集章';
+  game.timer = setInterval(tickGame, 100);
+}
+function tickGame() {
+  if (!game.active) return;
+  const left = Math.max(0, game.deadline - Date.now());
+  $('game-time').textContent = (left / 1000).toFixed(1);
+  if (left <= 0) failGame();
+}
+function flipCard(btn) {
+  if (!game.active || game.locked || !btn || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+  btn.classList.add('flipped');
+  game.flipped.push(btn);
+  if (game.flipped.length < 2) return;
+  game.moves++;
+  $('game-moves').textContent = game.moves;
+  const a = game.flipped[0], b = game.flipped[1];
+  if (a.getAttribute('data-key') === b.getAttribute('data-key')) {
+    a.classList.add('matched'); b.classList.add('matched');
+    game.matched++;
+    game.flipped = [];
+    $('game-pairs').textContent = game.matched;
+    if (game.matched === CARD_KEYS.length) winGame();
+  } else {
+    game.locked = true;
+    setTimeout(function () {
+      a.classList.remove('flipped');
+      b.classList.remove('flipped');
+      game.flipped = [];
+      game.locked = false;
+    }, 620);
+  }
+}
+function winGame() {
+  if (!game.active) return;
+  game.active = false;
+  clearInterval(game.timer);
+  const used = Math.max(0.1, Math.min(GAME_MS, Date.now() - game.startedAt) / 1000);
+  const pairs = game.matched;
+  // 解锁全部卡片（防止超时前最后一刻还有未配对揭开的）
+  document.querySelectorAll('#game-grid .gcard').forEach(function (c) { c.disabled = true; });
+  $('game-result').hidden = false;
+  $('game-result').className = 'game-result win';
+  $('game-result').innerHTML = '🎉 全部配对成功！用时 <b>' + used.toFixed(1) + '</b> 秒 · ' + game.moves + ' 步<br>「记忆雪章」已点亮，你的圣诞树又亮了一枚挂饰！';
+  $('game-back-btn').textContent = '去看我的圣诞树';
+  if (!progress.gameBest || used < progress.gameBest) progress.gameBest = Math.round(used * 10) / 10;
+  progress.stamps.game = true;
+  saveProgress();
+  render();
+  toast('✨ 记忆雪章点亮！', 'ok');
+}
+function failGame() {
+  if (!game.active) return;
+  game.active = false;
+  clearInterval(game.timer);
+  $('game-time').textContent = '0.0';
+  document.querySelectorAll('#game-grid .gcard').forEach(function (c) { if (!c.classList.contains('matched')) c.classList.add('flipped'); c.disabled = true; });
+  $('game-result').hidden = false;
+  $('game-result').className = 'game-result fail';
+  $('game-result').innerHTML = '⏰ 时间到啦，这次配对了 <b>' + game.matched + '/6</b> 对。别灰心，点「重新开始」再来一次！';
+  $('game-back-btn').textContent = '回到集章';
+}
+function devGameWin() {
+  if (!DEV) return;
+  progress.stamps.game = true;
+  if (!progress.gameBest) progress.gameBest = 12.3;
+  saveProgress();
+  render();
+  toast('🧪 已直接点亮「记忆雪章」', 'ok');
+}
+
+/* ================= 测试面板 ================= */
+function toggleDevPanel() {
+  if (!DEV) return;
+  const p = $('dev-panel');
+  p.hidden = !p.hidden;
+}
+function devSetPhase(p) {
+  if (!DEV) return;
+  devPhase = p;
+  lastPhase = '';
+  updateClock();
+  render();
+  toast('🧪 时间状态切换为：' + ({ auto: '自动（按当前日期）', pre: '未开始', live: '进行中', ended: '已结束' }[p] || p));
+}
+function devToggleStamp(id) {
+  if (!DEV) return;
+  setStamp(id, !isDone(id), true);
+  if (DEV && !isDone(id)) toast('🧪 已熄灭「' + taskName(id) + '」'); else toast('🧪 已点亮「' + taskName(id) + '」', 'ok');
+}
+function devFillAll() {
+  if (!DEV) return;
+  ORDER.forEach(function (k) { progress.stamps[k] = true; });
+  if (!progress.gameBest) progress.gameBest = 12.3;
+  saveProgress();
+  render();
+  toast('🧪 已一键点亮全部 6 枚雪章，可以测试领取流程了', 'ok');
+}
+function devReset() {
+  if (!DEV) return;
+  progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' };
+  saveProgress();
+  render();
+  toast('🧪 已重置全部测试进度');
+}
+function renderDev() {
+  if (!DEV) return;
+  const phases = [['auto', '自动'], ['pre', '未开始'], ['live', '进行中'], ['ended', '已结束']];
+  $('dev-phases').innerHTML = phases.map(function (p) {
+    return '<button type="button" class="' + (devPhase === p[0] ? 'active' : '') + '" onclick="devSetPhase(\'' + p[0] + '\')">' + p[1] + '</button>';
+  }).join('');
+  $('dev-stamps').innerHTML = TASKS.map(function (t) {
+    return '<button type="button" class="' + (isDone(t.id) ? 'on' : '') + '" onclick="devToggleStamp(\'' + t.id + '\')">' + (isDone(t.id) ? '✓ ' : '○ ') + t.name + '</button>';
+  }).join('');
+  $('dev-dump').textContent = JSON.stringify({ dev: true, user: user && user.username, phase: getPhase(), devPhase: devPhase, progress: progress }, null, 2);
+}
+
+/* ================= 其它 ================= */
+function toast(msg, kind) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (kind ? ' ' + kind : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.className = 'toast'; }, 3200);
+}
+function makeSnow() {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  const box = $('snow');
+  const n = window.innerWidth < 600 ? 14 : 24;
+  const html = [];
+  for (let i = 0; i < n; i++) {
+    const size = (Math.random() * 3 + 1.5).toFixed(1);
+    const left = (Math.random() * 100).toFixed(1);
+    const dur = (Math.random() * 9 + 8).toFixed(1);
+    const delay = (-Math.random() * 16).toFixed(1);
+    const dx = (Math.random() * 80 - 40).toFixed(0);
+    html.push('<i style="left:' + left + 'vw;width:' + size + 'px;height:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;--dx:' + dx + 'px"></i>');
+  }
+  box.innerHTML = html.join('');
+}
+document.querySelectorAll('.ornament').forEach(function (el) {
+  el.addEventListener('click', function () {
+    const card = $('task-' + el.getAttribute('data-task'));
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    if ($('game-modal').classList.contains('open')) closeGame();
+    else if ($('claim-modal').classList.contains('open')) closeClaimModal();
+  }
+});
+document.querySelectorAll('.modal').forEach(function (m) {
+  m.addEventListener('click', function (e) {
+    if (e.target !== m) return;
+    if (m.id === 'game-modal') closeGame(); else closeClaimModal();
+  });
+});
+
+function init() {
+  loadUser();
+  loadProgress();
+  makeSnow();
+  if (DEV) {
+    $('dev-fab').hidden = false;
+    $('dev-chip').hidden = false;
+  }
+  render();
+  updateClock();
+  setInterval(updateClock, 1000);
+  if (DEV && params.get('autofill') === '1') devFillAll();
+  if (DEV && params.get('game') === '1') setTimeout(openGame, 250);
+  if (DEV && params.get('claim') === '1') setTimeout(function () { devFillAll(); onClaimClick(); }, 300);
+  if (DEV && params.get('panel') === '1') $('dev-panel').hidden = false;
+}
+init();
+</script>
+</body>
+</html>

@@ -73,7 +73,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=8', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=9', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 <div class="bg-media" aria-hidden="true"><video autoplay muted loop playsinline preload="none"></video><div class="bg-mask"></div></div>
@@ -179,6 +179,7 @@
 
     // ---- 标签 ----
     const TAG_GROUPS = [
+        { name: '圣诞活动', list: ['初雪许愿'] },
         { name: '在哪儿', list: ['食堂', '宿舍', '操场', '小卖部'] },
         { name: '什么时候', list: ['早读', '课间', '晚自习', '周末'] },
         { name: '想干嘛', list: ['求推荐', '求组队', '求解答', '借一下'] },
