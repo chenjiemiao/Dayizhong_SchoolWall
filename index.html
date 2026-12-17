@@ -442,6 +442,10 @@
             .wrap { padding: 0 16px 70px; }
             .hero { padding: 40px 0 28px; gap: 28px; }
             .hero-btns .btn { flex: 1 1 100%; }
+            .hero-btns .btn-ghost { flex: 1 1 calc(50% - 6px); }
+            .logo { white-space: nowrap; }
+            .logo em { display: none; }
+            .nav-acct { max-width: 86px; overflow: hidden; text-overflow: ellipsis; }
             .card { padding: 20px 18px; }
             .contact dl { grid-template-columns: 68px 1fr; }
             .contact dt { font-size: 10.5px; letter-spacing: .06em; }
@@ -495,6 +499,118 @@
         .stats { animation-delay: .26s; }
         .section { animation: rise .75s var(--ease) .3s both; }
         @media (prefers-reduced-motion: reduce) { .hero-main > *, .stats, .section { animation: none; } }
+
+        /* ===== 欢迎面板（从墙主页搬来）+ 首页账号入口 ===== */
+        #hero-greet { overflow-wrap: anywhere; }
+        .wp-hello { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); letter-spacing: .02em; overflow-wrap: anywhere; }
+        .wp-hello[hidden] { display: none; }
+        .hero-btns { align-items: center; }
+        .hero-btns .btn-ghost { padding: 11px 18px; font-size: 12.5px; }
+        .hero-btns .link { padding: 8px 4px; font-size: 12.5px; }
+        .wp-dm { position: relative; }
+        .wp-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 5px;
+            border-radius: 999px; background: #ff5252; color: #fff; font-size: 10.5px; font-weight: 700; line-height: 1; }
+        .wp-badge[hidden] { display: none; }
+
+        /* 账号条：登录 / 账号设置 / 退出登录，在首页就能办 */
+        .wp-acct { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+            font-size: 12.5px; color: var(--ink-3); line-height: 1.8; }
+        .wp-acct b { color: var(--ink); font-weight: 600; }
+        .wp-acct a { color: var(--rose); transition: color .18s var(--ease); }
+        .wp-acct a:hover { color: var(--ink); }
+        .wp-acct .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); flex: 0 0 auto; }
+        .wp-acct button { background: transparent; border: 1px solid var(--line-2); color: var(--ink-2); border-radius: 999px;
+            padding: 3px 12px; font-size: 11.5px; cursor: pointer; transition: .18s var(--ease); }
+        .wp-acct button:hover { color: var(--ink); border-color: var(--rose-deep); background: var(--surface); }
+        .nav .nav-acct { color: var(--rose); }
+
+        /* 圣诞夜景：月亮 / 雪松 / 小木屋 / 雪坡 + 拉雪橇的驯鹿，只在圣诞主题下出现 */
+        .hero { position: relative; }
+        .hero-main, .hero .stats { position: relative; z-index: 1; }
+        .hero-scene { display: none; }
+        body.theme-xmas .hero-scene {
+            display: block; position: absolute; right: 0; bottom: 205px; width: 400px; pointer-events: none; z-index: 0;
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 94%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 94%, transparent 100%);
+        }
+        .hero-scene svg { display: block; width: 100%; height: auto; overflow: visible;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%); }
+        .hs-smoke circle { transform-box: fill-box; transform-origin: center; animation: hsSmoke 7s ease-in-out infinite; }
+        .hs-smoke circle:nth-child(2) { animation-delay: 2.3s; }
+        .hs-smoke circle:nth-child(3) { animation-delay: 4.6s; }
+        @keyframes hsSmoke {
+            0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+            30% { opacity: .45; }
+            100% { opacity: 0; transform: translate(-9px, -24px) scale(1.6); }
+        }
+        .hs-sleigh { animation: sleighPath 46s linear infinite; }
+        .hs-sleigh-bob { animation: sleighBob 3.2s ease-in-out infinite alternate; }
+        @keyframes sleighPath {
+            0%   { transform: translate(-46px, 27px); }
+            50%  { transform: translate(218px, 21px); }
+            100% { transform: translate(482px, 29px); }
+        }
+        @keyframes sleighBob {
+            from { transform: translateY(-1.1px) rotate(-1.4deg); }
+            to   { transform: translateY(1.1px) rotate(1.4deg); }
+        }
+        @media (prefers-reduced-motion: reduce) { .hs-sleigh, .hs-sleigh-bob { animation: none; } }
+        @media (max-width: 1100px) { body.theme-xmas .hero-scene { width: 320px; } }
+        @media (max-width: 900px) { body.theme-xmas .hero-scene { display: none; } }
+        /* 夜景配色随明暗走：深色=雪映月光，浅色=雪映冷蓝 */
+        body.theme-xmas {
+            --hs-snow-1: #fdfeff; --hs-snow-2: #e9f1fd; --hs-snow-3: #c3d6ee;
+            --hs-shadow: #7f9cc4;
+            --hs-pine-1: #4ea97c; --hs-pine-2: #1f6242; --hs-pine-3: #0e3725;
+            --hs-deer: #3a4a41;
+        }
+        body.theme-xmas.light-theme {
+            --hs-snow-1: #e3effc; --hs-snow-2: #c8ddf4; --hs-snow-3: #9dbbdd;
+            --hs-shadow: #6787b4;
+            --hs-pine-1: #57a97e; --hs-pine-2: #256b49; --hs-pine-3: #134a33;
+            --hs-deer: #7393b3;
+        }
+        #hsSnowG stop:nth-child(1) { stop-color: var(--hs-snow-1); }
+        #hsSnowG stop:nth-child(2) { stop-color: var(--hs-snow-2); }
+        #hsSnowG stop:nth-child(3) { stop-color: var(--hs-snow-3); }
+        #hsSnowShadow stop:nth-child(1) { stop-color: var(--hs-shadow); stop-opacity: .5; }
+        #hsSnowShadow stop:nth-child(2) { stop-color: var(--hs-shadow); stop-opacity: 0; }
+        #hsPine stop:nth-child(1) { stop-color: var(--hs-pine-1); }
+        #hsPine stop:nth-child(2) { stop-color: var(--hs-pine-2); }
+        #hsPine stop:nth-child(3) { stop-color: var(--hs-pine-3); }
+        .hero-scene svg path[fill="url(#hsPine)"] { stroke: rgba(255, 255, 255, .22); stroke-width: 1; stroke-linejoin: round; }
+        body.theme-xmas.light-theme .hero-scene svg path[fill="#ffffff"] { stroke: rgba(126, 158, 196, .5); stroke-width: .9; stroke-linejoin: round; }
+        body.theme-xmas.light-theme .hero-scene svg path[fill="url(#hsPine)"] { filter: drop-shadow(0 3px 4px rgba(24, 74, 52, .22)); }
+
+        /* 浅色 + 圣诞：原来的圣诞变量把字色也刷成了浅色，白底上白字看不清，这里换成浅底深字（和墙主页一致） */
+        body.theme-xmas.light-theme {
+            --bg: #f7f5ed; --bg-2: #fbfaf3; --ink: #17251b; --ink-2: #46564b; --ink-3: #7d8c80;
+            --line: rgba(47, 125, 82, .16); --line-2: rgba(47, 125, 82, .28);
+            --surface: rgba(255, 255, 255, .9); --surface-2: #fbf9f0;
+            --rose: #2f7d52; --rose-deep: #256940;
+            --grad: linear-gradient(135deg, #3a8d60 0%, #226544 100%);
+            background:
+                radial-gradient(1200px 600px at 78% -10%, rgba(214, 74, 86, .12) 0%, rgba(214, 74, 86, 0) 62%),
+                radial-gradient(900px 520px at 4% 6%, rgba(46, 104, 74, .09) 0%, rgba(46, 104, 74, 0) 60%),
+                linear-gradient(170deg, #f7f5ed 0%, #fbfaf3 58%, #f4f1e6 100%);
+        }
+        body.theme-xmas.light-theme .bg-media video { opacity: .2; filter: none; }
+        body.theme-xmas.light-theme .bg-media .bg-mask {
+            background: linear-gradient(180deg, rgba(247,245,237,.62) 0%, rgba(247,245,237,.82) 46%, rgba(247,245,237,.94) 100%); }
+        body.theme-xmas.light-theme .btn-primary { color: #fff; background: var(--grad);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px -16px rgba(31,90,58,.55); }
+        body.theme-xmas.light-theme h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box;
+            -webkit-text-fill-color: currentColor; color: var(--rose); }
+        body.theme-xmas.light-theme .btn-primary::after { background-image: var(--xmas-snow); }
+        /* 卡片保持深底（和浅色主题一样），卡里的浅色字本来就配深底，别改成白底 */
+        body.theme-xmas.light-theme .entries,
+        body.theme-xmas.light-theme .entry { color: #f1e9ec; }
+        body.theme-xmas.light-theme .entry .txt span,
+        body.theme-xmas.light-theme .entry .ico,
+        body.theme-xmas.light-theme .entry .arrow { color: #a99ca2; }
+        body.theme-xmas.light-theme .stat b { color: #17251b; }
+        body.theme-xmas.light-theme::after { opacity: .2; }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -505,7 +621,7 @@
     <meta name="apple-mobile-web-app-title" content="校园墙">
     <script>
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
-if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=2').then(function (r) { r.update(); }).catch(function () {}); });</script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=3').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 <div class="bg-media" aria-hidden="true"><video autoplay muted loop playsinline preload="none"></video><div class="bg-mask"></div></div>
@@ -527,6 +643,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
             <button class="hide-sm" onclick="openModal('modal-titles')">头衔</button>
             <button class="hide-sm" onclick="openModal('modal-sponsor')">赞助</button>
             <button onclick="openModal('modal-contact')">申请</button>
+            <a class="nav-acct" id="nav-acct" href="./account.html">登录</a>
             <span class="divider hide-sm"></span>
             <button id="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
         </nav>
@@ -535,23 +652,231 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
 <main class="wrap">
 
-    <section class="hero">
+    <section class="hero" id="welcome">
         <div class="hero-main">
-            <h1>把想说的话<br><span>留在墙上</span></h1>
-            <p class="hero-sub">实名或匿名都能投，站长审过就上墙。</p>
+            <p class="wp-hello" id="hero-hello" hidden></p>
+            <h1 id="hero-greet">在这里，听见<br><span>整个校园 🌸</span></h1>
+            <p class="hero-sub" id="hero-sub">问问题、找搭子、出闲置、说心事，都可以。</p>
             <div class="hero-btns">
                 <a class="btn btn-primary" href="./app.html">进入校园墙</a>
-                <button class="link" onclick="openModal('modal-contact')">申请账号</button>
-                <button class="link" onclick="openModal('modal-titles')">头衔福利</button>
+                <a class="btn btn-ghost" href="./app.html?go=publish">发布新帖</a>
+                <a class="btn btn-ghost wp-dm" id="wp-dm-btn" href="./app.html?go=dm"><span aria-hidden="true">✉</span>私信<span class="wp-badge" id="wp-dm-badge" hidden>0</span></a>
+                <a class="btn btn-ghost" href="./app.html?go=hall">名人堂</a>
+                <a class="btn btn-ghost" id="wp-checkin" href="./app.html?go=checkin"><span aria-hidden="true">📅</span>签到</a>
             </div>
+            <div class="hero-btns" style="margin-top: 10px;">
+                <a class="link" href="./app.html?go=codex">🏆 头衔图鉴 · 看看能拿到什么</a>
+                <button class="link" onclick="openModal('modal-titles')">头衔福利</button>
+                <button class="link" onclick="openModal('modal-contact')">申请账号</button>
+            </div>
+            <div class="wp-acct" id="wp-acct"></div>
         </div>
 
         <aside class="stats">
-            <div class="stat"><b id="st-users">—</b><span>注册成员</span></div>
-            <div class="stat"><b id="st-posts">—</b><span>已上墙</span></div>
-            <div class="stat"><b id="st-comments">—</b><span>条回复</span></div>
-            <div class="stat live"><b id="st-online">—</b><span>当前在线</span></div>
+            <div class="stat"><b id="st-posts">—</b><span>主题</span></div>
+            <div class="stat"><b id="st-comments">—</b><span>回复</span></div>
+            <div class="stat"><b id="st-users">—</b><span>同学</span></div>
+            <div class="stat"><b id="st-today">—</b><span>今日新帖</span></div>
         </aside>
+<svg class="xmas-scene-defs" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+            <symbol id="xmasScene" viewBox="0 0 440 170">
+                    <defs>
+                        <linearGradient id="hsPine" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#40956a"/><stop offset=".55" stop-color="#1f6242"/><stop offset="1" stop-color="#0f3a27"/>
+                        </linearGradient>
+                        <linearGradient id="hsSnowG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fdfefe"/><stop offset=".55" stop-color="#eaf2fd"/><stop offset="1" stop-color="#c6d8ee"/>
+                        </linearGradient>
+                        <linearGradient id="hsWood" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#8a5540"/><stop offset="1" stop-color="#4a2a1d"/>
+                        </linearGradient>
+                        <linearGradient id="hsRoof" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#cf6067"/><stop offset="1" stop-color="#8b3238"/>
+                        </linearGradient>
+                        <radialGradient id="hsHalo">
+                            <stop offset=".45" stop-color="#ffe7ae" stop-opacity=".38"/><stop offset="1" stop-color="#ffe7ae" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="hsMoon">
+                            <stop offset="0" stop-color="#fffdf3"/><stop offset=".62" stop-color="#ffeab4"/><stop offset="1" stop-color="#f2ca7d"/>
+                        </radialGradient>
+                        <radialGradient id="hsGlow">
+                            <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="hsFMask" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+                        </linearGradient>
+                        <mask id="hsGroundMask"><rect x="0" y="0" width="440" height="170" fill="url(#hsFMask)"/></mask>
+                        <linearGradient id="hsSnowShadow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#8fa9cc" stop-opacity=".55"/><stop offset="1" stop-color="#8fa9cc" stop-opacity="0"/>
+                        </linearGradient>
+                        <radialGradient id="hsWarm">
+                            <stop offset="0" stop-color="#ffbf5e" stop-opacity=".5"/><stop offset="1" stop-color="#ffbf5e" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <path d="M0 118 C46 96 88 110 128 112 C172 115 208 100 250 108 C298 118 338 104 382 112 C404 116 424 114 440 116 L440 150 L0 150 Z" fill="#123524" opacity=".7"/>
+                    <path d="M0 130 C58 118 108 128 158 130 C212 132 250 120 300 128 C348 136 400 124 440 130 L440 150 L0 150 Z" fill="#0d2a1c" opacity=".85"/>
+                    <g fill="#0b2417" opacity=".7">
+                        <path d="M348 106 l7 16 h-14 z"/>
+                        <path d="M364 110 l5 12 h-10 z"/>
+                        <path d="M420 108 l6 14 h-12 z"/>
+                    </g>
+
+                    <circle cx="396" cy="34" r="38" fill="url(#hsHalo)"/>
+                    <circle cx="396" cy="34" r="15" fill="url(#hsMoon)"/>
+                    <circle cx="391" cy="29" r="2.6" fill="#e6c482" opacity=".45"/>
+                    <circle cx="401" cy="38" r="3.4" fill="#e6c482" opacity=".32"/>
+                    <circle cx="395" cy="40" r="1.6" fill="#e6c482" opacity=".4"/>
+
+                    <g fill="#ffffff">
+                        <circle cx="26" cy="22" r="1.3" opacity=".75"/>
+                        <circle cx="60" cy="12" r="1" opacity=".5"/>
+                        <circle cx="104" cy="28" r="1.2" opacity=".65"/>
+                        <circle cx="148" cy="14" r=".9" opacity=".45"/>
+                        <circle cx="196" cy="26" r="1.4" opacity=".7"/>
+                        <circle cx="268" cy="12" r="1" opacity=".5"/>
+                        <circle cx="330" cy="20" r="1.1" opacity=".55"/>
+                    </g>
+
+                    <g mask="url(#hsGroundMask)">
+                    <path d="M0 127 C40 111 78 133 118 123 C156 114 190 135 230 125 C268 116 302 135 342 127 C378 120 410 130 440 122 L440 170 L0 170 Z" fill="url(#hsSnowG)"/>
+                    <path d="M0 127 C40 111 78 133 118 123 C156 114 190 135 230 125 C268 116 302 135 342 127 C378 120 410 130 440 122 L440 141 L0 141 Z" fill="url(#hsSnowShadow)"/>
+                    <path d="M0 127 C40 111 78 133 118 123 C156 114 190 135 230 125 C268 116 302 135 342 127 C378 120 410 130 440 122" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6"/>
+                    <path d="M0 144 C64 134 122 150 186 142 C250 134 312 150 440 140 L440 170 L0 170 Z" fill="#ffffff" opacity=".5"/>
+                    <ellipse cx="330" cy="130" rx="56" ry="18" fill="url(#hsWarm)"/>
+                    <ellipse cx="70" cy="127" rx="30" ry="4" fill="#fff" opacity=".85"/>
+                    <ellipse cx="160" cy="128" rx="40" ry="5" fill="#fff" opacity=".9"/>
+                    <ellipse cx="240" cy="128" rx="32" ry="4" fill="#fff" opacity=".85"/>
+                    <ellipse cx="160" cy="133" rx="46" ry="4.4" fill="#9cb4d4" opacity=".4"/>
+                    <ellipse cx="240" cy="134" rx="34" ry="3.6" fill="#9cb4d4" opacity=".35"/>
+                    <g stroke="#7a5238" stroke-width="2.4" stroke-linecap="round">
+                        <path d="M258 126 v11 M272 126 v11 M286 126 v11"/>
+                        <path d="M256 129 h32 M256 134 h32"/>
+                    </g>
+                    <g fill="#ffffff" opacity=".9">
+                        <rect x="255" y="124" width="7" height="2.6" rx="1.3"/>
+                        <rect x="269" y="124" width="7" height="2.6" rx="1.3"/>
+                        <rect x="283" y="124" width="7" height="2.6" rx="1.3"/>
+                    </g>
+                    <g fill="#c6d7ee" opacity=".75">
+                        <ellipse cx="196" cy="140" rx="2.6" ry="1.5"/>
+                        <ellipse cx="204" cy="143.5" rx="2.6" ry="1.5"/>
+                        <ellipse cx="212" cy="140.5" rx="2.4" ry="1.4"/>
+                    </g>
+                    </g>
+
+                    <g transform="translate(30 0)">
+                        <rect x="67" y="122" width="6" height="12" rx="1.5" fill="#3a2418"/>
+                        <path d="M70 78 L94 126 L46 126 Z" fill="url(#hsPine)"/>
+                        <path d="M70 78 L82 97.2 L58 97.2 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M70 62 L88 110 L52 110 Z" fill="url(#hsPine)"/>
+                        <path d="M70 62 L79 81.2 L61 81.2 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M70 46 L82 94 L58 94 Z" fill="url(#hsPine)"/>
+                        <path d="M70 46 L76 65.2 L64 65.2 Z" fill="#ffffff" opacity=".92"/>
+                    </g>
+
+                    <g>
+                        <rect x="157" y="124" width="7" height="12" rx="1.5" fill="#3a2418"/>
+                        <path d="M160 54 L198 128 L122 128 Z" fill="url(#hsPine)"/>
+                        <path d="M160 54 L179 83.6 L141 83.6 Z" fill="#ffffff" opacity=".88"/>
+                        <path d="M160 34 L189 104 L131 104 Z" fill="url(#hsPine)"/>
+                        <path d="M160 34 L174.5 62 L145.5 62 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M160 14 L179 78 L141 78 Z" fill="url(#hsPine)"/>
+                        <path d="M160 14 L169.5 39.6 L150.5 39.6 Z" fill="#ffffff" opacity=".92"/>
+                    </g>
+
+                    <g>
+                        <rect x="237" y="123" width="6" height="12" rx="1.5" fill="#3a2418"/>
+                        <path d="M240 70 L270 128 L210 128 Z" fill="url(#hsPine)"/>
+                        <path d="M240 70 L255 93.2 L225 93.2 Z" fill="#ffffff" opacity=".88"/>
+                        <path d="M240 52 L263 108 L217 108 Z" fill="url(#hsPine)"/>
+                        <path d="M240 52 L251.5 74.4 L228.5 74.4 Z" fill="#ffffff" opacity=".9"/>
+                        <path d="M240 34 L255 86 L225 86 Z" fill="url(#hsPine)"/>
+                        <path d="M240 34 L247.5 54.8 L232.5 54.8 Z" fill="#ffffff" opacity=".9"/>
+                    </g>
+
+                    <g>
+                        <ellipse cx="330" cy="130" rx="40" ry="4" fill="#b7cbe6" opacity=".3"/>
+                        <rect x="296" y="96" width="68" height="34" rx="2" fill="url(#hsWood)"/>
+                        <path d="M296 104 h68 M296 112 h68 M296 120 h68" stroke="#2f1b13" stroke-opacity=".35" stroke-width="1"/>
+                        <path d="M290 98 L330 70 L370 98 Z" fill="url(#hsRoof)"/>
+                        <path d="M290 98 L330 70 L370 98 L363 98 L330 77 L297 98 Z" fill="#ffffff" opacity=".92"/>
+                        <rect x="348" y="76" width="8" height="17" rx="1" fill="#8a4f3e"/>
+                        <rect x="346" y="73" width="12" height="4" rx="1.6" fill="#ffffff" opacity=".95"/>
+                        <g class="hs-smoke" fill="#e3ecf7">
+                            <circle cx="352" cy="72" r="4" opacity=".3"/>
+                            <circle cx="352" cy="72" r="5" opacity=".25"/>
+                            <circle cx="352" cy="72" r="6" opacity=".2"/>
+                        </g>
+                        <circle cx="306" cy="111" r="15" fill="url(#hsGlow)"/>
+                        <circle cx="352" cy="111" r="13" fill="url(#hsGlow)"/>
+                        <rect x="300" y="105" width="13" height="12" rx="1.5" fill="#ffdf9c"/>
+                        <rect x="346" y="105" width="12" height="12" rx="1.5" fill="#ffdf9c"/>
+                        <path d="M306.5 105 v12 M300 111 h13 M352 105 v12 M346 111 h12" stroke="#a9782f" stroke-opacity=".55" stroke-width="1"/>
+                        <rect x="322" y="107" width="14" height="23" rx="1.6" fill="#3b2219"/>
+                        <circle cx="333" cy="119" r="1.2" fill="#ffd98a"/>
+                        <rect x="299" y="117" width="15" height="3" rx="1.4" fill="#ffffff" opacity=".9"/>
+                        <rect x="345" y="117" width="14" height="3" rx="1.4" fill="#ffffff" opacity=".9"/>
+                        <rect x="324" y="94" width="12" height="3" rx="1.4" fill="#ffffff" opacity=".55"/>
+                        <g fill="#e8f2ff" opacity=".92">
+                            <path d="M296 98 l2.4 0 l-1.2 5.2 z"/>
+                            <path d="M302 98 l3 0 l-1.5 6.4 z"/>
+                            <path d="M309 98 l2.2 0 l-1.1 4.6 z"/>
+                            <path d="M338 98 l2.6 0 l-1.3 5.6 z"/>
+                            <path d="M345 98 l2 0 l-1 4.2 z"/>
+                            <path d="M357 98 l2.8 0 l-1.4 6 z"/>
+                            <path d="M364 98 l2.2 0 l-1.1 4.8 z"/>
+                        </g>
+                        <g fill="#ffd98a">
+                            <circle cx="303" cy="99.5" r="1.1" opacity=".95"/>
+                            <circle cx="316" cy="98.5" r="1" opacity=".9"/>
+                            <circle cx="330" cy="97.6" r="1" opacity=".9"/>
+                            <circle cx="344" cy="98.5" r="1" opacity=".9"/>
+                            <circle cx="357" cy="99.5" r="1.1" opacity=".95"/>
+                        </g>
+                        <path d="M330 70 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6-4.4 l-4.4-1.6 l4.4-1.6 z" fill="#fff3cf" opacity=".9"/>
+                    </g>
+
+                    <g fill="#ffffff" opacity=".8">
+                        <path d="M186 136 l.8 2.2 l2.2 .8 l-2.2 .8 l-.8 2.2 l-.8-2.2 l-2.2-.8 l2.2-.8 z"/>
+                        <path d="M250 138 l.7 1.9 l1.9 .7 l-1.9 .7 l-.7 1.9 l-.7-1.9 l-1.9-.7 l1.9-.7 z"/>
+                        <path d="M300 134 l.6 1.6 l1.6 .6 l-1.6 .6 l-.6 1.6 l-.6-1.6 l-1.6-.6 l1.6-.6 z"/>
+                        <path d="M128 132 l.6 1.6 l1.6 .6 l-1.6 .6 l-.6 1.6 l-.6-1.6 l-1.6-.6 l1.6-.6 z"/>
+                    </g>
+                    <g fill="#ffffff" opacity=".55">
+                        <circle cx="118" cy="60" r="1.1"/>
+                        <circle cx="204" cy="44" r="1"/>
+                        <circle cx="278" cy="66" r="1.1"/>
+                        <circle cx="352" cy="44" r=".9"/>
+                        <circle cx="88" cy="104" r="1"/>
+                        <circle cx="300" cy="86" r=".9"/>
+                    </g>
+                <g class="hs-sleigh" aria-hidden="true">
+                    <g class="hs-sleigh-bob">
+                        <!-- 远处飞过的剪影：一只驯鹿拖个小雪橇 -->
+                        <g fill="var(--hs-deer)" stroke="var(--hs-deer)" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="-2.6" y="1.6" width="8" height="3.1" rx="1.2" stroke="none"/>
+                            <path d="M1 0a1.5 1.5 0 0 1 1.5 1.5v1.6h-3V1.5A1.5 1.5 0 0 1 1 0z" stroke="none"/>
+                            <path d="M-3.6 6.3c0 1.1.8 1.7 2 1.7h6.2c1.2 0 2-.6 2-1.7" fill="none" stroke-width=".8"/>
+                            <path d="M-1.6 4.7v1.6M3.4 4.7v1.6" fill="none" stroke-width=".75"/>
+                            <path d="M5.2 2.7h1.4" fill="none" stroke-width="2.2"/>
+                            <path d="M5.6 2.4c4.8-.4 9.8-1.3 13.6-3.2" fill="none" stroke-width=".45" opacity=".85"/>
+                            <ellipse cx="16.6" cy="1.8" rx="5.4" ry="2.35" stroke="none"/>
+                            <path d="M20.4 1.4 24.4-2.4" fill="none" stroke-width="2.6"/>
+                            <ellipse cx="25.4" cy="-2.9" rx="1.95" ry="1.2" stroke="none" transform="rotate(-12 25.4 -2.9)"/>
+                            <ellipse cx="26.9" cy="-2.5" rx="1" ry=".66" stroke="none"/>
+                            <path d="M24.4-3.9c.5-1.3.3-2.5-.4-3.4M24-5.4l-1.6-.3M24.6-6.1l1.4-.2" fill="none" stroke-width=".6"/>
+                            <path d="M19.6 3.4 18.6 6.4M21.4 3.2 20.8 6.2" fill="none" stroke-width=".85"/>
+                            <path d="M14 3.4 12.6 6.4M11.8 3.2 10.6 6.2" fill="none" stroke-width=".85"/>
+                            <path d="M11.6 1.4c-.9-.5-1.9-.2-2.2.5" fill="none" stroke-width="1.3"/>
+                        </g>
+                    </g>
+                </g>
+            </symbol>
+        </svg>
+<div class="hero-scene" aria-hidden="true">
+                <svg viewBox="0 0 440 170" preserveAspectRatio="xMaxYMax meet" role="presentation"><use href="#xmasScene"/></svg>
+            </div>
     </section>
 
     <section class="section">
@@ -798,6 +1123,63 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
                 document.body.classList.add('theme-xmas');
             }
         } catch (e) { }
+    })();
+</script>
+
+<script>
+    /* ---------- 欢迎面板：问候语 / 账号条 / 私信未读（从墙主页搬来） ---------- */
+    (function () {
+        var API = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
+        var esc = function (s) {
+            return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+            });
+        };
+        var token = localStorage.getItem('wall_token');
+        var user = null;
+        try { user = JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { user = null; }
+        var greet = document.getElementById('hero-greet');
+        var acct = document.getElementById('wp-acct');
+        var navAcct = document.getElementById('nav-acct');
+
+        if (token && user) {
+            var name = user.nickname || user.username || '';
+            var hh = new Date().getHours();
+            var g = hh < 6 ? '凌晨好' : hh < 11 ? '早上好' : hh < 14 ? '中午好' : hh < 18 ? '下午好' : '晚上好';
+            if (greet) {
+                greet.innerHTML = '在这里，听见<br><span>整个校园 🌸</span>';
+                var hello = document.getElementById('hero-hello');
+                if (hello) { hello.hidden = false; hello.textContent = g + '，' + name + ' 🌸 欢迎回来'; }
+            }
+            if (navAcct) { navAcct.textContent = '👤 ' + name; navAcct.href = './account.html'; }
+            if (acct) acct.innerHTML =
+                '<span>已登录：<b>' + esc(name) + '</b></span>' +
+                '<span class="dot"></span>' +
+                '<a href="./account.html">账号设置 / 切换账号</a>' +
+                '<span class="dot"></span>' +
+                '<button type="button" onclick="wpLogout()">退出登录</button>';
+            fetch(API + '?action=dmUnread', {
+                method: 'POST',
+                headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: token })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+                if (!d || d.code !== 200) return;
+                var n = Number(d.unread) || 0;
+                var badge = document.getElementById('wp-dm-badge');
+                var btn = document.getElementById('wp-dm-btn');
+                if (badge) { badge.hidden = n <= 0; badge.textContent = n > 9 ? '9+' : String(n); }
+                if (btn) btn.classList.toggle('has-new', n > 0);
+            }).catch(function () {});
+        } else {
+            if (acct) acct.innerHTML = '<span>还没有登录？</span><a href="./account.html">登录 / 注册账号 →</a>' +
+                '<span class="dot"></span><span>登录后就能发帖、私信、签到</span>';
+        }
+
+        window.wpLogout = function () {
+            if (!confirm('确定退出当前账号吗？')) return;
+            ['wall_token', 'wall_user', 'wall_titles', 'xmas_theme_off'].forEach(function (k) { localStorage.removeItem(k); });
+            location.reload();
+        };
     })();
 </script>
 

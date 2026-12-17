@@ -121,7 +121,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=2').then(function (r) { r.update(); }).catch(function () {}); });;
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=3').then(function (r) { r.update(); }).catch(function () {}); });;
 </script>
 </head>
 <body>
@@ -270,7 +270,10 @@
             // 记住头衔，进墙时圣诞主题不用等接口就能点亮
             try { localStorage.setItem('wall_titles', JSON.stringify((res.user && res.user.titles) || [])); } catch (e) { }
             showMsg('login-msg', '登录成功，正在跳转…', true);
-            setTimeout(() => location.href = './app.html', 600);
+            // 从墙里被踢过来的（比如点首页的「发布新帖」）登完直接回原来那个功能
+            const nextQ = new URLSearchParams(location.search).get('next') || '';
+            const dest = './app.html' + (nextQ.charAt(0) === '?' ? nextQ : '');
+            setTimeout(() => location.href = dest, 600);
         } else {
             showMsg('login-msg', res.message || '登录失败', false);
         }

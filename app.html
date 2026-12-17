@@ -2047,7 +2047,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=30').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=31').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2104,35 +2104,7 @@
     </div>
 
     <div class="container" id="home-container">
-        <section class="hero">
-            <div class="hero-inner">
-                <div>
-                    <h1 id="hero-greet">在这里，听见整个校园 🌸</h1>
-                    <p id="hero-sub">问问题、找搭子、出闲置、说心事，都可以。</p>
-                    <div class="hero-actions">
-                        <button class="btn hero-btn" onclick="openPublish()">发布新帖</button>
-                        <button class="btn hero-btn ghost hero-dm-btn" id="hero-dm-btn" onclick="openMessages('dm')">
-                            <span class="hdm-ico">✉</span>私信
-                            <span class="hero-dm-badge" id="hero-dm-badge" hidden>0</span>
-                        </button>
-                        <button class="btn hero-btn ghost" onclick="jumpHall()">名人堂</button>
-                        <button class="btn hero-btn ghost checkin-pill" id="checkin-pill" onclick="openCheckin()">
-                            <span class="ci-ico" id="checkin-pill-ico"></span>
-                            <span id="checkin-pill-text">签到</span>
-                        </button>
-                    </div>
-                    <div class="codex-link" onclick="openCodex()">
-                        <span class="ico-inline" data-icon="trophy" data-size="13"></span>头衔图鉴 · 看看能拿到什么
-                    </div>
-                </div>
-                <div class="hero-stats" id="hero-stats">
-                    <div><strong>—</strong><small>主题</small></div>
-                    <div><strong>—</strong><small>回复</small></div>
-                    <div><strong>—</strong><small>同学</small></div>
-                    <div><strong>—</strong><small>今日新帖</small></div>
-                </div>
-            </div>
-        <svg class="xmas-scene-defs" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<svg class="xmas-scene-defs" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
             <symbol id="xmasScene" viewBox="0 0 440 170">
                     <defs>
                         <linearGradient id="hsPine" x1="0" y1="0" x2="0" y2="1">
@@ -2328,10 +2300,6 @@
                 </g>
             </symbol>
         </svg>
-            <div class="hero-scene" aria-hidden="true">
-                <svg viewBox="0 0 440 170" preserveAspectRatio="xMaxYMax meet" role="presentation"><use href="#xmasScene"/></svg>
-            </div>
-        </section>
 
         <div class="section-title">
             <h2>板块广场</h2>
@@ -2710,9 +2678,9 @@
         const API_ROOT = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
 
-        // 没登录就别进主站
+        // 没登录就别进主站；把 query 带上，登录完还能回到原来要去的功能
         if (!localStorage.getItem('wall_token')) {
-            location.replace('./account.html');
+            location.replace('./account.html' + (location.search ? ('?next=' + encodeURIComponent(location.search)) : ''));
         }
 
         // 暗号校验全部在服务端完成，前端不接收、也不保存正确答案
@@ -3935,6 +3903,7 @@
                 maybeShowOnboard();
                 loadTrend();
                 loadTagCloud();
+                runPendingGo();
             } else {
                 errorMsg.textContent = (res && res.message) || '暗号错误，请重试！';
                 errorMsg.style.display = 'block';
@@ -5073,6 +5042,24 @@
                     if (post) post.views = res.views;
                 }
             } catch (e) {}
+        }
+
+        // 首页欢迎面板带过来的入口：app.html?go=publish / dm / hall / checkin / codex / profile
+        // 暗号通过之后再执行，执行完把 ?go= 从地址栏抹掉，刷新不会重复弹
+        function runPendingGo() {
+            const m = location.search.match(/[?&]go=([a-z]+)/);
+            if (!m) return;
+            const key = m[1];
+            try { history.replaceState(null, '', location.pathname); } catch (e) {}
+            const actions = {
+                publish: function () { openPublish(); },
+                dm: function () { openMessages('dm'); },
+                hall: function () { jumpHall(); },
+                checkin: function () { openCheckin(); },
+                codex: function () { openCodex(); },
+                profile: function () { openProfile(); }
+            };
+            if (actions[key]) setTimeout(actions[key], 300);
         }
 
         function openDeepLinkedPost() {
