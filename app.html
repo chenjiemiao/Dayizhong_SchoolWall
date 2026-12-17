@@ -2058,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js?v=38', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__swReloaded) { window.__swReloaded = true; location.reload(); } }); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js?v=39', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__swReloaded) { window.__swReloaded = true; location.reload(); } }); });</script>
 </head>
 <body>
 
@@ -4050,6 +4050,44 @@
         // ==========================================
         // 暗号验证与启动
         // ==========================================
+        // 进墙的所有初始化：只跑一次，单项出错不影响其它
+        var gateStarted = false;
+        function startWall(playMusic) {
+            if (gateStarted) return;
+            gateStarted = true;
+            document.getElementById('password-gate').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            if (playMusic) { try { tryPlayMusic(); } catch (e) {} }
+            var jobs = [fetchPosts.bind(null, false, true), hydrateIcons, heroGreeting, loadHeroStats, refreshCheckinPill, maybeShowOnboard, loadTrend, loadTagCloud, runPendingGo];
+            jobs.forEach(function (fn) { try { fn(); } catch (e) {} });
+        }
+
+        // 记住输过的暗号：下次刷新/重开不用再输；站长换了新暗号后旧记录会自动校验失败并清掉，重新弹暗号框
+        function saveGatePass(input) {
+            try { localStorage.setItem('wall_gate_pass', btoa(unescape(encodeURIComponent(String(input || '').replace(/\s+/g, ' ').trim())))); } catch (e) {}
+        }
+        function readGatePass() {
+            try {
+                var v = localStorage.getItem('wall_gate_pass');
+                return v ? decodeURIComponent(escape(atob(v))) : '';
+            } catch (e) { return ''; }
+        }
+        function autoEnterWall() {
+            var saved = readGatePass();
+            if (!saved) return;
+            var hint = document.getElementById('gate-hint') || document.getElementById('gate-error');
+            if (hint) { hint.style.display = 'block'; hint.style.color = ''; hint.textContent = '正在验证…'; }
+            verifyGate(saved).then(function (res) {
+                if (res && res.code === 200) {
+                    startWall(false);
+                } else if (res && res.code === 429) {
+                    if (hint) { hint.style.display = 'block'; hint.textContent = res.message || '尝试次数过多，请稍后再试'; }
+                } else {
+                    try { localStorage.removeItem('wall_gate_pass'); } catch (e) {}
+                    if (hint) { hint.style.display = 'none'; hint.textContent = ''; }
+                }
+            });
+        }
         async function checkPassword() {
             const input = document.getElementById('gate-input').value.trim();
             const errorMsg = document.getElementById('gate-error');
@@ -4066,20 +4104,8 @@
             if (btn) { btn.disabled = false; btn.textContent = '进 入'; }
 
             if (res && res.code === 200) {
-                document.getElementById('password-gate').style.display = 'none';
-                document.body.style.overflow = 'auto';
-                // 进墙就开音乐（点击“进入”本身就是一次用户交互）
-                tryPlayMusic();
-                // 密码输入正确后，立刻去拉取数据库里的帖子
-                fetchPosts(false, true);
-                hydrateIcons();
-                heroGreeting();
-                loadHeroStats();
-                refreshCheckinPill();
-                maybeShowOnboard();
-                loadTrend();
-                loadTagCloud();
-                runPendingGo();
+                saveGatePass(input);
+                startWall(true);
             } else {
                 errorMsg.textContent = (res && res.message) || '暗号错误，请重试！';
                 errorMsg.style.display = 'block';
@@ -5262,6 +5288,7 @@
 
         document.getElementById('password-gate').style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        autoEnterWall();
 
         (function bindAvatarFallback() {
             if (window.__avatarFbBound) return;
@@ -5293,8 +5320,6 @@
     </script>
 </body>
 </html>
-
-
 
 
 
