@@ -1,4 +1,4 @@
-const CACHE = 'dayizhong-wall-v39';
+const CACHE = 'dayizhong-wall-v40';
 const SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   './publish.html',
   './title.html',
   './festival-themes.css',
+  './festival-themes.css?v=2',
   './festival-scenes.svg',
   './images/icon-192.png',
   './images/icon-512.png',
@@ -57,10 +58,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 页面：网络优先，断网时用缓存
+  // 页面：网络优先，且强制跳过浏览器 HTTP 缓存（GitHub Pages 有 10 分钟缓存，曾导致修好的页面迟迟不生效）
   if (req.mode === 'navigate' || req.destination === 'document') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
@@ -71,10 +72,24 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // 脚本 / 样式 / 字体：网络优先（跳过 HTTP 缓存），断网再用缓存
+  if (req.destination === 'script' || req.destination === 'style' || req.destination === 'font') {
+    e.respondWith(
+      fetch(req, { cache: 'no-store' }).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
   // 图片等静态资源：缓存优先
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.status === 200 && (req.destination === 'image' || req.destination === 'script' || req.destination === 'style')) {
+      if (res && res.status === 200 && req.destination === 'image') {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       }
@@ -82,17 +97,3 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => hit))
   );
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-

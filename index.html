@@ -612,7 +612,7 @@
         body.theme-xmas.light-theme .stat b { color: #17251b; }
         body.theme-xmas.light-theme::after { opacity: .2; }
     </style>
-<link rel="stylesheet" href="./festival-themes.css">
+<link rel="stylesheet" href="./festival-themes.css?v=2">
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
@@ -622,7 +622,7 @@
     <meta name="apple-mobile-web-app-title" content="校园墙">
     <script>
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
-if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=5').then(function (r) { r.update(); }).catch(function () {}); });</script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js?v=6', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__swReloaded) { window.__swReloaded = true; location.reload(); } }); });</script>
 </head>
 <body>
 <div class="fest-fall" id="fest-fall" aria-hidden="true"></div>

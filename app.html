@@ -2050,7 +2050,7 @@
             .dm-msg { font-size: 14px; }
         }
     </style>
-<link rel="stylesheet" href="./festival-themes.css">
+<link rel="stylesheet" href="./festival-themes.css?v=2">
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
@@ -2058,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=37').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('./sw.js?v=38', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !window.__swReloaded) { window.__swReloaded = true; location.reload(); } }); });</script>
 </head>
 <body>
 
