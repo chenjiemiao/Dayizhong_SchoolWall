@@ -2050,7 +2050,7 @@
             .dm-msg { font-size: 14px; }
         }
     </style>
-<link rel="stylesheet" href="./festival-themes.css?v=4">
+<link rel="stylesheet" href="./festival-themes.css?v=5">
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
@@ -2058,7 +2058,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=44', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=45', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2066,6 +2066,7 @@
     <div class="xmas-bokeh" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="xmas-fall" id="xmas-fall" aria-hidden="true"></div>
     <div class="fest-fall" id="fest-fall" aria-hidden="true"></div>
+<script src="./festival-fx.js?v=1"></script>
     <div class="xmas-gutter" aria-hidden="true">
         <span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span>
         <span class="g5"></span><span class="g6"></span><span class="g7"></span><span class="g8"></span>
@@ -3824,51 +3825,16 @@
             box.innerHTML = html;
             xmasFallCount = n;
         }
-        /* 节日氛围动画层（对应圣诞落雪）：万圣节小幽灵飞、春节落花瓣、元宵升灯点、端午飘粽叶、中秋落桂花、复活节彩纸、国庆金火星 */
-        var festFallCount = 0, festFallKey = '';
+        /* 节日氛围动画层（对应圣诞落雪）：粒子与节日摆件的生成逻辑在 festival-fx.js，这里按当前主题挂载 */
+        var festFallKey = '';
         function festFallSync(key) {
             if (key === undefined) key = currentFestKey();
             var box = document.getElementById('fest-fall');
             if (!box) return;
-            var on = !!key && key !== 'xmas';
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!on || reduce) {
-                if (festFallCount) { box.innerHTML = ''; festFallCount = 0; festFallKey = ''; }
-                return;
-            }
-            if (festFallCount && festFallKey === key) return;
+            if (festFallKey === key && box.childNodes.length) return;
             festFallKey = key;
-            var counts = { halloween: [0, 0, 0], spring: [12, 18, 26], lantern: [8, 12, 16], dragonboat: [10, 16, 22], midautumn: [12, 18, 24], easter: [10, 16, 22], national: [10, 14, 20] }[key] || [8, 12, 16];
-            var w = window.innerWidth;
-            // 手机端颗数减半，幽灵也少飞两只，免得卡
-            var n = w < 768 ? counts[0] : (w < 1100 ? counts[1] : counts[2]);
-            var html = '';
-            for (var i = 0; i < n; i++) {
-                if (key === 'halloween') {
-                    var gs = (Math.random() * 10 + 26).toFixed(0);
-                    var gd = (Math.random() * 16 + 20).toFixed(1);
-                    var gdelay = (-Math.random() * 36).toFixed(1);
-                    var go = (Math.random() * .28 + .42).toFixed(2);
-                    var gy = (Math.random() * 62 + 6).toFixed(0);
-                    var gdx = (Math.random() * 70 - 35).toFixed(0);
-                    var gsw = (Math.random() * 2 + 2).toFixed(1);
-                    html += '<i style="--s:' + gs + 'px;--d:' + gd + 's;--delay:' + gdelay + 's;--o:' + go + ';--y:' + gy + 'vh;--dx:' + gdx + 'px;--sw:' + gsw + 's"><b></b></i>';
-                } else {
-                    var s = (Math.random() * 4.4 + 2.6).toFixed(1);
-                    var d = (Math.random() * 10 + 10).toFixed(1);
-                    var delay = (-Math.random() * 20).toFixed(1);
-                    var o = (Math.random() * .5 + .4).toFixed(2);
-                    var amp = (Math.random() * 24 + 8).toFixed(0);
-                    var dx = (Math.random() * 140 - 70).toFixed(0);
-                    var sw = (Math.random() * 3 + 2.6).toFixed(1);
-                    html += '<i style="--x:' + (Math.random() * 100).toFixed(2) + 'vw;--s:' + s + 'px;--d:' + d +
-                        's;--delay:' + delay + 's;--o:' + o + ';--amp:' + amp + 'px;--dx:' + dx + 'px;--sw:' + sw + 's"><b></b></i>';
-                }
-            }
-            box.innerHTML = html;
-            festFallCount = n;
-        }
-        function renderXmasBtn() {
+            if (window.FestFX) window.FestFX.mount(key);
+        }        function renderXmasBtn() {
             var btn = document.getElementById('theme-toggle');
             if (!btn) return;
             // 按钮只显示明暗状态，圣诞主题的开关在个人主页里

@@ -704,95 +704,199 @@ body.fest .hero-slim { min-height: 0; }
     animation: badgeRise 2.2s linear infinite;
 }
 /* ============================================================
-   页面氛围动画层（对应圣诞的落雪）：万圣节小幽灵飞过、春节落花瓣、元宵升灯点、
-   端午飘粽叶、中秋落桂花、复活节撒彩纸、国庆升金火星；雪花只在圣诞主题下出现
+   节日场景背景画（--f-stage）：每个主题在页面角落/底部铺一组节日元素
+   画在 body::before 里，位于内容后面，不挡按钮
+   ============================================================ */
+body.theme-halloween {
+    --f-seal: "🕸️";
+    --f-stage:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'><g fill='none' stroke='%23c4b0ea' stroke-opacity='.26' stroke-width='1.1'><path d='M0 0L140 0M0 0L140 36M0 0L140 74M0 0L140 112M0 0L112 140M0 0L74 140M0 0L36 140M0 0L0 140'/><path d='M0 30Q30 30 30 0M0 58Q58 58 58 0M0 86Q86 86 86 0M0 114Q114 114 114 0'/></g><circle cx='96' cy='96' r='3' fill='%23c4b0ea' fill-opacity='.3'/></svg>") no-repeat left 0 top 64px / 150px 150px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><circle cx='146' cy='58' r='48' fill='%23ffb45c' fill-opacity='.1'/><circle cx='146' cy='58' r='28' fill='%23ffd08a' fill-opacity='.9'/><circle cx='138' cy='50' r='5' fill='%23e9b266' fill-opacity='.6'/><circle cx='154' cy='66' r='4' fill='%23e9b266' fill-opacity='.55'/><g fill='%237a66a8' fill-opacity='.85'><path d='M40 52c5-8 12-8 17 0 5-8 12-8 17 0-5 2-8 6-8 11-3-4-6-5-9-5s-6 1-9 5c0-5-3-9-8-11z'/><path d='M96 104c3-5 8-5 11 0 3-5 8-5 11 0-3 1-5 4-5 7-2-2-4-3-6-3s-4 1-6 3c0-3-2-6-5-7z'/><path d='M20 118c2-4 6-4 8 0 2-4 6-4 8 0-2 1-3 3-3 5-2-2-3-2-5-2s-3 0-5 2c0-2-1-4-3-5z'/></g></svg>") no-repeat right 12px top 60px / 190px 152px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'><g fill='%231b102c'><path d='M12 108V66c0-12 8-19 18-19s18 7 18 19v42z'/><path d='M140 108V78c0-9 6-14 13-14s13 5 13 14v30z'/></g><ellipse cx='92' cy='92' rx='38' ry='10' fill='%23ff8a2b' fill-opacity='.16'/><ellipse cx='92' cy='74' rx='28' ry='23' fill='%23ff8a2b' fill-opacity='.9'/><ellipse cx='92' cy='74' rx='16' ry='23' fill='%23ffa04d' fill-opacity='.65'/><rect x='89' y='47' width='6' height='10' rx='2' fill='%235a8a3f'/><path d='M89 49c-6-2-10-6-10-12 6 0 10 4 12 8z' fill='%235a8a3f'/><path d='M76 68l9 6-9 5zM108 68l-9 6 9 5z' fill='%232a1206'/><path d='M79 84c4 5 9 6 13 6s9-1 13-6c-4 2-8 3-13 3s-9-1-13-3z' fill='%232a1206'/></svg>") no-repeat left 4px bottom 0 / 190px 116px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'><g stroke='%232d1c44' stroke-width='3' stroke-linecap='round' fill='none' opacity='.9'><path d='M10 100V62M28 100V58M46 100V62M64 100V58M82 100V62M100 100V58M118 100V62M136 100V58M154 100V62'/><path d='M4 74h152M4 88h152'/></g><path d='M66 100c2-22 6-40 10-56 2-8 0-16-4-24 4 3 7 9 8 14 3-7 9-13 16-16-4 6-7 12-7 18 3-3 7-4 11-4-6 3-10 7-11 14-2 10-3 24-3 36 0 6 1 12 3 18z' fill='%231b102c'/></svg>") no-repeat right 0 bottom 0 / 170px 106px,
+        radial-gradient(60vw 20vh at 18% 104%, rgba(138,92,255,.2), transparent 70%),
+        radial-gradient(55vw 18vh at 82% 106%, rgba(255,138,43,.14), transparent 70%);
+}
+
+body.theme-spring {
+    --f-seal: "🧧";
+    --f-stage:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 140'><path d='M0 2h150' stroke='%23f0b64a' stroke-width='1.6' stroke-opacity='.7'/><g stroke='%23f0b64a' stroke-width='1.4' fill='none'><path d='M24 2v22M64 2v46M112 2v12'/></g><g transform='translate(24,46)'><ellipse rx='18' ry='16' fill='%23d8362f'/><ellipse rx='9' ry='16' fill='%23ef5248' fill-opacity='.75'/><rect x='-9' y='-19' width='18' height='4' rx='2' fill='%23f0b64a'/><rect x='-9' y='15' width='18' height='4' rx='2' fill='%23f0b64a'/><path d='M0 19v10' stroke='%23f0b64a' stroke-width='2'/><path d='M-5 31h10' stroke='%23f0b64a' stroke-width='1.5'/></g><g transform='translate(64,74)'><ellipse rx='24' ry='21' fill='%23d8362f'/><ellipse rx='12' ry='21' fill='%23ef5248' fill-opacity='.78'/><rect x='-12' y='-25' width='24' height='5' rx='2' fill='%23f0b64a'/><rect x='-12' y='20' width='24' height='5' rx='2' fill='%23f0b64a'/><path d='M0 25v12' stroke='%23f0b64a' stroke-width='2'/><path d='M-6 39h12' stroke='%23f0b64a' stroke-width='1.6'/></g><g transform='translate(112,30)'><ellipse rx='14' ry='13' fill='%23e2453a'/><ellipse rx='7' ry='13' fill='%23f4695e' fill-opacity='.8'/><rect x='-7' y='-15' width='14' height='4' rx='2' fill='%23f0b64a'/><rect x='-7' y='12' width='14' height='4' rx='2' fill='%23f0b64a'/></g></svg>") no-repeat left 8px top 62px / 150px 140px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150'><g stroke='%23f0b64a' stroke-width='1.8' stroke-linecap='round' opacity='.7' fill='none'><path d='M100 62V16M100 62l32-32M100 62h44M100 62l30 30M100 62v42M100 62l-32 32M100 62H56M100 62L70 32M100 62l20-40M100 62l40 20'/></g><g fill='%23ffd98a' opacity='.85'><circle cx='100' cy='10' r='3'/><circle cx='137' cy='25' r='3'/><circle cx='150' cy='62' r='3'/><circle cx='135' cy='97' r='3'/><circle cx='100' cy='110' r='3'/><circle cx='63' cy='97' r='3'/><circle cx='50' cy='62' r='3'/><circle cx='65' cy='27' r='3'/><circle cx='123' cy='19' r='2.6'/><circle cx='141' cy='85' r='2.6'/></g><g stroke='%23f0574d' stroke-width='1.4' stroke-linecap='round' opacity='.75' fill='none'><path d='M32 104v-26M32 104l18-18M32 104h22M32 104l-18 14M32 104l-22-2'/></g><g fill='%23ff9a8f' opacity='.85'><circle cx='32' cy='72' r='2.6'/><circle cx='54' cy='82' r='2.6'/><circle cx='59' cy='104' r='2.6'/><circle cx='30' cy='120' r='2.6'/><circle cx='6' cy='100' r='2.4'/></g></svg>") no-repeat right 18px top 58px / 170px 150px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 64'><path d='M10 58c8-12 22-14 32-8 6-14 22-20 36-12 12-12 30-10 38 4 12-4 24 2 28 12 8-2 16 2 20 8z' fill='%23f0b64a' fill-opacity='.14'/><path d='M140 62c6-10 18-12 26-7 5-11 18-16 30-10 9-9 24-8 30 3 9-3 20 2 24 10z' fill='%23f0b64a' fill-opacity='.1'/></svg>") repeat-x left bottom / 260px 64px,
+        radial-gradient(56vw 20vh at 82% 104%, rgba(216,54,47,.24), transparent 70%);
+}
+
+body.theme-lantern {
+    --f-seal: "🏮";
+    --f-stage:
+        radial-gradient(circle at 88% 148px, #fff0c4 0, #fff0c4 40px, rgba(255,214,140,.4) 41px, rgba(255,214,140,.4) 62px, rgba(255,214,140,.12) 63px, transparent 108px),
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 150'><path d='M0 2h160' stroke='%23f0b64a' stroke-width='1.6' stroke-opacity='.6'/><g stroke='%23f0b64a' stroke-width='1.4' fill='none'><path d='M22 2v18M60 2v42M106 2v10M142 2v26'/></g><g transform='translate(22,40)'><ellipse rx='17' ry='15' fill='%23ff8a4c'/><ellipse rx='8' ry='15' fill='%23ffc078' fill-opacity='.85'/><rect x='-9' y='-18' width='18' height='4' rx='2' fill='%23c94f2a'/><rect x='-9' y='14' width='18' height='4' rx='2' fill='%23c94f2a'/><path d='M0 18v9' stroke='%23ffd98a' stroke-width='2'/></g><g transform='translate(60,68)'><ellipse rx='24' ry='21' fill='%23ff9d5c'/><ellipse rx='12' ry='21' fill='%23ffd9a8' fill-opacity='.85'/><rect x='-12' y='-25' width='24' height='5' rx='2' fill='%23c94f2a'/><rect x='-12' y='20' width='24' height='5' rx='2' fill='%23c94f2a'/><path d='M0 25v12' stroke='%23ffd98a' stroke-width='2'/><path d='M-5 38h10' stroke='%23ffd98a' stroke-width='1.5'/></g><g transform='translate(106,28)'><ellipse rx='13' ry='12' fill='%23ffb07a'/><rect x='-7' y='-14' width='14' height='4' rx='2' fill='%23c94f2a'/><rect x='-7' y='11' width='14' height='4' rx='2' fill='%23c94f2a'/></g><g transform='translate(142,48)'><ellipse rx='15' ry='14' fill='%23e66a3c'/><ellipse rx='7' ry='14' fill='%23ffb27c' fill-opacity='.8'/><rect x='-8' y='-16' width='16' height='4' rx='2' fill='%23c94f2a'/></g></svg>") no-repeat left 6px top 58px / 160px 150px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 100'><ellipse cx='65' cy='88' rx='44' ry='8' fill='%23000' fill-opacity='.25'/><path d='M20 56h90c0 18-14 30-32 32H52C34 86 20 74 20 56z' fill='%23fff3e6' fill-opacity='.9'/><path d='M20 56h90v6H20z' fill='%23ffd9b8'/><circle cx='46' cy='52' r='13' fill='%23fff'/><circle cx='68' cy='48' r='15' fill='%23fff'/><circle cx='88' cy='53' r='12' fill='%23fff'/><circle cx='46' cy='49' r='4' fill='%23ffe6cc'/><circle cx='68' cy='44' r='5' fill='%23ffe6cc'/><circle cx='88' cy='50' r='3.5' fill='%23ffe6cc'/><g stroke='%23ffe6cc' stroke-width='2.4' fill='none' stroke-linecap='round' opacity='.7'><path d='M44 32c-4-6 4-10 0-16'/><path d='M68 28c-4-6 4-10 0-16'/><path d='M88 32c-4-5 3-8 0-13'/></g></svg>") no-repeat left 14px bottom 2px / 130px 100px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'><path d='M0 0h120' stroke='%23f0b64a' stroke-width='1.4' stroke-opacity='.5'/><path d='M60 0v14' stroke='%23f0b64a' stroke-width='1.4'/><g transform='translate(60,52)'><ellipse rx='34' ry='30' fill='%23c94f2a' fill-opacity='.85'/><ellipse rx='17' ry='30' fill='%23ffb27c' fill-opacity='.75'/><rect x='-16' y='-35' width='32' height='6' rx='3' fill='%23f0b64a'/><rect x='-16' y='29' width='32' height='6' rx='3' fill='%23f0b64a'/><path d='M0 35v16' stroke='%23f0b64a' stroke-width='2.4'/><path d='M-8 54h16M-5 62h10' stroke='%23f0b64a' stroke-width='2' stroke-linecap='round'/></g></svg>") no-repeat right 26px top 58px / 110px 120px,
+        radial-gradient(58vw 22vh at 50% 106%, rgba(255,157,92,.16), transparent 72%);
+}
+
+body.theme-dragonboat {
+    --f-seal: "🐉";
+    --f-stage:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130'><g stroke='%2338a877' stroke-width='4' fill='none' stroke-linecap='round'><path d='M56 6v54M62 6v56M48 10c-8 18-16 30-30 40M70 10c8 18 18 30 32 40M44 16c-4 12-10 22-18 30M76 16c4 12 12 22 20 30'/></g><path d='M44 52h34' stroke='%23e0553f' stroke-width='6' stroke-linecap='round'/><path d='M56 58c-2 12 2 20 8 28 4-8 8-16 6-28z' fill='%23e0553f' fill-opacity='.8'/></svg>") no-repeat left 10px top 60px / 130px 130px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 130'><path d='M55 2v12' stroke='%23f0b64a' stroke-width='2'/><path d='M34 24c8 8 34 8 42 0l-6 12c8 16 12 30 8 44-4 11-14 16-23 16s-19-5-23-16c-4-14 0-28 8-44z' fill='%23c0392b'/><path d='M40 24h30' stroke='%23f0b64a' stroke-width='4' stroke-linecap='round'/><path d='M55 46l6 10 12 0-9 8 3 12-12-7-12 7 3-12-9-8 12 0z' fill='%23f0b64a' fill-opacity='.85'/><path d='M55 108v14' stroke='%23f0b64a' stroke-width='2'/><path d='M49 122l6 8 6-8z' fill='%23f0b64a'/></svg>") no-repeat right 22px top 58px / 100px 118px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 110' preserveAspectRatio='none'><path d='M0 54Q60 26 120 54T240 54T360 54T480 54V110H0z' fill='%232f8f66' fill-opacity='.22'/><path d='M0 72Q60 50 120 72T240 72T360 72T480 72V110H0z' fill='%231d6146' fill-opacity='.3'/></svg>") repeat-x left bottom / 480px 110px,
+        radial-gradient(58vw 22vh at 70% 104%, rgba(63,191,138,.16), transparent 72%);
+}
+
+body.theme-midautumn {
+    --f-seal: "🥮";
+    --f-stage:
+        radial-gradient(circle at 88% 146px, #fff4d2 0, #fff4d2 44px, rgba(255,224,160,.42) 45px, rgba(255,224,160,.42) 68px, rgba(255,224,160,.12) 69px, transparent 116px),
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 140'><path d='M0 20c30 6 56 18 78 34 14 10 26 22 34 36' stroke='%236b4a2a' stroke-width='4' fill='none' stroke-linecap='round'/><path d='M44 32c10-8 22-12 34-12M86 58c4-12 12-22 22-28M112 82c10-4 20-4 30 0' stroke='%236b4a2a' stroke-width='2.6' fill='none' stroke-linecap='round'/><g fill='%23457a4a'><ellipse cx='32' cy='30' rx='9' ry='4' transform='rotate(-20 32 30)'/><ellipse cx='72' cy='46' rx='9' ry='4' transform='rotate(25 72 46)'/><ellipse cx='104' cy='66' rx='9' ry='4' transform='rotate(-30 104 66)'/><ellipse cx='128' cy='92' rx='9' ry='4' transform='rotate(20 128 92)'/></g><g fill='%23f2c14e'><circle cx='46' cy='44' r='4'/><circle cx='54' cy='52' r='3.4'/><circle cx='80' cy='36' r='4'/><circle cx='92' cy='42' r='3.4'/><circle cx='106' cy='56' r='4'/><circle cx='118' cy='64' r='3.2'/><circle cx='134' cy='80' r='4'/><circle cx='146' cy='88' r='3.4'/><circle cx='64' cy='62' r='3.2'/></g></svg>") no-repeat left 4px top 58px / 170px 140px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 120'><ellipse cx='64' cy='112' rx='40' ry='6' fill='%23000' fill-opacity='.25'/><g fill='%23fff3dc'><ellipse cx='78' cy='88' rx='26' ry='22'/><circle cx='48' cy='62' r='17'/><ellipse cx='38' cy='30' rx='7' ry='22' transform='rotate(-14 38 30)'/><ellipse cx='54' cy='26' rx='7' ry='23' transform='rotate(12 54 26)'/><ellipse cx='96' cy='88' rx='9' ry='8'/><ellipse cx='46' cy='108' rx='16' ry='6'/></g><ellipse cx='38' cy='32' rx='3' ry='13' transform='rotate(-14 38 32)' fill='%23f7b6c2'/><ellipse cx='54' cy='29' rx='3' ry='14' transform='rotate(12 54 29)' fill='%23f7b6c2'/><circle cx='42' cy='60' r='2.6' fill='%232a1c10'/><circle cx='54' cy='60' r='2.6' fill='%232a1c10'/><path d='M46 68q3 3 6 0' stroke='%23c97a86' stroke-width='1.6' fill='none'/></svg>") no-repeat right 16px bottom 0 / 120px 110px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 90'><ellipse cx='65' cy='76' rx='52' ry='9' fill='%23ffd98a' fill-opacity='.25'/><ellipse cx='65' cy='70' rx='46' ry='9' fill='%23e8dcc8' fill-opacity='.85'/><ellipse cx='48' cy='56' rx='23' ry='16' fill='%23c98a3c'/><ellipse cx='48' cy='53' rx='16' ry='10' fill='%23e6b566'/><ellipse cx='80' cy='60' rx='20' ry='14' fill='%23b97a30'/><ellipse cx='80' cy='57' rx='13' ry='8.5' fill='%23e0ac5a'/><g stroke='%23a8652a' stroke-width='1.2' fill='none' opacity='.7'><path d='M40 53h16M48 46v14'/><path d='M74 57h12M80 51v12'/></g></svg>") no-repeat left 14px bottom 2px / 130px 90px,
+        radial-gradient(58vw 20vh at 50% 104%, rgba(124,156,255,.14), transparent 72%);
+}
+
+body.theme-easter {
+    --f-seal: "🐣";
+    --f-stage:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 54'><path d='M0 6Q55 20 110 8T220 8' stroke='%23fff' stroke-opacity='.4' stroke-width='1.6' fill='none'/><path d='M12 11l12 1-6 16z' fill='%23f48fb3'/><path d='M36 15l12 1-6 16z' fill='%23ffe08a'/><path d='M60 18l12 0-6 16z' fill='%2386dfb0'/><path d='M84 18l12-1-6 16z' fill='%238fc7f2'/><path d='M108 15l12-2-5 17z' fill='%23c9a8f7'/><path d='M132 11l12-2-5 17z' fill='%23ffb59e'/><path d='M156 9l12 0-6 16z' fill='%23f48fb3'/><path d='M180 9l12 1-6 16z' fill='%23ffe08a'/><path d='M204 10l10 1-5 15z' fill='%2386dfb0'/></svg>") repeat-x left 64px / 220px 54px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 70'><path d='M0 70c30-16 60-14 90-6 30-16 66-18 100-6 34-12 76-10 110 6z' fill='%2386dfb0' fill-opacity='.26'/><g stroke='%2386dfb0' stroke-width='3' stroke-linecap='round' fill='none' opacity='.5'><path d='M20 70c2-10 0-18-4-26M34 70c0-8 4-14 8-18M70 70c-2-8 0-14 2-20M120 70c2-10 6-16 10-20M180 70c-2-8 0-14 4-18M240 70c2-8 0-16-4-22M272 70c0-8 4-14 8-18'/></g><circle cx='48' cy='42' r='5' fill='%23f48fb3'/><circle cx='48' cy='42' r='2' fill='%23ffe08a'/><circle cx='96' cy='50' r='5' fill='%23ffe08a'/><circle cx='96' cy='50' r='2' fill='%23f48fb3'/><circle cx='156' cy='44' r='5' fill='%23c9a8f7'/><circle cx='156' cy='44' r='2' fill='%23fff'/><circle cx='210' cy='52' r='5' fill='%23ffb59e'/><circle cx='210' cy='52' r='2' fill='%23ffe08a'/><circle cx='262' cy='48' r='5' fill='%238fc7f2'/><circle cx='262' cy='48' r='2' fill='%23fff'/></svg>") repeat-x left bottom / 300px 70px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'><g><ellipse cx='34' cy='82' rx='20' ry='25' fill='%23f7a8c4'/><path d='M16 76c12 6 24 6 36 0M18 90c10 5 22 5 32 0' stroke='%23fff' stroke-width='3' fill='none' opacity='.75'/><circle cx='26' cy='66' r='3' fill='%23ffe08a'/></g><g><ellipse cx='76' cy='86' rx='17' ry='22' fill='%238fc7f2'/><path d='M61 80c10 5 20 5 30 0M62 92c9 4 19 4 28 0' stroke='%23fff' stroke-width='3' fill='none' opacity='.75'/><circle cx='84' cy='70' r='3' fill='%23f48fb3'/></g><g><ellipse cx='112' cy='90' rx='14' ry='18' fill='%23ffe08a'/><path d='M100 86c8 4 16 4 24 0M101 96c7 3 15 3 22 0' stroke='%23f48fb3' stroke-width='2.6' fill='none' opacity='.8'/><circle cx='108' cy='78' r='2.6' fill='%2386dfb0'/></g></svg>") no-repeat left 22px bottom 2px / 140px 110px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 120'><ellipse cx='64' cy='112' rx='40' ry='6' fill='%23000' fill-opacity='.22'/><g fill='%23fff3fa'><ellipse cx='78' cy='88' rx='26' ry='22'/><circle cx='48' cy='62' r='17'/><ellipse cx='38' cy='30' rx='7' ry='22' transform='rotate(-14 38 30)'/><ellipse cx='54' cy='26' rx='7' ry='23' transform='rotate(12 54 26)'/><ellipse cx='96' cy='88' rx='9' ry='8'/><ellipse cx='46' cy='108' rx='16' ry='6'/></g><ellipse cx='38' cy='32' rx='3' ry='13' transform='rotate(-14 38 32)' fill='%23f7b6c2'/><ellipse cx='54' cy='29' rx='3' ry='14' transform='rotate(12 54 29)' fill='%23f7b6c2'/><circle cx='42' cy='60' r='2.6' fill='%232a1c10'/><circle cx='54' cy='60' r='2.6' fill='%232a1c10'/><path d='M46 68q3 3 6 0' stroke='%23c97a86' stroke-width='1.6' fill='none'/><circle cx='92' cy='90' r='6' fill='%23f7a8c4'/></svg>") no-repeat right 14px bottom 0 / 130px 120px,
+        radial-gradient(55vw 24vh at 15% 100%, rgba(244,143,179,.18), transparent 70%),
+        radial-gradient(55vw 24vh at 85% 100%, rgba(134,223,176,.16), transparent 70%);
+}
+
+body.theme-national {
+    --f-seal: "🎇";
+    --f-stage:
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 160'><g stroke='%23ffe08a' stroke-width='2' stroke-linecap='round' opacity='.72' fill='none'><path d='M90 72V22M90 72l34-34M90 72h48M90 72l34 34M90 72v48M90 72l-34 34M90 72H42M90 72L56 38M90 72l22-44M90 72l44 22'/></g><g fill='%23ff7a6c' opacity='.85'><circle cx='90' cy='16' r='3.4'/><circle cx='130' cy='32' r='3.4'/><circle cx='144' cy='72' r='3.4'/><circle cx='130' cy='112' r='3.4'/><circle cx='90' cy='126' r='3.4'/><circle cx='48' cy='112' r='3.4'/><circle cx='36' cy='72' r='3.4'/><circle cx='48' cy='32' r='3.4'/></g></svg>") no-repeat left 10px top 58px / 180px 160px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150'><g stroke='%23f4695e' stroke-width='2' stroke-linecap='round' opacity='.7' fill='none'><path d='M84 64V20M84 64l28-28M84 64h40M84 64l28 28M84 64v40M84 64l-28 28M84 64H44M84 64L60 36'/></g><g fill='%23ffd98a' opacity='.85'><circle cx='84' cy='14' r='3.2'/><circle cx='118' cy='28' r='3.2'/><circle cx='130' cy='64' r='3.2'/><circle cx='118' cy='100' r='3.2'/><circle cx='84' cy='114' r='3.2'/><circle cx='50' cy='100' r='3.2'/><circle cx='38' cy='64' r='3.2'/><circle cx='52' cy='30' r='3.2'/></g><g stroke='%23ffe08a' stroke-width='1.5' stroke-linecap='round' opacity='.6' fill='none'><path d='M30 132v-22M30 132l16-16M30 132h20M30 132l-16 12M30 132l-20-2'/></g><g fill='%23ff9a8f' opacity='.8'><circle cx='30' cy='106' r='2.6'/><circle cx='50' cy='114' r='2.6'/><circle cx='54' cy='132' r='2.6'/><circle cx='30' cy='146' r='2.6'/><circle cx='6' cy='128' r='2.4'/></g></svg>") no-repeat right 12px top 58px / 170px 150px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'><path d='M0 80V58c40-10 80-10 120 2 40 10 100 8 180-8v28z' fill='%23d92d24' fill-opacity='.28'/><path d='M0 80V66c50-8 110-6 160 4 40 6 90 4 140-4v14z' fill='%23f2c14e' fill-opacity='.16'/><g fill='%23f2c14e' fill-opacity='.26'><path d='M30 52c6-10 18-12 26-6 5-11 19-15 28-8 9-8 22-6 28 4 10-3 20 2 22 10z'/><path d='M190 58c5-8 15-10 22-5 4-9 16-12 24-7 8-7 18-5 24 3 8-3 16 2 18 9z'/></g></svg>") repeat-x left bottom / 300px 80px,
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4l12 32 34 1-27 21 10 33-29-20-29 20 10-33-27-21 34-1z' fill='%23ffd98a' fill-opacity='.12'/></svg>") no-repeat left 34% top 200px / 150px 150px,
+        radial-gradient(58vw 22vh at 50% 104%, rgba(217,45,36,.24), transparent 72%);
+}
+
+/* 把每个主题的场景画（--f-stage）叠在环境光（--f-ambient）下面一起画 */
+body.fest::before { background: var(--f-ambient), var(--f-stage); }
+body.fest .post-card::before {
+    content: var(--f-seal, ""); position: absolute; right: 10px; bottom: 4px; z-index: 0; pointer-events: none;
+    font-size: 38px; line-height: 1; opacity: .1; transform: rotate(-10deg);
+}
+body.fest .post-card > * { position: relative; z-index: 1; }
+
+/* ============================================================
+   节日氛围动画层（festival-fx.js 生成；对应圣诞落雪）
+   飘落：春节花瓣/铜钱、端午粽叶、中秋桂花、复活节彩纸/彩蛋、国庆彩带
+   上升：元宵孔明灯/灯点、端午水光、国庆金火星
+   闪烁：万圣节/中秋星光；横飞：万圣节小蝙蝠
    ============================================================ */
 .fest-fall { display: none; }
-body.fest .fest-fall { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.fest-fall i { position: absolute; will-change: transform; }
+body.fest .fest-fall { display: block; position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+/* 内容压在场景背景画（body::before，z-index:1）之上，避免手机端角落元素挡住文字 */
+body.fest .hero, body.fest .post-card, body.fest .feed-tabs, body.fest .board-cell, body.fest .section-title { position: relative; z-index: 3; }
+.fest-fall i { position: absolute; display: block; will-change: transform, opacity; }
 .fest-fall i b { display: block; width: 100%; height: 100%; }
 
-/* —— 飘落型：春节花瓣 / 端午粽叶 / 中秋桂花 / 复活节彩纸 —— */
-body.theme-spring .fest-fall i,
-body.theme-dragonboat .fest-fall i,
-body.theme-midautumn .fest-fall i,
-body.theme-easter .fest-fall i {
-    top: 0; left: var(--x, 50vw); width: var(--s, 4px); height: var(--s, 4px); margin-top: -8vh;
-    animation: ffFall var(--d, 14s) linear var(--delay, 0s) infinite;
+.fx-fall { top: -10vh; left: var(--x, 50vw); width: var(--s, 6px); height: var(--s, 6px); animation: fxFall var(--d, 14s) linear var(--delay, 0s) infinite; }
+.fx-fall b { opacity: var(--o, .6); animation: fxSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
+.fx-rise { bottom: -10vh; left: var(--x, 50vw); width: var(--s, 6px); height: var(--s, 6px); animation: fxRise var(--d, 14s) linear var(--delay, 0s) infinite; }
+.fx-rise b { opacity: var(--o, .6); animation: fxSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
+.fx-twinkle { left: var(--x, 50vw); top: var(--y, 50vh); width: var(--s, 8px); height: var(--s, 8px); animation: fxTwinkle var(--d, 2.4s) ease-in-out var(--delay, 0s) infinite alternate; }
+.fx-twinkle b { opacity: var(--o, .7); }
+.fx-fly { top: var(--y, 20vh); left: 0; width: var(--s, 30px); height: calc(var(--s, 30px) * .56); margin-left: 0; animation: fxFly var(--d, 30s) linear var(--delay, 0s) infinite; }
+.fx-fly b { opacity: var(--o, .6); animation: fxFlyBob var(--sw, 3s) ease-in-out infinite alternate; }
+
+@keyframes fxFall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx, 0px), 125vh, 0); } }
+@keyframes fxRise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx, 0px), -125vh, 0); } }
+@keyframes fxSway { from { transform: translateX(calc(var(--amp, 10px) * -1)); } to { transform: translateX(var(--amp, 10px)); } }
+@keyframes fxSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fxFly { 0% { transform: translateX(-12vw) translateY(0); } 50% { transform: translateX(52vw) translateY(var(--dy, 20px)); } 100% { transform: translateX(114vw) translateY(0); } }
+@keyframes fxFlyBob { from { transform: translateY(-4px) rotate(-5deg); } to { transform: translateY(4px) rotate(5deg); } }
+@keyframes fxTwinkle { from { transform: scale(.35); opacity: .12; } to { transform: scale(1.15); opacity: 1; } }
+
+/* 粒子形状 */
+.fx-petal b { background: linear-gradient(135deg, #ffc4bc, #e0362f); border-radius: 72% 8% 72% 8%; }
+.fx-leaf b { background: linear-gradient(135deg, #a8ecc9, #2f9468); border-radius: 0 100% 0 100%; }
+.fx-gold b { background: radial-gradient(circle at 35% 30%, #fff6c8, #f2c14e 55%, #b47e22 100%); border-radius: 50%; box-shadow: inset 0 0 0 1.4px rgba(255,244,200,.55), 0 0 6px rgba(242,193,78,.55); }
+.fx-osmanthus b { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g fill='%23ffd96a'><circle cx='10' cy='5' r='3.4'/><circle cx='15' cy='10' r='3.4'/><circle cx='10' cy='15' r='3.4'/><circle cx='5' cy='10' r='3.4'/></g><circle cx='10' cy='10' r='2.2' fill='%23c8861a'/></svg>") center / contain no-repeat; }
+.fx-confetti b { background: var(--c, #f7a8c4); border-radius: 2px; animation: fxSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate, fxSpin var(--sw, 4s) linear infinite; }
+.fx-egg b { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'><ellipse cx='12' cy='17' rx='10' ry='13' fill='%23fff'/><path d='M3 14c4 3 10 3 18 0' stroke='%23f48fb3' stroke-width='3' fill='none'/><path d='M4 21c5 3 11 3 16 0' stroke='%2386dfb0' stroke-width='3' fill='none'/><circle cx='9' cy='10' r='1.6' fill='%23ffe08a'/><circle cx='15' cy='12' r='1.4' fill='%238fc7f2'/></svg>") center / contain no-repeat; }
+.fx-ribbon b { width: var(--s, 7px); height: var(--h, 34px); background: linear-gradient(180deg, #ffe08a, #d92d24 55%, #f2c14e); border-radius: 2px; box-shadow: 0 0 6px rgba(242,193,78,.4); opacity: .9; animation: fxSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate, fxSpin 6s linear infinite; }
+.fx-sky b { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'><path d='M12 1c5 0 8 4 8 9 0 4-2 7-4 9H8c-2-2-4-5-4-9 0-5 3-9 8-9z' fill='%23ff9d5c'/><path d='M12 4c3 0 5 3 5 6 0 3-1 5-2.5 6.5h-5C8 15 7 13 7 10c0-3 2-6 5-6z' fill='%23ffe0a3'/><path d='M9 20h6l-1 4h-4z' fill='%23c94f2a'/></svg>") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(255,170,90,.85)); }
+.fx-spark.fx-rise b { background: radial-gradient(circle, #fff3c4, #ffe08a 45%, rgba(255,180,90,0) 74%); border-radius: 50%; box-shadow: 0 0 8px rgba(255,210,120,.85); }
+.fx-spark.fx-twinkle b { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23ffe8b8'/></svg>") center / contain no-repeat; }
+body.theme-dragonboat .fx-spark.fx-rise b { background: radial-gradient(circle, #eafff4, #5cd3a0 48%, rgba(92,211,160,0) 74%); box-shadow: 0 0 8px rgba(92,211,160,.75); }
+body.theme-halloween .fx-spark.fx-twinkle b { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z' fill='%23d9c6ff'/></svg>") center / contain no-repeat; }
+.fx-bat b { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'><path d='M30 16C24 8 14 6 4 10c6 2 8 6 6 10 6-2 12 0 16 4 0-4 2-6 4-8z' fill='%23b3a0dc'/><path d='M34 16c6-8 16-10 26-6-6 2-8 6-6 10-6-2-12 0-16 4 0-4-2-6-4-8z' fill='%23b3a0dc'/><ellipse cx='32' cy='16' rx='3' ry='5' fill='%23b3a0dc'/><path d='M29 12l-2-4 4 2zM35 12l2-4-4 2z' fill='%23b3a0dc'/></svg>") center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(180,150,255,.4)); }
+
+/* 节日主视觉摆件（festival-fx.js 的 .fx-extra） */
+.fx-extra { position: absolute; pointer-events: none; }
+
+/* 端午：流动的水波 + 划过的龙舟 */
+body.theme-dragonboat .fest-fall::before,
+body.theme-dragonboat .fest-fall::after {
+    content: ''; position: absolute; left: 0; bottom: 0; width: 200%; height: 110px;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 110' preserveAspectRatio='none'><path d='M0 54Q60 26 120 54T240 54T360 54T480 54V110H0z' fill='%232f8f66' fill-opacity='.5'/><path d='M0 74Q60 52 120 74T240 74T360 74T480 74V110H0z' fill='%231d6146' fill-opacity='.65'/></svg>") repeat-x left bottom / 480px 110px;
+    animation: fxWave 30s linear infinite; opacity: .42;
 }
-body.theme-spring .fest-fall i b,
-body.theme-dragonboat .fest-fall i b,
-body.theme-midautumn .fest-fall i b,
-body.theme-easter .fest-fall i b { opacity: var(--o, .6); animation: ffSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
-body.theme-spring .fest-fall i b {
-    background: linear-gradient(135deg, #ffc4bc, #e0362f);
-    border-radius: 72% 8% 72% 8%;
+body.theme-dragonboat .fest-fall::after {
+    height: 66px; background-size: 360px 66px; animation-duration: 19s; animation-direction: reverse; opacity: .28;
 }
-body.theme-dragonboat .fest-fall i b {
-    background: linear-gradient(135deg, #a8ecc9, #2f9468);
-    border-radius: 0 100% 0 100%;
+@keyframes fxWave { from { transform: translateX(0); } to { transform: translateX(-480px); } }
+.fx-boat {
+    left: 0; bottom: 14px; width: 180px; height: 84px;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 84'><path d='M96 8v26' stroke='%23f0b64a' stroke-width='2'/><path d='M98 10l26 6-26 8z' fill='%23e0553f'/><path d='M18 54c2-14 6-26 16-32 6-4 12-4 16 0-4 2-6 6-4 10 2 4 0 8-4 8-6 0-10 4-10 10z' fill='%232f8f66'/><circle cx='38' cy='26' r='2.4' fill='%23ffe08a'/><path d='M30 18c-2-6-8-8-12-8 2 4 4 6 4 10z' fill='%23e0553f'/><path d='M14 54c30 12 110 12 154-4l-14-12c-36 10-84 12-128 6z' fill='%231d6146'/><path d='M22 54c32 9 102 9 142-3l-4-4c-38 10-92 11-134 3z' fill='%23f0b64a' fill-opacity='.8'/><path d='M166 46c8-4 12-12 10-20-6 4-10 6-14 14z' fill='%232f8f66'/><g fill='%23f6efe2'><circle cx='58' cy='44' r='4'/><circle cx='76' cy='43' r='4'/><circle cx='94' cy='42' r='4'/><circle cx='112' cy='41' r='4'/><circle cx='130' cy='40' r='4'/></g><g stroke='%23f0b64a' stroke-width='2' stroke-linecap='round' opacity='.9'><path d='M58 48l-8 14M76 47l-6 14M94 46l-4 14M112 45l-2 14M130 44l2 13'/></g><path d='M80 36l8-8 8 8-8 6z' fill='%239be3c0'/></svg>") center / contain no-repeat;
+    animation: fxBoat 46s linear -8s infinite;
 }
-body.theme-midautumn .fest-fall i b {
-    background: radial-gradient(circle at 45% 45%, #fff4cf, #f2c14e 72%);
-    border-radius: 50%; box-shadow: 0 0 6px rgba(255, 225, 150, .75);
-}
-body.theme-easter .fest-fall i b {
-    background: linear-gradient(135deg, #f7a8c4, #8fc7f2);
-    border-radius: 2px;
-    animation: ffSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate, ffSpin var(--sw, 4s) linear infinite;
-}
-@keyframes ffFall {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(var(--dx, 0px), 118vh, 0); }
-}
-@keyframes ffSway {
-    from { transform: translateX(calc(var(--amp, 10px) * -1)); }
-    to { transform: translateX(var(--amp, 10px)); }
-}
-@keyframes ffSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+@keyframes fxBoat {
+    0% { transform: translateX(-22vw) translateY(0) rotate(-1deg); }
+    25% { transform: translateX(10vw) translateY(4px) rotate(1.4deg); }
+    50% { transform: translateX(42vw) translateY(0) rotate(-1.2deg); }
+    75% { transform: translateX(74vw) translateY(4px) rotate(1.2deg); }
+    100% { transform: translateX(116vw) translateY(0) rotate(-1deg); }
 }
 
-/* —— 上升型：元宵孔明灯 / 国庆金火星 —— */
-body.theme-lantern .fest-fall i,
-body.theme-national .fest-fall i {
-    bottom: -8vh; left: var(--x, 50vw); width: var(--s, 4px); height: var(--s, 4px);
-    animation: ffRise var(--d, 14s) linear var(--delay, 0s) infinite;
+/* 国庆：绽放的烟花 + 飘动的红旗绸带 */
+.fx-fw {
+    left: var(--x, 20vw); top: var(--y, 15vh); width: var(--s, 120px); height: var(--s, 120px);
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g stroke='%23ffe08a' stroke-width='2.2' stroke-linecap='round' fill='none'><path d='M60 60V14M60 60l33-33M60 60h46M60 60l33 33M60 60v46M60 60l-33 33M60 60H14M60 60L27 27'/></g><circle cx='60' cy='60' r='8' fill='%23fff3c4'/><g fill='%23ff7a6c'><circle cx='60' cy='10' r='3'/><circle cx='96' cy='24' r='3'/><circle cx='110' cy='60' r='3'/><circle cx='96' cy='96' r='3'/><circle cx='60' cy='110' r='3'/><circle cx='24' cy='96' r='3'/><circle cx='10' cy='60' r='3'/><circle cx='24' cy='24' r='3'/></g></svg>") center / contain no-repeat;
+    animation: fxFW var(--d, 3.6s) ease-out var(--delay, 0s) infinite; opacity: 0;
 }
-body.theme-lantern .fest-fall i b,
-body.theme-national .fest-fall i b { opacity: var(--o, .6); animation: ffSway var(--sw, 4s) ease-in-out var(--delay, 0s) infinite alternate; }
-body.theme-lantern .fest-fall i b {
-    background: radial-gradient(circle at 50% 45%, #fff0c8, #ff9d5c 55%, rgba(255, 157, 92, 0) 74%);
-    border-radius: 50%; box-shadow: 0 0 10px rgba(255, 170, 100, .8);
+@keyframes fxFW {
+    0% { transform: scale(.25); opacity: 0; }
+    10% { opacity: .95; }
+    45% { transform: scale(1); opacity: .85; }
+    75%, 100% { transform: scale(1.4); opacity: 0; }
 }
-body.theme-national .fest-fall i b {
-    background: radial-gradient(circle, #fff3c4, #ffe08a 45%, rgba(255, 180, 90, 0) 74%);
-    border-radius: 50%; box-shadow: 0 0 8px rgba(255, 210, 120, .85);
+.fx-flag {
+    top: 66px; width: 140px; height: 80px; opacity: .5;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'><path d='M0 0c40 8 70 28 96 54 20 20 40 26 64 24v12H0z' fill='%23d92d24' fill-opacity='.5'/><path d='M0 8c34 10 62 28 86 52 18 18 38 22 58 20' stroke='%23f2c14e' stroke-width='3' fill='none'/><path d='M0 18c30 10 54 26 76 48' stroke='%23f2c14e' stroke-width='1.6' fill='none' opacity='.8'/></svg>") center / contain no-repeat;
+    animation: fxFlag 4.5s ease-in-out infinite alternate;
 }
-@keyframes ffRise {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(var(--dx, 0px), -118vh, 0); }
-}
+.fx-flag.f1 { left: 0; }
+.fx-flag.f2 { right: 0; animation-name: fxFlagR; }
+@keyframes fxFlag { from { transform: rotate(-1deg); } to { transform: rotate(1.6deg); } }
+@keyframes fxFlagR { from { transform: scaleX(-1) rotate(-1deg); } to { transform: scaleX(-1) rotate(1.6deg); } }
 
-/* —— 横飞型：万圣节小幽灵 —— */
-body.theme-halloween .fest-fall i {
-    left: 0; top: var(--y, 20vh); width: var(--s, 30px); height: var(--s, 30px); margin-left: -90px;
-    animation: ffGhostFly var(--d, 28s) linear var(--delay, 0s) infinite;
+/* 中秋：慢慢飘过的云 */
+.fx-cloud {
+    width: 380px; height: 110px; opacity: .22;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 110'><path d='M30 90c10-24 38-32 58-20 12-30 48-42 76-26 26-26 70-20 86 12 26-10 54 0 64 22 20-4 38 8 44 26z' fill='%23ffe9c4'/></svg>") center / contain no-repeat;
+    animation: fxCloud 70s linear infinite;
 }
-body.theme-halloween .fest-fall i b {
-    opacity: var(--o, .6);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.6 2 5 5.4 5 9.2V20l2.4-1.8L9.8 20l2.2-1.8L14.2 20l2.4-1.8L19 20V9.2C19 5.4 16.4 2 12 2z' fill='%23ffffff' fill-opacity='.88'/%3E%3Ccircle cx='9.3' cy='10' r='1.5' fill='%232a163a'/%3E%3Ccircle cx='14.7' cy='10' r='1.5' fill='%232a163a'/%3E%3Cellipse cx='12' cy='13.4' rx='1.5' ry='1.1' fill='%232a163a'/%3E%3C/svg%3E") center / contain no-repeat;
-    animation: ffGhostBob var(--sw, 3s) ease-in-out infinite alternate;
+.fx-cloud.c1 { top: 120px; animation-duration: 68s; animation-delay: -24s; }
+.fx-cloud.c2 { top: 300px; width: 300px; opacity: .12; animation-duration: 92s; animation-delay: -55s; }
+@keyframes fxCloud { from { transform: translateX(-420px); } to { transform: translateX(108vw); } }
+
+/* 元宵：漂浮的暖光团 */
+.fx-glow {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,196,120,.28), rgba(255,157,92,.08) 48%, transparent 70%);
+    animation: fxGlow 7s ease-in-out infinite alternate;
 }
-@keyframes ffGhostFly {
-    from { transform: translateX(0) translateY(0); }
-    50%  { transform: translateX(52vw) translateY(var(--dx, 20px)); }
-    to   { transform: translateX(108vw) translateY(0); }
-}
-@keyframes ffGhostBob {
-    from { transform: translateY(-5px) rotate(-5deg); }
-    to   { transform: translateY(5px) rotate(5deg); }
-}
+.fx-glow.l1 { right: -40px; top: 90px; }
+.fx-glow.l2 { left: -60px; bottom: 140px; width: 200px; height: 200px; animation-delay: -3s; opacity: .8; }
+@keyframes fxGlow { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.12); opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) { body.fest .fest-fall { display: none; } }

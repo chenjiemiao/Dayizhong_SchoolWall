@@ -612,7 +612,7 @@
         body.theme-xmas.light-theme .stat b { color: #17251b; }
         body.theme-xmas.light-theme::after { opacity: .2; }
     </style>
-<link rel="stylesheet" href="./festival-themes.css?v=4">
+<link rel="stylesheet" href="./festival-themes.css?v=5">
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
@@ -622,10 +622,11 @@
     <meta name="apple-mobile-web-app-title" content="校园墙">
     <script>
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
-if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=10', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=11', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 <div class="fest-fall" id="fest-fall" aria-hidden="true"></div>
+<script src="./festival-fx.js?v=1"></script>
 <div class="bg-media" aria-hidden="true"><video autoplay muted loop playsinline preload="none"></video><div class="bg-mask"></div></div>
 <script>
 (function () {
@@ -1144,22 +1145,8 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
             if (key !== 'xmas') document.body.classList.add('fest');
             var use = document.querySelector('.hero-scene use');
             if (use && key !== 'xmas') use.setAttribute('href', './festival-scenes.svg#scene-' + key);
-            // 节日氛围层（和墙主页同款）：万圣节小幽灵飞、其余节日飘花/彩纸/升灯点
-            var box = document.getElementById('fest-fall');
-            if (box && key !== 'xmas' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-                var counts = { halloween: [0, 0, 0], spring: [12, 18, 26], lantern: [8, 12, 16], dragonboat: [10, 16, 22], midautumn: [12, 18, 24], easter: [10, 16, 22], national: [10, 14, 20] }[key] || [8, 12, 16];
-                var n = window.innerWidth < 768 ? counts[0] : (window.innerWidth < 1100 ? counts[1] : counts[2]);
-                var html = '';
-                for (var i = 0; i < n; i++) {
-                    if (key === 'halloween') {
-                        html += '<i style="--s:' + (Math.random() * 10 + 26).toFixed(0) + 'px;--d:' + (Math.random() * 16 + 20).toFixed(1) + 's;--delay:' + (-Math.random() * 36).toFixed(1) + 's;--o:' + (Math.random() * .28 + .42).toFixed(2) + ';--y:' + (Math.random() * 62 + 6).toFixed(0) + 'vh;--dx:' + (Math.random() * 70 - 35).toFixed(0) + 'px;--sw:' + (Math.random() * 2 + 2).toFixed(1) + 's"><b></b></i>';
-                    } else {
-                        html += '<i style="--x:' + (Math.random() * 100).toFixed(2) + 'vw;--s:' + (Math.random() * 4.4 + 2.6).toFixed(1) + 'px;--d:' + (Math.random() * 10 + 10).toFixed(1) + 's;--delay:' + (-Math.random() * 20).toFixed(1) + 's;--o:' + (Math.random() * .5 + .4).toFixed(2) + ';--amp:' + (Math.random() * 24 + 8).toFixed(0) + 'px;--dx:' + (Math.random() * 140 - 70).toFixed(0) + 'px;--sw:' + (Math.random() * 3 + 2.6).toFixed(1) + 's"><b></b></i>';
-                    }
-                }
-                box.innerHTML = html;
-            }
-        } catch (e) { }
+            // 节日氛围层（和墙主页同款）：粒子与节日摆件由 festival-fx.js 统一生成
+            if (key !== 'xmas' && window.FestFX) window.FestFX.mount(key);        } catch (e) { }
     })();
 </script>
 
