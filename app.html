@@ -562,6 +562,8 @@
         .hero-btn:hover { background: var(--p500); transform: translateY(-1px); }
         .hero-btn.ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line-2); }
         .hero-btn.ghost:hover { background: rgba(255,158,198,.1); color: var(--p600); }
+  .hero-btn.xmas-entry { background: linear-gradient(135deg, #ffd166, #f4a62a); color: #2a1706; font-weight: 800; box-shadow: 0 6px 18px rgba(255,193,74,.28); }
+  .hero-btn.xmas-entry:hover { background: linear-gradient(135deg, #ffe08a, #ffb843); color: #2a1706; }
         .hero-stats { display: flex; gap: 28px; position: relative; flex-wrap: wrap; }
         .hero-stats strong { display: block; font-size: 21px; font-weight: 700; }
         .hero-stats small { font-size: 11px; color: var(--ink-3); letter-spacing: .05em; }
@@ -2061,7 +2063,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=49', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=50', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2331,8 +2333,8 @@
                     <button class="btn hero-btn ghost checkin-pill" id="checkin-pill" onclick="openCheckin()">
                         <span class="ci-ico" id="checkin-pill-ico"></span>
                         <span id="checkin-pill-text">签到</span>
-                    </button>                    <a class="btn hero-btn ghost" href="./christmas-event.html">🎄 圣诞集章</a>
-
+                    </button>
+                    <a class="btn hero-btn xmas-entry" href="./christmas-event.html" title="查看圣诞活动预告">🎄 圣诞活动</a>
                 </div>
                 <div class="hero-scene" aria-hidden="true">
                     <svg viewBox="0 0 440 170" preserveAspectRatio="xMaxYMax meet" role="presentation"><use href="#xmasScene"/></svg>

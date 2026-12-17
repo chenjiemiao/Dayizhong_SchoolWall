@@ -249,10 +249,10 @@
   .game-stats span { padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
   .game-stats b { color: #fff; }
   .game-tip { margin: 9px 0 14px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
-  .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .game-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
   .gcard {
     appearance: none; border: 0; padding: 0; background: transparent; cursor: pointer;
-    aspect-ratio: 3 / 4; perspective: 700px; min-width: 0;
+    aspect-ratio: 1 / 1; perspective: 700px; min-width: 0;
   }
   .gcard:disabled { cursor: default; }
   .gcard-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .32s ease; }
@@ -266,11 +266,11 @@
       radial-gradient(circle at 30% 22%, rgba(255,255,255,.16), transparent 42%),
       repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px),
       linear-gradient(155deg, #1f5a42, #133b2c 55%, #0f2d22);
-    border: 1px solid rgba(255,209,102,.34); color: #ffe2a3; font-size: 26px;
+    border: 1px solid rgba(255,209,102,.34); color: #ffe2a3; font-size: 20px;
     box-shadow: inset 0 0 0 2px rgba(255,255,255,.05), 0 6px 14px rgba(0,0,0,.22);
   }
   .gcard-front {
-    transform: rotateY(180deg); padding: 10px;
+    transform: rotateY(180deg); padding: 7px;
     background: linear-gradient(160deg, #264d3d, #173327);
     border: 1px solid rgba(89,224,164,.36); box-shadow: inset 0 0 0 2px rgba(255,255,255,.05);
   }
@@ -282,10 +282,16 @@
   .game-result.win { color: #8ff5c4; background: rgba(89,224,164,.12); border: 1px solid rgba(89,224,164,.35); }
   .game-result.fail { color: #ffc2c2; background: rgba(255,107,107,.12); border: 1px solid rgba(255,107,107,.32); }
   .game-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-  .game-box { width: min(500px, 100%); }
+  .game-box { width: min(560px, 100%); }
   @media (max-width: 560px) {
-    .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .game-box { padding: 14px; }
+    .game-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    .gcard-face { border-radius: 9px; }
+    .gcard-back { font-size: 14px; }
+    .gcard-front { padding: 4px; }
     .game-head h2 { font-size: 17px; }
+    .game-stats { gap: 6px; font-size: 11.5px; }
+    .game-stats span { padding: 4px 7px; }
   }
 
   .claim-box { width: min(460px, 100%); text-align: center; }
@@ -381,7 +387,7 @@
 
 <main class="wrap">
   <section class="hero">
-    <span class="kicker">🎄 平安夜 12.24 全天 · 圣诞限定</span>
+    <span class="kicker">🎄 12.18 预告 · 12.24–12.31 开放 · 圣诞限定</span>
     <h1>初雪集章 · 点亮圣诞树</h1>
     <p>完成 6 枚雪章任务，点亮属于你的圣诞树。集满后领取「🎄初雪之约」限定头衔，同时解锁专属头像框、个人主页背景和圣诞主题。</p>
     <div class="status-line">
@@ -454,7 +460,7 @@
         </div>
         <div class="claim-bar"><i id="claim-bar"></i></div>
         <button type="button" class="btn gold wide" id="claim-btn" onclick="onClaimClick()" disabled>还差 6 枚雪章</button>
-        <p class="claim-note" id="claim-note">活动仅平安夜 12.24 当天开放（00:00–23:59），12.25 统一发放；领取需站长核对集章记录。</p>
+        <p class="claim-note" id="claim-note">活动 12.24–12.31 开放，活动结束后统一发放；领取需站长核对集章记录。</p>
       </div>
     </section>
   </div>
@@ -469,12 +475,12 @@
     <div class="game-head">
       <h2 id="game-title">🍪 姜饼翻翻乐</h2>
       <div class="game-stats">
-        <span>⏱ <b id="game-time">40.0</b>s</span>
+        <span>⏱ <b id="game-time">120.0</b>s</span>
         <span>步数 <b id="game-moves">0</b></span>
-        <span>配对 <b id="game-pairs">0</b>/6</span>
+        <span>配对 <b id="game-pairs">0</b>/18</span>
       </div>
     </div>
-    <p class="game-tip">40 秒内翻开并配对 6 组圣诞图案（12 张卡）。成功即点亮「记忆雪章」，失败可以无限重来。</p>
+    <p class="game-tip">120 秒内翻开并配对 18 组圣诞图案（6×6 共 36 张卡，每种图案 3 对）。成功即点亮「记忆雪章」，失败可以无限重来。</p>
     <div class="game-grid" id="game-grid"></div>
     <div class="game-result" id="game-result" hidden></div>
     <div class="game-foot">
@@ -513,16 +519,25 @@
 
 <script>
 /* ================= 活动配置 ================= */
-const EVENT = {
-  start: '2026-12-24T00:00:00+08:00',
-  end: '2026-12-24T23:59:59+08:00',
-  startDate: '2026-12-24',
-  endDate: '2026-12-24',
-  tag: '初雪许愿'
-};
+function beijingYear(ts) {
+  return new Date(ts + 8 * 3600 * 1000).getUTCFullYear();
+}
+function makeEvent(year) {
+  return {
+    year: year,
+    previewStart: year + '-12-18T00:00:00+08:00',
+    start: year + '-12-24T00:00:00+08:00',
+    end: year + '-12-31T23:59:59+08:00',
+    startDate: year + '-12-24',
+    endDate: year + '-12-31',
+    tag: '初雪许愿'
+  };
+}
+// 每年自动套用：12.18 开启预告，12.24 00:00 — 12.31 23:59 正式开放
+const EVENT = makeEvent(beijingYear(Date.now()));
 const API_ROOT = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
 const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
-const STORE_PREFIX = 'xmas_event_2026_';
+const STORE_PREFIX = 'xmas_event_' + EVENT.year + '_';
 
 const TASKS = [
   {
@@ -539,7 +554,7 @@ const TASKS = [
   },
   {
     id: 'checkin', name: '相伴章', short: '签到',
-    desc: '平安夜当天（12.24）在校园墙完成 1 次签到，打个圣诞卡。',
+    desc: '活动期间（12.24–12.31）累计签到满 3 天，每天来校园墙打个卡。',
     asset: 'sock.png',
     actions: 'checkin'
   },
@@ -557,7 +572,7 @@ const TASKS = [
   },
   {
     id: 'game', name: '记忆雪章', short: '翻翻乐',
-    desc: '玩「姜饼翻翻乐」，40 秒内把 6 对圣诞图案全部配对成功，可无限重试。',
+    desc: '玩「姜饼翻翻乐」，120 秒内把 18 对（6×6 共 36 张）圣诞图案全部配对成功，可无限重试。',
     asset: 'snowman.png',
     actions: 'game'
   }
@@ -567,7 +582,7 @@ const ORDER = TASKS.map(t => t.id);
 /* ================= 基础状态 ================= */
 const params = new URLSearchParams(location.search);
 const DEV = params.get('dev') === '1';
-let devPhase = ['pre', 'live', 'ended'].indexOf(params.get('phase')) >= 0 ? params.get('phase') : 'auto';
+let devPhase = ['waiting', 'pre', 'live', 'ended'].indexOf(params.get('phase')) >= 0 ? params.get('phase') : 'auto';
 let user = null;
 let progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' };
 let lastPhase = '';
@@ -609,14 +624,22 @@ function setStamp(id, on, silent) {
 function taskName(id) { const t = TASKS.find(function (x) { return x.id === id; }); return t ? t.name : id; }
 
 /* ================= 活动阶段 ================= */
+function eventPreviewStart() { return new Date(EVENT.previewStart).getTime(); }
 function eventStart() { return new Date(EVENT.start).getTime(); }
 function eventEnd() { return new Date(EVENT.end).getTime(); }
+function phaseAt(now, ev) {
+  ev = ev || EVENT;
+  const ps = new Date(ev.previewStart).getTime();
+  const s = new Date(ev.start).getTime();
+  const e = new Date(ev.end).getTime();
+  if (now < ps) return 'waiting';
+  if (now < s) return 'pre';
+  if (now > e) return 'ended';
+  return 'live';
+}
 function getPhase() {
   if (DEV && devPhase !== 'auto') return devPhase;
-  const now = Date.now();
-  if (now < eventStart()) return 'pre';
-  if (now > eventEnd()) return 'ended';
-  return 'live';
+  return phaseAt(Date.now(), EVENT);
 }
 function fmtLeft(ms) {
   ms = Math.max(0, ms);
@@ -629,9 +652,12 @@ function updateClock() {
   const phase = getPhase();
   const pill = $('phase-pill'), ptext = $('phase-text'), cd = $('countdown');
   pill.classList.remove('pre', 'live', 'ended');
-  pill.classList.add(phase);
-  if (phase === 'pre') {
-    ptext.textContent = '活动尚未开始';
+  pill.classList.add(phase === 'waiting' ? 'pre' : phase);
+  if (phase === 'waiting') {
+    ptext.textContent = '预告 12.18 开启';
+    cd.innerHTML = '距 12.18 发布预告 <b>' + fmtLeft(eventPreviewStart() - Date.now()) + '</b>';
+  } else if (phase === 'pre') {
+    ptext.textContent = '活动预告 · 12.24 开放';
     cd.innerHTML = '距活动开始 <b>' + fmtLeft(eventStart() - Date.now()) + '</b>';
   } else if (phase === 'live') {
     ptext.textContent = '活动进行中';
@@ -662,7 +688,8 @@ function requireLoginAndLive() {
     return false;
   }
   if (getPhase() !== 'live') {
-    toast(getPhase() === 'pre' ? '活动还没开始，平安夜 12.24 00:00 开放集章' : '活动已经结束啦，下次早点来', 'err');
+    const ph = getPhase();
+    toast(ph === 'pre' ? '活动预告中，12.24 00:00 正式开放' : (ph === 'waiting' ? '活动将在 12.18 发布预告，12.24–12.31 开放' : '活动已经结束啦，下次早点来'), 'err');
     return false;
   }
   return true;
@@ -707,7 +734,7 @@ async function verifyWish() {
   toast('正在检查你的许愿帖…');
   try {
     const post = await fetchMyWishPost();
-    if (!post) { toast('还没找到你带 #初雪许愿 的帖子。发帖时正文写清愿望或祝福，别忘了带上 #初雪许愿 标签（12.24 平安夜当天发布的有效）。', 'err'); return; }
+    if (!post) { toast('还没找到你带 #初雪许愿 的帖子。发帖时正文写清愿望或祝福，别忘了带上 #初雪许愿 标签（12.24–12.31 活动期间发布的有效）。', 'err'); return; }
     const len = cleanLen((post.title || '') + (post.content || ''));
     if (len < 20) { toast('找到你的许愿帖了，不过正文只有 ' + len + ' 字，再补到 20 字以上才算哦。', 'err'); return; }
     setStamp('wish', true, true);
@@ -732,11 +759,11 @@ async function verifyCheckin() {
     if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取签到记录失败'));
     const days = (res.user && Array.isArray(res.user.checkin_days)) ? res.user.checkin_days : [];
     const hit = days.filter(function (d) { return d >= EVENT.startDate && d <= EVENT.endDate; });
-    if (hit.length >= 1) {
+    if (hit.length >= 3) {
       setStamp('checkin', true, true);
-      toast('✨ 相伴章点亮！平安夜已签到', 'ok');
+      toast('✨ 相伴章点亮！活动期间已签到 ' + hit.length + ' 天', 'ok');
     } else {
-      toast('平安夜当天（12.24）还没签到，先去校园墙签到，再回来点检查。', 'err');
+      toast('活动期间（12.24–12.31）你已签到 ' + hit.length + ' 天，还差 ' + (3 - hit.length) + ' 天。', 'err');
     }
   } catch (e) {
     toast((e && e.message) || '网络不太稳，稍后再试', 'err');
@@ -879,10 +906,16 @@ function render() {
     btn.disabled = true;
     btn.className = 'btn ghost wide';
     btn.textContent = '还差 ' + (ORDER.length - count) + ' 枚雪章';
-    $('claim-note').textContent = '活动仅平安夜 12.24 当天开放（00:00–23:59），12.25 统一发放；领取需站长核对集章记录。';
+    $('claim-note').textContent = '活动 12.24–12.31 开放，活动结束后统一发放；领取需站长核对集章记录。';
   }
   if (phase === 'pre' && !DEV) {
-    $('claim-note').textContent = '活动平安夜 12.24 00:00 开始，现在可以先看看任务规则。';
+    $('claim-note').textContent = '活动预告已开启：12.24 00:00 正式开放，现在可以先看看任务规则。';
+  }
+  if (phase === 'waiting' && !DEV) {
+    $('claim-note').textContent = '圣诞活动将在 12.18 发布预告，12.24–12.31 正式开放。';
+  }
+  if (phase === 'ended' && !DEV) {
+    $('claim-note').textContent = '本期活动已结束，等待站长统一发放奖励。';
   }
   if (DEV) renderDev();
 }
@@ -907,7 +940,7 @@ function showClaimModal() {
     '<p>你的 6 枚雪章已经全部集齐，圣诞树已被点亮！</p>'
     + '<div class="claim-code" id="claim-code">' + esc(code) + '</div>'
     + '<p>请截图或复制上面的凭证，私信 / 找到站长核对，即可领取：<br><b>🎄 圣诞限定头衔「初雪之约」+ 头像框 + 个人主页背景 + 圣诞主题</b></p>'
-    + '<p>预计 12.25 统一发放；发放前请保留本页进度。</p>'
+    + '<p>预计活动结束后统一发放；发放前请保留本页进度。</p>'
     + (DEV ? '<p class="dev-warn">🧪 当前是测试模式，此凭证仅用于走通流程，不会真的发放奖励。</p>' : '')
     + '<div class="dev-btns" style="justify-content:center;margin-top:14px">'
     + '<button type="button" class="btn primary" onclick="copyClaimCode()">复制凭证</button>'
@@ -931,8 +964,10 @@ function copyClaimCode() {
 }
 
 /* ================= 姜饼翻翻乐 ================= */
-const GAME_MS = 40000;
+const GAME_MS = 120000;
 const CARD_KEYS = ['ginger', 'sock', 'gift', 'bell', 'snowman', 'star'];
+const PAIR_SETS = 3; // 每种图案 3 对，6 种图案 × 6 张 = 36 张（6×6），共 18 对
+const TOTAL_PAIRS = CARD_KEYS.length * PAIR_SETS;
 const CARD_SRC = {
   ginger: './assets/ginger.png', sock: './assets/sock.png', gift: './assets/gift.png',
   bell: './assets/bell.png', snowman: './assets/snowman.png', star: './assets/star.png'
@@ -950,7 +985,7 @@ function shuffle(arr) {
   return arr;
 }
 function openGame() {
-  if (!DEV && getPhase() !== 'live') { toast(getPhase() === 'pre' ? '活动还没开始，平安夜 12.24 00:00 再来玩吧' : '活动已经结束啦', 'err'); return; }
+  if (!DEV && getPhase() !== 'live') { const ph = getPhase(); toast(ph === 'pre' ? '活动预告已开启，12.24 00:00 再来玩吧' : (ph === 'waiting' ? '活动将在 12.18 发布预告，12.24–12.31 开放' : '活动已经结束啦'), 'err'); return; }
   const m = $('game-modal');
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
@@ -968,7 +1003,9 @@ function closeGame() {
 function startGame() {
   clearInterval(game.timer);
   const deck = [];
-  CARD_KEYS.forEach(function (k) { deck.push(k); deck.push(k); });
+  for (let copy = 0; copy < PAIR_SETS; copy++) {
+    CARD_KEYS.forEach(function (k) { deck.push(k); deck.push(k); });
+  }
   shuffle(deck);
   game = { active: true, locked: false, deck: deck, flipped: [], matched: 0, moves: 0, deadline: Date.now() + GAME_MS, timer: 0, startedAt: Date.now() };
   $('game-grid').innerHTML = deck.map(function (k, i) {
@@ -978,7 +1015,7 @@ function startGame() {
       + '<span class="gcard-face gcard-front"><img src="' + CARD_SRC[k] + '" alt="' + CARD_NAME[k] + '"></span>'
       + '</span></button>';
   }).join('');
-  $('game-time').textContent = '40.0';
+  $('game-time').textContent = (GAME_MS / 1000).toFixed(1);
   $('game-moves').textContent = '0';
   $('game-pairs').textContent = '0';
   $('game-result').hidden = true;
@@ -1005,7 +1042,7 @@ function flipCard(btn) {
     game.matched++;
     game.flipped = [];
     $('game-pairs').textContent = game.matched;
-    if (game.matched === CARD_KEYS.length) winGame();
+    if (game.matched === TOTAL_PAIRS) winGame();
   } else {
     game.locked = true;
     setTimeout(function () {
@@ -1043,13 +1080,13 @@ function failGame() {
   document.querySelectorAll('#game-grid .gcard').forEach(function (c) { if (!c.classList.contains('matched')) c.classList.add('flipped'); c.disabled = true; });
   $('game-result').hidden = false;
   $('game-result').className = 'game-result fail';
-  $('game-result').innerHTML = '⏰ 时间到啦，这次配对了 <b>' + game.matched + '/6</b> 对。别灰心，点「重新开始」再来一次！';
+  $('game-result').innerHTML = '⏰ 时间到啦，这次配对了 <b>' + game.matched + '/' + TOTAL_PAIRS + '</b> 对。别灰心，点「重新开始」再来一次！';
   $('game-back-btn').textContent = '回到集章';
 }
 function devGameWin() {
   if (!DEV) return;
   progress.stamps.game = true;
-  if (!progress.gameBest) progress.gameBest = 12.3;
+  if (!progress.gameBest) progress.gameBest = 36.5;
   saveProgress();
   render();
   toast('🧪 已直接点亮「记忆雪章」', 'ok');
@@ -1067,7 +1104,7 @@ function devSetPhase(p) {
   lastPhase = '';
   updateClock();
   render();
-  toast('🧪 时间状态切换为：' + ({ auto: '自动（按当前日期）', pre: '未开始', live: '进行中', ended: '已结束' }[p] || p));
+  toast('🧪 时间状态切换为：' + ({ auto: '自动（按当前日期）', waiting: '预告前（12.18 前）', pre: '活动预告（12.18–12.23）', live: '进行中', ended: '已结束' }[p] || p));
 }
 function devToggleStamp(id) {
   if (!DEV) return;
@@ -1077,7 +1114,7 @@ function devToggleStamp(id) {
 function devFillAll() {
   if (!DEV) return;
   ORDER.forEach(function (k) { progress.stamps[k] = true; });
-  if (!progress.gameBest) progress.gameBest = 12.3;
+  if (!progress.gameBest) progress.gameBest = 36.5;
   saveProgress();
   render();
   toast('🧪 已一键点亮全部 6 枚雪章，可以测试领取流程了', 'ok');
@@ -1091,7 +1128,7 @@ function devReset() {
 }
 function renderDev() {
   if (!DEV) return;
-  const phases = [['auto', '自动'], ['pre', '未开始'], ['live', '进行中'], ['ended', '已结束']];
+  const phases = [['auto', '自动'], ['waiting', '预告前'], ['pre', '预告'], ['live', '进行中'], ['ended', '已结束']];
   $('dev-phases').innerHTML = phases.map(function (p) {
     return '<button type="button" class="' + (devPhase === p[0] ? 'active' : '') + '" onclick="devSetPhase(\'' + p[0] + '\')">' + p[1] + '</button>';
   }).join('');
