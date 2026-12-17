@@ -1,4 +1,4 @@
-const CACHE = 'dayizhong-wall-v35';
+const CACHE = 'dayizhong-wall-v36';
 const SHELL = [
   './',
   './index.html',
@@ -29,6 +29,9 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // 音视频（含 Range 分段）不拦，直接走网络：经 SW 缓存的声音会出现放不出来、拖不动、循环卡住
+  if (req.headers.has('range') || req.destination === 'audio' || req.destination === 'video') return;
 
   // 接口一律走网络，永不缓存
   if (url.hostname.indexOf('tcloudbase') !== -1) return;

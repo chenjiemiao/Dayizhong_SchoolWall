@@ -2057,7 +2057,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=33').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=34').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -3821,13 +3821,21 @@
         // 按钮状态直接跟着 audio 的真实状态走，别再自己猜
         bgm.addEventListener('play', () => setMusicUI(true));
         bgm.addEventListener('pause', () => { if (!userPaused) setMusicUI(false); });
+        let bgmRetried = false;
         bgm.addEventListener('error', () => {
             musicBtn.classList.remove('playing');
             musicBtn.innerHTML = '🚫';
+            // 网络抖一下导致加载失败时自动重拉一次，别一直挂成 🚫
+            if (!bgmRetried && !userPaused) {
+                bgmRetried = true;
+                setTimeout(() => { if (!userPaused && bgm.paused) { bgm.load(); bgm.play().catch(() => {}); } }, 1200);
+            }
         });
 
         // 浏览器不允许无交互自动播放，所以只要有第一次点击/按键就开播
-        function tryPlayMusic() {
+        function tryPlayMusic(e) {
+            // 点在音乐按钮 / 「点我开启背景音乐」提示上时交给它们自己处理，免得这里先播、按钮那边紧接着又点成暂停
+            if (e && e.target && e.target.closest && e.target.closest('#music-toggle, #media-hint')) return;
             if (!bgm.paused || userPaused) return;
             bgm.play().catch(() => {});
         }
@@ -3840,14 +3848,19 @@
                 return;
             }
             userPaused = false;
+            bgmRetried = false;
+            if (bgm.error) bgm.load(); // 上次加载失败过，重新拉一次
             bgm.play().then(() => setMusicUI(true)).catch(() => {
-                musicBtn.innerHTML = '🚫';
-                setTimeout(() => { if (bgm.paused) musicBtn.innerHTML = '🔇'; }, 1500);
+                // 还没就绪或被拦了：稍等再试一次，别直接判死
+                setTimeout(() => {
+                    if (!bgm.paused) return;
+                    bgm.play().then(() => setMusicUI(true)).catch(() => { if (bgm.paused) musicBtn.innerHTML = '🔇'; });
+                }, 600);
             });
         }
 
-        ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
-            document.addEventListener(evt, tryPlayMusic, { once: true, passive: true });
+        ['pointerdown', 'keydown', 'touchend'].forEach((evt) => {
+            document.addEventListener(evt, tryPlayMusic, { passive: true });
         });
 
         // 手机切后台、锁屏、省电模式会把视频和音乐按停，发现就重新拉起来
