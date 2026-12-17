@@ -229,6 +229,8 @@
         @keyframes ring-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.2deg); } }
         @keyframes ring-snow { from { background-position: 0 0; } to { background-position: 13px 68px; } }
         .detail-author { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+        .detail-author-info { flex: 1; min-width: 0; }
+        .detail-author-info .author-name { line-height: 1.9; overflow-wrap: anywhere; }
         .author-name-lg { font-size: 18px; }
         .post-meta { font-size: 12px; color: var(--text-muted); }
         .post-class { font-size: 12px; color: var(--text-muted); margin-left: 6px; }
@@ -238,8 +240,8 @@
         .card-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
         .card-imgs img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); }
         .detail-title { font-size: 22px; margin: 0 0 14px; line-height: 1.4; }
-        .like-bar { margin: 20px 0; display: flex; gap: 10px; }
-        .like-btn { padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: .18s; }
+        .like-bar { margin: 20px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+        .like-btn { padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: .18s; white-space: nowrap; flex: 0 0 auto; }
         .like-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
         .like-btn.liked { border-color: var(--accent-color); color: var(--accent-color); opacity: .75; cursor: default; }
         .media-hint { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); z-index: 95; background: var(--accent-color); color: #121212; font-size: 13px; font-weight: bold; padding: 8px 16px; border-radius: 20px; cursor: pointer; display: none; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
@@ -440,14 +442,14 @@
         .text-gold, .text-diamond, .text-rainbow, .text-admin {
             background-size: 200% 100%;
             -webkit-background-clip: text; background-clip: text;
-            color: transparent; font-weight: bold;
+            color: transparent; font-weight: bold; white-space: nowrap;
             animation: title-flow 3s linear infinite;
         }
         .text-gold { background-image: linear-gradient(90deg, #f9ca24, #f6e58d, #f9ca24); }
         .text-diamond { background-image: linear-gradient(90deg, #74b9ff, #e0f7fa, #a29bfe, #74b9ff); }
         .text-rainbow { background-image: linear-gradient(90deg, #ff7675, #fdcb6e, #55efc4, #74b9ff, #a29bfe, #ff7675); }
         .text-admin { background-image: linear-gradient(90deg, #ff5252, #ff4081, #e040fb, #ff5252); }
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; color: #fff; vertical-align: middle; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; color: #fff; vertical-align: middle; white-space: nowrap; }
         .badge-hall { position: relative; overflow: hidden; color: #fff6d8; letter-spacing: .5px;
             background-image: repeating-linear-gradient(90deg,
                 #1b0b35 0px, #5b21b6 34px, #a855f7 58px, #f7d774 74px, #fffbe8 80px,
@@ -618,9 +620,13 @@
         .stat-row:last-child { border-bottom: none; }
         .stat-row b { color: #55efc4; font-weight: normal; }
         .comment-item { background: rgba(0,0,0,.18); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; }
-        .comment-head { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+        .comment-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+        .comment-head > * { flex-shrink: 0; }
         .comment-head .avatar { width: 22px; height: 22px; }
         .comment-name { color: var(--text-main); font-weight: bold; font-size: 13px; }
+        /* 昵称太长时自己折行，但不被挤成竖排；徽章、时间不拆开 */
+        .comment-head .comment-name { flex-shrink: 1; min-width: 2.5em; overflow-wrap: anywhere; }
+        .comment-head .cmt-time { white-space: nowrap; font-size: 11px; }
         .comment-text { font-size: 14px; line-height: 1.6; word-break: break-word; }
         .del-comment { border: none; background: transparent; color: #ff6b6b; font-size: 12px; cursor: pointer; margin-left: 8px; }
         .reply-btn { border: none; background: transparent; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 4px 0 0; }
@@ -1163,6 +1169,12 @@
             .board-grid { padding: 0 0 6px; }
             .board-cell { padding: 7px 12px; }
             .feed-head { margin-top: 10px; }
+            /* 手机上加宽详情页、收紧按钮，一排尽量放下四个，放不下就整颗换行而不是把字挤竖 */
+            .detail-body { padding: 14px 12px; }
+            .like-bar { gap: 8px; margin: 16px 0; }
+            .like-btn { padding: 7px 12px; font-size: 12.5px; }
+            .comment-head { font-size: 11.5px; gap: 4px 5px; }
+            .comment-head .cmt-time { font-size: 10.5px; }
         }
         /* ===== V16-D 统一视觉语言 =====
            规则：圆角只有三档（18 卡片 / 12 输入框 / 999 胶囊）；
@@ -2035,7 +2047,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=29').then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=30').then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -3221,7 +3233,7 @@
                             ${floorTag}
                             <span class="comment-name">${esc(c.nickname)}</span>
                             ${(c.titles || []).map((t) => `${titleSpan(t)}`).join('')}
-                            <span style="margin-left:auto">${new Date(c.created_at).toLocaleString('zh-CN', { hour12: false })}</span>
+                            <span class="cmt-time" style="margin-left:auto">${new Date(c.created_at).toLocaleString('zh-CN', { hour12: false })}</span>
                             ${(staff || (me && c.username === me.username)) ? `<button class="del-comment" onclick="deleteComment('${c._id}','${postId}')">删除</button>` : ''}
                         </div>
                         <div class="comment-text">${esc(c.content)}</div>
