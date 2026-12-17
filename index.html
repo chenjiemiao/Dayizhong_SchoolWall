@@ -1214,7 +1214,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 
         window.wpLogout = function () {
             if (!confirm('确定退出当前账号吗？')) return;
-            ['wall_token', 'wall_user', 'wall_titles', 'xmas_theme_off', 'festival_theme'].forEach(function (k) { localStorage.removeItem(k); });
+            ['wall_token', 'wall_user', 'wall_titles', 'xmas_theme_off', 'festival_theme', 'wall_gate_pass'].forEach(function (k) { localStorage.removeItem(k); });
             location.reload();
         };
     })();
