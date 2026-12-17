@@ -218,6 +218,8 @@
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 8px 20px rgba(0,0,0,.25);
   }
   .badge-preview span { font-size: 9px; font-weight: 700; color: #ffe6ad; letter-spacing: .3px; }
+  .badge-preview .badge-stars { font-style: normal; font-size: 9px; line-height: 1; letter-spacing: 1px; color: #ffd86b; text-shadow: 0 0 6px rgba(255,216,107,.7); }
+  .badge-star-hint { margin: 8px 0 0 !important; font-size: 11.5px !important; line-height: 1.6; color: var(--gold) !important; }
   .claim h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
   .claim p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
   .claim-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin: 14px 0 12px; }
@@ -485,12 +487,13 @@
 
       <div class="claim card" id="claim-card">
         <div class="claim-top">
-          <div class="badge-preview">🎄<span>初雪之约</span></div>
+          <div class="badge-preview" id="badge-preview" aria-label="初雪之约 1 星">🎄<span>初雪之约</span><em class="badge-stars" id="badge-stars">★</em></div>
           <div>
             <h3>集满 6 枚雪章即可领取</h3>
             <p>圣诞限定头衔 · 专属头像框 · 个人主页背景 · 圣诞主题</p>
           </div>
         </div>
+        <p class="badge-star-hint" id="badge-star-hint">首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星，对应初中三年）。</p>
         <div class="claim-bar"><i id="claim-bar"></i></div>
         <button type="button" class="btn gold wide" id="claim-btn" onclick="onClaimClick()" disabled>还差 6 枚雪章</button>
         <p class="claim-note" id="claim-note">活动 12.24–12.31 开放，活动结束后统一发放；领取需站长核对集章记录。</p>
@@ -645,7 +648,55 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function loadUser() {
   try { user = JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { user = null; }
   if (user && !user.username) user = null;
+  if (user && !Array.isArray(user.titles)) {
+    try { user.titles = JSON.parse(localStorage.getItem('wall_titles') || '[]'); } catch (e) { user.titles = []; }
+  }
   if (DEV && !user) user = { username: 'devtester', nickname: '测试同学' };
+}
+function xmasTitleStars(t) {
+  const s = String(t || '');
+  if (s.indexOf('初雪') === -1 && s.indexOf('圣诞') === -1) return 0;
+  const m = s.match(/★{1,3}/);
+  return m ? Math.min(3, m[0].length) : 1;
+}
+function userXmasStars() {
+  const list = (user && Array.isArray(user.titles)) ? user.titles : [];
+  let stars = 0;
+  list.forEach(function (t) { const n = xmasTitleStars(t); if (n > stars) stars = n; });
+  return stars;
+}
+function renderXmasBadge() {
+  const ownedStars = userXmasStars();
+  const stars = Math.max(1, Math.min(3, ownedStars || 1));
+  const el = $('badge-stars');
+  if (el) el.textContent = '★'.repeat(stars);
+  const bp = $('badge-preview');
+  if (bp) bp.setAttribute('aria-label', '初雪之约 ' + stars + ' 星');
+  const hint = $('badge-star-hint');
+  if (hint) {
+    if (ownedStars > 0) {
+      hint.textContent = ownedStars >= 3
+        ? '你已有「初雪之约」3 星（满级）；今年再完成活动，继续保留 3 星。'
+        : '你已有「初雪之约」' + ownedStars + ' 星；今年再完成活动并登记，会升到 ' + (ownedStars + 1) + ' 星。';
+    } else {
+      hint.textContent = '首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星，对应初中三年）。';
+    }
+  }
+}
+function refreshUserTitles() {
+  if (DEV || !user || !localStorage.getItem('wall_token')) return;
+  api('me', {}).then(function (res) {
+    if (!res || res.code !== 200 || !res.user) return;
+    user = Object.assign({}, user, { titles: res.user.titles || [], nickname: res.user.nickname || user.nickname });
+    try {
+      const saved = JSON.parse(localStorage.getItem('wall_user') || '{}');
+      saved.titles = user.titles;
+      localStorage.setItem('wall_user', JSON.stringify(saved));
+      localStorage.setItem('wall_titles', JSON.stringify(user.titles));
+    } catch (e) {}
+    $('user-chip').textContent = (user.nickname || user.username);
+    renderXmasBadge();
+  }).catch(function () {});
 }
 function storageKey() {
   return STORE_PREFIX + (DEV ? 'dev_' : '') + (user ? user.username : 'guest');
@@ -919,6 +970,7 @@ function render() {
   // 用户
   $('user-chip').textContent = user ? (DEV ? '🧪 ' : '') + (user.nickname || user.username) : '未登录';
   $('login-tip').hidden = !!(user || DEV);
+  renderXmasBadge();
 
   // 树
   let lit = 0;
@@ -989,10 +1041,16 @@ function onClaimClick() {
 function showClaimModal() {
   const m = $('claim-modal');
   const code = progress.claimCode || '——';
+  const curStars = userXmasStars();
+  const nextStars = curStars > 0 ? Math.min(3, curStars + 1) : 1;
+  const starLine = curStars > 0
+    ? (curStars >= 3 ? '你已有 3 星满级「初雪之约」，这次继续保留 3 星。' : '你已有 ' + curStars + ' 星「初雪之约」，本次登记后会升到 ' + nextStars + ' 星。')
+    : '首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星）。';
   $('claim-body').innerHTML =
     '<p>你的 6 枚雪章已经全部集齐，圣诞树已被点亮！</p>'
     + '<div class="claim-code" id="claim-code">' + esc(code) + '</div>'
-    + '<p>请截图或复制上面的凭证，私信 / 找到站长核对，即可领取：<br><b>🎄 圣诞限定头衔「初雪之约」+ 头像框 + 个人主页背景 + 圣诞主题</b></p>'
+    + '<p>请截图或复制上面的凭证，私信 / 找到站长核对，即可领取：<br><b>🎄 圣诞限定头衔「初雪之约 ' + '★'.repeat(nextStars) + '」+ 头像框 + 个人主页背景 + 圣诞主题</b></p>'
+    + '<p>' + starLine + ' 最终以站长核对发放为准。</p>'
     + '<p>预计活动结束后统一发放；发放前请保留本页进度。</p>'
     + (DEV ? '<p class="dev-warn">🧪 当前是测试模式，此凭证仅用于走通流程，不会真的发放奖励。</p>' : '')
     + '<div class="dev-btns" style="justify-content:center;margin-top:14px">'
@@ -1409,6 +1467,7 @@ function init() {
   }
   render();
   updateClock();
+  refreshUserTitles();
   setInterval(updateClock, 1000);
   if (DEV && params.get('autofill') === '1') devFillAll();
   if (DEV && params.get('game') === '1') setTimeout(openGame, 250);

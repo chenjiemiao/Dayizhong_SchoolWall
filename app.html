@@ -489,6 +489,7 @@
             background-image: radial-gradient(circle, #fff 1px, transparent 1.3px); background-size: 12px 12px;
             animation: snow-fall 3s linear infinite; }
         .badge-xmas .badge-txt { position: relative; z-index: 1; }
+        .badge-xmas .title-stars { position: relative; z-index: 1; margin-left: 3px; color: #ffd86b; font-size: 10px; letter-spacing: 1px; text-shadow: 0 0 6px rgba(255,216,107,.7); }
         @keyframes snow-fall { from { background-position: 0 0; } to { background-position: 0 12px; } }
         @keyframes title-flow {
             0% { background-position: 0% 50%; }
@@ -2089,7 +2090,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="校园墙">
-    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=52', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
+    <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=53', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
 </head>
 <body>
 
@@ -2814,7 +2815,9 @@
                 return '<span class="badge badge-witness">' + esc(name) + '</span>';
             }
             if (name.indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1) {
-                return '<span class="badge badge-xmas"><span class="badge-txt">' + esc(name) + '</span></span>';
+                var xmStars = name.match(/★{1,3}/);
+                var xmCount = xmStars ? Math.min(3, xmStars[0].length) : 1;
+                return '<span class="badge badge-xmas"><span class="badge-txt">🎄初雪之约</span><span class="title-stars" aria-label="' + xmCount + ' 星">' + '★'.repeat(xmCount) + '</span></span>';
             }
             for (var i = 0; i < FEST_BADGES.length; i++) {
                 if (FEST_BADGES[i][0].test(name)) {
@@ -4323,7 +4326,7 @@
             { name: '🍍StarsPro', desc: '第一份支持。赞赏任意金额，名字旁便亮起第一抹金色。' },
             { name: '🍍Stars++', desc: '并肩同行。赞赏五元及以上，光泽进阶为钻石。' },
             { name: '自定义七彩称号', desc: '亲手写下自己的名字。十元及以上，可指定专属文字。' },
-            { name: '🎄初雪之约', desc: '圣诞限定。只在圣诞节活动期间发放，活动结束就不能再拿，平时无法申请。' },
+            { name: '🎄初雪之约', desc: '圣诞限定。首次完成圣诞活动获得 1 星；第二、第三年再次完成活动并登记，头衔会自动升到 2 星、3 星（满级 3 星，对应初中三年）。' },
             { name: '🎃不给糖就捣蛋！', desc: '万圣节限定。只在万圣节活动期间发放，拿到后自动解锁万圣节主题和会飞的小幽灵。' },
             { name: '🧧新春同庆', desc: '春节限定。只在春节活动期间发放，拿到后自动解锁春节主题。' },
             { name: '🏮灯宵团圆', desc: '元宵节限定。只在元宵节活动期间发放，拿到后自动解锁元宵节主题。' },
@@ -4363,6 +4366,10 @@
                 if (t.name === '自定义七彩称号') {
                     has = custom.length > 0;
                     if (has) preview = custom[0];
+                } else if (t.name === '🎄初雪之约') {
+                    var xmasOwned = owned.filter(function (x) { return /初雪|圣诞/.test(String(x)); });
+                    has = xmasOwned.length > 0;
+                    preview = has ? xmasOwned[0] : '🎄初雪之约 ★';
                 } else {
                     has = owned.indexOf(t.name) !== -1;
                 }

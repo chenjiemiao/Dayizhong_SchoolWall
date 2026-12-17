@@ -71,3 +71,21 @@ alter table public.xmas_game_scores enable row level security;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on table public.xmas_game_scores to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+
+-- ============================================================
+-- v23：初雪之约头衔星级（1–3 星）
+-- ============================================================
+
+
+create table if not exists public.xmas_title_stars (
+  username   text primary key,
+  stars      int  not null default 1,
+  last_year  int  not null,
+  updated_at bigint
+);
+
+alter table public.xmas_title_stars enable row level security;
+
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.xmas_title_stars to service_role;
