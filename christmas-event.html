@@ -654,10 +654,8 @@ function loadUser() {
   if (DEV && !user) user = { username: 'devtester', nickname: '测试同学' };
 }
 function xmasTitleStars(t) {
-  const s = String(t || '');
-  if (s.indexOf('初雪') === -1 && s.indexOf('圣诞') === -1) return 0;
-  const m = s.match(/★{1,3}/);
-  return m ? Math.min(3, m[0].length) : 1;
+  const m = String(t || '').trim().match(/^(?:🎄)?(?:初雪之约|圣诞限定)\s*(★{1,3})?$/);
+  return m ? (m[1] ? Math.min(3, m[1].length) : 1) : 0;
 }
 function userXmasStars() {
   const list = (user && Array.isArray(user.titles)) ? user.titles : [];
@@ -676,8 +674,8 @@ function renderXmasBadge() {
   if (hint) {
     if (ownedStars > 0) {
       hint.textContent = ownedStars >= 3
-        ? '你已有「初雪之约」3 星（满级）；今年再完成活动，继续保留 3 星。'
-        : '你已有「初雪之约」' + ownedStars + ' 星；今年再完成活动并登记，会升到 ' + (ownedStars + 1) + ' 星。';
+        ? '你已有「初雪之约」3 星（满级）；下一年度再完成活动，继续保留 3 星。'
+        : '你已有「初雪之约」' + ownedStars + ' 星；下一年度的圣诞活动再完成并登记，会升到 ' + (ownedStars + 1) + ' 星（同一年度不重复加星）。';
     } else {
       hint.textContent = '首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星，对应初中三年）。';
     }
@@ -711,6 +709,22 @@ function loadProgress() {
     }
   } catch (e) {}
   ORDER.forEach(function (k) { if (progress.stamps[k] !== true) delete progress.stamps[k]; });
+  // 未登录时赢过翻翻乐，登录后把记忆雪章带过来，避免登录一下章就没了
+  if (user && !DEV && progress.stamps.game !== true) {
+    try {
+      const guestKey = STORE_PREFIX + 'guest';
+      const g = JSON.parse(localStorage.getItem(guestKey) || 'null');
+      if (g && g.stamps && g.stamps.game === true) {
+        progress.stamps.game = true;
+        const gb = Number(g.gameBest) || 0;
+        if (gb > 0 && (!progress.gameBest || gb < progress.gameBest)) progress.gameBest = gb;
+        saveProgress();
+        delete g.stamps.game;
+        if (Object.keys(g.stamps).length) localStorage.setItem(guestKey, JSON.stringify(g));
+        else localStorage.removeItem(guestKey);
+      }
+    } catch (e) {}
+  }
 }
 function saveProgress() {
   try { localStorage.setItem(storageKey(), JSON.stringify(progress)); } catch (e) {}
@@ -826,8 +840,15 @@ function apiFailMessage(res, fallback) {
 async function fetchMyWishPost() {
   const res = await api('wall', {});
   if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取许愿帖失败'));
-  const posts = res.data || [];
-  return findByCreated(posts);
+  const hit = findByCreated(res.data || []);
+  if (hit) return hit;
+  // 墙主页只返回最新 50 条，许愿帖被新帖挤出时再查一次自己的帖子
+  if (!localStorage.getItem('wall_token')) return null;
+  try {
+    const mine = await api('myPosts', {});
+    if (mine && mine.code === 200) return findByCreated(mine.data || []);
+  } catch (e) {}
+  return null;
 }
 
 /* ================= 任务操作 ================= */
@@ -1044,7 +1065,7 @@ function showClaimModal() {
   const curStars = userXmasStars();
   const nextStars = curStars > 0 ? Math.min(3, curStars + 1) : 1;
   const starLine = curStars > 0
-    ? (curStars >= 3 ? '你已有 3 星满级「初雪之约」，这次继续保留 3 星。' : '你已有 ' + curStars + ' 星「初雪之约」，本次登记后会升到 ' + nextStars + ' 星。')
+    ? (curStars >= 3 ? '你已有 3 星满级「初雪之约」，这次继续保留 3 星。' : '你已有 ' + curStars + ' 星「初雪之约」；如果这是下一年度的登记，会升到 ' + nextStars + ' 星（同一年度不重复加星）。')
     : '首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星）。';
   $('claim-body').innerHTML =
     '<p>你的 6 枚雪章已经全部集齐，圣诞树已被点亮！</p>'
@@ -1239,14 +1260,17 @@ function queuePendingScore(timeMs, moves) {
 function clearPendingScore() {
   try { localStorage.removeItem(pendingScoreKey()); } catch (e) {}
 }
+let pendingFlush = null;
 function flushPendingScore() {
-  if (DEV || !user || getPhase() !== 'live' || !localStorage.getItem('wall_token')) return;
+  if (DEV || !user || getPhase() !== 'live' || !localStorage.getItem('wall_token')) return Promise.resolve();
   let pending = null;
   try { pending = JSON.parse(localStorage.getItem(pendingScoreKey()) || 'null'); } catch (e) {}
-  if (!pending || !pending.timeMs || !pending.moves) return;
-  api('xmasScoreSubmit', { timeMs: pending.timeMs, moves: pending.moves }).then(function (res) {
+  if (!pending || !pending.timeMs || !pending.moves) return Promise.resolve();
+  if (pendingFlush) return pendingFlush;
+  pendingFlush = api('xmasScoreSubmit', { timeMs: pending.timeMs, moves: pending.moves }).then(function (res) {
     if (res && res.code === 200) clearPendingScore();
-  }).catch(function () {});
+  }).catch(function () {}).then(function () { pendingFlush = null; });
+  return pendingFlush;
 }
 async function submitGameScore(timeMs, moves) {
   if (DEV || !user || getPhase() !== 'live') return;
@@ -1345,8 +1369,8 @@ function closeRank() {
 async function loadRank() {
   const listEl = $('rank-list'), meEl = $('rank-me');
   if (DEV) { renderRankSample(); return; }
-  flushPendingScore();
   const req = ++rankReqId;
+  await flushPendingScore();
   listEl.innerHTML = '<p class="rank-empty">正在读取排行榜…</p>';
   meEl.innerHTML = '';
   try {
