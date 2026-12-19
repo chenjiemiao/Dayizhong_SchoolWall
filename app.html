@@ -1141,6 +1141,33 @@
             .board-cell { padding: 10px 10px; }
             .hero h1 { font-size: 20px; }
         }
+        /* ===== 手机端底部导航 ===== */
+        .mobile-nav { display: none; }
+        @media (max-width: 720px) {
+            .mobile-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+                display: flex; align-items: stretch; justify-content: space-around;
+                padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+                background: var(--panel-bg); border-top: 1px solid var(--border-color);
+                box-shadow: 0 -8px 24px rgba(0,0,0,.35); }
+            .mnav-item { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text-muted);
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+                padding: 4px 0 2px; font-size: 10.5px; font-family: inherit; line-height: 1.2;
+                cursor: pointer; -webkit-tap-highlight-color: transparent; }
+            .mnav-ico { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+            .mnav-item.is-active { color: var(--accent-color); font-weight: 700; }
+            .mnav-pub { flex: 0 0 62px; }
+            .mnav-pub-circle { width: 44px; height: 44px; margin-top: -18px; margin-bottom: 1px; border-radius: 50%;
+                display: flex; align-items: center; justify-content: center;
+                background: var(--accent-color); color: #fff; border: 3px solid var(--panel-bg);
+                box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+            .mnav-pub:active .mnav-pub-circle { transform: scale(.94); }
+            /* 给底部导航让位，避免悬浮按钮和内容被挡住 */
+            .container, .page-layout { padding-bottom: 156px !important; }
+            .side-actions { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+            .help-btn { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+            .media-hint { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+            .wall-hint { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+        }
         /* 手机端顶栏与浮层：一行放下，提示收成圆形 */
         @media (max-width: 720px) {
             .header { padding: 10px 12px; gap: 8px; }
@@ -2081,6 +2108,14 @@
             .dm-scroll { padding-left: calc((100vw - 760px) / 2); padding-right: calc((100vw - 760px) / 2); }
             .dm-msg { font-size: 14px; }
         }
+        /* 底部导航的最终覆盖：保证不会被前面旧的手机端规则压回底部 */
+        @media (max-width: 720px) {
+            .side-actions { right: 8px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; gap: 6px; }
+            .help-btn { left: 10px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }
+            .media-hint { bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important; }
+            .wall-hint { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+            .container, .page-layout { padding-bottom: 156px !important; }
+        }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
 <link rel="icon" href="./images/icon-192.png">
@@ -2742,6 +2777,23 @@
         <button class="side-btn" id="theme-toggle" onclick="toggleTheme()" title="主题">🌙</button>
         <div class="music-btn" id="music-toggle" onclick="toggleMusic()" title="音乐">🔇</div>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="底部导航">
+        <button class="mnav-item is-active" data-mnav="home" type="button" onclick="mobileNavTo('new')">
+            <span class="mnav-ico ico-btn" data-icon="home" data-size="20"></span><span>首页</span>
+        </button>
+        <button class="mnav-item" data-mnav="hot" type="button" onclick="mobileNavTo('hot')">
+            <span class="mnav-ico ico-btn" data-icon="flame" data-size="20"></span><span>热门</span>
+        </button>
+        <button class="mnav-item mnav-pub" type="button" onclick="openPublish()" aria-label="发帖">
+            <span class="mnav-pub-circle"><span class="ico-btn" data-icon="pen" data-size="20"></span></span><span>发帖</span>
+        </button>
+        <button class="mnav-item" data-mnav="collections" type="button" onclick="mobileNavTo('collections')">
+            <span class="mnav-ico ico-btn" data-icon="star" data-size="20"></span><span>收藏</span>
+        </button>
+        <button class="mnav-item" data-mnav="me" type="button" onclick="syncMobileNav('me');openProfile()">
+            <span class="mnav-ico ico-btn" data-icon="user" data-size="20"></span><span>我的</span>
+        </button>
+    </nav>
     <audio id="bgm" loop preload="none"
         src="https://syxpvkhmkvpenogatwkd.supabase.co/storage/v1/object/public/media/bgm.m4a"></audio>
     <div id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src=""></div>
@@ -3471,6 +3523,7 @@
         }
 
         const APP_ICONS = {
+            .home:       '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
             star:      '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/>',
             notice:    '<path d="M3 11l18-8v18l-18-8z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
             chat:      '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
@@ -3597,6 +3650,26 @@
         let collectionData = null;
         let currentTrendScope = 'week'; // week | month | all
 
+        function syncMobileNav(key) {
+            var nav = document.getElementById('mobile-nav');
+            if (!nav) return;
+            nav.querySelectorAll('.mnav-item[data-mnav]').forEach(function (b) {
+                b.classList.toggle('is-active', b.getAttribute('data-mnav') === key);
+            });
+        }
+
+        function mobileNavTo(tab) {
+            if (tab === 'new') {
+                if (feedTab === 'new' && currentFilter === '全部') { syncMobileNav('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                else { setFeedTab('new'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                return;
+            }
+            if (tab === 'hot' || tab === 'collections') {
+                if (feedTab === tab) { syncMobileNav(tab === 'hot' ? 'hot' : 'collections'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+                setFeedTab(tab);
+            }
+        }
+
         async function setFeedTab(tab) {
             if (tab === 'following') {
                 if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }
@@ -3619,6 +3692,7 @@
             document.querySelectorAll('#feed-tabs button').forEach(function (b) {
                 b.classList.toggle('is-active', b.getAttribute('data-tab') === tab);
             });
+            syncMobileNav(tab === 'new' ? 'home' : (tab === 'hot' || tab === 'collections' ? tab : ''));
             renderPosts();
         }
 
@@ -4302,6 +4376,7 @@
         function closeProfile() {
             document.getElementById('profile-overlay').classList.remove('active');
             document.body.style.overflow = 'auto';
+            syncMobileNav(feedTab === 'new' ? 'home' : (feedTab === 'hot' || feedTab === 'collections' ? feedTab : ''));
         }
 
         let profileUser = '';
