@@ -2125,7 +2125,10 @@
     <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
         <h1 style="color: var(--accent-color); font-size: 24px; margin-bottom: 10px;">🍍 达一中 · 内部空间</h1>
         <p style="color: var(--text-muted); margin-bottom: 30px;">请输入本期内部暗号</p>
-        <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" style="width: 100%; max-width: 420px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; margin-bottom: 15px; outline: none; font-size: 14px;">
+        <div style="display:flex; gap:8px; width:100%; max-width:420px; margin-bottom:15px; align-items:stretch;">
+            <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入或粘贴暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" onpaste="handleGatePaste(event)" style="flex:1; min-width:0; width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; outline: none; font-size: 14px; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;">
+            <button type="button" id="gate-paste-btn" onclick="pasteGate()" title="从剪贴板粘贴暗号" style="flex:0 0 auto; padding:0 14px; border-radius:8px; border:1px solid var(--border-color); background:var(--panel-bg); color:var(--text-main); font-size:13px; cursor:pointer; white-space:nowrap;">📋 粘贴</button>
+        </div>
         <button id="gate-btn" onclick="checkPassword()" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: none; background: var(--accent-color); color: #fff; font-weight: bold; cursor: pointer; transition:.2s;">进 入</button>
         <p id="gate-error" style="color: #ff5252; font-size: 14px; margin-top: 15px; display: none;">暗号错误，请重试！</p>
     </div>
@@ -4149,6 +4152,44 @@
                     showGate('网络不太稳，请重新输入暗号');
                 }
             });
+        }
+        // 暗号输入框支持复制/粘贴（右键、Ctrl+V、手机长按、以及“粘贴”按钮）
+        function insertGateText(text) {
+            var el = document.getElementById('gate-input');
+            if (!el) return;
+            text = String(text || '').replace(/[\r\n]+/g, ' ').replace(/^\s+|\s+$/g, '');
+            if (!text) return;
+            var start = (typeof el.selectionStart === 'number') ? el.selectionStart : el.value.length;
+            var end = (typeof el.selectionEnd === 'number') ? el.selectionEnd : el.value.length;
+            var next = (el.value.slice(0, start) + text + el.value.slice(end)).slice(0, 200);
+            el.value = next;
+            var pos = Math.min(start + text.length, next.length);
+            el.focus();
+            try { el.setSelectionRange(pos, pos); } catch (e) {}
+        }
+        function handleGatePaste(e) {
+            var cd = e.clipboardData || window.clipboardData;
+            if (!cd) return;
+            var text = '';
+            try { text = cd.getData('text') || cd.getData('Text') || ''; } catch (err) {}
+            if (!text) return;
+            e.preventDefault();
+            insertGateText(text);
+        }
+        function pasteGate() {
+            var el = document.getElementById('gate-input');
+            var hint = document.getElementById('gate-error');
+            function manual() {
+                if (el) el.focus();
+                if (hint) { hint.textContent = '请长按输入框选“粘贴”，或按 Ctrl+V'; hint.style.display = 'block'; }
+            }
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                navigator.clipboard.readText().then(function (t) {
+                    if (t && t.trim()) { insertGateText(t); if (hint) hint.style.display = 'none'; }
+                    else manual();
+                }).catch(manual);
+            } else { manual(); }
+        }
         }        async function checkPassword() {
             const input = document.getElementById('gate-input').value.trim();
             const errorMsg = document.getElementById('gate-error');
