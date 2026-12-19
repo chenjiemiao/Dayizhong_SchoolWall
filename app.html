@@ -2426,7 +2426,7 @@
         <div class="feed-head">
             <div class="feed-tabs" id="feed-tabs">
                 <button class="is-active" data-tab="new" onclick="setFeedTab('new')">最新</button>
-                <button data-tab="hot" onclick="setFeedTab('hot')">热门</button>
+                <button data-tab="dm" onclick="openMessages('dm')">私信</button>
                 <button data-tab="following" onclick="setFeedTab('following')">关注</button>
                 <button data-tab="collections" onclick="setFeedTab('collections')">收藏</button>
             </div>
@@ -2781,8 +2781,8 @@
         <button class="mnav-item is-active" data-mnav="home" type="button" onclick="mobileNavTo('new')">
             <span class="mnav-ico ico-btn" data-icon="home" data-size="20"></span><span>首页</span>
         </button>
-        <button class="mnav-item" data-mnav="hot" type="button" onclick="mobileNavTo('hot')">
-            <span class="mnav-ico ico-btn" data-icon="flame" data-size="20"></span><span>热门</span>
+        <button class="mnav-item" data-mnav="dm" type="button" onclick="openMessages('dm')">
+            <span class="mnav-ico ico-btn" data-icon="mail" data-size="20"></span><span>私信</span>
         </button>
         <button class="mnav-item mnav-pub" type="button" onclick="openPublish()" aria-label="发帖">
             <span class="mnav-pub-circle"><span class="ico-btn" data-icon="pen" data-size="20"></span></span><span>发帖</span>
