@@ -2861,10 +2861,15 @@
         const AVATAR_FB = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjUwIiB5PSI3MiIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPvCfjY08L3RleHQ+PC9zdmc+';
         window.__AVATAR_FB = AVATAR_FB;
 
+        // 头像现在存在 images 表里，accounts.avatar 存的是 16 位十六进制图片 ID
+        function isAvatarId(v) {
+            return /^[0-9a-f]{16}$/i.test(String(v == null ? '' : v).trim());
+        }
         // 判断一个头像值是否可用：空值、非 data 开头、base64 被截断都算坏
         function avatarOk(src) {
             const s = String(src == null ? '' : src).trim();
             if (!s) return false;
+            if (isAvatarId(s)) return true;
             if (s.indexOf('data:image/') === 0) {
                 const comma = s.indexOf(',');
                 if (comma < 0) return false;
@@ -2878,9 +2883,11 @@
             return false;
         }
 
-        // 统一的头像地址：坏的一律换成菠萝
+        // 统一的头像地址：ID 转成图片接口地址，坏的一律换成菠萝
         function avatarSrc(src) {
-            return avatarOk(src) ? src : AVATAR_FB;
+            const s = String(src == null ? '' : src).trim();
+            if (isAvatarId(s)) return API_ROOT + '?action=avatar&id=' + encodeURIComponent(s);
+            return avatarOk(s) ? s : AVATAR_FB;
         }
         window.__avatarSrc = avatarSrc;
 
@@ -4427,7 +4434,7 @@
             var owned = (pfMe && pfMe.frames) || [];
             box.innerHTML = FRAME_CODEX.map(function (f) {
                 var has = owned.indexOf(f.id) !== -1;
-                var src = esc((pfMe && pfMe.avatar) || PF_DEFAULT_AVATAR);
+                var src = esc(pfMe && pfMe.avatar ? avatarSrc(pfMe.avatar) : PF_DEFAULT_AVATAR);
                 var demo = f.id === 'xmas'
                     ? '<span class="ring ring-xmas ring-lg"><img class="pf-avatar" src="' + src + '" alt=""></span>'
                     : '<img class="pf-avatar frame-' + f.id + '" src="' + src + '" alt="">';
@@ -4609,7 +4616,7 @@
                 if (!list.length) { box.innerHTML = '<div class="pf-empty">黑名单是空的</div>'; return; }
                 box.innerHTML = list.map(function (x) {
                     const av = x.avatar
-                        ? '<img src="' + esc(x.avatar) + '" style="width:34px;height:34px;border-radius:50%;object-fit:cover">'
+                        ? '<img src="' + esc(avatarSrc(x.avatar)) + '" style="width:34px;height:34px;border-radius:50%;object-fit:cover" onerror="this.onerror=null;this.src=window.__AVATAR_FB">'
                         : '<div style="width:34px;height:34px;border-radius:50%;background:#2a2a2a;display:flex;align-items:center;justify-content:center">🍍</div>';
                     return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #2a2a2a">' +
                         av +
@@ -4922,7 +4929,7 @@
                 return;
             }
             pfMe.avatar = saved;
-            document.getElementById('pf-avatar').src = saved;
+            document.getElementById('pf-avatar').src = avatarSrc(saved);
             msg.textContent = '已保存';
             msg.className = 'pf-msg ok';
             try {
@@ -5430,92 +5437,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
