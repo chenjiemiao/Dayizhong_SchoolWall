@@ -230,6 +230,11 @@
         @keyframes ring-snow { from { background-position: 0 0; } to { background-position: 13px 68px; } }
         .detail-author { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
         .detail-author-info { flex: 1; min-width: 0; }
+        .detail-follow-btn { flex: 0 0 auto; margin-left: auto; padding: 6px 14px; border-radius: 999px;
+            border: 1px solid var(--accent-color); background: transparent; color: var(--accent-color);
+            font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .18s; }
+        .detail-follow-btn.on { background: var(--accent-color); color: #fff; }
+        .detail-follow-btn:disabled { opacity: .6; cursor: default; }
         .detail-author-info .author-name { line-height: 1.9; overflow-wrap: anywhere; }
         .author-name-lg { font-size: 18px; }
         .post-meta { font-size: 12px; color: var(--text-muted); }
@@ -3265,6 +3270,7 @@
                         <div class="author-name author-name-lg">@${esc(post.author)}${utag(post.author_tag)}${titlesHtml(post)}${daysBadge(post.author_days)}</div>
                         <div class="post-meta">${fmtTime(post.created_at, post.date)} · ${post.category}${post.class_name ? ' · ' + esc(post.class_name) : ''} · 👁 <span id="view-num">${post.views || 0}</span></div>
                     </div>
+                    ${(post.created_by && !canDelete) ? '<button class="detail-follow-btn" id="detail-follow-btn" data-username="' + encodeURIComponent(post.created_by) + '" onclick="toggleDetailFollow()">+ 关注</button>' : ''}
                 </div>
                 <div class="detail-content">${contentHtml}</div>
                 ${tagsHtml(post)}
@@ -3291,8 +3297,57 @@
 
             overlay.classList.add('active');
             if (typeof hydrateIcons === 'function') hydrateIcons();
+            if (post.created_by && !canDelete) initDetailFollow(post.created_by);
             loadComments(post._id);
             bumpViews(post._id, post);
+        }
+
+        // 帖子详情页直接关注作者：打开时查询是否已关注，点击切换关注状态
+        async function initDetailFollow(username) {
+            const btn = document.getElementById('detail-follow-btn');
+            if (!btn || !username || !localStorage.getItem('wall_token')) return;
+            try {
+                const token = localStorage.getItem('wall_token');
+                const r = await fetch(API_ROOT + '?action=publicProfile', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, token })
+                });
+                const d = await r.json();
+                if (document.getElementById('detail-follow-btn') !== btn) return;
+                if (d.code === 200 && d.is_me) { btn.style.display = 'none'; return; }
+                if (d.code === 200) {
+                    btn.classList.toggle('on', !!d.is_following);
+                    btn.textContent = d.is_following ? '已关注' : '+ 关注';
+                }
+            } catch (e) {}
+        }
+
+        async function toggleDetailFollow() {
+            const btn = document.getElementById('detail-follow-btn');
+            if (!btn) return;
+            const username = decodeURIComponent(btn.getAttribute('data-username') || '');
+            if (!username) return;
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能关注'); return; }
+            btn.disabled = true;
+            try {
+                const res = await pfApi('toggleFollow', { username });
+                if (res.code !== 200) { alert(res.message || '操作失败'); return; }
+                btn.classList.toggle('on', !!res.following);
+                btn.textContent = res.following ? '已关注' : '+ 关注';
+                followingData = null;
+                // 如果作者主页刚好在后台开着，同步它的关注按钮和粉丝数
+                if (currentFollowTarget === username) {
+                    const fb = document.getElementById('u-follow');
+                    if (fb) { fb.classList.toggle('on', !!res.following); fb.textContent = res.following ? '已关注' : '+ 关注'; }
+                    const fers = document.getElementById('u-followers');
+                    if (fers) fers.textContent = res.followers || 0;
+                }
+            } catch (e) {
+                alert('网络出错，稍后再试');
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         async function reportPost(id) {
@@ -4392,7 +4447,7 @@
                 const r = await fetch(API_ROOT + '?action=publicProfile', {
                     method: 'POST',
                     headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username })
+                    body: JSON.stringify({ username, token: localStorage.getItem('wall_token') || '' })
                 });
                 const d = await r.json();
                 if (d.code !== 200) { box.textContent = d.message || '加载失败'; return; }
