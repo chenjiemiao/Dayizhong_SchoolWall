@@ -2393,6 +2393,7 @@
                 <button class="is-active" data-tab="new" onclick="setFeedTab('new')">最新</button>
                 <button data-tab="hot" onclick="setFeedTab('hot')">热门</button>
                 <button data-tab="following" onclick="setFeedTab('following')">关注</button>
+                <button data-tab="collections" onclick="setFeedTab('collections')">收藏</button>
             </div>
             <div class="feed-right">
                 <span class="feed-count" id="feed-count"></span>
@@ -3077,7 +3078,8 @@
             window.__feedRendered = true;
             container.innerHTML = '';
             
-            let list = (feedTab === 'following' && followingData) ? followingData.slice() : wallData.slice();
+            let list = feedTab === 'following' && followingData ? followingData.slice()
+                : (feedTab === 'collections' && collectionData ? collectionData.slice() : wallData.slice());
             if (feedTab === 'hot') {
                 list.sort(function (a, b) { return (b.likes || []).length - (a.likes || []).length; });
             }
@@ -3106,13 +3108,16 @@
 
             if (!list.length) {
                 container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">' +
-                    (activeTag ? '没有挂了「' + esc(activeTag) + '」标签的帖子' : (searchQuery ? '搜不到相关内容，换个词试试' : '还没有帖子哦~')) + '</div>';
+                    (feedTab === 'collections' ? '还没有收藏的帖子，在帖子详情里点「收藏」就会出现在这里' :
+                    (activeTag ? '没有挂了「' + esc(activeTag) + '」标签的帖子' : (searchQuery ? '搜不到相关内容，换个词试试' : '还没有帖子哦~'))) + '</div>';
                 return;
             }
 
             let sortedData;
             if (feedTab === 'hot') {
                 sortedData = list.slice();
+            } else if (feedTab === 'collections') {
+                sortedData = list.slice(); // 按收藏时间倒序，保持收藏时的顺序
             } else {
                 sortedData = list.slice().sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
             }
@@ -3155,7 +3160,9 @@
         // 打开详情页
         // ==========================================
         async function openDetail(id) {
-            const post = wallData.find(p => p.id === id);
+            const post = wallData.find(p => p.id === id)
+                || (collectionData || []).find(p => p.id === id)
+                || (followingData || []).find(p => p.id === id);
             if (!post) return;
             currentPostId = id;
 
@@ -3213,7 +3220,7 @@
                     <button class="like-btn ${post.liked ? 'liked' : ''}" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
                         <span class="ico-btn" data-icon="heart"></span>${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
                     </button>
-                    <button class="like-btn" id="collect-btn" onclick="toggleCollect('${post._id}')"><span class="ico-btn" data-icon="star"></span><span class="btn-txt">收藏</span></button>
+                    <button class="like-btn ${post.collected ? 'liked' : ''}" id="collect-btn" onclick="toggleCollect('${post._id}')"><span class="ico-btn" data-icon="star"></span><span class="btn-txt">${post.collected ? '已收藏' : '收藏'}</span></button>
                     <button class="like-btn" onclick="sharePost('${post._id}')"><span class="ico-btn" data-icon="share"></span>分享</button>
                     ${canDelete ? '<button class="like-btn" onclick="editOwnPost(\'' + post._id + '\')"><span class="ico-btn" data-icon="pen"></span>编辑</button>' : ''}
                     <button class="like-btn" onclick="reportPost('${post._id}')"><span class="ico-btn" data-icon="flag"></span>举报</button>
@@ -3386,6 +3393,15 @@
                 if (d.code === 200) {
                     const btn = document.getElementById('collect-btn');
                     if (btn) { btn.classList.toggle('liked', !!d.collected); btn.innerHTML = '<span class="ico-btn">' + svgIcon('star', 16) + '</span><span class="btn-txt">' + (d.collected ? '已收藏' : '收藏') + '</span>'; }
+                    // 同步本地列表与收藏列表，取消收藏后立刻从「收藏」页移除
+                    [wallData, followingData, collectionData].forEach(function (arr) {
+                        if (!arr) return;
+                        arr.forEach(function (p) { if (p && (p.id === postId || p._id === postId)) p.collected = !!d.collected; });
+                    });
+                    if (!d.collected && collectionData) {
+                        collectionData = collectionData.filter(function (p) { return p && p.id !== postId && p._id !== postId; });
+                    }
+                    if (feedTab === 'collections') renderPosts();
                     showHint(d.message || '');
                 } else alert(d.message || '操作失败');
             } catch (e) { alert('网络请求失败'); }
@@ -3578,6 +3594,7 @@
 
         let feedTab = 'new';
         let followingData = null;
+        let collectionData = null;
         let currentTrendScope = 'week'; // week | month | all
 
         async function setFeedTab(tab) {
@@ -3586,7 +3603,19 @@
                 const ok = await loadFollowingFeed();
                 if (!ok) return;
             }
+            if (tab === 'collections') {
+                if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }
+                const ok = await loadCollections();
+                if (!ok) return;
+            }
             feedTab = tab;
+            // 切换动态 tab 时回到「全部」板块，避免沿用之前选中的板块导致列表空白
+            if (currentFilter !== '全部') {
+                currentFilter = '全部';
+                document.querySelectorAll('.filter-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-filter') === '全部');
+                });
+            }
             document.querySelectorAll('#feed-tabs button').forEach(function (b) {
                 b.classList.toggle('is-active', b.getAttribute('data-tab') === tab);
             });
@@ -3600,6 +3629,16 @@
                 return false;
             }
             followingData = res.data || [];
+            return true;
+        }
+
+        async function loadCollections() {
+            const res = await pfApi('myCollections');
+            if (res.code !== 200) {
+                showWallHint(res.message || '收藏列表加载失败');
+                return false;
+            }
+            collectionData = (res.data || []).map(function (p) { p.collected = true; return p; });
             return true;
         }
 
