@@ -2211,7 +2211,7 @@
         body.v11-retro .v11-header { display: flex; }
         body.v11-retro .v11-filterbar { display: flex; }
         #time-overlay.v11-retro { background: transparent; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; border-radius: 0; padding: 0; }
-        #time-overlay.v11-retro .time-v11-logo { display: block; }
+        #time-overlay.v11-retro .time-v11-logo { display: none; }
         #time-overlay.v11-retro .time-body { max-width: 800px; margin: 0 auto; padding: 20px 20px 100px; }
         #time-overlay.v11-retro .time-title { color: #ff7675; font-size: 18px; font-weight: bold; margin: 0 0 6px; }
         #time-overlay.v11-retro .time-sub { color: #aaa; font-size: 13px; }
@@ -2647,7 +2647,6 @@
                             <button class="v11-btn" onclick="openNotices()" style="margin-right:8px;">🔔</button>
                             <button class="v11-btn" onclick="openCheckin()" style="margin-right:8px;">📅 签到</button>
                             <button class="v11-btn" onclick="openProfile()">👤 登录</button>
-                            <button class="v11-btn v11-back-new" onclick="pickBoard('全部')">返回新版</button>
                         </div>
                     </header>
                     <div class="time-body">
@@ -2666,7 +2665,6 @@
                             <button class="v11-filter" onclick="pickV11Cat('挂人避雷', this)">⚠️ 挂人避雷</button>
                             <button class="v11-filter" onclick="pickV11Cat('约稿专区', this)">🎨 约稿专区</button>
                             <button class="v11-filter" onclick="pickV11Cat('二手市场', this)">🛒 二手市场</button>
-                            <button class="v11-filter" onclick="pickV11Cat('名人堂', this)">🏆 名人堂</button>
                         </div>
                         <h2 class="time-title" id="time-title">🕰 时光机</h2>
                         <p class="time-sub" id="time-sub">先在左上角选年份，再选月份，翻翻那个月的校园墙帖子。</p>
