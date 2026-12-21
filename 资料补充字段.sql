@@ -47,3 +47,17 @@ CREATE TABLE IF NOT EXISTS monthly_reports (
   summary jsonb DEFAULT '{}'::jsonb,
   created_at bigint NOT NULL
 );
+
+-- 安全加固：限流计数表（参考旧 CloudBase 方案）
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key text PRIMARY KEY,
+  count int DEFAULT 0,
+  reset bigint DEFAULT 0
+);
+-- 验证码表（若还没有则补上）
+CREATE TABLE IF NOT EXISTS captchas (
+  id text PRIMARY KEY,
+  answer text,
+  exp bigint,
+  created_at bigint
+);
