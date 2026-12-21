@@ -4482,7 +4482,8 @@
                 const res = await pfApi('me');
                 if (res && res.code === 200 && res.user) {
                     pfMe = res.user;
-                    if (!res.user.birthday || !res.user.school_section) showProfileExtraModal(res.user);
+                    // 旧版后端还没返回这两个字段时先不弹窗，避免保存接口未部署导致弹窗关不掉
+                    if (('birthday' in res.user) && (!res.user.birthday || !res.user.school_section)) showProfileExtraModal(res.user);
                 }
             } catch (e) {}
         }
