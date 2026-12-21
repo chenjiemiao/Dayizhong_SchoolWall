@@ -2162,10 +2162,12 @@
         .poll-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
         .post-poll-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px;
             color: var(--accent-color); border: 1px solid rgba(232,98,107,.35); }
-        /* 时光机 */
-        #time-overlay { position: fixed; inset: 0; z-index: 190; background: var(--bg-color); display: none; flex-direction: column; overflow: hidden; }
-        #time-overlay.active { display: flex; }
-        .time-body { flex: 1; overflow-y: auto; padding: 0 16px 120px; max-width: 860px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+        /* 时光机（板块广场内联板块，不再单独全屏一面） */
+        #time-overlay { display: none; width: 100%; background: transparent; }
+        #time-overlay.active { display: block; }
+        .time-body { padding: 4px 0 80px; max-width: none; width: 100%; box-sizing: border-box; }
+        .time-inline-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .time-back-btn { padding: 6px 12px; font-size: 12.5px; }
         .time-title { margin: 6px 0 4px; font-size: 22px; color: var(--text-main); }
         .time-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--text-muted); }
         .time-years { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
@@ -2192,10 +2194,9 @@
         body.v11-retro .bg-media, body.v11-retro .xmas-bokeh, body.v11-retro .xmas-fall, body.v11-retro .fest-fall,
         body.v11-retro .xmas-gutter, body.v11-retro .countdown-strip, body.v11-retro .xmas-event-banner,
         body.v11-retro #mobile-nav, body.v11-retro .music-btn, body.v11-retro #media-hint { display: none !important; }
-        #time-overlay.v11-retro { background: #121212; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        #time-overlay.v11-retro .detail-header { background: rgba(18,18,18,.9); border-bottom: 1px solid #333; box-shadow: 0 4px 20px rgba(0,0,0,.5); backdrop-filter: blur(10px); }
+        #time-overlay.v11-retro { background: #121212; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; border-radius: 12px; padding: 4px 16px; box-sizing: border-box; }
         #time-overlay.v11-retro .time-v11-logo { display: block; }
-        #time-overlay.v11-retro .time-body { max-width: 800px; padding: 20px 20px 100px; }
+        #time-overlay.v11-retro .time-body { max-width: 800px; margin: 0 auto; padding: 16px 4px 60px; }
         #time-overlay.v11-retro .time-title { color: #ff7675; font-size: 18px; font-weight: bold; margin: 0 0 6px; }
         #time-overlay.v11-retro .time-sub { color: #aaa; font-size: 13px; }
         #time-overlay.v11-retro .time-year-btn, #time-overlay.v11-retro .time-month-btn { background: rgba(30,30,30,.85); border: 1px solid #333; color: #aaa; border-radius: 20px; }
@@ -2618,9 +2619,39 @@
             <button class="filter-btn" data-filter="约稿专区">🎨 约稿专区</button>
             <button class="filter-btn" data-filter="二手市场">🛒 二手市场</button>
             <button class="filter-btn" data-filter="名人堂">🏆 名人堂</button>
+            <button class="filter-btn" data-filter="时光机">🕰 时光机</button>
         </div>
         <div class="page-layout">
             <div class="main-col">
+                <div id="time-overlay">
+                    <div class="time-body">
+                        <div class="time-inline-head">
+                            <button class="back-btn time-back-btn" onclick="pickBoard('全部')">⬅ 返回全部</button>
+                            <div class="time-v11-logo" id="time-v11-logo">达一中 · 校园墙 v1.8</div>
+                        </div>
+                        <h2 class="time-title" id="time-title">🕰 时光机</h2>
+                        <p class="time-sub" id="time-sub">先在左上角选年份，再选月份，翻翻那个月的校园墙帖子。</p>
+                        <div class="time-picker">
+                            <div class="time-picker-row">
+                                <span class="time-picker-label">年份</span>
+                                <div class="time-years" id="time-years"></div>
+                            </div>
+                            <div class="time-picker-row">
+                                <span class="time-picker-label">月份</span>
+                                <div class="time-months" id="time-months"></div>
+                            </div>
+                        </div>
+                        <div class="time-retro-banner" id="time-retro-banner">📼 回到 2026 年 11 月 · V11 旧版界面</div>
+                        <div id="time-list"><div class="pf-empty">加载中…</div></div>
+                    </div>
+                    <div id="time-warp" aria-hidden="true">
+                        <div class="warp-ring"></div>
+                        <div class="warp-ring"></div>
+                        <div class="warp-ring"></div>
+                        <div class="warp-core">🕰️</div>
+                        <div class="warp-text">正在穿越到 2026 年 11 月…</div>
+                    </div>
+                </div>
                 <div id="posts-container"></div>
             </div>
             <aside class="side-col" id="trend-wrap" hidden>
@@ -2784,36 +2815,6 @@
             <button class="pf-logout" onclick="pfLogout()">退出登录</button>
             <div id="pf-delete-area" style="margin-top:10px"></div>
             </div>
-        </div>
-    </div>
-
-    <div id="time-overlay">
-        <div class="detail-header">
-            <button class="back-btn" onclick="closeTimeMachine()">⬅ 返回</button>
-            <div class="time-v11-logo" id="time-v11-logo">达一中 · 校园墙 v1.8</div>
-        </div>
-        <div class="time-body">
-            <h2 class="time-title" id="time-title">🕰 时光机</h2>
-            <p class="time-sub" id="time-sub">先在左上角选年份，再选月份，翻翻那个月的校园墙帖子。</p>
-            <div class="time-picker">
-                <div class="time-picker-row">
-                    <span class="time-picker-label">年份</span>
-                    <div class="time-years" id="time-years"></div>
-                </div>
-                <div class="time-picker-row">
-                    <span class="time-picker-label">月份</span>
-                    <div class="time-months" id="time-months"></div>
-                </div>
-            </div>
-            <div class="time-retro-banner" id="time-retro-banner">📼 回到 2026 年 11 月 · V11 旧版界面</div>
-            <div id="time-list"><div class="pf-empty">加载中…</div></div>
-        </div>
-        <div id="time-warp" aria-hidden="true">
-            <div class="warp-ring"></div>
-            <div class="warp-ring"></div>
-            <div class="warp-ring"></div>
-            <div class="warp-core">🕰️</div>
-            <div class="warp-text">正在穿越到 2026 年 11 月…</div>
         </div>
     </div>
 
@@ -3417,6 +3418,8 @@
 
         function renderPosts() {
             renderBoards();
+            if (currentFilter === '时光机') { syncTimeBoard(true); if (timeData) renderTimeMachine(); return; }
+            syncTimeBoard(false);
             const container = document.getElementById('posts-container');
             // 只有首次渲染播放淡入，之后重排不再让整屏卡片重新渐显（避免每次操作都"闪一下"）
             container.classList.toggle('no-anim', !!window.__feedRendered);
@@ -4053,7 +4056,9 @@
             { name: '意见反馈', ico: 'mail', desc: '对墙的建议' },
             { name: '挂人避雷', ico: 'alert', desc: '提醒大家注意' },
             { name: '约稿专区', ico: 'palette', desc: '画手与写手' },
-            { name: '二手市场', ico: 'bag', desc: '闲置转让' }
+            { name: '二手市场', ico: 'bag', desc: '闲置转让' },
+            { name: '名人堂', ico: 'trophy', desc: '为校园墙做出特别贡献的人' },
+            { name: '时光机', ico: 'clock', desc: '选年份月份，翻翻以前的帖子' }
         ];
 
         function hydrateIcons() {
@@ -4068,7 +4073,7 @@
             const box = document.getElementById('board-grid');
             if (!box) return;
             box.innerHTML = BOARDS.map(function (b) {
-                const isSpecial = (b.name === '全部' || b.name === '名人堂');
+                const isSpecial = (b.name === '全部' || b.name === '名人堂' || b.name === '时光机');
                 const cnt = isSpecial ? 0 : (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
                 const active = (currentFilter === b.name) ? ' active' : '';
                 return '<div class="board-cell' + active + '" onclick="pickBoard(\'' + b.name + '\')">' +
@@ -4083,20 +4088,50 @@
         }
 
         function jumpHall() {
-            currentFilter = '全部';
-            document.querySelectorAll('.board-cell').forEach(function (b) { b.classList.remove('active'); });
+            syncTimeBoard(false);
+            currentFilter = '名人堂';
+            document.querySelectorAll('.filter-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-filter') === '名人堂');
+            });
+            renderBoards();
             renderHall();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function pickBoard(name) {
+            if (name !== '时光机') syncTimeBoard(false);
             currentFilter = name;
             document.querySelectorAll('.filter-btn').forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-filter') === name);
             });
             renderBoards();
-            if (name === '名人堂') renderHall(); else renderPosts();
+            if (name === '名人堂') renderHall();
+            else if (name === '时光机') enterTimeBoard();
+            else renderPosts();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // 时光机现在是板块广场里的一个内联板块：帖子区直接显示，不再盖一层全屏页
+        let timeInlineOn = false;
+        function syncTimeBoard(on) {
+            on = !!on;
+            const ov = document.getElementById('time-overlay');
+            const pc = document.getElementById('posts-container');
+            if (ov) ov.classList.toggle('active', on);
+            if (pc) pc.style.display = on ? 'none' : '';
+            if (timeInlineOn === on) return;
+            timeInlineOn = on;
+            if (!on) {
+                timeEnterV11(false, false);
+                const warp = document.getElementById('time-warp');
+                if (warp) warp.classList.remove('active');
+                if (typeof timeBgmActive !== 'undefined' && timeBgmActive) {
+                    timeBgmActive = false;
+                    try {
+                        if (typeof applyBgmSource === 'function') applyBgmSource();
+                        if (!userPaused) bgm.play().catch(function () {});
+                    } catch (e) {}
+                }
+            }
         }
 
         let feedTab = 'new';
@@ -4301,7 +4336,9 @@
         }
 
         async function renderHall() {
+            syncTimeBoard(false);
             const box = document.getElementById('posts-container');
+            box.style.display = '';
             box.innerHTML = '<div class="hall-empty">加载中…</div>';
             try {
                 const r = await fetch(API_ROOT + '?action=hallOfFame', {
@@ -4346,7 +4383,9 @@
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                 e.target.classList.add('active');
                 currentFilter = e.target.getAttribute('data-filter');
-                if (currentFilter === '名人堂') { renderHall(); } else { renderPosts(); }
+                if (currentFilter === '时光机') { renderBoards(); enterTimeBoard(); }
+                else if (currentFilter === '名人堂') { renderHall(); }
+                else { renderPosts(); }
             });
         });
 
@@ -5581,11 +5620,11 @@
             document.body.classList.toggle('v11-retro', timeV11Mode);
             if (timeV11Mode && withFx) playTimeWarp();
         }
-        async function openTimeMachine() {
-            const overlay = document.getElementById('time-overlay');
-            if (!overlay) return;
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
+        function openTimeMachine() {
+            pickBoard('时光机');
+        }
+        async function enterTimeBoard() {
+            syncTimeBoard(true);
             try { localStorage.setItem('wall_time_machine', '1'); } catch (e) {}
             // 时光机 BGM
             timeBgmActive = true;
@@ -5615,17 +5654,7 @@
             }
         }
         function closeTimeMachine() {
-            document.getElementById('time-overlay').classList.remove('active');
-            document.body.style.overflow = 'auto';
-            timeEnterV11(false, false);
-            const warp = document.getElementById('time-warp');
-            if (warp) warp.classList.remove('active');
-            // 恢复原来的 BGM
-            timeBgmActive = false;
-            try {
-                if (typeof applyBgmSource === 'function') applyBgmSource();
-                if (!userPaused) bgm.play().catch(() => {});
-            } catch (e) {}
+            pickBoard('全部');
         }
         function renderTimeMachine() {
             const ybox = document.getElementById('time-years');
