@@ -142,7 +142,18 @@
             <button type="button" onclick="addTag()">加上</button>
         </div>
 
-        <div class="q">06 备注内容 <small>非必要情况勿填</small></div>
+        <div class="q">06 投票帖 <small>可选，2～6 个选项</small></div>
+        <label class="anon-row">
+            <input type="checkbox" id="poll-enable" onchange="togglePoll()">
+            <span>这条帖子带投票（其他同学可以在帖子详情里投票）</span>
+        </label>
+        <div id="poll-box" style="display:none;margin-top:8px">
+            <input id="poll-question" maxlength="100" placeholder="投票问题，比如：食堂哪家最好吃？">
+            <div id="poll-options" style="margin-top:8px"></div>
+            <button type="button" class="up-btn" style="margin-top:8px" onclick="addPollOption()">＋ 添加选项</button>
+        </div>
+
+        <div class="q">07 备注内容 <small>非必要情况勿填</small></div>
         <input id="note" placeholder="只有站长看得到">
 
         <button class="btn" id="submit-btn" onclick="submitPost()">提交，等站长审核</button>
@@ -253,6 +264,35 @@
         }
     }
 
+    let pollOptions = ['', ''];
+    function renderPollOptions() {
+        const box = document.getElementById('poll-options');
+        if (!box) return;
+        box.innerHTML = pollOptions.map(function (v, i) {
+            return '<div style="display:flex;gap:6px;margin-bottom:6px">' +
+                '<input value="' + String(v).replace(/"/g, '&quot;') + '" maxlength="40" placeholder="选项 ' + (i + 1) + '" oninput="updatePollOption(' + i + ', this.value)" style="flex:1">' +
+                (pollOptions.length > 2 ? '<button type="button" class="up-btn" onclick="removePollOption(' + i + ')">删除</button>' : '') +
+                '</div>';
+        }).join('');
+    }
+    function updatePollOption(i, v) { pollOptions[i] = v; }
+    function addPollOption() {
+        if (pollOptions.length >= 6) { alert('最多 6 个选项'); return; }
+        pollOptions.push('');
+        renderPollOptions();
+    }
+    function removePollOption(i) {
+        if (pollOptions.length <= 2) return;
+        pollOptions.splice(i, 1);
+        renderPollOptions();
+    }
+    function togglePoll() {
+        const box = document.getElementById('poll-box');
+        const on = document.getElementById('poll-enable').checked;
+        if (box) box.style.display = on ? 'block' : 'none';
+        if (on && !document.getElementById('poll-options').children.length) renderPollOptions();
+    }
+
     async function submitPost() {
         const anonymous = document.getElementById('anonymous').checked;
         const title = document.getElementById('title').value.trim();
@@ -278,6 +318,15 @@
             tags: pickedTags,
             anonymous
         };
+        const pollOn = document.getElementById('poll-enable') && document.getElementById('poll-enable').checked;
+        if (pollOn) {
+            const q = (document.getElementById('poll-question').value || '').trim();
+            const opts = pollOptions.map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+            if (!q) { msg.textContent = '请填写投票问题'; msg.className = 'msg err'; return; }
+            if (opts.length < 2) { msg.textContent = '投票至少要有 2 个选项'; msg.className = 'msg err'; return; }
+            payload.pollQuestion = q;
+            payload.pollOptions = opts;
+        }
         if (!EDIT_ID) payload.note = document.getElementById('note').value.trim();
 
         const res = EDIT_ID ? await api('editPost', Object.assign({ id: EDIT_ID }, payload)) : await api('createPost', payload);
@@ -294,6 +343,10 @@
             imagesData = [];
             previews = [];
             pickedTags = [];
+            pollOptions = ['', ''];
+            const pe = document.getElementById('poll-enable'); if (pe) pe.checked = false;
+            const pq = document.getElementById('poll-question'); if (pq) pq.value = '';
+            const pb = document.getElementById('poll-box'); if (pb) pb.style.display = 'none';
             renderThumbs();
             renderTags();
             loadMine();

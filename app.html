@@ -2104,6 +2104,13 @@
         .tag-chip:hover { background: rgba(232, 98, 107, .2); }
         body.light-theme .tag-chip { background: rgba(207, 125, 151, .12); border-color: rgba(207, 125, 151, .3); }
         .post-views { font-size: 11.5px; color: var(--ink-3); }
+        .react-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+        .react-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px;
+            border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main);
+            font-size: 13px; cursor: pointer; font-family: inherit; transition: all .15s; }
+        .react-btn.on { border-color: var(--accent-color); background: rgba(232,98,107,.16); color: var(--accent-color); font-weight: 700; }
+        .react-btn:disabled { opacity: .55; cursor: default; }
+        .react-summary { display: inline-flex; gap: 4px; margin-left: 8px; font-size: 11.5px; color: var(--text-muted); vertical-align: middle; }
         .tag-cloud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; align-items: center; }
         .tag-cloud .tc-label { font-size: 11.5px; color: var(--ink-3); margin-right: 2px; }
         .tag-cloud .tc-chip { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
@@ -2143,6 +2150,29 @@
         .extra-actions .pf-save { flex: 1; }
         .pf-bday { margin-top: 8px; display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px;
             color: #ffd166; border: 1px solid rgba(255,209,102,.45); background: rgba(255,209,102,.1); }
+    .poll-box { margin: 14px 0; padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--panel-bg); }
+        .poll-q { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text-main); }
+        .poll-opt { position: relative; display: block; width: 100%; box-sizing: border-box; text-align: left; margin-bottom: 8px;
+            padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-color); background: transparent;
+            color: var(--text-main); cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; }
+        .poll-opt .poll-fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(232,98,107,.18); z-index: 0; }
+        .poll-opt .poll-txt { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 8px; }
+        .poll-opt.mine { border-color: var(--accent-color); font-weight: 600; }
+        .poll-opt:disabled { opacity: .55; cursor: default; }
+        .poll-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+        .post-poll-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px;
+            color: var(--accent-color); border: 1px solid rgba(232,98,107,.35); }
+        /* 时光机 */
+        #time-overlay { position: fixed; inset: 0; z-index: 190; background: var(--bg-color); display: none; flex-direction: column; overflow: hidden; }
+        #time-overlay.active { display: flex; }
+        .time-body { flex: 1; overflow-y: auto; padding: 0 16px 120px; max-width: 860px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+        .time-title { margin: 6px 0 4px; font-size: 22px; color: var(--text-main); }
+        .time-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--text-muted); }
+        .time-years { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+        .time-year-btn { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--panel-bg);
+            color: var(--text-main); font-size: 13px; cursor: pointer; font-family: inherit; }
+        .time-year-btn.on { background: var(--accent-color); border-color: var(--accent-color); color: #fff; font-weight: 600; }
+        .time-empty { text-align: center; padding: 44px 16px; color: var(--text-muted); font-size: 13px; }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
 <link rel="icon" href="./images/icon-192.png">
@@ -2422,6 +2452,7 @@
                         <span class="hero-dm-badge" id="hero-dm-badge" hidden>0</span>
                     </button>
                     <button class="btn hero-btn ghost" onclick="jumpHall()">名人堂</button>
+                    <button class="btn hero-btn ghost" onclick="openTimeMachine()">🕰 时光机</button>
                     <button class="btn hero-btn ghost checkin-pill" id="checkin-pill" onclick="openCheckin()">
                         <span class="ci-ico" id="checkin-pill-ico"></span>
                         <span id="checkin-pill-text">签到</span>
@@ -2539,7 +2570,7 @@
                 <div class="pf-msg" id="pf-avatar-msg"></div>
             </div>
             <div class="pf-tabs" id="pf-tabs">
-                <button class="pf-tab active" data-tab="deco" onclick="pfTab('deco')">🎨 装扮</button>
+                <button class="pf-tab active" data-tab="deco" onclick="pfTab('deco')">🎒 装扮柜</button>
                 <button class="pf-tab" data-tab="checkin" onclick="pfTab('checkin')">📅 签到</button>
                 <button class="pf-tab" data-tab="act" onclick="pfTab('act')">💬 动态</button>
                 <button class="pf-tab" data-tab="set" onclick="pfTab('set')">⚙️ 资料</button>
@@ -2638,6 +2669,18 @@
             <button class="pf-logout" onclick="pfLogout()">退出登录</button>
             <div id="pf-delete-area" style="margin-top:10px"></div>
             </div>
+        </div>
+    </div>
+
+    <div id="time-overlay">
+        <div class="detail-header">
+            <button class="back-btn" onclick="closeTimeMachine()">⬅ 返回</button>
+        </div>
+        <div class="time-body">
+            <h2 class="time-title">🕰 时光机</h2>
+            <p class="time-sub">翻翻以前几年的校园墙帖子，看看那时候大家都在聊什么。</p>
+            <div class="time-years" id="time-years"></div>
+            <div id="time-list"><div class="pf-empty">加载中…</div></div>
         </div>
     </div>
 
@@ -3258,10 +3301,11 @@
                         <span class="author-name">@${esc(item.author)}</span>${utag(item.author_tag)}${titlesHtml(item)}${item.class_name ? `<span class="post-class">${esc(item.class_name)}</span>` : ''}${daysBadge(item.author_days)}
                     </div>
                     <div class="post-title">${esc(item.title || '（无标题）')}</div>
-                    <div class="post-content">${shortContent}${item.images && item.images.length ? ' <span class="img-tag">[图片' + (item.images.length > 1 ? ' ×' + item.images.length : '') + ']</span>' : ''}</div>
+                    <div class="post-content">${shortContent}${item.images && item.images.length ? ' <span class="img-tag">[图片' + (item.images.length > 1 ? ' ×' + item.images.length : '') + ']</span>' : ''}${item.poll_question ? '<span class="post-poll-tag">📊 投票</span>' : ''}</div>
                     ${tagsHtml(item)}
                     <div class="post-footer">
                         <span class="like-count">👍 ${(item.likes || []).length}</span>
+                        ${reactionSummary(item)}
                         ${item.views ? '<span class="post-views">👁 ' + item.views + '</span>' : ''}
                     </div>
                 `;
@@ -3275,7 +3319,15 @@
         async function openDetail(id) {
             const post = wallData.find(p => p.id === id)
                 || (collectionData || []).find(p => p.id === id)
-                || (followingData || []).find(p => p.id === id);
+                || (followingData || []).find(p => p.id === id)
+                || (function () {
+                    if (!timeData || !timeData.groups) return null;
+                    for (var y in timeData.groups) {
+                        var f = (timeData.groups[y] || []).find(p => p.id === id);
+                        if (f) return f;
+                    }
+                    return null;
+                })();
             if (!post) return;
             currentPostId = id;
 
@@ -3330,6 +3382,7 @@
                 </div>
                 <div class="detail-content">${contentHtml}</div>
                 ${tagsHtml(post)}
+                ${pollHtml(post)}
                 <div class="like-bar">
                     <button class="like-btn ${post.liked ? 'liked' : ''}" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
                         <span class="ico-btn" data-icon="heart"></span>${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
@@ -3339,6 +3392,7 @@
                     ${canDelete ? '<button class="like-btn" onclick="editOwnPost(\'' + post._id + '\')"><span class="ico-btn" data-icon="pen"></span>编辑</button>' : ''}
                     <button class="like-btn" onclick="reportPost('${post._id}')"><span class="ico-btn" data-icon="flag"></span>举报</button>
                 </div>
+                <div class="react-bar" id="react-bar">${reactionButtonsHtml(post)}</div>
                 ${deleteHtml}
                 <div class="comment-section">
                     <div class="comment-title">💬 评论</div>
@@ -3452,6 +3506,98 @@
             }
         }
 
+        function pollInnerHtml(post) {
+            const opts = Array.isArray(post.poll_options) ? post.poll_options : [];
+            const votes = (post.poll_votes && typeof post.poll_votes === 'object') ? post.poll_votes : {};
+            const me = myUsername();
+            const counts = opts.map(function (_, i) { const a = votes[String(i)]; return Array.isArray(a) ? a.length : 0; });
+            const total = counts.reduce(function (a, b) { return a + b; }, 0);
+            return '<div class="poll-q">📊 ' + esc(post.poll_question || '') + '</div>' +
+                opts.map(function (o, i) {
+                    const arr = Array.isArray(votes[String(i)]) ? votes[String(i)] : [];
+                    const mine = me && arr.indexOf(me) !== -1;
+                    const pct = total ? Math.round(counts[i] * 100 / total) : 0;
+                    return '<button type="button" class="poll-opt' + (mine ? ' mine' : '') + '" onclick="votePoll(\'' + post.id + '\',' + i + ',this)">' +
+                        '<span class="poll-fill" style="width:' + pct + '%"></span>' +
+                        '<span class="poll-txt"><span>' + (mine ? '✅ ' : '') + esc(o) + '</span><span>' + pct + '% · ' + counts[i] + ' 票</span></span></button>';
+                }).join('') +
+                '<div class="poll-meta">共 ' + total + ' 票' + (me && Object.keys(votes).some(function (k) { return Array.isArray(votes[k]) && votes[k].indexOf(me) !== -1; }) ? ' · 点击已选选项可取消' : ' · 每人一票，可改投') + '</div>';
+        }
+        function pollHtml(post) {
+            if (!post || !post.poll_question || !Array.isArray(post.poll_options) || !post.poll_options.length) return '';
+            return '<div class="poll-box" id="poll-box">' + pollInnerHtml(post) + '</div>';
+        }
+        async function votePoll(postId, option, btn) {
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能投票'); return; }
+            const token = localStorage.getItem('wall_token');
+            if (btn) btn.disabled = true;
+            try {
+                const r = await fetch(API_ROOT + '?action=votePoll', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token, postId, option })
+                });
+                const d = await r.json();
+                if (d.code !== 200) { alert(d.message || '投票失败'); if (btn) btn.disabled = false; return; }
+                [wallData, followingData, collectionData].forEach(function (arr) {
+                    if (!arr) return;
+                    arr.forEach(function (p) { if (p && (p.id === postId || p._id === postId)) p.poll_votes = d.votes || {}; });
+                });
+                const cur = wallData.find(function (p) { return p.id === postId || p._id === postId; })
+                    || (collectionData || []).find(function (p) { return p.id === postId || p._id === postId; })
+                    || (followingData || []).find(function (p) { return p.id === postId || p._id === postId; });
+                const box = document.getElementById('poll-box');
+                if (box && cur) box.innerHTML = pollInnerHtml(cur);
+                renderPosts();
+            } catch (e) { alert('网络出错，稍后再试'); if (btn) btn.disabled = false; }
+        }
+        const REACT_EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🔥'];
+        function reactionSummary(item) {
+            const rx = (item && item.reactions && typeof item.reactions === 'object') ? item.reactions : {};
+            const parts = [];
+            REACT_EMOJIS.forEach(function (e) {
+                const n = Array.isArray(rx[e]) ? rx[e].length : 0;
+                if (n > 0) parts.push(e + n);
+            });
+            return parts.length ? '<span class="react-summary">' + parts.slice(0, 4).join(' ') + '</span>' : '';
+        }
+        function reactionButtonsHtml(post) {
+            const me = myUsername();
+            const rx = (post && post.reactions && typeof post.reactions === 'object') ? post.reactions : {};
+            return REACT_EMOJIS.map(function (e) {
+                const arr = Array.isArray(rx[e]) ? rx[e] : [];
+                const on = me && arr.indexOf(me) !== -1;
+                return '<button type="button" class="react-btn' + (on ? ' on' : '') + '" data-emoji="' + e + '" onclick="toggleReaction(\'' + post.id + '\', \'' + e + '\', this)">' + e + ' <span>' + (arr.length || '') + '</span></button>';
+            }).join('');
+        }
+        async function toggleReaction(postId, emoji, btn) {
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能回应'); return; }
+            const token = localStorage.getItem('wall_token');
+            if (btn) btn.disabled = true;
+            try {
+                const r = await fetch(API_ROOT + '?action=reactPost', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token, postId, emoji })
+                });
+                const d = await r.json();
+                if (d.code !== 200) { alert(d.message || '回应失败'); return; }
+                [wallData, followingData, collectionData].forEach(function (arr) {
+                    if (!arr) return;
+                    arr.forEach(function (p) { if (p && (p.id === postId || p._id === postId)) p.reactions = d.reactions || {}; });
+                });
+                const cur = wallData.find(function (p) { return p.id === postId || p._id === postId; })
+                    || (collectionData || []).find(function (p) { return p.id === postId || p._id === postId; })
+                    || (followingData || []).find(function (p) { return p.id === postId || p._id === postId; });
+                const bar = document.getElementById('react-bar');
+                if (bar && cur) bar.innerHTML = reactionButtonsHtml(cur);
+                renderPosts();
+            } catch (e) {
+                alert('网络出错，稍后再试');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
         function mentionify(text) {
             // 先整体转义，再把 @用户名 变成可点击的高亮，点击打开对方主页
             return esc(String(text || '')).replace(/@([A-Za-z0-9_]{2,24})/g, function (m, u) {
@@ -4887,6 +5033,64 @@
             document.getElementById('sponsor-overlay').classList.remove('active');
             document.body.style.overflow = 'auto';
         }
+
+        let timeData = null;
+        let timeYear = '';
+        async function openTimeMachine() {
+            const overlay = document.getElementById('time-overlay');
+            if (!overlay) return;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (timeData) { renderTimeMachine(); return; }
+            document.getElementById('time-list').innerHTML = '<div class="pf-empty">加载中…</div>';
+            document.getElementById('time-years').innerHTML = '';
+            try {
+                const token = localStorage.getItem('wall_token') || '';
+                const r = await fetch(API_ROOT + '?action=timeMachine', {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+                const d = await r.json();
+                if (d.code !== 200) { document.getElementById('time-list').innerHTML = '<div class="time-empty">' + esc(d.message || '加载失败') + '</div>'; return; }
+                timeData = { years: d.years || [], groups: d.groups || {} };
+                var nowY = String(new Date(Date.now() + 8 * 3600 * 1000).getUTCFullYear());
+                timeYear = timeData.years.indexOf(String(Number(nowY) - 1)) !== -1 ? String(Number(nowY) - 1) : (timeData.years[0] || '');
+                renderTimeMachine();
+            } catch (e) {
+                document.getElementById('time-list').innerHTML = '<div class="time-empty">网络请求失败，稍后再试</div>';
+            }
+        }
+        function closeTimeMachine() {
+            document.getElementById('time-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        function renderTimeMachine() {
+            const ybox = document.getElementById('time-years');
+            const list = document.getElementById('time-list');
+            if (!timeData || !timeData.years.length) {
+                ybox.innerHTML = '';
+                list.innerHTML = '<div class="time-empty">时光机还没有收录到往年的帖子，等积累一段时间再来看看吧～</div>';
+                return;
+            }
+            ybox.innerHTML = timeData.years.map(function (y) {
+                return '<button class="time-year-btn' + (y === timeYear ? ' on' : '') + '" onclick="pickTimeYear(\'' + y + '\')">' + y + ' 年</button>';
+            }).join('');
+            const posts = timeData.groups[timeYear] || [];
+            if (!posts.length) { list.innerHTML = '<div class="time-empty">这一年还没有帖子</div>'; return; }
+            list.innerHTML = posts.map(function (item) {
+                var shortContent = esc(String(item.content || '').replace(/<[^>]+>/g, ''));
+                if (shortContent.length > 72) shortContent = shortContent.substring(0, 72) + '…';
+                return '<div class="post-card" onclick="openDetail(\'' + item.id + '\')">' +
+                    '<div class="post-header"><span class="post-tag">' + esc(catOf(item)) + '</span><span>' + esc(fmtTime(item.created_at, item.date)) + '</span></div>' +
+                    '<div class="post-author">' + avatarHtml(item.author_avatar, false, item.author_frame) + '<span class="author-name">@' + esc(item.author) + '</span>' + titlesHtml(item) + '</div>' +
+                    '<div class="post-title">' + esc(item.title || '（无标题）') + '</div>' +
+                    '<div class="post-content">' + shortContent + '</div>' +
+                    '<div class="post-footer"><span class="like-count">👍 ' + ((item.likes || []).length) + '</span>' + reactionSummary(item) + '</div>' +
+                    '</div>';
+            }).join('');
+        }
+        function pickTimeYear(y) { timeYear = y; renderTimeMachine(); }
 
         function openPublish() {
             if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }

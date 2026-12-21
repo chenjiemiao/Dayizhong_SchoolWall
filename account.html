@@ -62,10 +62,10 @@
         label { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
             color: var(--ink-3); margin: 16px 0 7px; }
         label:first-child { margin-top: 0; }
-        input, textarea { width: 100%; padding: 12px 14px; border-radius: 10px;
+        input, textarea, select { width: 100%; padding: 12px 14px; border-radius: 10px;
             border: 1px solid var(--line-2); background: rgba(255,255,255,.03); color: var(--ink);
             font-size: 13.5px; font-family: inherit; outline: none; transition: .2s; }
-        input:focus, textarea:focus { border-color: var(--rose-deep); background: rgba(255,255,255,.05); }
+        input:focus, textarea:focus, select:focus { border-color: var(--rose-deep); background: rgba(255,255,255,.05); }
         input::placeholder { color: var(--ink-3); }
 
         .btn { width: 100%; margin-top: 20px; padding: 13px; border-radius: 999px; border: 0;
@@ -173,6 +173,14 @@
             <input id="reg-realname" placeholder="填真名，只有站长看得到">
             <label>班级（必填，要带届）</label>
             <input id="reg-class" placeholder="比如：2025级9班">
+            <label>学部（必填）</label>
+            <select id="reg-section">
+                <option value="">请选择初中部 / 高中部</option>
+                <option value="初中部">初中部</option>
+                <option value="高中部">高中部</option>
+            </select>
+            <label>生日（必填，生日当天会有专属小特效）</label>
+            <input id="reg-birthday" type="date">
             <label>密码</label>
             <input id="reg-pass" type="password" placeholder="至少 6 位">
             <label>头像（选填，不传就给你一个菠萝）</label>
@@ -315,18 +323,28 @@
             nickname: document.getElementById('reg-nick').value.trim(),
             realName: document.getElementById('reg-realname').value.trim(),
             className: document.getElementById('reg-class').value.trim(),
+            schoolSection: (document.getElementById('reg-section') || {}).value || '',
+            birthday: (document.getElementById('reg-birthday') || {}).value || '',
             password: document.getElementById('reg-pass').value,
             contact: document.getElementById('reg-contact').value.trim(),
             captchaToken: captchaToken,
             captchaAnswer: (document.getElementById('cap-answer') || {}).value || '',
             avatar: avatarData
         };
-        btn.disabled = true;
-        btn.textContent = '提交中…';
         if (!/^[0-9]{4}级.{1,10}班$/.test(body.className)) {
             showMsg('reg-msg', '班级要写清届，比如 2025级9班', false);
             return;
         }
+        if (body.schoolSection !== '初中部' && body.schoolSection !== '高中部') {
+            showMsg('reg-msg', '请选择你是初中部还是高中部', false);
+            return;
+        }
+        if (!body.birthday) {
+            showMsg('reg-msg', '请填写生日', false);
+            return;
+        }
+        btn.disabled = true;
+        btn.textContent = '提交中…';
         const res = await api('register', body);
         btn.disabled = false;
         btn.textContent = '提交申请';
