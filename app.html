@@ -664,6 +664,8 @@
         .comment-head .comment-name { flex-shrink: 1; min-width: 2.5em; overflow-wrap: anywhere; }
         .comment-head .cmt-time { white-space: nowrap; font-size: 11px; }
         .comment-text { font-size: 14px; line-height: 1.6; word-break: break-word; }
+        .mention { color: var(--accent-color); font-weight: 600; cursor: pointer; }
+        .mention:active { opacity: .7; }
         .del-comment { border: none; background: transparent; color: #ff6b6b; font-size: 12px; cursor: pointer; margin-left: 8px; }
         .reply-btn { border: none; background: transparent; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 4px 0 0; }
         .reply-btn:hover { color: var(--accent-color); }
@@ -3343,7 +3345,7 @@
                     <div id="comment-list" class="comment-list">加载中…</div>
                     <div class="comment-form">
                         <div id="reply-hint" class="reply-hint" hidden></div>
-                        <textarea id="comment-input" maxlength="500" placeholder="说点什么…"></textarea>
+                        <textarea id="comment-input" maxlength="500" placeholder="说点什么…（用 @用户名 可以提醒 TA）"></textarea>
                         <button class="like-btn" onclick="submitComment('${post._id}')">发表评论</button>
                     </div>
                 </div>
@@ -3450,6 +3452,13 @@
             }
         }
 
+        function mentionify(text) {
+            // 先整体转义，再把 @用户名 变成可点击的高亮，点击打开对方主页
+            return esc(String(text || '')).replace(/@([A-Za-z0-9_]{2,24})/g, function (m, u) {
+                return '<span class="mention" onclick="event.stopPropagation();openUser(\'' + u + '\')">@' + u + '</span>';
+            });
+        }
+
         async function loadComments(postId) {
             const box = document.getElementById('comment-list');
             if (!box) return;
@@ -3478,7 +3487,7 @@
                             <span class="cmt-time" style="margin-left:auto">${new Date(c.created_at).toLocaleString('zh-CN', { hour12: false })}</span>
                             ${(staff || (me && c.username === me.username)) ? `<button class="del-comment" onclick="deleteComment('${c._id}','${postId}')">删除</button>` : ''}
                         </div>
-                        <div class="comment-text">${esc(c.content)}</div>
+                        <div class="comment-text">${mentionify(c.content)}</div>
                         <div class="comment-foot">
                             <button class="reply-btn" onclick="replyTo('${c.parent_id || c._id}','${esc(c.nickname)}')">回复</button>
                             <button class="cmt-like ${liked ? 'on' : ''}" onclick="likeComment('${c._id}','${postId}')">👍 ${likes.length || ''}</button>
