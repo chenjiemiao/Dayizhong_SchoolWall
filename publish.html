@@ -101,8 +101,9 @@
         </label>
 
         <div class="q">01 请选择您想发布的主题</div>
-        <select id="category">
+        <select id="category" onchange="toggleLostFound()">
             <option value="寻物启事">寻物启事</option>
+            <option value="失物招领">失物招领</option>
             <option value="日常分享">日常分享</option>
             <option value="交友广场">交友dd</option>
             <option value="表白专区">表白墙</option>
@@ -111,6 +112,17 @@
             <option value="约稿专区">🎨 约稿专区</option>
             <option value="二手市场">🛒 二手市场</option>
         </select>
+
+        <div id="lf-box" style="margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;display:none">
+            <div class="q" style="margin-top:0">失物招领结构信息 <small>方便大家快速找到</small></div>
+            <select id="lf-type" style="margin-bottom:8px">
+                <option value="丢失">我丢了东西</option>
+                <option value="捡到">我捡到了东西</option>
+            </select>
+            <input id="lf-place" maxlength="40" placeholder="地点，比如：二楼食堂 / 操场东侧" style="margin-bottom:8px">
+            <input id="lf-time" maxlength="40" placeholder="时间，比如：今天中午 12:10 左右" style="margin-bottom:8px">
+            <input id="lf-contact" maxlength="60" placeholder="怎么联系你，比如：本帖评论 / 私信我">
+        </div>
 
         <div class="q">02 标题</div>
         <input id="title" placeholder="一句话说清楚这条帖子讲什么">
@@ -293,6 +305,14 @@
         if (on && !document.getElementById('poll-options').children.length) renderPollOptions();
     }
 
+    function toggleLostFound() {
+        const cat = document.getElementById('category').value;
+        const box = document.getElementById('lf-box');
+        if (box) box.style.display = (cat === '寻物启事' || cat === '失物招领') ? 'block' : 'none';
+        if (cat === '寻物启事') { const t = document.getElementById('lf-type'); if (t) t.value = '丢失'; }
+        if (cat === '失物招领') { const t = document.getElementById('lf-type'); if (t) t.value = '捡到'; }
+    }
+
     async function submitPost() {
         const anonymous = document.getElementById('anonymous').checked;
         const title = document.getElementById('title').value.trim();
@@ -326,6 +346,13 @@
             if (opts.length < 2) { msg.textContent = '投票至少要有 2 个选项'; msg.className = 'msg err'; return; }
             payload.pollQuestion = q;
             payload.pollOptions = opts;
+        }
+        const catNow = document.getElementById('category').value;
+        if ((catNow === '寻物启事' || catNow === '失物招领') && !EDIT_ID) {
+            payload.lfType = document.getElementById('lf-type').value;
+            payload.lfPlace = document.getElementById('lf-place').value.trim();
+            payload.lfTime = document.getElementById('lf-time').value.trim();
+            payload.lfContact = document.getElementById('lf-contact').value.trim();
         }
         if (!EDIT_ID) payload.note = document.getElementById('note').value.trim();
 
@@ -379,6 +406,11 @@
         document.getElementById('title').value = p.title || '';
         document.getElementById('content').value = p.content || '';
         document.getElementById('category').value = p.category || '日常分享';
+        toggleLostFound();
+        const lft = document.getElementById('lf-type'); if (lft && p.lf_type) lft.value = p.lf_type;
+        const lfp = document.getElementById('lf-place'); if (lfp) lfp.value = p.lf_place || '';
+        const lfm = document.getElementById('lf-time'); if (lfm) lfm.value = p.lf_time || '';
+        const lfc = document.getElementById('lf-contact'); if (lfc) lfc.value = p.lf_contact || '';
         document.getElementById('anonymous').checked = !!p.anonymous;
         imagesData = (p.images || []).slice();
         previews = imagesData.slice();

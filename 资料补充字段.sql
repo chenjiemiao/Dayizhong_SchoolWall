@@ -12,3 +12,38 @@ ALTER TABLE posts ADD COLUMN IF NOT EXISTS reactions jsonb DEFAULT '{}'::jsonb;
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS poll_question text DEFAULT '';
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS poll_options jsonb DEFAULT '[]'::jsonb;
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS poll_votes jsonb DEFAULT '{}'::jsonb;
+
+-- 结构化失物招领
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS lf_type text DEFAULT '';
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS lf_place text DEFAULT '';
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS lf_time text DEFAULT '';
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS lf_contact text DEFAULT '';
+
+-- 匿名向指定用户提问并公开回答
+CREATE TABLE IF NOT EXISTS questions (
+  id text PRIMARY KEY,
+  target text NOT NULL,
+  content text NOT NULL,
+  asker text DEFAULT '',
+  anonymous boolean DEFAULT true,
+  answer text DEFAULT '',
+  answered_at bigint DEFAULT 0,
+  created_at bigint NOT NULL,
+  status text DEFAULT 'approved'
+);
+
+-- 小卖部单品评分（每人每个单品一票，可改分）
+CREATE TABLE IF NOT EXISTS item_ratings (
+  id text PRIMARY KEY,
+  item text NOT NULL,
+  username text NOT NULL,
+  score int NOT NULL,
+  updated_at bigint NOT NULL
+);
+
+-- 校园墙月报（每月只自动发一次）
+CREATE TABLE IF NOT EXISTS monthly_reports (
+  month text PRIMARY KEY,
+  summary jsonb DEFAULT '{}'::jsonb,
+  created_at bigint NOT NULL
+);
