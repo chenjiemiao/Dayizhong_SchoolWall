@@ -2121,6 +2121,26 @@
             .wall-hint { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
             .container, .page-layout { padding-bottom: 156px !important; }
         }
+    /* ===== 生日 / 学部补填弹窗 ===== */
+        #extra-overlay { position: fixed; inset: 0; z-index: 420; background: rgba(0,0,0,.62);
+            display: none; align-items: center; justify-content: center; padding: 18px; }
+        #extra-overlay.active { display: flex; }
+        .extra-card { width: 100%; max-width: 360px; background: var(--panel-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 20px; box-shadow: var(--shadow); box-sizing: border-box; }
+        .extra-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--text-main); }
+        .extra-card p { margin: 0 0 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+        .extra-card label { display: block; font-size: 12.5px; color: var(--text-muted); margin: 10px 0 5px; }
+        .extra-card input[type=date], .extra-card select, .edit-form select { width: 100%; padding: 9px 11px; border-radius: 9px;
+            border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main);
+            font-size: 13px; font-family: inherit; box-sizing: border-box; }
+        .extra-seg { display: flex; gap: 8px; }
+        .extra-seg button { flex: 1; padding: 10px 0; border-radius: 10px; border: 1px solid var(--border-color);
+            background: transparent; color: var(--text-main); font-size: 13px; cursor: pointer; font-family: inherit; }
+        .extra-seg button.on { border-color: var(--accent-color); background: var(--accent-color); color: #fff; font-weight: 600; }
+        .extra-actions { display: flex; gap: 8px; margin-top: 16px; }
+        .extra-actions .pf-save { flex: 1; }
+        .pf-bday { margin-top: 8px; display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+            color: #ffd166; border: 1px solid rgba(255,209,102,.45); background: rgba(255,209,102,.1); }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
 <link rel="icon" href="./images/icon-192.png">
@@ -2506,6 +2526,7 @@
                     <div class="pf-id">
                         <div class="pf-name" id="pf-name">未登录</div>
                         <div class="pf-meta" id="pf-meta"></div>
+                        <div class="pf-bday" id="pf-bday" style="display:none">🎉 生日快乐！今天是你的生日～</div>
                     </div>
                 </div>
                 <div class="pf-actions">
@@ -2598,8 +2619,41 @@
                     <p class="pf-hint" id="pf-pw-msg"></p>
                 </details>
             </div>
+            <div class="pf-card" style="margin-top:12px">
+                <h3>生日与学部</h3>
+                <div class="edit-form">
+                    <label>生日</label><input type="date" id="pf-extra-birthday">
+                    <label>学部</label>
+                    <select id="pf-extra-section">
+                        <option value="">请选择</option>
+                        <option value="初中部">初中部</option>
+                        <option value="高中部">高中部</option>
+                    </select>
+                    <div><button class="pf-save" onclick="pfSaveExtraFromProfile()">保存生日与学部</button></div>
+                    <p class="pf-hint" id="pf-extra-msg"></p>
+                </div>
+            </div>
             <button class="pf-logout" onclick="pfLogout()">退出登录</button>
             <div id="pf-delete-area" style="margin-top:10px"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="extra-overlay">
+        <div class="extra-card">
+            <h3>🎂 补充一下资料吧</h3>
+            <p>为了给你生日彩蛋和对应学部的提醒，请补填生日和学部，填一次就好～</p>
+            <label>生日</label>
+            <input type="date" id="extra-birthday" maxlength="10">
+            <label>你是哪个学部？</label>
+            <div class="extra-seg">
+                <button type="button" data-sec="初中部" onclick="extraPickSection('初中部')">初中部</button>
+                <button type="button" data-sec="高中部" onclick="extraPickSection('高中部')">高中部</button>
+            </div>
+            <div class="pf-msg" id="extra-msg"></div>
+            <div class="extra-actions">
+                <button type="button" class="pf-save ghost" onclick="closeExtraModal()">稍后再说</button>
+                <button type="button" class="pf-save" id="extra-save-btn" onclick="saveProfileExtra()">保存</button>
             </div>
         </div>
     </div>
@@ -4285,7 +4339,7 @@
             document.getElementById('password-gate').style.display = 'none';
             document.body.style.overflow = 'auto';
             if (playMusic) { try { tryPlayMusic(); } catch (e) {} }
-            var jobs = [fetchPosts.bind(null, false, true), hydrateIcons, heroGreeting, loadHeroStats, refreshCheckinPill, maybeShowOnboard, loadTrend, loadTagCloud, runPendingGo];
+            var jobs = [fetchPosts.bind(null, false, true), hydrateIcons, heroGreeting, loadHeroStats, refreshCheckinPill, maybeShowOnboard, loadTrend, loadTagCloud, runPendingGo, maybeAskProfileExtra];
             jobs.forEach(function (fn) { try { fn(); } catch (e) {} });
         }
 
@@ -4409,6 +4463,88 @@
             }).catch(() => ({ code: -1, message: '网络请求失败' }));
         }
 
+        let profileExtraChecked = false;
+        let pendingSection = '';
+        async function maybeAskProfileExtra() {
+            if (profileExtraChecked) return;
+            if (!localStorage.getItem('wall_token')) return;
+            profileExtraChecked = true;
+            try {
+                const res = await pfApi('me');
+                if (res && res.code === 200 && res.user) {
+                    pfMe = res.user;
+                    if (!res.user.birthday || !res.user.school_section) showProfileExtraModal(res.user);
+                }
+            } catch (e) {}
+        }
+        function showProfileExtraModal(user) {
+            const overlay = document.getElementById('extra-overlay');
+            if (!overlay) return;
+            const bd = document.getElementById('extra-birthday');
+            if (bd) bd.value = (user && user.birthday) || '';
+            pendingSection = (user && user.school_section) || '';
+            document.querySelectorAll('#extra-overlay .extra-seg button').forEach(function (b) {
+                b.classList.toggle('on', b.getAttribute('data-sec') === pendingSection);
+            });
+            const msg = document.getElementById('extra-msg');
+            if (msg) { msg.textContent = ''; msg.className = 'pf-msg'; }
+            overlay.classList.add('active');
+        }
+        function closeExtraModal() {
+            const overlay = document.getElementById('extra-overlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+        function extraPickSection(sec) {
+            pendingSection = sec;
+            document.querySelectorAll('#extra-overlay .extra-seg button').forEach(function (b) {
+                b.classList.toggle('on', b.getAttribute('data-sec') === sec);
+            });
+        }
+        function applyProfileExtraToDom(birthday, section) {
+            if (pfMe) { pfMe.birthday = birthday; pfMe.school_section = section; }
+            const meta = document.getElementById('pf-meta');
+            if (meta && pfMe) {
+                meta.textContent = '@' + pfMe.username + (section ? ' · ' + section : '') + (birthday ? ' · 🎂 ' + birthday.slice(5) : '');
+            }
+            const bEl = document.getElementById('pf-bday');
+            if (bEl && birthday) {
+                const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10);
+                bEl.style.display = birthday.slice(5) === today ? 'inline-block' : 'none';
+            }
+            const eb = document.getElementById('pf-extra-birthday'); if (eb) eb.value = birthday || '';
+            const es = document.getElementById('pf-extra-section'); if (es) es.value = section || '';
+        }
+        async function saveProfileExtra() {
+            const bd = document.getElementById('extra-birthday');
+            const msg = document.getElementById('extra-msg');
+            const btn = document.getElementById('extra-save-btn');
+            const birthday = bd ? bd.value.trim() : '';
+            if (!birthday) { if (msg) { msg.textContent = '请先选一下生日'; msg.className = 'pf-msg err'; } return; }
+            if (!pendingSection) { if (msg) { msg.textContent = '请选择你是初中部还是高中部'; msg.className = 'pf-msg err'; } return; }
+            if (btn) btn.disabled = true;
+            const res = await pfApi('updateProfileExtra', { birthday, school_section: pendingSection });
+            if (btn) btn.disabled = false;
+            if (res.code !== 200) {
+                if (msg) { msg.textContent = res.message || '保存失败，请稍后再试'; msg.className = 'pf-msg err'; }
+                return;
+            }
+            applyProfileExtraToDom(res.birthday || birthday, res.school_section || pendingSection);
+            closeExtraModal();
+            if (typeof showWallHint === 'function') showWallHint('资料已保存 🎂');
+        }
+        async function pfSaveExtraFromProfile() {
+            const bd = document.getElementById('pf-extra-birthday');
+            const sec = document.getElementById('pf-extra-section');
+            const msg = document.getElementById('pf-extra-msg');
+            const birthday = bd ? bd.value.trim() : '';
+            const section = sec ? sec.value : '';
+            if (!birthday) { if (msg) { msg.textContent = '请先选一下生日'; msg.className = 'pf-msg err'; } return; }
+            if (!section) { if (msg) { msg.textContent = '请选择初中部或高中部'; msg.className = 'pf-msg err'; } return; }
+            const res = await pfApi('updateProfileExtra', { birthday, school_section: section });
+            if (msg) { msg.textContent = res.message || (res.code === 200 ? '已保存' : '保存失败'); msg.className = 'pf-msg ' + (res.code === 200 ? 'ok' : 'err'); }
+            if (res.code === 200) applyProfileExtraToDom(res.birthday || birthday, res.school_section || section);
+        }
+
         function openProfile() {
             if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }
             document.getElementById('profile-overlay').classList.add('active');
@@ -4469,7 +4605,7 @@
                     fl.innerHTML = owned.length ? owned.map(function (f) { return '<span class="frame-tag f-' + f + '">' + (names[f] || f) + '</span>'; }).join('') : '<span style="font-size:12px;color:#777">没有头像框</span>';
                 }
                 document.getElementById('u-name').textContent = d.user.nickname;
-                document.getElementById('u-meta').textContent = '@' + d.user.username + (d.user.class_name ? ' · ' + d.user.class_name : '');
+                document.getElementById('u-meta').textContent = '@' + d.user.username + (d.user.school_section ? ' · ' + d.user.school_section : '') + (d.user.class_name ? ' · ' + d.user.class_name : '') + (d.is_birthday ? ' · 🎂 今天生日' : '');
                 currentFollowTarget = d.user.username;
                 (function () {
                     const isMe = myUsername() === d.user.username;
@@ -4818,7 +4954,12 @@
             ring.style.height = pfMe.frame === 'xmas' ? '112px' : '96px';
             document.getElementById('pf-avatar').src = avatarSrc(pfMe.avatar);
             document.getElementById('pf-name').textContent = pfMe.nickname;
-            document.getElementById('pf-meta').textContent = '@' + pfMe.username;
+            document.getElementById('pf-meta').textContent = '@' + pfMe.username + (pfMe.school_section ? ' · ' + pfMe.school_section : '') + (pfMe.birthday ? ' · 🎂 ' + pfMe.birthday.slice(5) : '');
+            const bdayEl = document.getElementById('pf-bday');
+            if (bdayEl) {
+                const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10);
+                bdayEl.style.display = (pfMe.birthday && pfMe.birthday.slice(5) === today) ? 'inline-block' : 'none';
+            }
             pfRenderTitles();
             pfRenderFrames();
             pfRenderBgs();
@@ -4963,6 +5104,8 @@
             set('pf-edit-real', pfMe.real_name);
             set('pf-edit-class', pfMe.class_name);
             set('pf-edit-contact', pfMe.contact);
+            set('pf-extra-birthday', pfMe.birthday);
+            set('pf-extra-section', pfMe.school_section);
         }
 
         async function pfSubmitProfile() {
