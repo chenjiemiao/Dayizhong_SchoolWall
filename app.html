@@ -2189,14 +2189,30 @@
         .time-v11-logo { display: none; font-size: 18px; font-weight: bold; color: #ff7675; margin-left: 8px; }
         .time-retro-banner { display: none; margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; font-size: 12.5px;
             background: rgba(255,118,117,.12); border: 1px solid rgba(255,118,117,.4); color: #ff8f8e; }
+        .v11-header, .v11-filterbar { display: none; }
+        .v11-header { position: sticky; top: 0; z-index: 120; background: rgba(18,18,18,.9); backdrop-filter: blur(10px); border-bottom: 1px solid #333; padding: 15px 20px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,.5); }
+        .v11-logo { font-size: 18px; font-weight: bold; color: #ff7675; cursor: pointer; }
+        .v11-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .v11-btn { background: rgba(30,30,30,.85); border: 1px solid #333; color: #e0e0e0; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 14px; font-family: inherit; transition: .2s; }
+        .v11-btn:hover { border-color: #ff7675; color: #ff7675; }
+        .v11-filterbar { display: none; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 20px; }
+        .v11-filter { background: rgba(30,30,30,.85); border: 1px solid #333; color: #aaa; padding: 7px 13px; border-radius: 20px; cursor: pointer; white-space: nowrap; transition: .3s; font-size: 13px; font-family: inherit; }
+        .v11-filter.active { background: #ff7675; color: #fff; border-color: #ff7675; font-weight: bold; }
         /* 2026-11 彩蛋：V11 旧版配色与卡片 */
         body.v11-retro { background: #121212 !important; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body.v11-retro .bg-media, body.v11-retro .xmas-bokeh, body.v11-retro .xmas-fall, body.v11-retro .fest-fall,
+        body.v11-retro .xmas-bokeh, body.v11-retro .xmas-fall, body.v11-retro .fest-fall,
         body.v11-retro .xmas-gutter, body.v11-retro .countdown-strip, body.v11-retro .xmas-event-banner,
-        body.v11-retro #mobile-nav, body.v11-retro .music-btn, body.v11-retro #media-hint { display: none !important; }
-        #time-overlay.v11-retro { background: #121212; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; border-radius: 12px; padding: 4px 16px; box-sizing: border-box; }
+        body.v11-retro #mobile-nav, body.v11-retro .music-btn, body.v11-retro #media-hint,
+        body.v11-retro > .header, body.v11-retro .hero, body.v11-retro .section-title,
+        body.v11-retro .board-grid, body.v11-retro .feed-head, body.v11-retro #filter-bar,
+        body.v11-retro .side-col, body.v11-retro .back-btn.time-back-btn { display: none !important; }
+        body.v11-retro .page-layout { max-width: 800px !important; margin: 0 auto; display: block; padding: 0 20px; }
+        body.v11-retro .main-col { width: 100%; max-width: 800px; }
+        body.v11-retro .v11-header { display: flex; }
+        body.v11-retro .v11-filterbar { display: flex; }
+        #time-overlay.v11-retro { background: transparent; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; border-radius: 0; padding: 0; }
         #time-overlay.v11-retro .time-v11-logo { display: block; }
-        #time-overlay.v11-retro .time-body { max-width: 800px; margin: 0 auto; padding: 16px 4px 60px; }
+        #time-overlay.v11-retro .time-body { max-width: 800px; margin: 0 auto; padding: 20px 20px 100px; }
         #time-overlay.v11-retro .time-title { color: #ff7675; font-size: 18px; font-weight: bold; margin: 0 0 6px; }
         #time-overlay.v11-retro .time-sub { color: #aaa; font-size: 13px; }
         #time-overlay.v11-retro .time-year-btn, #time-overlay.v11-retro .time-month-btn { background: rgba(30,30,30,.85); border: 1px solid #333; color: #aaa; border-radius: 20px; }
@@ -2624,10 +2640,33 @@
         <div class="page-layout">
             <div class="main-col">
                 <div id="time-overlay">
+                    <header class="v11-header">
+                        <div class="v11-logo" onclick="pickBoard('全部')">达一中 · 校园墙</div>
+                        <div class="v11-controls">
+                            <button class="v11-btn" onclick="openPublish()" style="margin-right:8px;border-color:#ff7675;color:#ff7675">✍️ 发帖</button>
+                            <button class="v11-btn" onclick="openNotices()" style="margin-right:8px;">🔔</button>
+                            <button class="v11-btn" onclick="openCheckin()" style="margin-right:8px;">📅 签到</button>
+                            <button class="v11-btn" onclick="openProfile()">👤 登录</button>
+                            <button class="v11-btn v11-back-new" onclick="pickBoard('全部')">返回新版</button>
+                        </div>
+                    </header>
                     <div class="time-body">
                         <div class="time-inline-head">
                             <button class="back-btn time-back-btn" onclick="pickBoard('全部')">⬅ 返回全部</button>
                             <div class="time-v11-logo" id="time-v11-logo">达一中 · 校园墙 v1.8</div>
+                        </div>
+                        <div class="v11-filterbar" id="v11-filterbar">
+                            <button class="v11-filter active" onclick="pickV11Cat('全部', this)">🌟 全部</button>
+                            <button class="v11-filter" onclick="pickV11Cat('校园通知', this)">📢 校园通知</button>
+                            <button class="v11-filter" onclick="pickV11Cat('日常分享', this)">💬 日常分享</button>
+                            <button class="v11-filter" onclick="pickV11Cat('表白专区', this)">❤️ 表白专区</button>
+                            <button class="v11-filter" onclick="pickV11Cat('交友广场', this)">🤝 交友广场</button>
+                            <button class="v11-filter" onclick="pickV11Cat('寻物启事', this)">🔍 寻物启事</button>
+                            <button class="v11-filter" onclick="pickV11Cat('意见反馈', this)">📮 意见反馈</button>
+                            <button class="v11-filter" onclick="pickV11Cat('挂人避雷', this)">⚠️ 挂人避雷</button>
+                            <button class="v11-filter" onclick="pickV11Cat('约稿专区', this)">🎨 约稿专区</button>
+                            <button class="v11-filter" onclick="pickV11Cat('二手市场', this)">🛒 二手市场</button>
+                            <button class="v11-filter" onclick="pickV11Cat('名人堂', this)">🏆 名人堂</button>
                         </div>
                         <h2 class="time-title" id="time-title">🕰 时光机</h2>
                         <p class="time-sub" id="time-sub">先在左上角选年份，再选月份，翻翻那个月的校园墙帖子。</p>
@@ -5615,6 +5654,10 @@
         }
         function timeEnterV11(on, withFx) {
             timeV11Mode = !!on;
+            if (!timeV11Mode && typeof v11Cat !== 'undefined' && v11Cat !== '全部') {
+                v11Cat = '全部';
+                document.querySelectorAll('.v11-filter').forEach(function (b, i) { b.classList.toggle('active', i === 0); });
+            }
             const ov = document.getElementById('time-overlay');
             if (ov) ov.classList.toggle('v11-retro', timeV11Mode);
             document.body.classList.toggle('v11-retro', timeV11Mode);
@@ -5656,6 +5699,12 @@
         function closeTimeMachine() {
             pickBoard('全部');
         }
+        let v11Cat = '全部';
+        function pickV11Cat(cat, btn) {
+            v11Cat = cat;
+            document.querySelectorAll('.v11-filter').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderTimeMachine();
+        }
         function renderTimeMachine() {
             const ybox = document.getElementById('time-years');
             const mbox = document.getElementById('time-months');
@@ -5684,8 +5733,13 @@
                 ? '你回到了改版前的达一中校园墙 V11，看看 2026 年 11 月大家都在聊什么。'
                 : '左上角先选年份，再选月份，翻翻那个月的校园墙帖子。';
             const all = timeData.groups[timeYear] || [];
-            const posts = all.filter(function (p) { return timeMonthKey(p) === timeMonth; });
-            if (!posts.length) { list.innerHTML = '<div class="time-empty">' + timeYear + ' 年 ' + Number(timeMonth) + ' 月还没有帖子</div>'; return; }
+            let posts = all.filter(function (p) { return timeMonthKey(p) === timeMonth; });
+            if (timeV11Mode && v11Cat !== '全部') posts = posts.filter(function (p) { return catOf(p) === v11Cat; });
+            if (!posts.length) {
+                list.innerHTML = '<div class="time-empty">' + timeYear + ' 年 ' + Number(timeMonth) + ' 月' +
+                    (timeV11Mode && v11Cat !== '全部' ? '的「' + esc(v11Cat) + '」' : '') + '还没有帖子</div>';
+                return;
+            }
             list.innerHTML = posts.map(function (item) {
                 var shortContent = esc(String(item.content || '').replace(/<[^>]+>/g, ''));
                 if (shortContent.length > 72) shortContent = shortContent.substring(0, 72) + '…';
