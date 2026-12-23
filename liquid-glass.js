@@ -21,12 +21,12 @@
     var bodyObserver = null, domObserver = null;
 
     var BLOBS = [
-        { x: .14, y: .24, r: .44, c: [255, 78, 166], ax: .06, ay: .05, sx: .00022, sy: .00017, ph: 0.4, par: 36 },
-        { x: .82, y: .18, r: .46, c: [74, 124, 255], ax: .05, ay: .06, sx: .00018, sy: .00024, ph: 2.1, par: -30 },
-        { x: .65, y: .82, r: .45, c: [42, 230, 202], ax: .06, ay: .04, sx: .00025, sy: .00016, ph: 4.2, par: 28 },
-        { x: .12, y: .82, r: .40, c: [255, 176, 68], ax: .05, ay: .05, sx: .00020, sy: .00025, ph: 1.3, par: 24 },
-        { x: .46, y: .38, r: .38, c: [150, 96, 255], ax: .05, ay: .05, sx: .00016, sy: .00021, ph: 3.3, par: -22 },
-        { x: .88, y: .68, r: .36, c: [255, 106, 196], ax: .04, ay: .06, sx: .00027, sy: .00018, ph: 5.0, par: 20 }
+        { x: .14, y: .24, r: .46, c: [255, 78, 166], ax: .12, ay: .09, sx: .00085, sy: .00068, ph: 0.4, par: 44 },
+        { x: .82, y: .18, r: .48, c: [74, 124, 255], ax: .10, ay: .11, sx: .00072, sy: .00088, ph: 2.1, par: -36 },
+        { x: .65, y: .82, r: .47, c: [42, 230, 202], ax: .12, ay: .08, sx: .00092, sy: .00064, ph: 4.2, par: 34 },
+        { x: .12, y: .82, r: .42, c: [255, 176, 68], ax: .10, ay: .10, sx: .00078, sy: .00090, ph: 1.3, par: 30 },
+        { x: .46, y: .38, r: .40, c: [150, 96, 255], ax: .10, ay: .09, sx: .00062, sy: .00082, ph: 3.3, par: -28 },
+        { x: .88, y: .68, r: .38, c: [255, 106, 196], ax: .09, ay: .11, sx: .00096, sy: .00070, ph: 5.0, par: 26 }
     ];
 
     function enabled() { return body.classList.contains('theme-liquid'); }
@@ -119,7 +119,8 @@
         raf = 0;
         if (!active) return;
         if (doc.hidden) return;
-        if (now - lastDraw >= 48) {
+        var frameGap = (window.innerWidth || 1024) < 700 ? 50 : 34;
+        if (now - lastDraw >= frameGap) {
             lastDraw = now;
             publishFrame(now);
         }
@@ -146,15 +147,19 @@
         glass.configure({
             theme: isLight() ? 'light' : 'dark',
             reflection: 'soft',
+            quality: 'standard',
             dark: { backgroundColor: '#070612' },
             light: { backgroundColor: '#eef0ff' },
             surface: {
-                material: .8, clarity: 0, frost: 1, opacity: 1,
-                reflection: 'soft', contentMotion: 'fixed', interactive: false
+                material: .6, clarity: 0, frost: 1, opacity: 1,
+                reflection: 'soft', contentMotion: 'fixed', interactive: false,
+                shine: 1.55, refraction: 1.4, thickness: 1.15
             },
             button: {
-                material: .34, clarity: .15, frost: 1,
-                reflection: 'soft', contentMotion: 'subtle', wrapText: true
+                material: .22, clarity: .25, frost: 1,
+                reflection: 'soft', contentMotion: 'subtle', wrapText: true,
+                shine: 1.75, refraction: 1.5, thickness: 1.2,
+                elasticity: 1.5, follow: 1.2, stretch: 1.35, release: 1.15
             }
         });
     }
@@ -252,6 +257,22 @@
             scheduleScan(80);
         }
     }
+
+    function spawnRipple(cx, cy) {
+        if (reduceQuery.matches) return;
+        var s = doc.createElement('span');
+        s.className = 'lg-ripple';
+        s.style.left = cx + 'px';
+        s.style.top = cy + 'px';
+        body.appendChild(s);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 760);
+    }
+
+    doc.addEventListener('pointerdown', function (e) {
+        if (!active) return;
+        var host = e.target && e.target.closest ? e.target.closest('.qg-host') : null;
+        if (host) spawnRipple(e.clientX, e.clientY);
+    }, { passive: true });
 
     doc.addEventListener('pointermove', function (e) {
         if (!active || e.pointerType === 'touch') return;
