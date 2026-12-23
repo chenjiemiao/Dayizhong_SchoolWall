@@ -3078,11 +3078,20 @@
         <div class="pf-body">
             <div class="pf-card">
                 <h3>🛒 小卖部单品评分榜</h3>
-                <p class="pf-hint">登录后每人每个单品一票，可以随时改分。</p>
-                <input id="item-name" maxlength="30" placeholder="单品名字，比如：烤肠 / 冰红茶" style="width:100%;box-sizing:border-box;margin-top:8px">
+                <p class="pf-hint">单品由站长提前列好，登录后每人每个单品一票，可以随时改分。</p>
+                <select id="item-name" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px">
+                    <option value="">加载单品中…</option>
+                </select>
                 <div class="item-star-row" id="item-stars"></div>
                 <button class="pf-save" onclick="submitItemRating()">提交评分</button>
                 <p class="pf-hint" id="item-msg"></p>
+                <button class="pf-save" style="background:transparent;border:1px solid currentColor;margin-top:10px" onclick="toggleShopSuggest()">没找到？投稿一个单品</button>
+                <div id="shop-suggest-box" hidden style="margin-top:10px">
+                    <input id="shop-suggest-name" maxlength="30" placeholder="漏了的单品名，比如：冰红茶" style="width:100%;box-sizing:border-box">
+                    <input id="shop-suggest-note" maxlength="120" placeholder="补充说明（可选，比如在哪个货架）" style="width:100%;box-sizing:border-box;margin-top:8px">
+                    <button class="pf-save" style="margin-top:8px" onclick="submitShopSuggest()">提交投稿</button>
+                    <p class="pf-hint" id="shop-suggest-msg"></p>
+                </div>
             </div>
             <div class="pf-card">
                 <h3>评分榜</h3>
@@ -5772,18 +5781,53 @@
                 });
                 const d = await r.json();
                 const list = (d && d.data) || [];
+                const sel = document.getElementById('item-name');
+                const cur = sel ? sel.value : '';
+                if (sel) {
+                    if (!list.length) {
+                        sel.innerHTML = '<option value="">暂无预设单品</option>';
+                    } else {
+                        sel.innerHTML = '<option value="">请选择单品</option>' + list.map(function (it) {
+                            return '<option value="' + esc(it.item) + '">' + esc(it.item) + (it.count ? '（' + it.avg + ' 星 · ' + it.count + '人）' : '（暂无评分）') + '</option>';
+                        }).join('');
+                        if (cur && list.some(function (it) { return it.item === cur; })) sel.value = cur;
+                    }
+                }
                 box.innerHTML = list.length ? list.map(function (it, i) {
-                    const stars = '★'.repeat(Math.round(it.avg)) + '☆'.repeat(5 - Math.round(it.avg));
-                    return '<div class="item-row" onclick="pickItem(\'' + esc(it.item).replace(/'/g, '') + '\')"><span><b>#' + (i + 1) + '</b> ' + esc(it.item) + (it.my ? '（我打了 ' + it.my + ' 星）' : '') + '</span><span style="color:#f5a623">' + stars + ' <small style="color:var(--text-muted)">' + it.avg + ' · ' + it.count + '人</small></span></div>';
-                }).join('') : '<div class="pf-empty">还没有人打分，来做第一个吧</div>';
+                    const avgShow = it.count ? String(it.avg) : '暂无评分';
+                    const stars = it.count ? ('★'.repeat(Math.round(it.avg)) + '☆'.repeat(5 - Math.round(it.avg))) : '☆☆☆☆☆';
+                    return '<div class="item-row" onclick="pickItem(\'' + esc(it.item).replace(/'/g, '') + '\')"><span><b>#' + (i + 1) + '</b> ' + esc(it.item) + (it.my ? '（我打了 ' + it.my + ' 星）' : '') + '</span><span style="color:#f5a623">' + stars + ' <small style="color:var(--text-muted)">' + avgShow + (it.count ? ' · ' + it.count + '人' : '') + '</small></span></div>';
+                }).join('') : '<div class="pf-empty">小卖部还没上架单品，点上面「投稿一个单品」提醒站长吧</div>';
             } catch (e) { box.innerHTML = '<div class="pf-empty">加载失败</div>'; }
         }
-        function pickItem(name) { const inp = document.getElementById('item-name'); if (inp) inp.value = name; }
+        function pickItem(name) { const sel = document.getElementById('item-name'); if (sel) sel.value = name; }
+        function toggleShopSuggest() {
+            const box = document.getElementById('shop-suggest-box');
+            if (box) box.hidden = !box.hidden;
+        }
+        async function submitShopSuggest() {
+            if (!localStorage.getItem('wall_token')) { alert('登录后才能投稿'); return; }
+            const nameEl = document.getElementById('shop-suggest-name');
+            const noteEl = document.getElementById('shop-suggest-note');
+            const msg = document.getElementById('shop-suggest-msg');
+            const name = nameEl.value.trim();
+            if (!name) { msg.textContent = '先写一下单品名字'; msg.className = 'pf-hint err'; return; }
+            try {
+                const r = await fetch(API_ROOT + '?action=submitShopItem', {
+                    method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: localStorage.getItem('wall_token'), name: name, note: noteEl.value.trim() })
+                });
+                const d = await r.json();
+                msg.textContent = d.message || (d.code === 200 ? '投稿已提交' : '投稿失败');
+                msg.className = 'pf-hint' + (d.code === 200 ? '' : ' err');
+                if (d.code === 200) { nameEl.value = ''; noteEl.value = ''; }
+            } catch (e) { msg.textContent = '网络出错，稍后再试'; msg.className = 'pf-hint err'; }
+        }
         async function submitItemRating() {
             if (!localStorage.getItem('wall_token')) { alert('登录后才能打分'); return; }
-            const name = document.getElementById('item-name').value.trim();
+            const name = document.getElementById('item-name').value;
             const msg = document.getElementById('item-msg');
-            if (!name) { msg.textContent = '先写一下单品名字'; msg.className = 'pf-hint err'; return; }
+            if (!name) { msg.textContent = '先选一个单品（没有想评的可以投稿）'; msg.className = 'pf-hint err'; return; }
             try {
                 const r = await fetch(API_ROOT + '?action=rateItem', {
                     method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },

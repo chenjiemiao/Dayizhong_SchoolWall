@@ -41,6 +41,22 @@ CREATE TABLE IF NOT EXISTS item_ratings (
   updated_at bigint NOT NULL
 );
 
+-- 小卖部预设单品：由后台提前列好，用户只能给这些单品打分
+CREATE TABLE IF NOT EXISTS shop_items (
+  name text PRIMARY KEY,
+  created_at bigint NOT NULL,
+  added_by text DEFAULT 'admin'
+);
+-- 小卖部单品投稿：用户发现漏了预设单品时提交，后台审核通过后自动加入评分榜
+CREATE TABLE IF NOT EXISTS shop_item_submissions (
+  id text PRIMARY KEY,
+  name text NOT NULL,
+  note text DEFAULT '',
+  username text DEFAULT '',
+  status text DEFAULT 'pending',
+  created_at bigint NOT NULL
+);
+
 -- 校园墙月报（每月只自动发一次）
 CREATE TABLE IF NOT EXISTS monthly_reports (
   month text PRIMARY KEY,
