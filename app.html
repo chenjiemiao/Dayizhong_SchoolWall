@@ -3087,7 +3087,11 @@
                 <p class="pf-hint" id="item-msg"></p>
                 <button class="pf-save" style="background:transparent;border:1px solid currentColor;margin-top:10px" onclick="toggleShopSuggest()">没找到？投稿一个单品</button>
                 <div id="shop-suggest-box" hidden style="margin-top:10px">
-                    <input id="shop-suggest-name" maxlength="30" placeholder="漏了的单品名，比如：冰红茶" style="width:100%;box-sizing:border-box">
+                    <select id="shop-suggest-category" style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px">
+                        <option value="饮品">饮品</option>
+                        <option value="面包">面包</option>
+                    </select>
+                    <input id="shop-suggest-name" maxlength="30" placeholder="漏了的单品名，比如：冰红茶" style="width:100%;box-sizing:border-box;margin-top:8px">
                     <input id="shop-suggest-note" maxlength="120" placeholder="补充说明（可选，比如在哪个货架）" style="width:100%;box-sizing:border-box;margin-top:8px">
                     <button class="pf-save" style="margin-top:8px" onclick="submitShopSuggest()">提交投稿</button>
                     <p class="pf-hint" id="shop-suggest-msg"></p>
@@ -5784,20 +5788,36 @@
                 const sel = document.getElementById('item-name');
                 const cur = sel ? sel.value : '';
                 if (sel) {
-                    if (!list.length) {
-                        sel.innerHTML = '<option value="">暂无预设单品</option>';
-                    } else {
-                        sel.innerHTML = '<option value="">请选择单品</option>' + list.map(function (it) {
+                    const drinks = list.filter(function (x) { return x.category !== '面包'; });
+                    const breads = list.filter(function (x) { return x.category === '面包'; });
+                    function optHtml(arr) {
+                        return arr.map(function (it) {
                             return '<option value="' + esc(it.item) + '">' + esc(it.item) + (it.count ? '（' + it.avg + ' 星 · ' + it.count + '人）' : '（暂无评分）') + '</option>';
                         }).join('');
-                        if (cur && list.some(function (it) { return it.item === cur; })) sel.value = cur;
                     }
+                    let html = '<option value="">请选择单品</option>';
+                    if (drinks.length) html += '<optgroup label="🥤 饮品">' + optHtml(drinks) + '</optgroup>';
+                    if (breads.length) html += '<optgroup label="🍞 面包">' + optHtml(breads) + '</optgroup>';
+                    if (!list.length) html = '<option value="">暂无预设单品</option>';
+                    sel.innerHTML = html;
+                    if (cur && list.some(function (it) { return it.item === cur; })) sel.value = cur;
                 }
-                box.innerHTML = list.length ? list.map(function (it, i) {
-                    const avgShow = it.count ? String(it.avg) : '暂无评分';
-                    const stars = it.count ? ('★'.repeat(Math.round(it.avg)) + '☆'.repeat(5 - Math.round(it.avg))) : '☆☆☆☆☆';
-                    return '<div class="item-row" onclick="pickItem(\'' + esc(it.item).replace(/'/g, '') + '\')"><span><b>#' + (i + 1) + '</b> ' + esc(it.item) + (it.my ? '（我打了 ' + it.my + ' 星）' : '') + '</span><span style="color:#f5a623">' + stars + ' <small style="color:var(--text-muted)">' + avgShow + (it.count ? ' · ' + it.count + '人' : '') + '</small></span></div>';
-                }).join('') : '<div class="pf-empty">小卖部还没上架单品，点上面「投稿一个单品」提醒站长吧</div>';
+                function groupHtml(cat, ico, arr) {
+                    let html = '<h4 style="margin:14px 0 8px">' + ico + ' ' + cat + '</h4>';
+                    if (!arr.length) return html + '<div class="pf-empty">' + cat + '板块还没有预设单品</div>';
+                    html += arr.map(function (it, i) {
+                        const avgShow = it.count ? String(it.avg) : '暂无评分';
+                        const stars = it.count ? ('★'.repeat(Math.round(it.avg)) + '☆'.repeat(5 - Math.round(it.avg))) : '☆☆☆☆☆';
+                        return '<div class="item-row" onclick="pickItem(\'' + esc(it.item).replace(/'/g, '') + '\')"><span><b>#' + (i + 1) + '</b> ' + esc(it.item) + (it.my ? '（我打了 ' + it.my + ' 星）' : '') + '</span><span style="color:#f5a623">' + stars + ' <small style="color:var(--text-muted)">' + avgShow + (it.count ? ' · ' + it.count + '人' : '') + '</small></span></div>';
+                    }).join('');
+                    return html;
+                }
+                if (!list.length) {
+                    box.innerHTML = '<div class="pf-empty">小卖部还没上架单品，点上面「投稿一个单品」提醒站长吧</div>';
+                } else {
+                    box.innerHTML = groupHtml('饮品', '🥤', list.filter(function (x) { return x.category !== '面包'; })) +
+                        groupHtml('面包', '🍞', list.filter(function (x) { return x.category === '面包'; }));
+                }
             } catch (e) { box.innerHTML = '<div class="pf-empty">加载失败</div>'; }
         }
         function pickItem(name) { const sel = document.getElementById('item-name'); if (sel) sel.value = name; }
@@ -5815,7 +5835,7 @@
             try {
                 const r = await fetch(API_ROOT + '?action=submitShopItem', {
                     method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ token: localStorage.getItem('wall_token'), name: name, note: noteEl.value.trim() })
+                    body: JSON.stringify({ token: localStorage.getItem('wall_token'), name: name, note: noteEl.value.trim(), category: document.getElementById('shop-suggest-category').value })
                 });
                 const d = await r.json();
                 msg.textContent = d.message || (d.code === 200 ? '投稿已提交' : '投稿失败');

@@ -215,9 +215,18 @@
         <div class="card" id="sec-shop" hidden>
             <h2>小卖部单品 <button class="btn ghost" style="float:right;padding:3px 10px;font-size:12px" onclick="loadShop()">刷新</button></h2>
             <p style="color:#888;font-size:12px;margin:0 0 10px">这里列出的单品才会出现在前端评分榜里；学生只能给这些单品打分，漏掉的可以在前端投稿，通过后自动加入。</p>
-            <label>批量添加单品（一行一个）</label>
-            <textarea id="shop-bulk" placeholder="烤肠&#10;冰红茶&#10;辣条" style="min-height:90px"></textarea>
-            <div class="row"><button class="btn" onclick="addShopItems()">添加到评分榜</button></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+                <div>
+                    <label>🥤 饮品（一行一个）</label>
+                    <textarea id="shop-bulk-drink" placeholder="冰红茶&#10;旺仔牛奶&#10;矿泉水" style="min-height:90px"></textarea>
+                    <div class="row"><button class="btn" onclick="addShopItems('饮品')">添加到饮品榜</button></div>
+                </div>
+                <div>
+                    <label>🍞 面包（一行一个）</label>
+                    <textarea id="shop-bulk-bread" placeholder="烤肠面包&#10;肉松小贝&#10;奶油面包" style="min-height:90px"></textarea>
+                    <div class="row"><button class="btn" onclick="addShopItems('面包')">添加到面包榜</button></div>
+                </div>
+            </div>
             <div class="msg" id="shop-msg"></div>
             <h3 style="margin-top:18px">当前预设单品</h3>
             <div id="shop-items-list"><div class="empty">加载中…</div></div>
@@ -415,7 +424,9 @@
             }
             shopCache = d.items || [];
             itemsBox.innerHTML = shopCache.length ? shopCache.map(function (x) {
+                const cat = x.category === '面包' ? '面包' : '饮品';
                 return '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #2a2a2a;border-radius:10px;margin-bottom:6px">' +
+                    '<span class="tag" style="flex-shrink:0">' + (cat === '面包' ? '🍞 ' : '🥤 ') + cat + '</span>' +
                     '<span style="flex:1">' + escShop(x.name) + '</span>' +
                     '<button class="btn ghost" style="padding:3px 10px;font-size:12px" onclick="removeShopItem(\'' + escShop(x.name).replace(/'/g, '') + '\')">移除</button></div>';
             }).join('') : '<div class="empty">还没有预设单品，先在上面加几行吧</div>';
@@ -429,7 +440,7 @@
                       '<button class="btn ghost" style="padding:4px 10px;font-size:12px" onclick="reviewShopItem(\'' + escShop(s.id) + '\',false)">驳回</button>'
                     : '<span style="font-size:12px;color:#888">' + statusTxt + '</span>';
                 return '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #2a2a2a;border-radius:10px;margin-bottom:8px">' +
-                    '<div style="flex:1;min-width:0"><div style="font-weight:bold">' + escShop(s.name) + '</div>' +
+                    '<div style="flex:1;min-width:0"><div style="font-weight:bold">' + (s.category === '面包' ? '🍞 ' : '🥤 ') + escShop(s.name) + ' <span style="font-size:11px;color:#888;font-weight:normal">' + (s.category === '面包' ? '面包' : '饮品') + '</span></div>' +
                     '<div style="font-size:12px;color:#999;margin-top:4px;line-height:1.6">投稿人：' + escShop(s.username || '未知') + (s.note ? ' · 备注：' + escShop(s.note) : '') + '</div></div>' +
                     '<div style="white-space:nowrap">' + actions + '</div></div>';
             }).join('') : '<div class="empty">还没有学生投稿</div>';
@@ -439,19 +450,20 @@
         }
     }
 
-    async function addShopItems() {
-        const box = document.getElementById('shop-bulk');
+    async function addShopItems(category) {
+        const cat = category === '面包' ? '面包' : '饮品';
+        const box = document.getElementById(cat === '面包' ? 'shop-bulk-bread' : 'shop-bulk-drink');
         const msg = document.getElementById('shop-msg');
         const names = box.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
-        if (!names.length) { msg.textContent = '先写几个单品名，一行一个'; return; }
+        if (!names.length) { msg.textContent = '先写几个' + cat + '单品名，一行一个'; return; }
         msg.textContent = '正在添加…';
         let added = 0, existed = 0, failed = 0;
         for (let i = 0; i < names.length; i++) {
-            const d = await api('adminAddShopItem', { name: names[i] });
+            const d = await api('adminAddShopItem', { name: names[i], category: cat });
             if (d.code === 200) { if (d.existed) existed++; else added++; }
             else failed++;
         }
-        msg.textContent = '完成：新增 ' + added + ' 个' + (existed ? '，已存在 ' + existed + ' 个' : '') + (failed ? '，失败 ' + failed + ' 个' : '');
+        msg.textContent = cat + '完成：新增/更新 ' + added + ' 个' + (existed ? '，已存在 ' + existed + ' 个' : '') + (failed ? '，失败 ' + failed + ' 个' : '');
         if (added || existed) { box.value = ''; loadShop(); }
     }
 
