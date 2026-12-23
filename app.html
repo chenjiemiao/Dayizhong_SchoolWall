@@ -4010,6 +4010,8 @@
                     replyName = '';
                     const hint = document.getElementById('reply-hint');
                     if (hint) hint.hidden = true;
+                    try { localStorage.setItem('wall_commented', '1'); } catch (e) {}
+                    if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
                     loadComments(postId);
                 } else {
                     alert(d.message || '评论失败');
@@ -5498,9 +5500,9 @@
             { key: 'time', name: '时光旅人', color: '#81ecec',
               desc: '打开过时光机，回到过去看看以前的帖子。',
               svg: '<circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' },
-            { key: 'anniversary', name: '入站一周年', color: '#e17055',
-              desc: '注册满一周年，入站纪念日当天会触发专属横幅。',
-              svg: '<path fill="currentColor" d="M16 4h6l4 10-8 3zm16 0h-6l-4 10 8 3z"/><circle cx="24" cy="29" r="13" fill="currentColor"/><path d="m24 20 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff"/>' },
+            { key: 'commenter', name: '评论新星', color: '#e17055',
+              desc: '在任意帖子下发表过一条评论，和同学聊起来。',
+              svg: '<path fill="currentColor" d="M7 9h34a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H24l-9 8v-8H7a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/><path d="M14 18h20M14 25h14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' },
             { key: 'checkin1', name: '签到萌芽', color: '#55efc4',
               desc: '累计签到 1 天，在校园墙留下今天的脚印。',
               svg: '<rect x="8" y="11" width="32" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 20h32M16 6v9M32 6v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m16 30 6 6 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' },
@@ -5577,7 +5579,7 @@
                 prolific: posts.length >= 10,
                 poll: posts.some(function (p) { return p.poll_question; }),
                 time: localStorage.getItem('wall_time_machine') === '1',
-                anniversary: years >= 1,
+                commenter: lsFlag('wall_commented'),
                 checkin1: (Number(u.checkin_total) || 0) >= 1,
                 checkin7: (Number(u.checkin_total) || 0) >= 7,
                 rater: lsFlag('wall_item_rated'),
