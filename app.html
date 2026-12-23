@@ -3246,7 +3246,7 @@
             return fetch(API_ROOT + '?action=verifyGate', {
                 method: 'POST',
                 headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ input: input })
+                body: JSON.stringify({ input: input, token: localStorage.getItem('wall_token') || '' })
             })
                 .then((r) => r.json())
                 .catch(() => ({ code: -1, message: '网络请求失败' }));
