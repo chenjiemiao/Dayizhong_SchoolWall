@@ -61,3 +61,10 @@ CREATE TABLE IF NOT EXISTS captchas (
   exp bigint,
   created_at bigint
 );
+
+-- 修复：Edge Function 使用 service_role 访问上述新建表，需要显式授权（否则报 permission denied for table questions 等）
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON SEQUENCES TO service_role;
