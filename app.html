@@ -2425,13 +2425,23 @@
     <!-- 暗号拦截 -->
     <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
         <h1 style="color: var(--accent-color); font-size: 24px; margin-bottom: 10px;">🍍 达一中 · 内部空间</h1>
-        <p style="color: var(--text-muted); margin-bottom: 30px;">请输入本期内部暗号</p>
+        <p style="color: var(--text-muted); margin-bottom: 18px;">请输入本期内部暗号</p>
+        <div id="gate-riddle" hidden style="width:100%;max-width:420px;margin-bottom:16px;padding:14px 16px;border:1px solid var(--border-color);border-radius:12px;background:var(--panel-bg);text-align:left;line-height:1.8;font-size:13px;">
+            <div style="font-weight:bold;margin-bottom:6px;color:var(--accent-color)">🎵 本周歌词谜题</div>
+            <div id="gate-riddle-emoji" hidden></div>
+            <div id="gate-riddle-song" hidden><span style="color:var(--text-muted)">歌名提示：</span><span data-v></span></div>
+            <div id="gate-riddle-artist" hidden><span style="color:var(--text-muted)">歌手：</span><span data-v></span></div>
+            <div id="gate-riddle-year" hidden><span style="color:var(--text-muted)">年份：</span><span data-v></span></div>
+            <div id="gate-riddle-prev" hidden><span style="color:var(--text-muted)">上一句：</span><span data-v></span></div>
+            <div id="gate-riddle-tip" style="margin-top:6px;color:var(--text-muted);font-size:12px">去搜歌，把下一句歌词填进来；同一设备答错 2 次后会多给一条提示。</div>
+        </div>
         <div style="display:flex; gap:8px; width:100%; max-width:420px; margin-bottom:15px; align-items:stretch;">
             <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入或粘贴暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" onpaste="handleGatePaste(event)" style="flex:1; min-width:0; width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; outline: none; font-size: 14px; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;">
             <button type="button" id="gate-paste-btn" onclick="pasteGate()" title="从剪贴板粘贴暗号" style="flex:0 0 auto; padding:0 14px; border-radius:8px; border:1px solid var(--border-color); background:var(--panel-bg); color:var(--text-main); font-size:13px; cursor:pointer; white-space:nowrap;">📋 粘贴</button>
         </div>
         <button id="gate-btn" onclick="checkPassword()" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: none; background: var(--accent-color); color: #fff; font-weight: bold; cursor: pointer; transition:.2s;">进 入</button>
         <p id="gate-error" style="color: #ff5252; font-size: 14px; margin-top: 15px; display: none;">暗号错误，请重试！</p>
+        <p id="gate-extra-hint" style="color: #f5a623; font-size: 13px; margin-top: 10px; display: none; max-width:420px; text-align:center;"></p>
     </div>
 
     <header class="header">
@@ -4944,12 +4954,37 @@
                 return v ? decodeURIComponent(escape(atob(v))) : '';
             } catch (e) { return ''; }
         }
+        var gateRiddleLoaded = false;
+        function loadGateRiddle() {
+            if (gateRiddleLoaded) return;
+            gateRiddleLoaded = true;
+            fetch(API_ROOT + '?action=getGate', {
+                method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                body: '{}'
+            }).then(function (r) { return r.json(); }).then(function (d) {
+                var rid = d && d.riddle;
+                if (!rid) { gateRiddleLoaded = false; return; }
+                var any = false;
+                [['song', 'gate-riddle-song'], ['artist', 'gate-riddle-artist'], ['year', 'gate-riddle-year'], ['emoji', 'gate-riddle-emoji'], ['prev', 'gate-riddle-prev']].forEach(function (pair) {
+                    var el = document.getElementById(pair[1]);
+                    if (!el) return;
+                    var v = String(rid[pair[0]] || '').trim();
+                    if (!v) { el.hidden = true; return; }
+                    any = true;
+                    var target = el.querySelector('[data-v]') || el;
+                    target.textContent = v;
+                    el.hidden = false;
+                });
+                if (any) document.getElementById('gate-riddle').hidden = false;
+            }).catch(function () { gateRiddleLoaded = false; });
+        }
         function showGate(msg) {
             var gate = document.getElementById('password-gate');
             gate.style.display = 'flex';
             document.body.style.overflow = 'hidden';
             var hint = document.getElementById('gate-error');
             if (hint && msg) { hint.textContent = msg; hint.style.display = 'block'; }
+            loadGateRiddle();
         }
         // 有记住的暗号时：暗号层一直不出现，后台校验通过直接进墙；只有暗号真的被换了 / 网络重试也失败才把暗号层亮出来
         function autoEnterWall(tries) {
@@ -5031,6 +5066,10 @@
             } else {
                 errorMsg.textContent = (res && res.message) || '暗号错误，请重试！';
                 errorMsg.style.display = 'block';
+                if (res && res.extra_hint) {
+                    var eh = document.getElementById('gate-extra-hint');
+                    if (eh) { eh.textContent = '💡 额外提示：' + res.extra_hint; eh.style.display = 'block'; }
+                }
                 document.getElementById('gate-input').value = '';
             }
         }
@@ -6921,6 +6960,7 @@
         } else {
             document.getElementById('password-gate').style.display = 'flex';
             document.body.style.overflow = 'hidden';
+            loadGateRiddle();
         }
 
         (function bindAvatarFallback() {

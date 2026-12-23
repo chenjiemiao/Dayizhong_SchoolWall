@@ -272,6 +272,23 @@
             <input id="gate-input" placeholder="新的暗号，改完要通知大家">
             <div class="row"><button class="btn" onclick="saveGate()">保存暗号</button></div>
             <div class="msg" id="gate-msg"></div>
+            <hr style="border:0;border-top:1px solid #2a2a2a;margin:18px 0">
+            <h3 style="margin-top:0">本周歌词谜题（门禁页线索卡）</h3>
+            <p style="color:#888;font-size:12px;margin:0 0 10px">这里只填线索，不要填暗号答案；答错 2 次后才会显示「额外提示」。</p>
+            <label>歌名提示（如首字母 / 歌名关键词）</label>
+            <input id="gate-riddle-song" maxlength="60" placeholder="例：首字母 ZWLH">
+            <label>歌手 / 演唱者</label>
+            <input id="gate-riddle-artist" maxlength="60" placeholder="例：周杰伦">
+            <label>发行年份（可选）</label>
+            <input id="gate-riddle-year" maxlength="12" placeholder="例：2008">
+            <label>emoji 歌单 / 氛围提示（可选）</label>
+            <input id="gate-riddle-emoji" maxlength="60" placeholder="例：🌧️🎹🚉">
+            <label>上一句歌词（暗号是下一句）</label>
+            <input id="gate-riddle-prev" maxlength="120" placeholder="例：故事的小黄花">
+            <label>额外提示（同一 IP 答错 2 次后才显示）</label>
+            <input id="gate-riddle-hint" maxlength="120" placeholder="例：下一句是副歌第一句，共 7 个字">
+            <div class="row"><button class="btn" onclick="saveGateRiddle()">保存本周线索</button></div>
+            <div class="msg" id="gate-riddle-msg"></div>
         </div>
 
         <div class="card" id="sec-broadcast" hidden>
@@ -595,6 +612,7 @@
         if (key === 'shop') loadShop();
         if (key === 'requests') loadProfileRequests();
         if (key === 'logs') loadSecurity();
+        if (key === 'settings') loadGateAdmin();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -990,6 +1008,31 @@
         msg.textContent = res.message || '完成';
         msg.className = 'msg ' + (res.code === 200 ? 'ok' : 'err');
         if (res.code === 200) document.getElementById('gate-input').value = '';
+    }
+
+    async function loadGateAdmin() {
+        try {
+            const res = await api('adminGetGate', {});
+            if (res.code !== 200) return;
+            const r = res.riddle || {};
+            const map = { 'gate-riddle-song': r.song, 'gate-riddle-artist': r.artist, 'gate-riddle-year': r.year, 'gate-riddle-emoji': r.emoji, 'gate-riddle-prev': r.prev, 'gate-riddle-hint': r.hint };
+            Object.keys(map).forEach(function (id) { const el = document.getElementById(id); if (el) el.value = map[id] || ''; });
+        } catch (e) {}
+    }
+
+    async function saveGateRiddle() {
+        const riddle = {
+            song: document.getElementById('gate-riddle-song').value.trim(),
+            artist: document.getElementById('gate-riddle-artist').value.trim(),
+            year: document.getElementById('gate-riddle-year').value.trim(),
+            emoji: document.getElementById('gate-riddle-emoji').value.trim(),
+            prev: document.getElementById('gate-riddle-prev').value.trim(),
+            hint: document.getElementById('gate-riddle-hint').value.trim()
+        };
+        const msg = document.getElementById('gate-riddle-msg');
+        const res = await api('setGateRiddle', { riddle });
+        msg.textContent = res.message || (res.code === 200 ? '已保存' : '保存失败');
+        msg.className = 'msg ' + (res.code === 200 ? 'ok' : 'err');
     }
 
     async function publishAnnounce() {
