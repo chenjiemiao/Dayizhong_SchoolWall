@@ -1,4 +1,4 @@
-/* 液态玻璃交互：跟随高光、3D 倾斜、按压回弹、点击水波、背景折射流动 */
+/* 液态玻璃主题 × 青音 Qyin Liquid Glass 3.0：真实背景采样、玻璃卡片与按钮交互 */
 (function () {
     'use strict';
     var doc = document;
@@ -6,181 +6,287 @@
     if (!body) return;
 
     var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    var GLASS = '.post-card,.pf-card,.hero,.board-cell,.trend-card,.detail-body,.modal-box,.codex-item,.yr-cell,.ask-card,.checkin-pop,.lf-box,.filter-btn,.feed-tabs button,.sort-btn,.online-pill,.hero-btn,.pf-save,.btn-icon,.side-btn,.time-year-btn,.time-month-btn,.v11-btn,.v11-filter';
-    var TILT = '.post-card,.hero,.board-cell,.trend-card,.codex-item,.yr-cell,.ask-card';
+    var glass = window.QyinGlass;
+    var SURFACES = '.header,.hero,.post-card,.board-cell,.trend-card,.detail-body,.modal-box,.checkin-pop,.ask-card,.pf-card,.codex-item,.yr-cell,.lf-box';
+    var BUTTONS = '.hero-btn,.pf-save,.btn-icon,.side-btn,.sort-btn,.time-year-btn,.time-month-btn,.v11-btn,.v11-filter';
 
-    var activeTarget = null;
-    var moveRaf = 0;
-    var pending = null;
-    var lastX = 0, lastY = 0;
-    var touchActive = false;
-    var disp = null, turb = null;
-    var filterRaf = 0, filterScale = 11, filterTarget = 11;
+    var active = false;
+    var canvas = null, ctx = null;
+    var live = null, raf = 0;
+    var lastDraw = 0;
+    var dpr = 1, vw = 0, vh = 0;
+    var mxTarget = 0, myTarget = 0, mx = 0, my = 0;
+    var handles = new Map();
+    var scanTimer = 0;
+    var bodyObserver = null, domObserver = null;
+
+    var BLOBS = [
+        { x: .14, y: .24, r: .44, c: [255, 78, 166], ax: .06, ay: .05, sx: .00022, sy: .00017, ph: 0.4, par: 36 },
+        { x: .82, y: .18, r: .46, c: [74, 124, 255], ax: .05, ay: .06, sx: .00018, sy: .00024, ph: 2.1, par: -30 },
+        { x: .65, y: .82, r: .45, c: [42, 230, 202], ax: .06, ay: .04, sx: .00025, sy: .00016, ph: 4.2, par: 28 },
+        { x: .12, y: .82, r: .40, c: [255, 176, 68], ax: .05, ay: .05, sx: .00020, sy: .00025, ph: 1.3, par: 24 },
+        { x: .46, y: .38, r: .38, c: [150, 96, 255], ax: .05, ay: .05, sx: .00016, sy: .00021, ph: 3.3, par: -22 },
+        { x: .88, y: .68, r: .36, c: [255, 106, 196], ax: .04, ay: .06, sx: .00027, sy: .00018, ph: 5.0, par: 20 }
+    ];
 
     function enabled() { return body.classList.contains('theme-liquid'); }
+    function isLight() { return body.classList.contains('light-theme'); }
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function closest(el, sel) {
-        return el && el.closest ? el.closest(sel) : null;
+
+    function ensureCanvas() {
+        if (canvas) return;
+        canvas = doc.getElementById('lg-backdrop');
+        if (!canvas) {
+            var media = doc.querySelector('.bg-media');
+            if (!media) return;
+            canvas = doc.createElement('canvas');
+            canvas.id = 'lg-backdrop';
+            canvas.className = 'lg-backdrop';
+            canvas.setAttribute('aria-hidden', 'true');
+            media.appendChild(canvas);
+        }
+        ctx = canvas.getContext('2d');
+        resizeCanvas();
     }
 
-    function resetTarget(el) {
-        if (!el) return;
-        el.classList.remove('lg-tilting');
-        el.style.removeProperty('--lg-x');
-        el.style.removeProperty('--lg-y');
-        el.style.removeProperty('--lg-rx');
-        el.style.removeProperty('--lg-ry');
-        el.style.removeProperty('--lg-hover');
-    }
-
-    function applyGlow(el, cx, cy) {
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        var x = cx - r.left;
-        var y = cy - r.top;
-        el.style.setProperty('--lg-x', x.toFixed(1) + 'px');
-        el.style.setProperty('--lg-y', y.toFixed(1) + 'px');
-        if (el.matches && el.matches(TILT) && !reduceQuery.matches) {
-            var nx = clamp((x / r.width) * 2 - 1, -1, 1);
-            var ny = clamp((y / r.height) * 2 - 1, -1, 1);
-            el.classList.add('lg-tilting');
-            el.style.setProperty('--lg-ry', (nx * 5).toFixed(2) + 'deg');
-            el.style.setProperty('--lg-rx', (-ny * 5).toFixed(2) + 'deg');
+    function resizeCanvas() {
+        if (!canvas) return;
+        vw = window.innerWidth || 1;
+        vh = window.innerHeight || 1;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var w = Math.round(vw * dpr), h = Math.round(vh * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
         }
     }
 
-    function applyMove() {
-        moveRaf = 0;
-        if (!pending || !enabled()) return;
-        var cx = pending.x, cy = pending.y;
-        var target = closest(pending.target, GLASS);
-        if (target !== activeTarget) {
-            resetTarget(activeTarget);
-            activeTarget = target;
-        }
-        if (activeTarget) applyGlow(activeTarget, cx, cy);
+    function drawScene(time) {
+        if (!ctx || !canvas) return;
+        var w = vw, h = vh;
+        if (!w || !h) return;
+        var t = time || performance.now();
+        var light = isLight();
+        mx += (mxTarget - mx) * 0.08;
+        my += (myTarget - my) * 0.08;
 
-        var px = clamp((cx / Math.max(1, window.innerWidth)) * 2 - 1, -1, 1);
-        var py = clamp((cy / Math.max(1, window.innerHeight)) * 2 - 1, -1, 1);
-        body.style.setProperty('--lg-px', px.toFixed(3));
-        body.style.setProperty('--lg-py', py.toFixed(3));
-
-        var dx = cx - lastX, dy = cy - lastY;
-        var speed = Math.sqrt(dx * dx + dy * dy);
-        lastX = cx; lastY = cy;
-        filterTarget = 11 + Math.min(13, speed * 0.55);
-        if (!filterRaf) filterRaf = requestAnimationFrame(animateFilter);
-    }
-
-    function animateFilter() {
-        filterRaf = 0;
-        if (!disp) return;
-        filterScale += (filterTarget - filterScale) * 0.16;
-        filterTarget += (11 - filterTarget) * 0.1;
-        disp.setAttribute('scale', filterScale.toFixed(1));
-        if (Math.abs(filterScale - filterTarget) > 0.08 || Math.abs(filterTarget - 11) > 0.08) {
-            filterRaf = requestAnimationFrame(animateFilter);
-        }
-    }
-
-    function onPointerMove(e) {
-        if (!enabled()) return;
-        if (e.pointerType === 'touch' && !touchActive) return;
-        pending = { x: e.clientX, y: e.clientY, target: e.target };
-        if (!moveRaf) moveRaf = requestAnimationFrame(applyMove);
-    }
-
-    function clearAll() {
-        resetTarget(activeTarget);
-        activeTarget = null;
-        body.style.setProperty('--lg-px', '0');
-        body.style.setProperty('--lg-py', '0');
-    }
-
-    function addRipple(el, cx, cy) {
-        if (reduceQuery.matches) return;
-        var r = el.getBoundingClientRect();
-        var span = doc.createElement('span');
-        span.className = 'lg-ripple';
-        span.style.left = (cx - r.left).toFixed(1) + 'px';
-        span.style.top = (cy - r.top).toFixed(1) + 'px';
-        el.appendChild(span);
-        setTimeout(function () { if (span.parentNode) span.parentNode.removeChild(span); }, 720);
-    }
-
-    function addBubble(cx, cy) {
-        if (reduceQuery.matches) return;
-        var b = doc.createElement('span');
-        b.className = 'lg-bubble';
-        b.style.left = cx + 'px';
-        b.style.top = cy + 'px';
-        body.appendChild(b);
-        setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 960);
-    }
-
-    doc.addEventListener('pointermove', onPointerMove, { passive: true });
-    doc.addEventListener('pointerdown', function (e) {
-        if (!enabled()) return;
-        if (e.pointerType === 'touch') touchActive = true;
-        var el = closest(e.target, GLASS);
-        if (el) {
-            el.classList.add('lg-pressing');
-            addRipple(el, e.clientX, e.clientY);
-            var r = el.getBoundingClientRect();
-            if (el.matches && el.matches(TILT)) {
-                var nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
-                var ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
-                el.style.setProperty('--lg-ry', (nx * 4).toFixed(2) + 'deg');
-                el.style.setProperty('--lg-rx', (-ny * 4).toFixed(2) + 'deg');
-            }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        var base = ctx.createLinearGradient(0, 0, 0, h);
+        if (light) {
+            base.addColorStop(0, '#f7f5ff');
+            base.addColorStop(.55, '#e9f0ff');
+            base.addColorStop(1, '#fff2fa');
         } else {
-            addBubble(e.clientX, e.clientY);
+            base.addColorStop(0, '#070612');
+            base.addColorStop(.52, '#11102a');
+            base.addColorStop(1, '#0a0716');
         }
-    }, { passive: true });
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, w, h);
 
-    function releasePress() {
-        touchActive = false;
-        var nodes = doc.querySelectorAll('.lg-pressing');
-        for (var i = 0; i < nodes.length; i++) {
-            (function (n) { setTimeout(function () { n.classList.remove('lg-pressing'); }, 70); })(nodes[i]);
+        ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+        var maxSide = Math.max(w, h);
+        for (var i = 0; i < BLOBS.length; i++) {
+            var b = BLOBS[i];
+            var cx = (b.x + Math.sin(t * b.sx + b.ph) * b.ax + mx * b.par / maxSide) * w;
+            var cy = (b.y + Math.cos(t * b.sy + b.ph) * b.ay + my * b.par / maxSide) * h;
+            var radius = b.r * maxSide;
+            var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+            var alpha = light ? .5 : .8;
+            g.addColorStop(0, 'rgba(' + b.c[0] + ',' + b.c[1] + ',' + b.c[2] + ',' + alpha + ')');
+            g.addColorStop(.42, 'rgba(' + b.c[0] + ',' + b.c[1] + ',' + b.c[2] + ',' + (alpha * .42) + ')');
+            g.addColorStop(1, 'rgba(' + b.c[0] + ',' + b.c[1] + ',' + b.c[2] + ',0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        // 轻微的暗角/柔光，让玻璃边缘有明暗可折射
+        var vig = ctx.createLinearGradient(0, 0, 0, h);
+        vig.addColorStop(0, light ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.12)');
+        vig.addColorStop(.5, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, light ? 'rgba(120,100,160,.10)' : 'rgba(0,0,0,.26)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+    }
+
+    function publishFrame(now) {
+        drawScene(now);
+        if (live) live.publish(now);
+    }
+
+    function tick(now) {
+        raf = 0;
+        if (!active) return;
+        if (doc.hidden) return;
+        if (now - lastDraw >= 48) {
+            lastDraw = now;
+            publishFrame(now);
+        }
+        raf = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+        if (raf || !active || doc.hidden) return;
+        if (reduceQuery.matches) {
+            publishFrame(performance.now());
+            return;
+        }
+        lastDraw = 0;
+        raf = requestAnimationFrame(tick);
+    }
+
+    function stopLoop() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+    }
+
+    function configureGlass() {
+        if (!glass) return;
+        glass.configure({
+            theme: isLight() ? 'light' : 'dark',
+            reflection: 'soft',
+            dark: { backgroundColor: '#070612' },
+            light: { backgroundColor: '#eef0ff' },
+            surface: {
+                material: .8, clarity: 0, frost: 1, opacity: 1,
+                reflection: 'soft', contentMotion: 'fixed', interactive: false
+            },
+            button: {
+                material: .34, clarity: .15, frost: 1,
+                reflection: 'soft', contentMotion: 'subtle', wrapText: true
+            }
+        });
+    }
+
+    function pruneHandles() {
+        handles.forEach(function (h, el) {
+            if (!el.isConnected) {
+                try { h.destroy(); } catch (e) {}
+                handles.delete(el);
+            }
+        });
+    }
+
+    function mountAll() {
+        if (!active || !glass || !live) return;
+        pruneHandles();
+        var sList = doc.querySelectorAll(SURFACES);
+        for (var i = 0; i < sList.length; i++) {
+            var el = sList[i];
+            if (handles.has(el) || el.closest('#password-gate')) continue;
+            try {
+                var opts = { backdrop: live };
+                if (el.classList.contains('board-cell')) opts.interactive = true;
+                handles.set(el, glass.surface(el, opts));
+            } catch (e) {}
+        }
+        var bList = doc.querySelectorAll(BUTTONS);
+        for (var j = 0; j < bList.length; j++) {
+            var btn = bList[j];
+            if (handles.has(btn) || btn.closest('#password-gate')) continue;
+            try {
+                handles.set(btn, glass.button(btn, { backdrop: live }));
+            } catch (e) {}
         }
     }
-    doc.addEventListener('pointerup', releasePress, { passive: true });
-    doc.addEventListener('pointercancel', releasePress, { passive: true });
-    window.addEventListener('blur', clearAll);
-    doc.addEventListener('mouseleave', clearAll);
-    window.addEventListener('scroll', function () {
-        if (!enabled()) return;
-        resetTarget(activeTarget);
-        activeTarget = null;
-    }, { passive: true });
 
-    // 手机陀螺仪：倾斜手机时背景光斑反向流动
-    window.addEventListener('deviceorientation', function (ev) {
-        if (!enabled() || ev.gamma == null || ev.beta == null) return;
-        body.style.setProperty('--lg-px', clamp(ev.gamma / 28, -1, 1).toFixed(3));
-        body.style.setProperty('--lg-py', clamp((ev.beta - 45) / 32, -1, 1).toFixed(3));
-    }, { passive: true });
+    function scheduleScan(delay) {
+        if (!active) return;
+        if (scanTimer) clearTimeout(scanTimer);
+        scanTimer = setTimeout(function () {
+            scanTimer = 0;
+            if (active) mountAll();
+        }, delay == null ? 90 : delay);
+    }
 
-    // 主题开关变化时清理状态，并在开启时来一圈小水泡
-    function onThemeChange() {
-        clearAll();
-        if (enabled() && !reduceQuery.matches) {
-            pending = null;
-            disp = doc.getElementById('lg-disp');
-            turb = doc.getElementById('lg-turb');
-            if (disp) { filterScale = 11; filterTarget = 16; if (!filterRaf) filterRaf = requestAnimationFrame(animateFilter); }
-            var w = window.innerWidth, h = window.innerHeight;
-            [[.18, .72], [.34, .8], [.52, .76], [.7, .82], [.84, .74]].forEach(function (p, idx) {
-                setTimeout(function () { if (enabled()) addBubble(w * p[0], h * p[1]); }, idx * 70);
+    function activate() {
+        if (active || !glass) return;
+        active = true;
+        ensureCanvas();
+        if (!canvas || !ctx) { active = false; return; }
+        resizeCanvas();
+        configureGlass();
+        live = glass.liveBackdrop(canvas, { maxAge: 260 });
+        publishFrame(performance.now());
+        startLoop();
+        mountAll();
+        scheduleScan(160);
+        if (window.MutationObserver) {
+            domObserver = new MutationObserver(function (muts) {
+                for (var k = 0; k < muts.length; k++) {
+                    var t = muts[k].target;
+                    if (t && t.classList && (t.classList.contains('qg-host') || t.classList.contains('qg-lens'))) continue;
+                    scheduleScan(120);
+                    break;
+                }
             });
+            domObserver.observe(doc.body, { childList: true, subtree: true });
         }
     }
 
-    disp = doc.getElementById('lg-disp');
-    turb = doc.getElementById('lg-turb');
-    if (window.MutationObserver) {
-        new MutationObserver(onThemeChange).observe(body, { attributes: true, attributeFilter: ['class'] });
+    function deactivate() {
+        active = false;
+        stopLoop();
+        if (scanTimer) { clearTimeout(scanTimer); scanTimer = 0; }
+        if (domObserver) { domObserver.disconnect(); domObserver = null; }
+        if (live) { try { live.dispose(); } catch (e) {} live = null; }
+        handles.forEach(function (h) { try { h.destroy(); } catch (e) {} });
+        handles.clear();
+        if (glass) { try { glass.destroy(); } catch (e) {} }
+        if (ctx) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
     }
-    if (enabled()) onThemeChange();
+
+    function syncTheme() {
+        if (!glass) return;
+        var on = enabled();
+        if (on && !active) activate();
+        else if (!on && active) deactivate();
+        else if (on && active) {
+            configureGlass();
+            resizeCanvas();
+            publishFrame(performance.now());
+            scheduleScan(80);
+        }
+    }
+
+    doc.addEventListener('pointermove', function (e) {
+        if (!active || e.pointerType === 'touch') return;
+        mxTarget = clamp((e.clientX / Math.max(1, window.innerWidth)) * 2 - 1, -1, 1);
+        myTarget = clamp((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1, -1, 1);
+    }, { passive: true });
+
+    window.addEventListener('deviceorientation', function (ev) {
+        if (!active || ev.gamma == null || ev.beta == null) return;
+        mxTarget = clamp(ev.gamma / 28, -1, 1);
+        myTarget = clamp((ev.beta - 45) / 32, -1, 1);
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+        if (!active) return;
+        resizeCanvas();
+        publishFrame(performance.now());
+    }, { passive: true });
+
+    doc.addEventListener('visibilitychange', function () {
+        if (!active) return;
+        if (doc.hidden) stopLoop();
+        else { publishFrame(performance.now()); startLoop(); }
+    });
+
+    if (window.MutationObserver) {
+        bodyObserver = new MutationObserver(function () {
+            syncTheme();
+        });
+        bodyObserver.observe(body, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    if (glass) {
+        if (enabled()) syncTheme();
+    } else {
+        console.warn('Qyin Liquid Glass runtime not loaded; liquid theme uses CSS fallback.');
+    }
 })();
