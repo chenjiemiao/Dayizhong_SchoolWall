@@ -2434,7 +2434,7 @@
             <div id="gate-riddle-artist" hidden><span style="color:var(--text-muted)">歌手：</span><span data-v></span></div>
             <div id="gate-riddle-year" hidden><span style="color:var(--text-muted)">年份：</span><span data-v></span></div>
             <div id="gate-riddle-prev" hidden><span style="color:var(--text-muted)">上一句：</span><span data-v></span></div>
-            <div id="gate-riddle-tip" style="margin-top:6px;color:var(--text-muted);font-size:12px">去搜歌，把下一句歌词填进来；同一设备答错 2 次后会多给一条提示。</div>
+            <div id="gate-riddle-tip" style="margin-top:6px;color:var(--text-muted);font-size:12px">去搜歌，把下一句歌词填进来</div>
         </div>
         <div style="display:flex; gap:8px; width:100%; max-width:420px; margin-bottom:15px; align-items:stretch;">
             <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入或粘贴暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" onpaste="handleGatePaste(event)" style="flex:1; min-width:0; width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; outline: none; font-size: 14px; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;">
@@ -6554,6 +6554,7 @@
         function pfLogout() {
             localStorage.removeItem('wall_token');
             localStorage.removeItem('wall_user');
+            localStorage.removeItem('wall_gate_pass');
             location.reload();
         }
 

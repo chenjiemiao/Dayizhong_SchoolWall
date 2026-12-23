@@ -229,6 +229,7 @@
     function logout() {
         localStorage.removeItem('wall_token');
         localStorage.removeItem('wall_user');
+        localStorage.removeItem('wall_gate_pass');
         location.href = './account.html';
     }
 

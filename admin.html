@@ -1109,6 +1109,7 @@
     function logoutAdmin() {
         localStorage.removeItem('admin_token');
         localStorage.removeItem('admin_user');
+        localStorage.removeItem('wall_gate_pass');
         location.reload();
     }
 
