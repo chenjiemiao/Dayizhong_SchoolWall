@@ -2269,8 +2269,8 @@
         .q-item .q-q { color: var(--text-main); line-height: 1.65; margin-bottom: 6px; }
         .q-item .q-a { color: var(--text-muted); line-height: 1.65; background: var(--panel-bg); border-radius: 8px; padding: 7px 9px; }
         .q-item textarea { width: 100%; box-sizing: border-box; min-height: 62px; margin: 6px 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); font-family: inherit; font-size: 13px; }
-        #item-overlay, #year-overlay { position: fixed; inset: 0; z-index: 220; background: var(--bg-color); display: none; flex-direction: column; overflow: hidden; }
-        #item-overlay.active, #year-overlay.active { display: flex; }
+        #item-overlay, #year-overlay, #riddle-overlay { position: fixed; inset: 0; z-index: 220; background: var(--bg-color); display: none; flex-direction: column; overflow: hidden; }
+        #item-overlay.active, #year-overlay.active, #riddle-overlay.active { display: flex; }
         #ask-overlay { position: fixed; inset: 0; z-index: 430; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; padding: 20px; }
         #ask-overlay.active { display: flex; }
         .ask-card { width: 100%; max-width: 440px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-sizing: border-box; }
@@ -2673,6 +2673,7 @@
                     <button class="btn hero-btn ghost" onclick="jumpHall()">名人堂</button>
                     <button class="btn hero-btn ghost" onclick="openTimeMachine()">🕰 时光机</button>
                     <button class="btn hero-btn ghost" onclick="openItemRatings()">🛒 小卖部评分</button>
+                    <button class="btn hero-btn ghost" onclick="openRiddleCard()">🎵 本周歌词谜题</button>
                     <button class="btn hero-btn ghost" onclick="openYearReport()">📊 年度报告</button>
                     <button class="btn hero-btn ghost checkin-pill" id="checkin-pill" onclick="openCheckin()">
                         <span class="ci-ico" id="checkin-pill-ico"></span>
@@ -3080,6 +3081,17 @@
                 <button class="pf-save" onclick="submitAskQuestion()">匿名送出</button>
             </div>
             <div class="pf-msg" id="ask-msg"></div>
+        </div>
+    </div>
+
+    <div id="riddle-overlay">
+        <div class="detail-header"><button class="back-btn" onclick="closeRiddleCard()">⬅ 返回</button></div>
+        <div class="pf-body">
+            <div class="pf-card">
+                <h3>🎵 本周歌词谜题</h3>
+                <p class="pf-hint">暗号就在线索里：去搜歌，找紧接上一句的下一句歌词。</p>
+                <div id="riddle-card-body"><div class="pf-empty">加载中…</div></div>
+            </div>
         </div>
     </div>
 
@@ -4977,6 +4989,35 @@
                 });
                 if (any) document.getElementById('gate-riddle').hidden = false;
             }).catch(function () { gateRiddleLoaded = false; });
+        }
+        function closeRiddleCard() {
+            document.getElementById('riddle-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        async function openRiddleCard() {
+            document.getElementById('riddle-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            const box = document.getElementById('riddle-card-body');
+            box.innerHTML = '<div class="pf-empty">加载中…</div>';
+            try {
+                const r = await fetch(API_ROOT + '?action=getGate', {
+                    method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: localStorage.getItem('wall_token') || '' })
+                });
+                const d = await r.json();
+                if (!d || d.code !== 200) { box.innerHTML = '<div class="pf-empty">' + esc((d && d.message) || '加载失败') + '</div>'; return; }
+                const rid = d.riddle;
+                if (!rid) { box.innerHTML = '<div class="pf-empty">站长这周还没放歌词线索，可能暗号是手动设置的。</div>'; return; }
+                const rows = [];
+                if (rid.emoji) rows.push(['🎧 氛围', rid.emoji]);
+                if (rid.song) rows.push(['🎵 歌名提示', rid.song]);
+                if (rid.artist) rows.push(['🎤 歌手', rid.artist]);
+                if (rid.year) rows.push(['📅 年份', rid.year]);
+                if (rid.prev) rows.push(['✍️ 上一句歌词', rid.prev]);
+                box.innerHTML = rows.map(function (x) {
+                    return '<div style="padding:10px 12px;border:1px solid var(--border-color);border-radius:10px;margin-bottom:8px"><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">' + x[0] + '</div><div style="line-height:1.7">' + esc(x[1]) + '</div></div>';
+                }).join('') + '<p class="pf-hint">去搜歌，把紧接「上一句」的下一句歌词填进门禁即可。</p>';
+            } catch (e) { box.innerHTML = '<div class="pf-empty">网络出错，稍后再试</div>'; }
         }
         function showGate(msg) {
             var gate = document.getElementById('password-gate');
