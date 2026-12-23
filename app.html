@@ -2289,6 +2289,99 @@
         .yr-cell { padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--panel-bg); text-align: center; }
         .yr-cell b { display: block; font-size: 22px; color: var(--text-main); }
         .yr-cell span { font-size: 11.5px; color: var(--text-muted); }
+
+        /* ===== 液态玻璃主题（全成就解锁） ===== */
+        body.theme-liquid {
+            --lg-bg: rgba(255,255,255,.10);
+            --lg-bg2: rgba(255,255,255,.18);
+            --lg-line: rgba(255,255,255,.26);
+            --lg-shadow: 0 18px 44px -18px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(255,255,255,.08);
+        }
+        body.theme-liquid.light-theme {
+            --lg-bg: rgba(255,255,255,.46);
+            --lg-bg2: rgba(255,255,255,.68);
+            --lg-line: rgba(255,255,255,.82);
+            --lg-shadow: 0 18px 40px -22px rgba(80,60,90,.35), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.4);
+        }
+        body.theme-liquid .header,
+        body.theme-liquid .hero,
+        body.theme-liquid .board-grid,
+        body.theme-liquid .board-cell,
+        body.theme-liquid .feed-tabs button,
+        body.theme-liquid .filter-btn,
+        body.theme-liquid #search-input,
+        body.theme-liquid .online-pill,
+        body.theme-liquid .post-card,
+        body.theme-liquid .trend-card,
+        body.theme-liquid .detail-body,
+        body.theme-liquid .pf-card,
+        body.theme-liquid .modal-box,
+        body.theme-liquid .checkin-pop,
+        body.theme-liquid .ask-card,
+        body.theme-liquid .hero-btn.ghost,
+        body.theme-liquid .btn-icon,
+        body.theme-liquid .side-btn,
+        body.theme-liquid .sort-btn,
+        body.theme-liquid .codex-item,
+        body.theme-liquid .yr-cell,
+        body.theme-liquid .lf-box,
+        body.theme-liquid .time-year-btn,
+        body.theme-liquid .time-month-btn,
+        body.theme-liquid .v11-btn,
+        body.theme-liquid .v11-filter {
+            background: linear-gradient(135deg, var(--lg-bg2), var(--lg-bg)) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-color: var(--lg-line) !important;
+            box-shadow: var(--lg-shadow) !important;
+        }
+        body.theme-liquid .board-grid { background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        body.theme-liquid .board-cell { border-radius: 14px; }
+        body.theme-liquid .post-card,
+        body.theme-liquid .pf-card,
+        body.theme-liquid .hero,
+        body.theme-liquid .board-cell,
+        body.theme-liquid .trend-card { position: relative; overflow: hidden; }
+        body.theme-liquid .post-card::after,
+        body.theme-liquid .pf-card::after,
+        body.theme-liquid .hero::after,
+        body.theme-liquid .board-cell::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+            background: radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.34), transparent 46%),
+                        radial-gradient(90% 60% at 100% 100%, rgba(160,200,255,.10), transparent 55%);
+            opacity: .8;
+        }
+        body.theme-liquid.light-theme .post-card::after,
+        body.theme-liquid.light-theme .pf-card::after,
+        body.theme-liquid.light-theme .hero::after,
+        body.theme-liquid.light-theme .board-cell::after { background: radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.85), transparent 46%), radial-gradient(90% 60% at 100% 100%, rgba(190,210,255,.18), transparent 55%); opacity: 1; }
+        body.theme-liquid .post-card:hover,
+        body.theme-liquid .board-cell:hover { border-color: rgba(255,255,255,.5) !important; transform: translateY(-2px); }
+        body.theme-liquid .filter-btn.active,
+        body.theme-liquid .feed-tabs button.is-active,
+        body.theme-liquid .board-cell.active {
+            background: linear-gradient(135deg, rgba(255,118,117,.78), rgba(150,120,255,.58)) !important;
+            color: #fff !important; border-color: rgba(255,255,255,.55) !important;
+        }
+        body.theme-liquid .online-pill { color: #f6f3f7 !important; }
+        body.theme-liquid.light-theme .online-pill { color: #3b2b33 !important; }
+        body.theme-liquid .checkin-pop,
+        body.theme-liquid .modal-box,
+        body.theme-liquid .ask-card,
+        body.theme-liquid .detail-body,
+        body.theme-liquid .pf-card { background: linear-gradient(135deg, var(--lg-bg2), var(--lg-bg)) !important; }
+        body.theme-liquid .pf-theme-liquid-btn:disabled { opacity: .55; cursor: not-allowed; }
+        @media (max-width: 600px) {
+            body.theme-liquid .header, body.theme-liquid .hero, body.theme-liquid .board-cell,
+            body.theme-liquid .post-card, body.theme-liquid .pf-card, body.theme-liquid .trend-card,
+            body.theme-liquid .filter-btn, body.theme-liquid .feed-tabs button, body.theme-liquid #search-input {
+                -webkit-backdrop-filter: blur(13px) saturate(150%);
+                backdrop-filter: blur(13px) saturate(150%);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.theme-liquid * { transition: none !important; }
+        }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
 <link rel="icon" href="./images/icon-192.png">
@@ -3039,7 +3132,7 @@
             <div class="pf-card">
                 <h3>🏆 成就图鉴</h3>
                 <div id="achieve-codex-list" class="codex-list"></div>
-                <p class="codex-foot">成就徽章会随你的注册、生日、发帖、投票、时光机等行为自动解锁，点亮后会自动挂在「装扮柜 → 成就徽章」里。</p>
+                <p class="codex-foot">共 20 个成就。全部点亮后可解锁「液态玻璃」主题（在装扮柜 → 页面主题里佩戴）；徽章会自动挂在「装扮柜 → 成就徽章」里。</p>
             </div>
         </div>
     </div>
@@ -3944,6 +4037,8 @@
                         if (!arr) return;
                         arr.forEach(function (p) { if (p && (p.id === postId || p._id === postId)) p.collected = !!d.collected; });
                     });
+                    setLsIdFlag('wall_collected_ids', postId, !!d.collected);
+                    if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
                     if (!d.collected && collectionData) {
                         collectionData = collectionData.filter(function (p) { return p && p.id !== postId && p._id !== postId; });
                     }
@@ -4137,6 +4232,10 @@
 
         function pickBoard(name) {
             if (name !== '时光机') syncTimeBoard(false);
+            if (name && name !== '全部') {
+                setLsIdFlag('wall_visited_boards', name, true);
+                if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+            }
             currentFilter = name;
             document.querySelectorAll('.filter-btn').forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-filter') === name);
@@ -4239,6 +4338,11 @@
                 return false;
             }
             collectionData = (res.data || []).map(function (p) { p.collected = true; return p; });
+            try {
+                var ids = collectionData.map(function (p) { return p.id || p._id; }).filter(Boolean);
+                localStorage.setItem('wall_collected_ids', JSON.stringify(ids));
+                if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+            } catch (e) {}
             return true;
         }
 
@@ -4565,19 +4669,53 @@
             var box = document.getElementById('pf-themes');
             if (!box) return;
             var owned = ownedFestivals((pfMe && pfMe.titles) || cachedTitles());
-            if (!owned.length) {
-                box.innerHTML = '<span class="pf-hint">还没有节日头衔，拿到节日限定头衔后这里会出现对应主题</span>';
-                return;
-            }
             var cur = currentFestKey();
-            var html = '<button class="pf-save' + (cur ? ' ghost' : '') + '" onclick="pfSetFestTheme(\'\')">默认</button>';
-            owned.forEach(function (f) {
-                html += '<button class="pf-save' + (cur === f.key ? '' : ' ghost') + '" style="margin-left:8px" onclick="pfSetFestTheme(\'' + f.key + '\')">' + f.name + '</button>';
-            });
+            var html = '';
+            if (!owned.length) {
+                html = '<span class="pf-hint">还没有节日头衔，拿到节日限定头衔后这里会出现对应主题</span>';
+            } else {
+                html = '<button class="pf-save' + (cur ? ' ghost' : '') + '" onclick="pfSetFestTheme(\'\')">默认</button>';
+                owned.forEach(function (f) {
+                    html += '<button class="pf-save' + (cur === f.key ? '' : ' ghost') + '" style="margin-left:8px" onclick="pfSetFestTheme(\'' + f.key + '\')">' + f.name + '</button>';
+                });
+            }
+            // 液态玻璃：全成就解锁后才能佩戴
+            var total = 20;
+            var done = 0;
+            try { total = ACHIEVEMENTS.length; } catch (e) {}
+            if (pfMe) {
+                try {
+                    var st = achievementState(pfMe);
+                    ACHIEVEMENTS.forEach(function (a) { if (st[a.key]) done++; });
+                } catch (e) {}
+            }
+            var unlocked = pfMe && done >= total;
+            var lgOn = document.body.classList.contains('theme-liquid');
+            html += '<div style="margin-top:10px">' + (unlocked
+                ? '<button class="pf-save pf-theme-liquid-btn' + (lgOn ? '' : ' ghost') + '" onclick="pfSetLiquidGlass(' + (lgOn ? 'false' : 'true') + ')">💧 液态玻璃主题</button>'
+                : '<button class="pf-save ghost pf-theme-liquid-btn" type="button" disabled title="完成全部 ' + total + ' 个成就后解锁">🔒 液态玻璃主题（全成就解锁 ' + done + '/' + total + '）</button>') + '</div>';
             box.innerHTML = html;
+        }
+        function pfSetLiquidGlass(on) {
+            if (on) {
+                if (!pfMe || !allAchievementsUnlocked(pfMe)) {
+                    alert('先把全部 ' + ACHIEVEMENTS.length + ' 个成就解锁，才能佩戴液态玻璃主题');
+                    pfRenderThemes();
+                    return;
+                }
+            }
+            document.body.classList.toggle('theme-liquid', !!on);
+            if (on && typeof currentFestKey === 'function' && currentFestKey()) pfSetFestTheme('');
+            try { localStorage.setItem('wall_liquid_glass', on ? '1' : '0'); } catch (e) {}
+            pfRenderThemes();
+            showHint(on ? '已开启液态玻璃主题' : '已关闭液态玻璃主题');
         }
 
         function pfSetFestTheme(key) {
+            if (document.body.classList.contains('theme-liquid')) {
+                document.body.classList.remove('theme-liquid');
+                try { localStorage.setItem('wall_liquid_glass', '0'); } catch (e) {}
+            }
             try {
                 localStorage.setItem('festival_theme', key || '__none__');
                 localStorage.setItem('xmas_theme_off', key && key !== 'xmas' ? '0' : (key ? '0' : '1'));
@@ -4588,6 +4726,8 @@
         function pfSetXmasTheme(on) { pfSetFestTheme(on ? 'xmas' : ''); }
         // 先用本地缓存点亮，避免登录后白闪一下
         applyXmasTheme();
+        // 液态玻璃主题：上次开启过就先套上，等 pfLoad 校验是否还满足全成就
+        try { if (localStorage.getItem('wall_liquid_glass') === '1') document.body.classList.add('theme-liquid'); } catch (e) {}
 
         const bgm = document.getElementById('bgm');
         const musicBtn = document.getElementById('music-toggle');
@@ -5360,15 +5500,75 @@
               svg: '<circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' },
             { key: 'anniversary', name: '入站一周年', color: '#e17055',
               desc: '注册满一周年，入站纪念日当天会触发专属横幅。',
-              svg: '<path fill="currentColor" d="M16 4h6l4 10-8 3zm16 0h-6l-4 10 8 3z"/><circle cx="24" cy="29" r="13" fill="currentColor"/><path d="m24 20 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff"/>' }
+              svg: '<path fill="currentColor" d="M16 4h6l4 10-8 3zm16 0h-6l-4 10 8 3z"/><circle cx="24" cy="29" r="13" fill="currentColor"/><path d="m24 20 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff"/>' },
+            { key: 'checkin1', name: '签到萌芽', color: '#55efc4',
+              desc: '累计签到 1 天，在校园墙留下今天的脚印。',
+              svg: '<rect x="8" y="11" width="32" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 20h32M16 6v9M32 6v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m16 30 6 6 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' },
+            { key: 'checkin7', name: '七日之约', color: '#00b894',
+              desc: '累计签到 7 天，坚持每天来校园墙看看。',
+              svg: '<path fill="currentColor" d="M12 6h5v6h-5zm19 0h5v6h-5zM8 12h32v27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z"/><path d="M15 27h18M15 34h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' },
+            { key: 'rater', name: '小卖部评鉴官', color: '#fdcb6e',
+              desc: '在小卖部单品评分里给任意一件单品打过一次分。',
+              svg: '<path fill="currentColor" d="m24 6 5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L24 34.7 12.8 40.6l2.1-12.5-9.1-8.9 12.6-1.8z"/>' },
+            { key: 'yearreport', name: '年度回望', color: '#74b9ff',
+              desc: '打开并查看过一次自己的个人年度报告。',
+              svg: '<circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4"/><path fill="currentColor" d="M24 24V8a16 16 0 0 1 13.8 8z"/>' },
+            { key: 'asker', name: '匿名好奇家', color: '#a29bfe',
+              desc: '用匿名提问箱向任意一位同学提过一个问题。',
+              svg: '<path fill="currentColor" d="M8 10h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H24l-9 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M19 22c0-4 10-5 10 0 0 3-4 3-5 6m0 4h.01" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' },
+            { key: 'follower', name: '关注启程', color: '#fd79a8',
+              desc: '在校园墙关注了第一位同学。',
+              svg: '<circle cx="19" cy="17" r="7" fill="currentColor"/><path fill="currentColor" d="M5 39c0-8 6-13 14-13s14 5 14 13z"/><path d="M36 14v12M30 20h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' },
+            { key: 'collector', name: '收藏家', color: '#e17055',
+              desc: '收藏了 3 条喜欢的帖子，把好内容留下来。',
+              svg: '<path fill="currentColor" d="M12 6h24a4 4 0 0 1 4 4v32l-16-9-16 9V10a4 4 0 0 1 4-4z"/>' },
+            { key: 'explorer', name: '版块探险家', color: '#6c5ce7',
+              desc: '在板块广场里点开过至少 6 个不同板块。',
+              svg: '<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="4"/><path fill="currentColor" d="m31 17-4.5 9.5L17 31l4.5-9.5z"/>' },
+            { key: 'v11egg', name: '时空见证者', color: '#ff7675',
+              desc: '在时光机里选到 2026 年 11 月，见证过 V11 旧版界面彩蛋。',
+              svg: '<path fill="currentColor" d="M12 6h24v4H12zm2 7h20l-8 11 8 11H14l8-11zM12 41h24v3H12z"/>' },
+            { key: 'likable', name: '人气新星', color: '#ff9f43',
+              desc: '你发布的帖子累计收到 10 个赞。',
+              svg: '<path fill="currentColor" d="M24 40S8 30 8 18a9 9 0 0 1 16-5 9 9 0 0 1 16 5c0 12-16 22-16 22z"/>' },
+            { key: 'decorator', name: '装扮入门', color: '#f8a5c2',
+              desc: '在装扮柜里拥有并佩戴任意头衔、头像框或主页背景。',
+              svg: '<path fill="currentColor" d="m24 5 7 12 12 7-12 7-7 12-7-12-12-7 12-7z"/>' },
+            { key: 'nightowl', name: '深夜诗人', color: '#3c40c6',
+              desc: '在凌晨 0 点到 5 点之间发过一条帖子。',
+              svg: '<path fill="currentColor" d="M34 7a17 17 0 1 0 8 28A19 19 0 0 1 34 7z"/><path d="m34 12 1.6 4.4L40 18l-4.4 1.6L34 24l-1.6-4.4L28 18l4.4-1.6z" fill="currentColor"/>' }
         ];
         function achievementMedalHtml(a) {
             return '<span class="ach-medal" style="--ac:' + a.color + '"><svg viewBox="0 0 48 48" aria-hidden="true">' + a.svg + '</svg></span>';
+        }
+        function lsFlag(key) { try { return localStorage.getItem(key) === '1'; } catch (e) { return false; } }
+        function lsIdList(key) {
+            try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+        }
+        function setLsIdFlag(key, id, on) {
+            try {
+                var a = lsIdList(key);
+                var i = a.indexOf(id);
+                if (on && i === -1) a.push(id);
+                if (!on && i !== -1) a.splice(i, 1);
+                localStorage.setItem(key, JSON.stringify(a));
+            } catch (e) {}
         }
         function achievementState(u) {
             const posts = (wallData || []).filter(function (p) { return p && p.created_by === u.username; });
             const joined = Number(u.created_at) || Date.parse(String(u.created_at || ''));
             const years = joined ? (Date.now() - joined) / (365 * 86400000) : 0;
+            let likesReceived = 0;
+            let nightPost = false;
+            posts.forEach(function (p) {
+                likesReceived += (p.likes || []).length;
+                var ts = Number(p.created_at) || Date.parse(String(p.date || ''));
+                if (ts) {
+                    var h = new Date(ts + 8 * 3600 * 1000).getUTCHours();
+                    if (h >= 0 && h < 5) nightPost = true;
+                }
+            });
+            var ownTitles = Array.isArray(u.titles) ? u.titles : [];
             return {
                 resident: true,
                 birthday: !!u.birthday,
@@ -5377,8 +5577,32 @@
                 prolific: posts.length >= 10,
                 poll: posts.some(function (p) { return p.poll_question; }),
                 time: localStorage.getItem('wall_time_machine') === '1',
-                anniversary: years >= 1
+                anniversary: years >= 1,
+                checkin1: (Number(u.checkin_total) || 0) >= 1,
+                checkin7: (Number(u.checkin_total) || 0) >= 7,
+                rater: lsFlag('wall_item_rated'),
+                yearreport: lsFlag('wall_year_report'),
+                asker: lsFlag('wall_asked'),
+                follower: lsFlag('wall_followed'),
+                collector: lsIdList('wall_collected_ids').length >= 3,
+                explorer: lsIdList('wall_visited_boards').length >= 6,
+                v11egg: lsFlag('wall_v11_egg'),
+                likable: likesReceived >= 10,
+                decorator: ownTitles.length > 0 || !!u.frame || !!u.bg,
+                nightowl: nightPost
             };
+        }
+        function allAchievementsUnlocked(u) {
+            if (!u) return false;
+            var st = achievementState(u);
+            return ACHIEVEMENTS.every(function (a) { return !!st[a.key]; });
+        }
+        function refreshAchievementsUI() {
+            if (!pfMe) return;
+            renderAchievements(pfMe);
+            pfRenderThemes();
+            var ov = document.getElementById('achcodex-overlay');
+            if (ov && ov.classList.contains('active')) renderAchieveCodex();
         }
         function renderAchievements(u) {
             const box = document.getElementById('pf-achieve');
@@ -5504,7 +5728,11 @@
                 const d = await r.json();
                 msg.textContent = d.message || (d.code === 200 ? '已匿名送出' : '提问失败');
                 msg.className = 'pf-msg ' + (d.code === 200 ? 'ok' : 'err');
-                if (d.code === 200) setTimeout(closeAskQuestion, 700);
+                if (d.code === 200) {
+                    try { localStorage.setItem('wall_asked', '1'); } catch (e) {}
+                    if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+                    setTimeout(closeAskQuestion, 700);
+                }
             } catch (e) { msg.textContent = '网络出错，稍后再试'; msg.className = 'pf-msg err'; }
         }
 
@@ -5557,7 +5785,11 @@
                 });
                 const d = await r.json();
                 msg.textContent = d.message || (d.code === 200 ? '评分成功' : '打分失败');
-                if (d.code === 200) loadItemRatings();
+                if (d.code === 200) {
+                    try { localStorage.setItem('wall_item_rated', '1'); } catch (e) {}
+                    if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+                    loadItemRatings();
+                }
             } catch (e) { msg.textContent = '网络出错，稍后再试'; }
         }
 
@@ -5575,6 +5807,8 @@
                 });
                 const d = await r.json();
                 if (d.code !== 200) { card.innerHTML = '<div class="pf-empty">' + esc(d.message || '生成失败') + '</div>'; return; }
+                try { localStorage.setItem('wall_year_report', '1'); } catch (e) {}
+                if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
                 const best = d.best_post;
                 card.innerHTML = '<h3 style="margin-top:0">📊 你的 ' + d.year + ' 年度报告</h3>' +
                     '<div class="yr-big">' + d.posts + ' 条帖子</div>' +
@@ -5652,6 +5886,10 @@
         }
         function timeEnterV11(on, withFx) {
             timeV11Mode = !!on;
+            if (timeV11Mode) {
+                try { localStorage.setItem('wall_v11_egg', '1'); } catch (e) {}
+                if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+            }
             if (!timeV11Mode && typeof v11Cat !== 'undefined' && v11Cat !== '全部') {
                 v11Cat = '全部';
                 document.querySelectorAll('.v11-filter').forEach(function (b, i) { b.classList.toggle('active', i === 0); });
@@ -5847,6 +6085,10 @@
                 bdayEl.style.display = (pfMe.birthday && pfMe.birthday.slice(5) === today) ? 'inline-block' : 'none';
             }
             renderAchievements(pfMe);
+            if (!allAchievementsUnlocked(pfMe) && document.body.classList.contains('theme-liquid')) {
+                document.body.classList.remove('theme-liquid');
+                try { localStorage.setItem('wall_liquid_glass', '0'); } catch (e) {}
+            }
             updateOwnCelebration(pfMe);
             pfRenderTitles();
             pfRenderFrames();
@@ -6440,6 +6682,10 @@
             const res = await pfApi('toggleFollow', { username: currentFollowTarget });
             btn.disabled = false;
             if (res.code !== 200) { alert(res.message || '操作失败'); return; }
+            if (res.following) {
+                try { localStorage.setItem('wall_followed', '1'); } catch (e) {}
+                if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+            }
             btn.classList.toggle('on', !!res.following);
             btn.textContent = res.following ? '已关注' : '+ 关注';
             const fers = document.getElementById('u-followers');
