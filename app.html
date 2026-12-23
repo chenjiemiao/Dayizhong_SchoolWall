@@ -4060,31 +4060,35 @@
         async function toggleCollect(postId) {
             const token = localStorage.getItem('wall_token');
             if (!token) { alert('登录后才能收藏'); return; }
+            const doReq = () => fetch(API_ROOT + '?action=toggleCollect', {
+                method: 'POST',
+                headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token, postId })
+            }).then(r => r.json());
+            let d;
             try {
-                const doReq = () => fetch(API_ROOT + '?action=toggleCollect', {
-                    method: 'POST',
-                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ token, postId })
-                }).then(r => r.json());
-                let d;
                 try { d = await doReq(); } catch (e1) { d = await doReq(); }
-                if (d.code === 200) {
-                    const btn = document.getElementById('collect-btn');
-                    if (btn) { btn.classList.toggle('liked', !!d.collected); btn.innerHTML = '<span class="ico-btn">' + svgIcon('star', 16) + '</span><span class="btn-txt">' + (d.collected ? '已收藏' : '收藏') + '</span>'; }
-                    // 同步本地列表与收藏列表，取消收藏后立刻从「收藏」页移除
-                    [wallData, followingData, collectionData].forEach(function (arr) {
-                        if (!arr) return;
-                        arr.forEach(function (p) { if (p && (p.id === postId || p._id === postId)) p.collected = !!d.collected; });
-                    });
-                    setLsIdFlag('wall_collected_ids', postId, !!d.collected);
-                    if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
-                    if (!d.collected && collectionData) {
-                        collectionData = collectionData.filter(function (p) { return p && p.id !== postId && p._id !== postId; });
-                    }
-                    if (feedTab === 'collections') renderPosts();
-                    showHint(d.message || '');
-                } else alert(d.message || '操作失败');
-            } catch (e) { alert('网络请求失败'); }
+            } catch (e) {
+                alert('网络请求失败，请稍后重试');
+                return;
+            }
+            if (d.code !== 200) { alert(d.message || '操作失败'); return; }
+            // 请求已经成功，界面更新里的任何小异常都不能再误报成“网络请求失败”
+            try {
+                const btn = document.getElementById('collect-btn');
+                if (btn) { btn.classList.toggle('liked', !!d.collected); btn.innerHTML = '<span class="ico-btn">' + svgIcon('star', 16) + '</span><span class="btn-txt">' + (d.collected ? '已收藏' : '收藏') + '</span>'; }
+                [wallData, followingData, collectionData].forEach(function (arr) {
+                    if (!arr) return;
+                    arr.forEach(function (p) { if (p && (p.id === postId || p._id === postId)) p.collected = !!d.collected; });
+                });
+                setLsIdFlag('wall_collected_ids', postId, !!d.collected);
+                if (!d.collected && collectionData) {
+                    collectionData = collectionData.filter(function (p) { return p && p.id !== postId && p._id !== postId; });
+                }
+                if (feedTab === 'collections') renderPosts();
+            } catch (uiErr) { console.warn('collect ui update failed', uiErr); }
+            try { if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI(); } catch (achErr) { console.warn('achievement refresh failed', achErr); }
+            try { showHint(d.message || ''); } catch (hintErr) {}
         }
 
         async function likeComment(commentId, postId) {
@@ -5749,10 +5753,12 @@
         }
         function refreshAchievementsUI() {
             if (!pfMe) return;
-            renderAchievements(pfMe);
-            pfRenderThemes();
-            var ov = document.getElementById('achcodex-overlay');
-            if (ov && ov.classList.contains('active')) renderAchieveCodex();
+            try { renderAchievements(pfMe); } catch (e) { console.warn('renderAchievements failed', e); }
+            try { pfRenderThemes(); } catch (e) { console.warn('pfRenderThemes failed', e); }
+            try {
+                var ov = document.getElementById('achcodex-overlay');
+                if (ov && ov.classList.contains('active')) renderAchieveCodex();
+            } catch (e) {}
         }
         function renderAchievements(u) {
             const box = document.getElementById('pf-achieve');
@@ -6286,6 +6292,15 @@
                 bdayEl.style.display = (pfMe.birthday && pfMe.birthday.slice(5) === today) ? 'inline-block' : 'none';
             }
             renderAchievements(pfMe);
+            // 关注成就兜底：如果之前就关注过别人，但本地标记丢了，打开个人主页时从服务器补回来
+            if (!lsFlag('wall_followed')) {
+                pfApi('myFollows').then(function (fr) {
+                    if (fr && fr.code === 200 && fr.following && fr.following.length) {
+                        try { localStorage.setItem('wall_followed', '1'); } catch (e) {}
+                        try { refreshAchievementsUI(); } catch (e) {}
+                    }
+                }).catch(function () {});
+            }
             if (!allAchievementsUnlocked(pfMe) && document.body.classList.contains('theme-liquid')) {
                 document.body.classList.remove('theme-liquid');
                 try { localStorage.setItem('wall_liquid_glass', '0'); } catch (e) {}
@@ -6886,7 +6901,7 @@
             if (res.code !== 200) { alert(res.message || '操作失败'); return; }
             if (res.following) {
                 try { localStorage.setItem('wall_followed', '1'); } catch (e) {}
-                if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
+                try { if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI(); } catch (e) { console.warn('achievement refresh failed', e); }
             }
             btn.classList.toggle('on', !!res.following);
             btn.textContent = res.following ? '已关注' : '+ 关注';
