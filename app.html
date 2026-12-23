@@ -2437,7 +2437,7 @@
             <div id="gate-riddle-tip" style="margin-top:6px;color:var(--text-muted);font-size:12px">去搜歌，把下一句歌词填进来</div>
         </div>
         <div style="display:flex; gap:8px; width:100%; max-width:420px; margin-bottom:15px; align-items:stretch;">
-            <input type="password" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入或粘贴暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" onpaste="handleGatePaste(event)" style="flex:1; min-width:0; width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; outline: none; font-size: 14px; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;">
+            <input type="text" id="gate-input" maxlength="200" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="输入或粘贴暗号..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkPassword();}" onpaste="handleGatePaste(event)" style="flex:1; min-width:0; width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-main); text-align: center; outline: none; font-size: 14px; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;">
             <button type="button" id="gate-paste-btn" onclick="pasteGate()" title="从剪贴板粘贴暗号" style="flex:0 0 auto; padding:0 14px; border-radius:8px; border:1px solid var(--border-color); background:var(--panel-bg); color:var(--text-main); font-size:13px; cursor:pointer; white-space:nowrap;">📋 粘贴</button>
         </div>
         <button id="gate-btn" onclick="checkPassword()" style="width: 100%; max-width: 250px; padding: 12px; border-radius: 8px; border: none; background: var(--accent-color); color: #fff; font-weight: bold; cursor: pointer; transition:.2s;">进 入</button>
@@ -5096,14 +5096,28 @@
             var hint = document.getElementById('gate-error');
             function manual() {
                 if (el) el.focus();
-                if (hint) { hint.textContent = '请长按输入框选“粘贴”，或按 Ctrl+V'; hint.style.display = 'block'; }
+                if (hint) { hint.textContent = '浏览器不让网页读取剪贴板：请直接按 Ctrl+V，或长按输入框选「粘贴」'; hint.style.display = 'block'; }
             }
+            function execPaste() {
+                if (!el) return false;
+                var before = el.value;
+                try {
+                    el.focus();
+                    var ok = document.execCommand && document.execCommand('paste');
+                    return !!ok && el.value !== before;
+                } catch (e) { return false; }
+            }
+            if (el) el.focus();
             if (navigator.clipboard && navigator.clipboard.readText) {
                 navigator.clipboard.readText().then(function (t) {
                     if (t && t.trim()) { insertGateText(t); if (hint) hint.style.display = 'none'; }
-                    else manual();
-                }).catch(manual);
-            } else { manual(); }
+                    else if (!execPaste()) manual();
+                }).catch(function () {
+                    if (!execPaste()) manual();
+                });
+            } else {
+                if (!execPaste()) manual();
+            }
         }
         async function checkPassword() {
             const input = document.getElementById('gate-input').value.trim();
