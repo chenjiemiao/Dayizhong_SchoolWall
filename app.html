@@ -4061,12 +4061,13 @@
             const token = localStorage.getItem('wall_token');
             if (!token) { alert('登录后才能收藏'); return; }
             try {
-                const r = await fetch(API_ROOT + '?action=toggleCollect', {
+                const doReq = () => fetch(API_ROOT + '?action=toggleCollect', {
                     method: 'POST',
                     headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ token, postId })
-                });
-                const d = await r.json();
+                }).then(r => r.json());
+                let d;
+                try { d = await doReq(); } catch (e1) { d = await doReq(); }
                 if (d.code === 200) {
                     const btn = document.getElementById('collect-btn');
                     if (btn) { btn.classList.toggle('liked', !!d.collected); btn.innerHTML = '<span class="ico-btn">' + svgIcon('star', 16) + '</span><span class="btn-txt">' + (d.collected ? '已收藏' : '收藏') + '</span>'; }
@@ -5155,16 +5156,33 @@
         // 用 var：初始化时 applyXmasTheme 会先调 pfRenderThemes，let 会触发暂时性死区报错导致整页脚本挂掉
         var pfMe = null;
 
+        function showHint(text) {
+            if (!text) return;
+            var el = document.getElementById('wall-toast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'wall-toast';
+                el.style.cssText = 'position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(20,18,20,.92);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:99998;opacity:0;transition:opacity .2s;pointer-events:none;max-width:82vw;text-align:center;border:1px solid rgba(255,255,255,.12)';
+                document.body.appendChild(el);
+            }
+            el.textContent = text;
+            el.style.opacity = '1';
+            clearTimeout(el._hideTimer);
+            el._hideTimer = setTimeout(function () { el.style.opacity = '0'; }, 1800);
+        }
         function pfApi(action, data) {
             const token = localStorage.getItem('wall_token');
-            return fetch(API_ROOT + '?action=' + action, {
-                method: 'POST',
-                headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                body: JSON.stringify(Object.assign({ token }, data || {}))
-            }).then((r) => r.json()).then(function (res) {
+            const req = function () {
+                return fetch(API_ROOT + '?action=' + action, {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.assign({ token }, data || {}))
+                }).then((r) => r.json());
+            };
+            return req().catch(function () { return req(); }).then(function (res) {
                 if (action === 'me' && res && res.code === 200 && res.user) applyXmasTheme(res.user.titles);
                 return res;
-            }).catch(() => ({ code: -1, message: '网络请求失败' }));
+            }).catch(() => ({ code: -1, message: '网络请求失败，请重试' }));
         }
 
         let profileExtraChecked = false;
