@@ -175,6 +175,11 @@
             box-shadow: var(--sh-sm); transition: transform .2s var(--ease), box-shadow .25s var(--ease), border-color .2s;
             animation: fadeIn .35s ease; cursor: pointer; }
         #posts-container.no-anim .post-card { animation: none; }
+        /* 板块切换：列表先淡出再淡入，避免整屏瞬间硬切 */
+        #posts-container.board-switching { opacity: 0; transform: translateY(8px); transition: opacity .12s ease, transform .12s ease; }
+        #posts-container.board-enter { animation: boardFeedIn .3s cubic-bezier(.22,.8,.3,1) both; }
+        @keyframes boardFeedIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { #posts-container.board-switching { transition: none; opacity: 1; transform: none; } #posts-container.board-enter { animation: none; } }
         .post-card:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: var(--p200); }
         .post-card:active { transform: translateY(0) scale(.995); transition-duration: .05s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -3641,7 +3646,8 @@
         }
 
         function renderPosts() {
-            renderBoards();
+            if (document.querySelector('#board-grid .board-cell')) syncBoardActive();
+            else renderBoards();
             if (currentFilter === '时光机') { syncTimeBoard(true); if (timeData) renderTimeMachine(); return; }
             syncTimeBoard(false);
             const container = document.getElementById('posts-container');
@@ -4309,7 +4315,7 @@
                 const isSpecial = (b.name === '全部' || b.name === '名人堂' || b.name === '时光机');
                 const cnt = isSpecial ? 0 : (wallData || []).filter(function (p) { return catOf(p) === b.name; }).length;
                 const active = (currentFilter === b.name) ? ' active' : '';
-                return '<div class="board-cell' + active + '" onclick="pickBoard(\'' + b.name + '\')">' +
+                return '<div class="board-cell' + active + '" data-board="' + b.name + '" onclick="pickBoard(\'' + b.name + '\')">' +
                     '<span class="board-ico">' + svgIcon(b.ico, 18) + '</span>' +
                     '<span class="board-body">' +
                     '<span class="board-name">' + b.name + '</span>' +
@@ -4320,14 +4326,40 @@
             }).join('');
         }
 
+        function syncBoardActive() {
+            document.querySelectorAll('#board-grid .board-cell').forEach(function (el) {
+                el.classList.toggle('active', el.getAttribute('data-board') === currentFilter);
+            });
+        }
+        var boardViewTimer = 0;
+        function renderCurrentBoardView() {
+            if (currentFilter === '名人堂') renderHall();
+            else if (currentFilter === '时光机') enterTimeBoard();
+            else renderPosts();
+        }
+        function transitionBoardView() {
+            const c = document.getElementById('posts-container');
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!c || reduce) { renderCurrentBoardView(); return; }
+            clearTimeout(boardViewTimer);
+            c.classList.remove('board-enter');
+            c.classList.add('board-switching');
+            boardViewTimer = setTimeout(function () {
+                renderCurrentBoardView();
+                c.classList.remove('board-switching');
+                void c.offsetWidth;
+                c.classList.add('board-enter');
+                setTimeout(function () { c.classList.remove('board-enter'); }, 340);
+            }, 110);
+        }
         function jumpHall() {
             syncTimeBoard(false);
             currentFilter = '名人堂';
             document.querySelectorAll('.filter-btn').forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-filter') === '名人堂');
             });
-            renderBoards();
-            renderHall();
+            syncBoardActive();
+            transitionBoardView();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -4341,10 +4373,8 @@
             document.querySelectorAll('.filter-btn').forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-filter') === name);
             });
-            renderBoards();
-            if (name === '名人堂') renderHall();
-            else if (name === '时光机') enterTimeBoard();
-            else renderPosts();
+            syncBoardActive();
+            transitionBoardView();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         // 时光机现在是板块广场里的一个内联板块：帖子区直接显示，不再盖一层全屏页
@@ -4629,9 +4659,9 @@
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                 e.target.classList.add('active');
                 currentFilter = e.target.getAttribute('data-filter');
-                if (currentFilter === '时光机') { renderBoards(); enterTimeBoard(); }
-                else if (currentFilter === '名人堂') { renderHall(); }
-                else { renderPosts(); }
+                if (currentFilter !== '时光机') syncTimeBoard(false);
+                syncBoardActive();
+                transitionBoardView();
             });
         });
 
