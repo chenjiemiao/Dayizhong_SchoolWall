@@ -2296,21 +2296,26 @@
             50% { transform: translate3d(5%, 4%, 0) rotate(12deg) scale(1.08); }
             100% { transform: translate3d(-2%, 6%, 0) rotate(-8deg) scale(.96); }
         }
+        @property --lg-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        @property --lg-sheen { syntax: '<percentage>'; inherits: false; initial-value: -120%; }
+        @keyframes liquidBorder { to { --lg-angle: 360deg; } }
+        @keyframes liquidSheenMove { from { --lg-sheen: -120%; } to { --lg-sheen: 220%; } }
+        @keyframes liquidRipple {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: .95; }
+            55% { opacity: .55; }
+            100% { transform: translate(-50%, -50%) scale(30); opacity: 0; }
+        }
         @keyframes liquidBlobB {
             0% { transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1.04); }
             50% { transform: translate3d(-5%, -4%, 0) rotate(-10deg) scale(.95); }
             100% { transform: translate3d(4%, -2%, 0) rotate(9deg) scale(1.1); }
-        }
-        @keyframes liquidSheen {
-            0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
-            35% { opacity: .55; }
-            100% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
         }
         body.theme-liquid {
             --lg-bg: rgba(255,255,255,.10);
             --lg-bg2: rgba(255,255,255,.24);
             --lg-line: rgba(255,255,255,.42);
             --lg-shadow: 0 26px 60px -24px rgba(0,0,0,.72), inset 0 1.5px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.14), inset 0 0 26px rgba(255,255,255,.06);
+            --lg-px: 0; --lg-py: 0;
             background: #070612 !important;
         }
         body.theme-liquid.light-theme {
@@ -2331,6 +2336,8 @@
                 radial-gradient(circle at 64% 82%, rgba(43,232,205,.95) 0%, rgba(43,232,205,0) 40%),
                 radial-gradient(circle at 12% 82%, rgba(255,184,74,.9) 0%, rgba(255,184,74,0) 36%);
             filter: blur(56px); opacity: .78; animation: liquidBlobA 18s ease-in-out infinite alternate;
+            translate: calc(var(--lg-px) * 34px) calc(var(--lg-py) * 26px);
+            transition: translate .6s cubic-bezier(.22,.8,.3,1);
         }
         body.theme-liquid .bg-media::after {
             content: ''; position: absolute; inset: -32%; z-index: 3; pointer-events: none;
@@ -2339,6 +2346,8 @@
                 radial-gradient(circle at 88% 70%, rgba(255,112,196,.85) 0%, rgba(255,112,196,0) 34%),
                 radial-gradient(circle at 20% 58%, rgba(72,202,255,.82) 0%, rgba(72,202,255,0) 34%);
             filter: blur(68px); opacity: .58; animation: liquidBlobB 24s ease-in-out infinite alternate;
+            translate: calc(var(--lg-px) * -46px) calc(var(--lg-py) * -34px);
+            transition: translate .8s cubic-bezier(.22,.8,.3,1);
         }
         body.theme-liquid.light-theme .bg-media video { opacity: .18; filter: saturate(.9) brightness(1.25); }
         body.theme-liquid.light-theme .bg-media .bg-mask { background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(245,238,255,.5)) !important; }
@@ -2423,22 +2432,92 @@
         body.theme-liquid .trend-card,
         body.theme-liquid .detail-body,
         body.theme-liquid .modal-box { position: relative; overflow: hidden; }
-        /* 斜向高光扫过 + 顶部镜面反光 */
+        /* 液态交互：鼠标/手指跟随高光、3D 倾斜、虹彩玻璃边、点击水波 */
+        body.theme-liquid .post-card,
+        body.theme-liquid .pf-card,
+        body.theme-liquid .hero,
+        body.theme-liquid .board-cell,
+        body.theme-liquid .trend-card,
+        body.theme-liquid .detail-body,
+        body.theme-liquid .modal-box,
+        body.theme-liquid .codex-item,
+        body.theme-liquid .yr-cell,
+        body.theme-liquid .ask-card,
+        body.theme-liquid .checkin-pop,
+        body.theme-liquid .lf-box,
+        body.theme-liquid .filter-btn,
+        body.theme-liquid .feed-tabs button,
+        body.theme-liquid .sort-btn,
+        body.theme-liquid .hero-btn,
+        body.theme-liquid .pf-save,
+        body.theme-liquid .btn-icon,
+        body.theme-liquid .side-btn,
+        body.theme-liquid .time-year-btn,
+        body.theme-liquid .time-month-btn,
+        body.theme-liquid .v11-btn,
+        body.theme-liquid .v11-filter {
+            --lg-x: 50%; --lg-y: 0%; --lg-rx: 0deg; --lg-ry: 0deg; --lg-lift: 0px; --lg-scale: 1;
+            position: relative; overflow: hidden;
+            transition: transform .5s cubic-bezier(.22,1.5,.36,1), box-shadow .35s, border-color .35s, background .35s !important;
+            transform: perspective(900px) rotateX(var(--lg-rx)) rotateY(var(--lg-ry)) translateY(var(--lg-lift)) scale(var(--lg-scale));
+        }
+        body.theme-liquid .post-card,
+        body.theme-liquid .hero,
+        body.theme-liquid .board-cell,
+        body.theme-liquid .trend-card,
+        body.theme-liquid .codex-item,
+        body.theme-liquid .yr-cell,
+        body.theme-liquid .ask-card { transform-style: preserve-3d; }
+        body.theme-liquid .post-card.lg-tilting,
+        body.theme-liquid .hero.lg-tilting,
+        body.theme-liquid .board-cell.lg-tilting,
+        body.theme-liquid .trend-card.lg-tilting,
+        body.theme-liquid .codex-item.lg-tilting,
+        body.theme-liquid .yr-cell.lg-tilting,
+        body.theme-liquid .ask-card.lg-tilting { transition: transform .09s linear, box-shadow .25s !important; }
+        body.theme-liquid .lg-pressing { --lg-scale: .955 !important; transition-duration: .09s !important; }
+        body.theme-liquid .post-card:hover,
+        body.theme-liquid .hero:hover,
+        body.theme-liquid .board-cell:hover,
+        body.theme-liquid .trend-card:hover,
+        body.theme-liquid .codex-item:hover,
+        body.theme-liquid .yr-cell:hover,
+        body.theme-liquid .ask-card:hover { --lg-hover: 1; --lg-lift: -3px; border-color: rgba(255,255,255,.82) !important; }
+        body.theme-liquid .post-card::before,
+        body.theme-liquid .pf-card::before,
+        body.theme-liquid .hero::before,
+        body.theme-liquid .board-cell::before,
+        body.theme-liquid .trend-card::before,
+        body.theme-liquid .detail-body::before,
+        body.theme-liquid .modal-box::before,
+        body.theme-liquid .checkin-pop::before,
+        body.theme-liquid .ask-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 4;
+            background: conic-gradient(from var(--lg-angle), rgba(255,255,255,.12), rgba(255,130,214,.9), rgba(112,220,255,.95), rgba(255,255,255,.98), rgba(174,130,255,.88), rgba(255,255,255,.12));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: .72; animation: liquidBorder 7s linear infinite;
+        }
         body.theme-liquid .post-card::after,
         body.theme-liquid .pf-card::after,
         body.theme-liquid .hero::after,
         body.theme-liquid .board-cell::after,
         body.theme-liquid .trend-card::after,
         body.theme-liquid .detail-body::after,
-        body.theme-liquid .modal-box::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2;
+        body.theme-liquid .modal-box::after,
+        body.theme-liquid .checkin-pop::after,
+        body.theme-liquid .ask-card::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 3;
             background:
-                linear-gradient(115deg, transparent 18%, rgba(255,255,255,.34) 38%, rgba(255,255,255,.08) 48%, transparent 62%),
-                radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.42), transparent 46%),
-                radial-gradient(90% 60% at 100% 100%, rgba(150,195,255,.16), transparent 55%);
-            background-size: 240% 100%, 100% 100%, 100% 100%;
-            animation: liquidSheen 9s ease-in-out infinite;
-            opacity: .72;
+                radial-gradient(230px circle at var(--lg-x) var(--lg-y), rgba(255,255,255,.62), rgba(255,255,255,.16) 32%, transparent 66%),
+                linear-gradient(115deg, transparent 22%, rgba(255,255,255,.42) 40%, rgba(255,255,255,.08) 49%, transparent 64%),
+                radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.38), transparent 48%),
+                radial-gradient(90% 60% at 100% 100%, rgba(150,195,255,.2), transparent 55%);
+            background-size: 100% 100%, 240% 100%, 100% 100%, 100% 100%;
+            background-position: 0 0, var(--lg-sheen) 0, 0 0, 0 0;
+            background-repeat: no-repeat;
+            animation: liquidSheenMove 8s ease-in-out infinite;
+            opacity: .9;
         }
         body.theme-liquid.light-theme .post-card::after,
         body.theme-liquid.light-theme .pf-card::after,
@@ -2446,10 +2525,12 @@
         body.theme-liquid.light-theme .board-cell::after,
         body.theme-liquid.light-theme .trend-card::after {
             background:
-                linear-gradient(115deg, transparent 18%, rgba(255,255,255,.8) 38%, rgba(255,255,255,.16) 48%, transparent 62%),
-                radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.9), transparent 46%),
-                radial-gradient(90% 60% at 100% 100%, rgba(150,190,255,.22), transparent 55%);
-            background-size: 240% 100%, 100% 100%, 100% 100%;
+                radial-gradient(230px circle at var(--lg-x) var(--lg-y), rgba(255,255,255,.95), rgba(255,255,255,.24) 34%, transparent 68%),
+                linear-gradient(115deg, transparent 22%, rgba(255,255,255,.85) 40%, rgba(255,255,255,.18) 49%, transparent 64%),
+                radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.88), transparent 48%),
+                radial-gradient(90% 60% at 100% 100%, rgba(150,190,255,.24), transparent 55%);
+            background-size: 100% 100%, 240% 100%, 100% 100%, 100% 100%;
+            background-position: 0 0, var(--lg-sheen) 0, 0 0, 0 0;
         }
         body.theme-liquid .post-card > *,
         body.theme-liquid .pf-card > *,
@@ -2458,8 +2539,35 @@
         body.theme-liquid .trend-card > *,
         body.theme-liquid .detail-body > *,
         body.theme-liquid .modal-box > * { position: relative; z-index: 1; }
-        body.theme-liquid .post-card:hover,
-        body.theme-liquid .board-cell:hover { border-color: rgba(255,255,255,.78) !important; transform: translateY(-3px) scale(1.005); }
+        body.theme-liquid .lg-ripple {
+            position: absolute; width: 20px; height: 20px; border-radius: 50%; pointer-events: none; z-index: 6;
+            background: radial-gradient(circle, rgba(255,255,255,.95), rgba(170,225,255,.5) 38%, rgba(255,160,230,.18) 65%, transparent 72%);
+            mix-blend-mode: screen; animation: liquidRipple .68s cubic-bezier(.18,.75,.25,1) forwards;
+        }
+        body.theme-liquid .lg-bubble {
+            position: fixed; width: 12px; height: 12px; border-radius: 50%; pointer-events: none; z-index: 9998;
+            border: 1px solid rgba(255,255,255,.7); background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.9), rgba(255,255,255,.14) 52%, rgba(150,220,255,.15));
+            box-shadow: inset 0 0 6px rgba(255,255,255,.5); animation: liquidBubble .9s ease-out forwards;
+        }
+        @keyframes liquidBubble {
+            0% { transform: translate(-50%, -50%) scale(.4); opacity: .9; }
+            100% { transform: translate(-50%, calc(-50% - 54px)) scale(1.5); opacity: 0; }
+        }
+        /* 桌面端用 SVG 位移滤镜做折射扭曲；不支持时自动退回普通毛玻璃 */
+        @media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+            body.theme-liquid .post-card,
+            body.theme-liquid .pf-card,
+            body.theme-liquid .hero,
+            body.theme-liquid .board-cell,
+            body.theme-liquid .trend-card,
+            body.theme-liquid .detail-body,
+            body.theme-liquid .modal-box,
+            body.theme-liquid .checkin-pop,
+            body.theme-liquid .ask-card {
+                -webkit-backdrop-filter: blur(24px) saturate(200%) url(#lg-refract);
+                backdrop-filter: blur(24px) saturate(200%) url(#lg-refract);
+            }
+        }
         body.theme-liquid .filter-btn.active,
         body.theme-liquid .feed-tabs button.is-active,
         body.theme-liquid .board-cell.active {
@@ -2496,10 +2604,11 @@
             body.theme-liquid .filter-btn, body.theme-liquid .feed-tabs button { border-radius: 999px !important; }
         }
         @media (prefers-reduced-motion: reduce) {
-            body.theme-liquid * { transition: none !important; }
-            body.theme-liquid .bg-media::before, body.theme-liquid .bg-media::after,
-            body.theme-liquid .post-card::after, body.theme-liquid .pf-card::after,
-            body.theme-liquid .hero::after, body.theme-liquid .board-cell::after { animation: none !important; }
+            body.theme-liquid *, body.theme-liquid *::before, body.theme-liquid *::after { transition: none !important; animation: none !important; }
+            body.theme-liquid .post-card, body.theme-liquid .hero, body.theme-liquid .board-cell,
+            body.theme-liquid .trend-card, body.theme-liquid .codex-item, body.theme-liquid .yr-cell,
+            body.theme-liquid .ask-card { transform: none !important; }
+            body.theme-liquid .lg-ripple, body.theme-liquid .lg-bubble { display: none !important; }
         }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
@@ -2530,6 +2639,16 @@
         <video id="bg-video" autoplay muted loop playsinline preload="auto"></video>
         <div class="bg-mask"></div>
     </div>
+    <!-- 液态玻璃折射滤镜：卡片背景产生水波扭曲，鼠标移动时强度会跟着变化 -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+        <defs>
+            <filter id="lg-refract" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+                <feTurbulence id="lg-turb" type="fractalNoise" baseFrequency="0.009 0.015" numOctaves="2" seed="9" result="noise"/>
+                <feGaussianBlur in="noise" stdDeviation="0.8" result="softNoise"/>
+                <feDisplacementMap id="lg-disp" in="SourceGraphic" in2="softNoise" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
     <script>
         (function () {
             var v = document.getElementById('bg-video');
@@ -7218,5 +7337,6 @@
     
         window.addEventListener('load', function () { updateNoticeBadge(); setTimeout(updateNoticeBadge, 10000); openDeepLinkedPost(); });
     </script>
+    <script src="./liquid-glass.js?v=1" defer></script>
 </body>
 </html>
