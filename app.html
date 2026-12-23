@@ -2291,21 +2291,61 @@
         .yr-cell span { font-size: 11.5px; color: var(--text-muted); }
 
         /* ===== 液态玻璃主题（全成就解锁） ===== */
+        @keyframes liquidBlobA {
+            0% { transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1); }
+            50% { transform: translate3d(5%, 4%, 0) rotate(12deg) scale(1.08); }
+            100% { transform: translate3d(-2%, 6%, 0) rotate(-8deg) scale(.96); }
+        }
+        @keyframes liquidBlobB {
+            0% { transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1.04); }
+            50% { transform: translate3d(-5%, -4%, 0) rotate(-10deg) scale(.95); }
+            100% { transform: translate3d(4%, -2%, 0) rotate(9deg) scale(1.1); }
+        }
+        @keyframes liquidSheen {
+            0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+            35% { opacity: .55; }
+            100% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
+        }
         body.theme-liquid {
             --lg-bg: rgba(255,255,255,.10);
-            --lg-bg2: rgba(255,255,255,.18);
-            --lg-line: rgba(255,255,255,.26);
-            --lg-shadow: 0 18px 44px -18px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(255,255,255,.08);
+            --lg-bg2: rgba(255,255,255,.24);
+            --lg-line: rgba(255,255,255,.42);
+            --lg-shadow: 0 26px 60px -24px rgba(0,0,0,.72), inset 0 1.5px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.14), inset 0 0 26px rgba(255,255,255,.06);
+            background: #070612 !important;
         }
         body.theme-liquid.light-theme {
-            --lg-bg: rgba(255,255,255,.46);
-            --lg-bg2: rgba(255,255,255,.68);
-            --lg-line: rgba(255,255,255,.82);
-            --lg-shadow: 0 18px 40px -22px rgba(80,60,90,.35), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.4);
+            --lg-bg: rgba(255,255,255,.42);
+            --lg-bg2: rgba(255,255,255,.66);
+            --lg-line: rgba(255,255,255,.92);
+            --lg-shadow: 0 24px 50px -24px rgba(92,70,140,.42), inset 0 1.5px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.5), inset 0 0 26px rgba(255,255,255,.18);
+            background: #eef0ff !important;
         }
+        /* 把动态背景变成彩色流体光斑，玻璃才有东西可以“折射” */
+        body.theme-liquid .bg-media video { opacity: .22; filter: saturate(1.25) contrast(1.02); }
+        body.theme-liquid .bg-media .bg-mask { background: linear-gradient(180deg, rgba(8,7,24,.28), rgba(8,7,24,.5) 60%, rgba(8,7,24,.72)) !important; }
+        body.theme-liquid .bg-media::before {
+            content: ''; position: absolute; inset: -26%; z-index: 2; pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 24%, rgba(255,86,168,.95) 0%, rgba(255,86,168,0) 38%),
+                radial-gradient(circle at 82% 18%, rgba(76,126,255,.98) 0%, rgba(76,126,255,0) 40%),
+                radial-gradient(circle at 64% 82%, rgba(43,232,205,.95) 0%, rgba(43,232,205,0) 40%),
+                radial-gradient(circle at 12% 82%, rgba(255,184,74,.9) 0%, rgba(255,184,74,0) 36%);
+            filter: blur(56px); opacity: .78; animation: liquidBlobA 18s ease-in-out infinite alternate;
+        }
+        body.theme-liquid .bg-media::after {
+            content: ''; position: absolute; inset: -32%; z-index: 3; pointer-events: none;
+            background:
+                radial-gradient(circle at 44% 36%, rgba(153,102,255,.9) 0%, rgba(153,102,255,0) 36%),
+                radial-gradient(circle at 88% 70%, rgba(255,112,196,.85) 0%, rgba(255,112,196,0) 34%),
+                radial-gradient(circle at 20% 58%, rgba(72,202,255,.82) 0%, rgba(72,202,255,0) 34%);
+            filter: blur(68px); opacity: .58; animation: liquidBlobB 24s ease-in-out infinite alternate;
+        }
+        body.theme-liquid.light-theme .bg-media video { opacity: .18; filter: saturate(.9) brightness(1.25); }
+        body.theme-liquid.light-theme .bg-media .bg-mask { background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(245,238,255,.5)) !important; }
+        body.theme-liquid.light-theme .bg-media::before { opacity: .72; filter: blur(52px) saturate(1.1); }
+        body.theme-liquid.light-theme .bg-media::after { opacity: .48; }
         body.theme-liquid .header,
         body.theme-liquid .hero,
-        body.theme-liquid .board-grid,
         body.theme-liquid .board-cell,
         body.theme-liquid .feed-tabs button,
         body.theme-liquid .filter-btn,
@@ -2329,58 +2369,137 @@
         body.theme-liquid .time-month-btn,
         body.theme-liquid .v11-btn,
         body.theme-liquid .v11-filter {
-            background: linear-gradient(135deg, var(--lg-bg2), var(--lg-bg)) !important;
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            backdrop-filter: blur(20px) saturate(180%);
-            border-color: var(--lg-line) !important;
+            background:
+                linear-gradient(145deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.08) 34%, rgba(255,255,255,.04) 62%, rgba(255,255,255,.16) 100%) !important;
+            -webkit-backdrop-filter: blur(30px) saturate(210%) contrast(1.06);
+            backdrop-filter: blur(30px) saturate(210%) contrast(1.06);
+            border: 1px solid var(--lg-line) !important;
             box-shadow: var(--lg-shadow) !important;
+            border-radius: 22px !important;
         }
-        body.theme-liquid .board-grid { background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-        body.theme-liquid .board-cell { border-radius: 14px; }
+        body.theme-liquid.light-theme .header,
+        body.theme-liquid.light-theme .hero,
+        body.theme-liquid.light-theme .board-cell,
+        body.theme-liquid.light-theme .feed-tabs button,
+        body.theme-liquid.light-theme .filter-btn,
+        body.theme-liquid.light-theme #search-input,
+        body.theme-liquid.light-theme .online-pill,
+        body.theme-liquid.light-theme .post-card,
+        body.theme-liquid.light-theme .trend-card,
+        body.theme-liquid.light-theme .detail-body,
+        body.theme-liquid.light-theme .pf-card,
+        body.theme-liquid.light-theme .modal-box,
+        body.theme-liquid.light-theme .checkin-pop,
+        body.theme-liquid.light-theme .ask-card,
+        body.theme-liquid.light-theme .hero-btn.ghost,
+        body.theme-liquid.light-theme .btn-icon,
+        body.theme-liquid.light-theme .side-btn,
+        body.theme-liquid.light-theme .sort-btn,
+        body.theme-liquid.light-theme .codex-item,
+        body.theme-liquid.light-theme .yr-cell,
+        body.theme-liquid.light-theme .lf-box,
+        body.theme-liquid.light-theme .time-year-btn,
+        body.theme-liquid.light-theme .time-month-btn,
+        body.theme-liquid.light-theme .v11-btn,
+        body.theme-liquid.light-theme .v11-filter {
+            background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.34) 42%, rgba(255,255,255,.52)) !important;
+            color: #241b33 !important;
+        }
+        body.theme-liquid .header { border-radius: 0 0 22px 22px !important; }
+        body.theme-liquid .board-grid { background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important; }
+        body.theme-liquid .board-cell { border-radius: 18px !important; }
+        body.theme-liquid .filter-btn,
+        body.theme-liquid .feed-tabs button,
+        body.theme-liquid .sort-btn,
+        body.theme-liquid .online-pill,
+        body.theme-liquid .time-year-btn,
+        body.theme-liquid .time-month-btn,
+        body.theme-liquid .v11-btn,
+        body.theme-liquid .v11-filter { border-radius: 999px !important; }
         body.theme-liquid .post-card,
         body.theme-liquid .pf-card,
         body.theme-liquid .hero,
         body.theme-liquid .board-cell,
-        body.theme-liquid .trend-card { position: relative; overflow: hidden; }
+        body.theme-liquid .trend-card,
+        body.theme-liquid .detail-body,
+        body.theme-liquid .modal-box { position: relative; overflow: hidden; }
+        /* 斜向高光扫过 + 顶部镜面反光 */
         body.theme-liquid .post-card::after,
         body.theme-liquid .pf-card::after,
         body.theme-liquid .hero::after,
-        body.theme-liquid .board-cell::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-            background: radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.34), transparent 46%),
-                        radial-gradient(90% 60% at 100% 100%, rgba(160,200,255,.10), transparent 55%);
-            opacity: .8;
+        body.theme-liquid .board-cell::after,
+        body.theme-liquid .trend-card::after,
+        body.theme-liquid .detail-body::after,
+        body.theme-liquid .modal-box::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2;
+            background:
+                linear-gradient(115deg, transparent 18%, rgba(255,255,255,.34) 38%, rgba(255,255,255,.08) 48%, transparent 62%),
+                radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.42), transparent 46%),
+                radial-gradient(90% 60% at 100% 100%, rgba(150,195,255,.16), transparent 55%);
+            background-size: 240% 100%, 100% 100%, 100% 100%;
+            animation: liquidSheen 9s ease-in-out infinite;
+            opacity: .72;
         }
         body.theme-liquid.light-theme .post-card::after,
         body.theme-liquid.light-theme .pf-card::after,
         body.theme-liquid.light-theme .hero::after,
-        body.theme-liquid.light-theme .board-cell::after { background: radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.85), transparent 46%), radial-gradient(90% 60% at 100% 100%, rgba(190,210,255,.18), transparent 55%); opacity: 1; }
+        body.theme-liquid.light-theme .board-cell::after,
+        body.theme-liquid.light-theme .trend-card::after {
+            background:
+                linear-gradient(115deg, transparent 18%, rgba(255,255,255,.8) 38%, rgba(255,255,255,.16) 48%, transparent 62%),
+                radial-gradient(120% 80% at 12% 0%, rgba(255,255,255,.9), transparent 46%),
+                radial-gradient(90% 60% at 100% 100%, rgba(150,190,255,.22), transparent 55%);
+            background-size: 240% 100%, 100% 100%, 100% 100%;
+        }
+        body.theme-liquid .post-card > *,
+        body.theme-liquid .pf-card > *,
+        body.theme-liquid .hero > *,
+        body.theme-liquid .board-cell > *,
+        body.theme-liquid .trend-card > *,
+        body.theme-liquid .detail-body > *,
+        body.theme-liquid .modal-box > * { position: relative; z-index: 1; }
         body.theme-liquid .post-card:hover,
-        body.theme-liquid .board-cell:hover { border-color: rgba(255,255,255,.5) !important; transform: translateY(-2px); }
+        body.theme-liquid .board-cell:hover { border-color: rgba(255,255,255,.78) !important; transform: translateY(-3px) scale(1.005); }
         body.theme-liquid .filter-btn.active,
         body.theme-liquid .feed-tabs button.is-active,
         body.theme-liquid .board-cell.active {
-            background: linear-gradient(135deg, rgba(255,118,117,.78), rgba(150,120,255,.58)) !important;
-            color: #fff !important; border-color: rgba(255,255,255,.55) !important;
+            background: linear-gradient(135deg, rgba(255,104,164,.86), rgba(132,116,255,.8) 55%, rgba(70,206,255,.78)) !important;
+            color: #fff !important; border-color: rgba(255,255,255,.78) !important;
+            box-shadow: 0 16px 36px -14px rgba(140,90,255,.75), inset 0 1px 0 rgba(255,255,255,.8) !important;
         }
-        body.theme-liquid .online-pill { color: #f6f3f7 !important; }
-        body.theme-liquid.light-theme .online-pill { color: #3b2b33 !important; }
+        body.theme-liquid .online-pill { color: #f8f5ff !important; }
+        body.theme-liquid.light-theme .online-pill { color: #2c2140 !important; }
+        body.theme-liquid .hero-btn,
+        body.theme-liquid .pf-save {
+            border-radius: 999px !important;
+            box-shadow: 0 14px 34px -14px rgba(255,110,180,.65), inset 0 1px 0 rgba(255,255,255,.55) !important;
+        }
         body.theme-liquid .checkin-pop,
         body.theme-liquid .modal-box,
         body.theme-liquid .ask-card,
         body.theme-liquid .detail-body,
-        body.theme-liquid .pf-card { background: linear-gradient(135deg, var(--lg-bg2), var(--lg-bg)) !important; }
+        body.theme-liquid .pf-card { background: linear-gradient(145deg, rgba(44,34,72,.68), rgba(20,18,40,.58)) !important; }
+        body.theme-liquid.light-theme .checkin-pop,
+        body.theme-liquid.light-theme .modal-box,
+        body.theme-liquid.light-theme .ask-card,
+        body.theme-liquid.light-theme .detail-body,
+        body.theme-liquid.light-theme .pf-card { background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(245,240,255,.5)) !important; }
         body.theme-liquid .pf-theme-liquid-btn:disabled { opacity: .55; cursor: not-allowed; }
         @media (max-width: 600px) {
             body.theme-liquid .header, body.theme-liquid .hero, body.theme-liquid .board-cell,
             body.theme-liquid .post-card, body.theme-liquid .pf-card, body.theme-liquid .trend-card,
             body.theme-liquid .filter-btn, body.theme-liquid .feed-tabs button, body.theme-liquid #search-input {
-                -webkit-backdrop-filter: blur(13px) saturate(150%);
-                backdrop-filter: blur(13px) saturate(150%);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
+                backdrop-filter: blur(18px) saturate(180%);
+                border-radius: 16px !important;
             }
+            body.theme-liquid .filter-btn, body.theme-liquid .feed-tabs button { border-radius: 999px !important; }
         }
         @media (prefers-reduced-motion: reduce) {
             body.theme-liquid * { transition: none !important; }
+            body.theme-liquid .bg-media::before, body.theme-liquid .bg-media::after,
+            body.theme-liquid .post-card::after, body.theme-liquid .pf-card::after,
+            body.theme-liquid .hero::after, body.theme-liquid .board-cell::after { animation: none !important; }
         }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
