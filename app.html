@@ -2423,11 +2423,12 @@
     </script>
 
     <!-- 暗号拦截 -->
-    <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
+    <div id="password-gate" style="position: fixed; inset: 0; z-index: 99999; background: var(--bg-color); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; overflow-y: auto;">
         <h1 style="color: var(--accent-color); font-size: 24px; margin-bottom: 10px;">🍍 达一中 · 内部空间</h1>
         <p style="color: var(--text-muted); margin-bottom: 18px;">请输入本期内部暗号</p>
-        <div id="gate-riddle" hidden style="width:100%;max-width:420px;margin-bottom:16px;padding:14px 16px;border:1px solid var(--border-color);border-radius:12px;background:var(--panel-bg);text-align:left;line-height:1.8;font-size:13px;">
+        <div id="gate-riddle" style="width:100%;max-width:420px;margin-bottom:16px;padding:14px 16px;border:1px solid var(--border-color);border-radius:12px;background:var(--panel-bg);text-align:left;line-height:1.8;font-size:13px;">
             <div style="font-weight:bold;margin-bottom:6px;color:var(--accent-color)">🎵 本周歌词谜题</div>
+            <div id="gate-riddle-loading" style="color:var(--text-muted);font-size:12px">正在加载本周线索…</div>
             <div id="gate-riddle-emoji" hidden></div>
             <div id="gate-riddle-song" hidden><span style="color:var(--text-muted)">歌名提示：</span><span data-v></span></div>
             <div id="gate-riddle-artist" hidden><span style="color:var(--text-muted)">歌手：</span><span data-v></span></div>
@@ -4967,15 +4968,26 @@
             } catch (e) { return ''; }
         }
         var gateRiddleLoaded = false;
-        function loadGateRiddle() {
+        function loadGateRiddle(force) {
+            if (force) gateRiddleLoaded = false;
             if (gateRiddleLoaded) return;
             gateRiddleLoaded = true;
+            var loading = document.getElementById('gate-riddle-loading');
+            if (loading) { loading.hidden = false; loading.textContent = '正在加载本周线索…'; }
             fetch(API_ROOT + '?action=getGate', {
                 method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                body: '{}'
+                body: JSON.stringify({ token: localStorage.getItem('wall_token') || '' })
             }).then(function (r) { return r.json(); }).then(function (d) {
-                var rid = d && d.riddle;
-                if (!rid) { gateRiddleLoaded = false; return; }
+                if (!d || d.code !== 200) {
+                    gateRiddleLoaded = false;
+                    if (loading) { loading.hidden = false; loading.innerHTML = '线索加载失败：' + esc((d && d.message) || '请点此重试'); }
+                    return;
+                }
+                var rid = d.riddle;
+                if (!rid) {
+                    if (loading) { loading.hidden = false; loading.textContent = '站长这周还没配置歌词线索，暗号可能是手动设置的。'; }
+                    return;
+                }
                 var any = false;
                 [['song', 'gate-riddle-song'], ['artist', 'gate-riddle-artist'], ['year', 'gate-riddle-year'], ['emoji', 'gate-riddle-emoji'], ['prev', 'gate-riddle-prev']].forEach(function (pair) {
                     var el = document.getElementById(pair[1]);
@@ -4987,8 +4999,15 @@
                     target.textContent = v;
                     el.hidden = false;
                 });
-                if (any) document.getElementById('gate-riddle').hidden = false;
-            }).catch(function () { gateRiddleLoaded = false; });
+                if (loading) {
+                    loading.hidden = any;
+                    if (!any) loading.textContent = '站长这周还没配置歌词线索，暗号可能是手动设置的。';
+                }
+                document.getElementById('gate-riddle').hidden = false;
+            }).catch(function () {
+                gateRiddleLoaded = false;
+                if (loading) { loading.hidden = false; loading.innerHTML = '网络不稳，线索加载失败，<a href="javascript:loadGateRiddle(true)" style="color:var(--accent-color)">点此重试</a>'; }
+            });
         }
         function closeRiddleCard() {
             document.getElementById('riddle-overlay').classList.remove('active');
