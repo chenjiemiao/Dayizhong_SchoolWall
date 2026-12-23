@@ -4487,9 +4487,13 @@
                 const r = await fetch(API_ROOT + '?action=hallOfFame', {
                     method: 'POST',
                     headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-                    body: '{}'
+                    body: JSON.stringify({ token: localStorage.getItem('wall_token') || '' })
                 });
                 const d = await r.json();
+                if (d && d.code !== 200) {
+                    box.innerHTML = '<div class="hall-empty">' + esc(d.message || '加载失败，稍后再试') + '</div>';
+                    return;
+                }
                 const list = (d && d.data) || [];
                 if (!list.length) {
                     box.innerHTML = '<div class="hall-empty">名人堂还是空的<br><span style="font-size:12px">等站长评出第一位吧</span></div>';
