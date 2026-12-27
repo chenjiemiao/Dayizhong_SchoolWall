@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>达一中 · 校园墙 v1.8</title>
     
     <style>
@@ -2458,7 +2458,121 @@
             body.theme-liquid .qg-surface, body.theme-liquid .qg-button { translate: 0 0 !important; }
             body.theme-liquid .qg-surface::after, body.theme-liquid .qg-lens::after { animation: none !important; }
             body.theme-liquid .lg-ripple { display: none !important; }
-        }    </style>
+        }
+        /* ===== V22 手机端深度优化：统一间距、触控尺寸、横向溢出与浮层收纳 ===== */
+        .side-fab { display: none; }
+        @media (max-width: 720px) {
+            html { -webkit-text-size-adjust: 100%; }
+            body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+            button, a, input, textarea, select, .board-cell, .post-card { touch-action: manipulation; }
+            .header { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+
+            /* Hero：九个入口排成整齐 3×3，触控高度统一 40px */
+            .hero.hero-slim { padding: 14px 14px 13px; margin: 10px 8px 12px; max-width: none; }
+            .hero .hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 0; width: 100%; }
+            .hero .hero-btn { width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 4px;
+                display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+                font-size: 12px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+                border-radius: 12px; transition: transform .14s ease, background .18s ease; }
+            .hero .hero-btn:active { transform: scale(.97); }
+            .hero .hero-dm-badge { min-width: 15px; height: 15px; font-size: 10px; padding: 0 4px; }
+
+            /* 圣诞活动横幅：限制在容器内、圆角按钮不再撑破右边 */
+            .xmas-event-banner, .xmas-event-banner * { box-sizing: border-box; }
+            .xmas-event-banner { width: calc(100% - 16px); max-width: none; margin: 0 8px 12px; padding: 12px;
+                gap: 10px; border-radius: 16px; transition: transform .16s ease; }
+            .xmas-event-banner:active { transform: scale(.992); }
+            .xeb-icon { width: 40px; height: 40px; font-size: 23px; border-radius: 12px; }
+            .xeb-copy { gap: 3px; }
+            .xeb-copy strong { font-size: 14px; line-height: 1.35; }
+            .xeb-copy strong em { font-size: 10px; padding: 2px 7px; }
+            .xeb-copy small { font-size: 11px; line-height: 1.5; }
+            .xeb-cta { flex: 1 0 100%; width: 100%; max-width: 100%; height: 40px; padding: 0 14px;
+                border-radius: 12px; font-size: 13px; }
+
+            /* 板块胶囊条：只在自己内部横滑，不再把整页撑出 2px */
+            .section-title { padding: 0 14px; }
+            .board-grid { width: auto; max-width: none; margin: 10px 6px 0; padding: 2px 10px 8px;
+                box-sizing: border-box; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+                mask-image: linear-gradient(90deg, #000 0, #000 92%, rgba(0,0,0,.18) 100%);
+                -webkit-mask-image: linear-gradient(90deg, #000 0, #000 92%, rgba(0,0,0,.18) 100%); }
+            #board-grid > .board-cell, #board-grid > .board-cell:first-child, #board-grid > .board-cell:last-child {
+                scroll-snap-align: start; box-sizing: border-box; height: 38px; min-height: 38px;
+                padding: 0 14px; border-radius: 999px; gap: 7px; }
+            #board-grid > .board-cell:last-child { grid-column: auto; border-bottom: 1px solid rgba(255,255,255,.09) !important; }
+
+            /* 排序栏 + 在线人数同一行，搜索框对齐内容边 */
+            .feed-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+                gap: 8px; max-width: none; margin: 10px 0 12px; padding: 0 14px; }
+            .feed-tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 3px; border-radius: 999px; }
+            .feed-tabs::-webkit-scrollbar { display: none; }
+            .feed-tabs button { flex: 0 0 auto; padding: 7px 11px; font-size: 12px; white-space: nowrap; }
+            .feed-right { grid-column: 2; width: auto; margin: 0; gap: 0; justify-content: flex-end; flex-wrap: nowrap; }
+            .feed-count { display: none; }
+            .online-pill { flex: none; padding: 7px 11px; font-size: 11.5px; white-space: nowrap; }
+            .search-wrap { grid-column: 1 / -1; width: 100% !important; max-width: none !important; margin-top: 0 !important; padding: 0 !important; }
+            #search-input { width: 100% !important; height: 44px; padding: 0 14px !important; border-radius: 12px !important;
+                font-size: 16px !important; box-sizing: border-box; }
+
+            /* 帖子列表：字号 / 换行 / 信息密度 */
+            .post-card { padding: 15px 14px 13px; border-radius: 16px; }
+            .post-header { flex-wrap: wrap; gap: 6px 8px; margin-bottom: 11px; }
+            .post-title { font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+            .post-content { font-size: 14px; line-height: 1.72; overflow-wrap: anywhere; }
+            .post-footer { flex-wrap: wrap; gap: 8px 12px; line-height: 1.5; }
+            .post-card img, .post-content img { max-width: 100%; height: auto; }
+
+            /* 右侧工具收进一个悬浮按钮，点开才展开带文字的菜单 */
+            .side-actions { right: 10px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+                gap: 8px; align-items: flex-end; }
+            .side-actions .side-btn, .side-actions .music-btn { display: none; }
+            .side-actions .side-fab { display: flex; width: 46px; height: 46px; padding: 0; align-items: center; justify-content: center;
+                border-radius: 50%; font-size: 24px; font-weight: 400; line-height: 1; color: var(--ink);
+                background: rgba(18, 15, 16, .94); border: 1px solid var(--line-2);
+                box-shadow: 0 10px 28px rgba(0, 0, 0, .45); transition: transform .18s ease, background .18s ease, color .18s ease; }
+            .side-actions.open .side-fab { transform: scale(.94); background: var(--rose); color: #1b1015; border-color: transparent; }
+            .side-actions.open .side-btn:not(.side-fab), .side-actions.open .music-btn {
+                display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+                width: auto; min-width: 44px; height: 40px; padding: 0 13px; border-radius: 999px;
+                font-size: 15px; background: rgba(18, 15, 16, .94); border: 1px solid var(--line-2);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, .4); animation: sideMenuIn .16s ease both; }
+            .side-actions.open .side-btn:not(.side-fab)::before, .side-actions.open .music-btn::before {
+                content: attr(data-label); font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1; }
+            .side-actions .side-fab::before { content: none !important; }
+            @keyframes sideMenuIn { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
+
+            /* 左侧悬浮：音乐 + 求助统一 42px，和右侧工具错开 */
+            .help-btn { width: 42px !important; height: 42px !important; left: 10px !important;
+                bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+                background: rgba(18, 15, 16, .9) !important; border: 1px solid var(--line-2) !important;
+                box-shadow: 0 8px 22px rgba(0, 0, 0, .4) !important; }
+            .media-hint { left: 10px !important; right: auto !important; width: 42px !important; height: 42px !important;
+                box-sizing: border-box !important; bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important; }
+
+            /* 底部导航：触控区、发布按钮、按压反馈 */
+            .mobile-nav { padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+            .mnav-item { min-height: 50px; transition: opacity .15s ease, color .15s ease; }
+            .mnav-item:active { opacity: .7; }
+            .mnav-pub-circle { width: 48px; height: 48px; margin-top: -20px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, .45), 0 0 0 4px rgba(255, 158, 198, .08); }
+
+            /* 详情 / 个人页 / 弹层：安全区与输入框防 iOS 自动放大 */
+            .detail-header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; }
+            .back-btn { min-height: 40px; padding: 8px 15px; font-size: 13.5px; display: inline-flex; align-items: center; }
+            .detail-body, .pf-body { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+            #detail-overlay input, #detail-overlay textarea, #detail-overlay select,
+            .pf-body input, .pf-body textarea, .pf-body select,
+            .ask-card textarea, .q-item textarea, .dm-send textarea { font-size: 16px !important; }
+        }
+        @media (max-width: 360px) {
+            .hero.hero-slim { padding: 12px; margin: 8px 6px 10px; }
+            .hero .hero-btn { height: 38px; min-height: 38px; padding: 0 2px; font-size: 11px; gap: 2px; }
+            .xmas-event-banner { width: calc(100% - 12px); margin-left: 6px; margin-right: 6px; padding: 11px; }
+            .feed-head { padding: 0 12px; }
+            .feed-tabs button { padding: 7px 9px; font-size: 11.5px; }
+            .online-pill { padding: 7px 9px; font-size: 11px; }
+        }
+    </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
     <link rel="stylesheet" href="./glass/glass.css?v=3.0.1">
 <link rel="icon" href="./images/icon-192.png">
@@ -3308,12 +3422,13 @@
         </div>
         <iframe id="publish-frame" src="about:blank" title="发布"></iframe>
     </div>
-    <div class="side-actions">
-        <a class="side-btn" href="./title.html" title="头衔">✨</a>
-        <button class="side-btn" onclick="openSponsor()" title="赞助">🍍</button>
-        <button class="side-btn" id="install-btn" onclick="installApp()" title="装到桌面">📲</button>
-        <button class="side-btn" id="theme-toggle" onclick="toggleTheme()" title="主题">🌙</button>
-        <div class="music-btn" id="music-toggle" onclick="toggleMusic()" title="音乐">🔇</div>
+    <div class="side-actions" id="side-actions">
+        <a class="side-btn" href="./title.html" title="头衔" data-label="头衔">✨</a>
+        <button class="side-btn" onclick="openSponsor()" title="赞助" data-label="赞助">🍍</button>
+        <button class="side-btn" id="install-btn" onclick="installApp()" title="装到桌面" data-label="装到桌面">📲</button>
+        <button class="side-btn" id="theme-toggle" onclick="toggleTheme()" title="主题" data-label="主题">🌙</button>
+        <div class="music-btn" id="music-toggle" onclick="toggleMusic()" title="音乐" data-label="音乐">🔇</div>
+        <button class="side-btn side-fab" id="side-fab" type="button" onclick="toggleSideMenu(event)" aria-label="更多工具" aria-expanded="false">＋</button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="底部导航">
         <button class="mnav-item is-active" data-mnav="home" type="button" onclick="mobileNavTo('new')">
@@ -6311,6 +6426,31 @@
             timeEnterV11(egg, egg && !wasEgg);
             renderTimeMachine();
         }
+
+        function setSideMenu(open) {
+            var box = document.getElementById('side-actions');
+            var fab = document.getElementById('side-fab');
+            if (!box || !fab) return;
+            box.classList.toggle('open', !!open);
+            fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+            fab.textContent = open ? '×' : '＋';
+        }
+        function toggleSideMenu(ev) {
+            if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+            var box = document.getElementById('side-actions');
+            setSideMenu(!(box && box.classList.contains('open')));
+        }
+        document.addEventListener('click', function (ev) {
+            var box = document.getElementById('side-actions');
+            if (!box || !box.classList.contains('open')) return;
+            if (!box.contains(ev.target)) setSideMenu(false);
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape') setSideMenu(false);
+        });
+        document.querySelectorAll('.side-actions .side-btn:not(.side-fab), .side-actions .music-btn').forEach(function (el) {
+            el.addEventListener('click', function () { setTimeout(function () { setSideMenu(false); }, 120); });
+        });
 
         function openPublish() {
             if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }
