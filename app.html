@@ -2467,14 +2467,20 @@
             button, a, input, textarea, select, .board-cell, .post-card { touch-action: manipulation; }
             .header { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
 
-            /* Hero：九个入口排成整齐 3×3，触控高度统一 40px */
-            .hero.hero-slim { padding: 14px 14px 13px; margin: 10px 8px 12px; max-width: none; }
-            .hero .hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 0; width: 100%; }
-            .hero .hero-btn { width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 0 4px;
-                display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-                font-size: 12px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-                border-radius: 12px; transition: transform .14s ease, background .18s ease; }
-            .hero .hero-btn:active { transform: scale(.97); }
+            /* Hero：九个入口收成一条可横滑的小胶囊，不再铺成三行大块 */
+            .hero.hero-slim { padding: 12px 14px; margin: 10px 8px 12px; max-width: none; min-width: 0; overflow: hidden; }
+            .hero.hero-slim .hero-inner { min-width: 0; width: 100%; max-width: 100%; }
+            .hero .hero-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0; padding: 2px 0 4px; width: 100%; max-width: 100%; box-sizing: border-box;
+                overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none;
+                -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+                mask-image: linear-gradient(90deg, #000 0, #000 93%, rgba(0,0,0,.2) 100%);
+                -webkit-mask-image: linear-gradient(90deg, #000 0, #000 93%, rgba(0,0,0,.2) 100%); }
+            .hero .hero-actions::-webkit-scrollbar { display: none; }
+            .hero .hero-btn { flex: 0 0 auto; width: auto; min-width: 0; height: 34px; min-height: 34px; padding: 0 13px;
+                display: inline-flex; align-items: center; justify-content: center; gap: 4px; scroll-snap-align: start;
+                font-size: 12px; line-height: 1; white-space: nowrap; border-radius: 999px;
+                transition: transform .14s ease, background .18s ease; }
+            .hero .hero-btn:active { transform: scale(.96); }
             .hero .hero-dm-badge { min-width: 15px; height: 15px; font-size: 10px; padding: 0 4px; }
 
             /* 圣诞活动横幅：限制在容器内、圆角按钮不再撑破右边 */
@@ -2565,8 +2571,9 @@
             .ask-card textarea, .q-item textarea, .dm-send textarea { font-size: 16px !important; }
         }
         @media (max-width: 360px) {
-            .hero.hero-slim { padding: 12px; margin: 8px 6px 10px; }
-            .hero .hero-btn { height: 38px; min-height: 38px; padding: 0 2px; font-size: 11px; gap: 2px; }
+            .hero.hero-slim { padding: 10px 12px; margin: 8px 6px 10px; overflow: hidden; }
+            .hero .hero-actions { margin: 0; padding: 2px 0 4px; gap: 5px; }
+            .hero .hero-btn { height: 32px; min-height: 32px; padding: 0 11px; font-size: 11.5px; gap: 3px; }
             .xmas-event-banner { width: calc(100% - 12px); margin-left: 6px; margin-right: 6px; padding: 11px; }
             .feed-head { padding: 0 12px; }
             .feed-tabs button { padding: 7px 9px; font-size: 11.5px; }
