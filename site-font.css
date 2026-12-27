@@ -1,0 +1,55 @@
+/* ============================================================
+   Stars_Station 同款字体（与陈羯喵个人站保持一致）
+   - 正文：Segoe Script / Snell Roundhand / KaiTi / 楷体 / cursive
+   - 终端与界面标签：Share Tech Mono（本地字体，离线可用）
+   ============================================================ */
+@font-face {
+    font-family: 'Share Tech Mono';
+    src: url('assets/fonts/ShareTechMono.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --font-stars-script: 'Segoe Script', 'Snell Roundhand', 'KaiTi', '楷体', cursive, sans-serif;
+    --font-stars-mono: 'Share Tech Mono', 'Courier New', Courier, monospace;
+    --font: var(--font-stars-script) !important;
+}
+
+/* 正文与表单统一用个人站的手写体字族；V11 旧版 UI 保持原貌 */
+body:not(.v11-retro),
+body:not(.v11-retro) input,
+body:not(.v11-retro) textarea,
+body:not(.v11-retro) select {
+    font-family: var(--font-stars-script) !important;
+}
+
+/* 导航、按钮、标签、计数、帖子元信息等技术感界面元素用 Share Tech Mono */
+.sys-logo, .hud-header, .hud-header *,
+.logo, .brand, .brand-name,
+nav, .sys-nav, .sys-nav *, .mobile-nav, .mobile-nav *,
+.header, .header button, .header .controls,
+.hero-actions, .hero-btn, .hero-slide-hint,
+.board-grid, .board-cell, .board-cell *,
+.section-title,
+.feed-tabs, .feed-tabs button, .online-pill, .feed-count,
+.countdown-strip, .cd-pill, .cd-pill *,
+.post-meta, .post-footer, .post-tag, .post-time, .post-stats,
+.detail-header, .back-btn,
+button, .btn, .badge, .pill, .chip, .tag,
+.filter-btn, .archive-btn {
+    font-family: var(--font-stars-mono) !important;
+}
+
+/* 富文本输入和正文内容保持手写体，避免用户输入/帖子正文变成等宽 */
+body:not(.v11-retro) .post-title,
+body:not(.v11-retro) .post-content,
+body:not(.v11-retro) .post-content *,
+body:not(.v11-retro) .detail-body,
+body:not(.v11-retro) .detail-body *,
+body:not(.v11-retro) .comment-item,
+body:not(.v11-retro) .comment-item *,
+body:not(.v11-retro) .pf-body p {
+    font-family: var(--font-stars-script) !important;
+}
