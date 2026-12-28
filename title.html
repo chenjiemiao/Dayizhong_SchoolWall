@@ -48,6 +48,8 @@
     <meta name="apple-mobile-web-app-title" content="校园墙">
     <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=14', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {}); });</script>
     <link rel="stylesheet" href="./site-font.css?v=1">
+    <script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');</script>
+    <style>html.embed .back, html.embed .bg-media { display: none !important; } html.embed body { padding-top: 18px; }</style>
 </head>
 <body>
 <div class="bg-media" aria-hidden="true"><video autoplay muted loop playsinline preload="none"></video><div class="bg-mask"></div></div>
@@ -108,7 +110,12 @@
     const API = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
     const token = localStorage.getItem('wall_token');
-    if (!token) location.replace('./account.html');
+    const IS_EMBED = new URLSearchParams(location.search).get('embed') === '1';
+    function needLogin() {
+        if (IS_EMBED && window.parent !== window) parent.postMessage({ type: 'wall-need-login' }, location.origin);
+        else location.replace('./account.html');
+    }
+    if (!token) needLogin();
 
     let picked = { title: '🍍StarsPro', amount: '任意金额' };
     let proofData = '';
@@ -180,7 +187,7 @@
             document.getElementById('preview').style.display = 'none';
             document.getElementById('proof-file').value = '';
         } else if (res.code === 401) {
-            location.replace('./account.html');
+            needLogin();
         } else {
             msg.textContent = res.message || '提交失败';
             msg.className = 'msg err';

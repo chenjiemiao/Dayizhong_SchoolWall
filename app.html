@@ -273,6 +273,27 @@
         #publish-overlay { position: fixed; inset: 0; z-index: 320; background: var(--bg-color); display: none; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
         #publish-overlay.active { display: flex; transform: translateX(0); }
         #publish-frame { flex: 1; width: 100%; border: 0; background: var(--bg-color); }
+        #subpage-overlay { position: fixed; inset: 0; z-index: 319; background: var(--bg-color); display: none; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+        #subpage-overlay.active { display: flex; transform: translateX(0); }
+        #subpage-frame { flex: 1; width: 100%; border: 0; background: var(--bg-color); }
+        #subpage-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-left: 10px; }
+        #redeem-overlay { position: fixed; inset: 0; z-index: 345; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        #redeem-overlay.active { display: flex; }
+        .redeem-box { position: relative; width: min(430px, 100%); box-sizing: border-box; padding: 24px 22px 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line-2); box-shadow: 0 24px 70px rgba(0,0,0,.5); text-align: center; color: var(--ink); }
+        .redeem-x { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; color: var(--ink-3); font-size: 24px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+        .redeem-ico { font-size: 38px; line-height: 1; margin-bottom: 6px; }
+        .redeem-box h3 { margin: 0 0 8px; font-size: 19px; color: var(--ink); }
+        .redeem-tip { margin: 0 0 14px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+        .redeem-input { width: 100%; box-sizing: border-box; padding: 13px 14px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: 1px; text-align: center; outline: none; }
+        .redeem-input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(255,158,198,.12); }
+        .redeem-msg { min-height: 20px; margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+        .redeem-msg.ok { color: #7af0bb; }
+        .redeem-msg.err { color: #ff9a9a; }
+        .redeem-btns { display: flex; gap: 10px; margin-top: 14px; }
+        .redeem-btn { flex: 1; border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; background: var(--surface-2); color: var(--ink); }
+        .redeem-btn.primary { border: 0; background: var(--grade); color: #fff; box-shadow: 0 8px 20px rgba(224,52,122,.22); }
+        .redeem-btn:disabled { opacity: .55; cursor: default; }
+        @media (max-width: 480px) { .redeem-box { padding: 22px 16px 16px; border-radius: 18px; } .redeem-btns { flex-direction: column-reverse; } }
         #sponsor-overlay { position: fixed; inset: 0; z-index: 305; background: var(--bg-color); display: none; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
         #sponsor-overlay.active { display: flex; transform: translateX(0); }
         #user-overlay { position: fixed; inset: 0; z-index: 315; background: var(--bg-color); display: none; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s ease; }
@@ -2890,7 +2911,8 @@
                         <span class="ci-ico" id="checkin-pill-ico"></span>
                         <span id="checkin-pill-text">签到</span>
                     </button>
-                    <a class="btn hero-btn xmas-entry" href="./christmas-event.html" title="查看圣诞活动预告">🎄 圣诞活动</a>
+                    <button class="btn hero-btn ghost" onclick="openRedeemCode()" title="输入兑换码自助领取奖励">🎁 兑换码</button>
+                    <button class="btn hero-btn xmas-entry" onclick="openSubpage('xmas')" title="查看圣诞活动">🎄 圣诞活动</button>
                 </div>
                 <button class="hero-slide-hint" id="hero-slide-hint" type="button" onclick="scrollHeroActions()" aria-label="左右滑动查看更多快捷入口">滑动 ›</button>
                 <div class="hero-scene" aria-hidden="true">
@@ -2901,7 +2923,7 @@
         <div class="countdown-strip" id="countdown-strip"></div>
 
         <!-- 圣诞活动醒目入口 -->
-        <a class="xmas-event-banner" href="./christmas-event.html" aria-label="进入圣诞集章活动">
+        <a class="xmas-event-banner" href="./christmas-event.html" onclick="return openSubpage('xmas');" aria-label="进入圣诞集章活动">
             <span class="xeb-icon" aria-hidden="true">🎄</span>
             <span class="xeb-copy">
                 <strong>初雪集章 · 点亮圣诞树 <em>圣诞限定</em></strong>
@@ -3152,6 +3174,11 @@
                 </details>
             </div>
             <div class="pf-card" style="margin-top:12px">
+                <h3>🎁 兑换码</h3>
+                <p class="pf-hint">圣诞集章领到的兑换码在这里输入，奖励会自动发到当前账号。</p>
+                <div class="pf-row"><button class="pf-save" onclick="openRedeemCode()">输入兑换码</button></div>
+            </div>
+            <div class="pf-card" style="margin-top:12px">
                 <h3>生日与学部</h3>
                 <div class="edit-form">
                     <label>生日</label><input type="date" id="pf-extra-birthday">
@@ -3241,7 +3268,7 @@
                 <h3>🍍 赞助校园墙</h3>
                 <p style="font-size:13px;color:#aaa;line-height:1.8">每一笔赞赏都会用在服务器和域名维护上。<br>长按下面的赞赏码付款，然后在「头衔」页传截图申请头衔。</p>
                 <img src="images/sponsor.jpg" alt="赞赏码" style="width:200px;border-radius:10px;border:1px solid #333;margin:10px auto;display:block">
-                <a class="btn-icon" href="./title.html" style="display:inline-block;text-decoration:none;margin-top:6px;">去申请头衔</a>
+                <button class="btn-icon" onclick="closeSponsor();openSubpage('title');" style="display:inline-block;text-decoration:none;margin-top:6px;">去申请头衔</button>
             </div>
         </div>
     </div>
@@ -3441,8 +3468,29 @@
         </div>
         <iframe id="publish-frame" src="about:blank" title="发布"></iframe>
     </div>
+    <div id="subpage-overlay">
+        <div class="detail-header">
+            <button class="back-btn" onclick="closeSubpage()">⬅ 返回</button>
+            <span id="subpage-title"></span>
+        </div>
+        <iframe id="subpage-frame" src="about:blank" title="页面"></iframe>
+    </div>
+    <div id="redeem-overlay" aria-hidden="true">
+        <div class="redeem-box" role="dialog" aria-modal="true" aria-labelledby="redeem-title">
+            <button type="button" class="redeem-x" onclick="closeRedeemCode()" aria-label="关闭">×</button>
+            <div class="redeem-ico">🎁</div>
+            <h3 id="redeem-title">输入兑换码</h3>
+            <p class="redeem-tip" id="redeem-tip">圣诞集章领到的兑换码填在这里，系统会自动发放头衔、头像框、主页背景和圣诞主题，不用再找站长。</p>
+            <input id="redeem-code" class="redeem-input" maxlength="40" placeholder="XMAS-2026-XXXXXX" autocomplete="off" spellcheck="false">
+            <div class="redeem-msg" id="redeem-msg"></div>
+            <div class="redeem-btns">
+                <button type="button" class="redeem-btn primary" id="redeem-submit" onclick="submitRedeemCode()">立即兑换</button>
+                <button type="button" class="redeem-btn ghost" onclick="closeRedeemCode()">取消</button>
+            </div>
+        </div>
+    </div>
     <div class="side-actions" id="side-actions">
-        <a class="side-btn" href="./title.html" title="头衔" data-label="头衔">✨</a>
+        <button class="side-btn" onclick="openSubpage('title')" title="头衔" data-label="头衔">✨</button>
         <button class="side-btn" onclick="openSponsor()" title="赞助" data-label="赞助">🍍</button>
         <button class="side-btn" id="install-btn" onclick="installApp()" title="装到桌面" data-label="装到桌面">📲</button>
         <button class="side-btn" id="theme-toggle" onclick="toggleTheme()" title="主题" data-label="主题">🌙</button>
@@ -6516,6 +6564,134 @@
             fetchPosts(false, true);
         }
 
+        /* ===== 主站内嵌子页面：头衔申请 / 圣诞活动 / 账号设置 ===== */
+        let subpageCurrent = '';
+        function openSubpage(kind) {
+            const conf = {
+                title: { url: './title.html?embed=1', title: '✨ 头衔申请' },
+                xmas: { url: './christmas-event.html?embed=1', title: '🎄 初雪集章' },
+                account: { url: './account.html?embed=1', title: '👤 账号设置' }
+            }[kind];
+            if (!conf) return false;
+            const f = document.getElementById('subpage-frame');
+            document.getElementById('subpage-title').textContent = conf.title;
+            subpageCurrent = kind;
+            f.src = conf.url + '&v=' + Date.now();
+            document.getElementById('subpage-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            return false;
+        }
+        function closeSubpage() {
+            const ov = document.getElementById('subpage-overlay');
+            if (!ov.classList.contains('active')) return;
+            ov.classList.remove('active');
+            subpageCurrent = '';
+            setTimeout(function () {
+                if (!ov.classList.contains('active')) document.getElementById('subpage-frame').src = 'about:blank';
+            }, 320);
+            const keepOpen = !!document.querySelector('#profile-overlay.active,#sponsor-overlay.active,#user-overlay.active,#publish-overlay.active,#redeem-overlay.active,#notice-overlay.active');
+            if (!keepOpen) document.body.style.overflow = '';
+        }
+        function openFromSubpage(go, extra) {
+            closeSubpage();
+            if (go === 'redeem') setTimeout(function () { openRedeemCode(extra); }, 80);
+            else if (go === 'publish') setTimeout(openPublish, 80);
+            else if (go === 'checkin') setTimeout(openCheckin, 80);
+            else if (go === 'profile') setTimeout(openProfile, 80);
+            else if (go === 'title') setTimeout(function () { openSubpage('title'); }, 80);
+            else if (go === 'account') setTimeout(function () { openSubpage('account'); }, 80);
+            else if (go === 'dm') setTimeout(function () { openMessages('dm'); }, 80);
+            else if (typeof fetchPosts === 'function') setTimeout(function () { fetchPosts(false, true); }, 120);
+            return false;
+        }
+        window.addEventListener('message', function (ev) {
+            if (ev.origin !== location.origin) return;
+            const d = ev.data || {};
+            if (d.type === 'wall-account-login') {
+                closeSubpage();
+                if (d.ok) location.reload();
+            } else if (d.type === 'wall-need-login') {
+                closeSubpage();
+                setTimeout(function () { openSubpage('account'); }, 80);
+            } else if (d.type === 'wall-account-logout') {
+                location.href = './index.html';
+            }
+        });
+
+        /* ===== 兑换码自助领取 ===== */
+        let redeemBusy = false;
+        function openRedeemCode(prefill) {
+            if (!localStorage.getItem('wall_token')) { location.href = './account.html'; return; }
+            const ov = document.getElementById('redeem-overlay');
+            const inp = document.getElementById('redeem-code');
+            const msg = document.getElementById('redeem-msg');
+            if (typeof prefill === 'string' && prefill) inp.value = prefill.trim().toUpperCase();
+            else if (!ov.classList.contains('active')) inp.value = '';
+            msg.textContent = ''; msg.className = 'redeem-msg';
+            ov.classList.add('active');
+            ov.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            setTimeout(function () { if (!inp.value) inp.focus(); }, 80);
+        }
+        function closeRedeemCode() {
+            const ov = document.getElementById('redeem-overlay');
+            ov.classList.remove('active');
+            ov.setAttribute('aria-hidden', 'true');
+            const keepOpen = !!document.querySelector('#profile-overlay.active,#sponsor-overlay.active,#user-overlay.active,#publish-overlay.active,#subpage-overlay.active,#notice-overlay.active');
+            if (!keepOpen) document.body.style.overflow = '';
+        }
+        async function submitRedeemCode() {
+            if (redeemBusy) return;
+            const inp = document.getElementById('redeem-code');
+            const msg = document.getElementById('redeem-msg');
+            const btn = document.getElementById('redeem-submit');
+            const code = String(inp.value || '').trim().toUpperCase();
+            if (!code) {
+                msg.textContent = '请输入兑换码';
+                msg.className = 'redeem-msg err';
+                inp.focus();
+                return;
+            }
+            redeemBusy = true;
+            btn.disabled = true;
+            const oldLabel = btn.textContent;
+            btn.textContent = '兑换中…';
+            msg.textContent = ''; msg.className = 'redeem-msg';
+            try {
+                const res = await pfApi('xmasRedeemCode', { redeemCode: code });
+                if (res && res.code === 200) {
+                    msg.textContent = (res.message || '兑换成功！奖励已发放到账号') + ' 去「我的 → 装扮柜」即可佩戴头衔与头像框。';
+                    msg.className = 'redeem-msg ok';
+                    inp.value = '';
+                    if (Array.isArray(res.titles)) {
+                        try {
+                            const u = JSON.parse(localStorage.getItem('wall_user') || '{}');
+                            u.titles = res.titles;
+                            localStorage.setItem('wall_user', JSON.stringify(u));
+                            localStorage.setItem('wall_titles', JSON.stringify(res.titles));
+                        } catch (e) {}
+                        if (typeof applyXmasTheme === 'function') applyXmasTheme(res.titles);
+                    }
+                    if (document.getElementById('profile-overlay').classList.contains('active') && typeof pfLoad === 'function') pfLoad();
+                    if (typeof fetchPosts === 'function') fetchPosts(false, true);
+                } else {
+                    msg.textContent = (res && res.message) || '兑换失败，请稍后再试';
+                    msg.className = 'redeem-msg err';
+                    if (res && res.code === 401) setTimeout(function () { closeRedeemCode(); location.href = './account.html'; }, 800);
+                }
+            } catch (e) {
+                msg.textContent = '网络开小差了，请稍后再试';
+                msg.className = 'redeem-msg err';
+            } finally {
+                redeemBusy = false;
+                btn.disabled = false;
+                btn.textContent = oldLabel;
+            }
+        }
+        document.getElementById('redeem-code').addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') { ev.preventDefault(); submitRedeemCode(); }
+        });
+
         async function pfChangePassword() {
             const oldPw = document.getElementById('pf-pw-old').value;
             const n1 = document.getElementById('pf-pw-new').value;
@@ -7329,6 +7505,8 @@
             const m = location.search.match(/[?&]go=([a-z]+)/);
             if (!m) return;
             const key = m[1];
+            let codeParam = '';
+            try { codeParam = new URLSearchParams(location.search).get('code') || ''; } catch (e) {}
             try { history.replaceState(null, '', location.pathname); } catch (e) {}
             const actions = {
                 publish: function () { openPublish(); },
@@ -7336,7 +7514,11 @@
                 hall: function () { jumpHall(); },
                 checkin: function () { openCheckin(); },
                 codex: function () { openCodex(); },
-                profile: function () { openProfile(); }
+                profile: function () { openProfile(); },
+                title: function () { openSubpage('title'); },
+                xmas: function () { openSubpage('xmas'); },
+                account: function () { openSubpage('account'); },
+                redeem: function () { openRedeemCode(codeParam); }
             };
             if (actions[key]) setTimeout(actions[key], 300);
         }

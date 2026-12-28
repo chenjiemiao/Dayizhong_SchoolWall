@@ -411,6 +411,8 @@
   }
 </style>
     <link rel="stylesheet" href="./site-font.css?v=1">
+    <script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');</script>
+    <style>html.embed .back{display:none}html.embed .topbar{justify-content:center}html.embed body{padding-top:0}</style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -434,7 +436,7 @@
 
   <div class="login-tip" id="login-tip" hidden>
     <span>你还没登录校园墙账号，登录后才能完成任务和领取奖励。</span>
-    <a href="./account.html?next=%2Fchristmas-event.html">去登录 →</a>
+    <a href="./account.html?next=%2Fchristmas-event.html" onclick="return jumpLogin()">去登录 →</a>
   </div>
 
   <div class="layout">
@@ -497,12 +499,12 @@
         <p class="badge-star-hint" id="badge-star-hint">首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星，对应初中三年）。</p>
         <div class="claim-bar"><i id="claim-bar"></i></div>
         <button type="button" class="btn gold wide" id="claim-btn" onclick="onClaimClick()" disabled>还差 6 枚雪章</button>
-        <p class="claim-note" id="claim-note">活动 12.24–12.31 开放，活动结束后统一发放；领取需站长核对集章记录。</p>
+        <p class="claim-note" id="claim-note">活动 12.24–12.31 开放，集齐 6 枚雪章后领取兑换码，在校园墙「兑换码」入口自助兑换，奖励自动到账。</p>
       </div>
     </section>
   </div>
 
-  <p class="footnote">进度保存在当前设备，请勿清理浏览器缓存；领奖时出示领取凭证即可。祝你在初雪里玩得开心 ❄</p>
+  <p class="footnote">进度保存在当前设备，请勿清理浏览器缓存；集齐 6 枚雪章后在校园墙「兑换码」入口自助兑换奖励。祝你在初雪里玩得开心 ❄</p>
 </main>
 
 <!-- 姜饼翻翻乐 -->
@@ -546,12 +548,12 @@
   </div>
 </div>
 
-<!-- 领取凭证 -->
+<!-- 领取兑换码 -->
 <div class="modal" id="claim-modal" aria-hidden="true">
   <div class="modal-box claim-box" role="dialog" aria-modal="true" aria-labelledby="claim-title">
     <button type="button" class="modal-x" onclick="closeClaimModal()" aria-label="关闭">×</button>
     <div class="big-ico">🎁</div>
-    <h2 id="claim-title">已登记领取</h2>
+    <h2 id="claim-title">你的领取兑换码</h2>
     <div id="claim-body"></div>
   </div>
 </div>
@@ -637,6 +639,7 @@ const ORDER = TASKS.map(t => t.id);
 
 /* ================= 基础状态 ================= */
 const params = new URLSearchParams(location.search);
+const EMBED = params.get('embed') === '1';
 const DEV = params.get('dev') === '1';
 let devPhase = ['waiting', 'pre', 'live', 'ended'].indexOf(params.get('phase')) >= 0 ? params.get('phase') : 'auto';
 let user = null;
@@ -709,6 +712,8 @@ function loadProgress() {
       if (!progress.stamps || typeof progress.stamps !== 'object') progress.stamps = {};
     }
   } catch (e) {}
+  // 旧版本地凭证已废弃：统一重新领取绑定账号的服务端兑换码
+  if (!progress.claimCode || progress.claimCode.indexOf('XMAS-') !== 0) { progress.claimed = false; progress.claimedAt = 0; progress.claimCode = ''; }
   ORDER.forEach(function (k) { if (progress.stamps[k] !== true) delete progress.stamps[k]; });
   // 未登录时赢过翻翻乐，登录后把记忆雪章带过来，避免登录一下章就没了
   if (user && !DEV && progress.stamps.game !== true) {
@@ -782,7 +787,7 @@ function updateClock() {
     cd.innerHTML = '距截止还有 <b>' + fmtLeft(eventEnd() - Date.now()) + '</b>';
   } else {
     ptext.textContent = '活动已结束';
-    cd.innerHTML = '感谢参与，等待站长发放奖励';
+    cd.innerHTML = '感谢参与，集齐雪章的同学仍可领取兑换码自助兑换奖励';
   }
   if (phase !== lastPhase) {
     lastPhase = phase;
@@ -948,19 +953,19 @@ function actionButtons(t) {
   const disAttr = live ? '' : ' title="活动未在进行中"';
   if (t.actions === 'wish') {
     return (live
-      ? '<a class="btn primary" href="./app.html?go=publish" target="_blank" rel="noopener">去发帖</a>'
+      ? appLink('publish', '去发帖', 'btn primary')
       : '<button type="button" class="btn primary" disabled>去发帖</button>')
       + '<button type="button" class="btn ghost" onclick="verifyWish()"' + dis + disAttr + '>我已发布，验证</button>';
   }
   if (t.actions === 'bless') {
     return (live
-      ? '<a class="btn primary" href="./app.html" target="_blank" rel="noopener">去许愿墙</a>'
+      ? appLink('home', '去许愿墙', 'btn primary')
       : '<button type="button" class="btn primary" disabled>去许愿墙</button>')
       + (done ? '' : '<button type="button" class="btn ghost" onclick="confirmBless()"' + dis + disAttr + '>我评论完 3 条了</button>');
   }
   if (t.actions === 'checkin') {
     return (live
-      ? '<a class="btn primary" href="./app.html?go=checkin" target="_blank" rel="noopener">去签到</a>'
+      ? appLink('checkin', '去签到', 'btn primary')
       : '<button type="button" class="btn primary" disabled>去签到</button>')
       + '<button type="button" class="btn ghost" onclick="verifyCheckin()"' + dis + disAttr + '>检查签到记录</button>';
   }
@@ -970,7 +975,7 @@ function actionButtons(t) {
   }
   if (t.actions === 'echo') {
     return (live
-      ? '<a class="btn ghost" href="./app.html" target="_blank" rel="noopener">看看我的帖子</a>'
+      ? appLink('home', '看看我的帖子', 'btn ghost')
       : '')
       + '<button type="button" class="btn ghost" onclick="verifyEcho()"' + dis + disAttr + '>检查许愿帖点赞</button>';
   }
@@ -980,6 +985,19 @@ function actionButtons(t) {
       + (progress.gameBest ? '<span class="task-mini">最佳用时 <b>' + Number(progress.gameBest).toFixed(1) + 's</b></span>' : '');
   }
   return '';
+}
+function jumpLogin() {
+  if (EMBED && window.parent && typeof window.parent.openSubpage === 'function') { window.parent.openSubpage('account'); return false; }
+  return true;
+}
+function appJump(go) {
+  if (EMBED && window.parent && typeof window.parent.openFromSubpage === 'function') { window.parent.openFromSubpage(go); return false; }
+  return true;
+}
+function appLink(go, label, cls) {
+  const c = cls || 'btn primary';
+  if (EMBED) return '<a class="' + c + '" href="./app.html?go=' + go + '" onclick="return appJump(\'' + go + '\')">' + label + '</a>';
+  return '<a class="' + c + '" href="./app.html?go=' + go + '" target="_blank" rel="noopener">' + label + '</a>';
 }
 function render() {
   const phase = getPhase();
@@ -1025,15 +1043,16 @@ function render() {
   if (doneAll) {
     btn.disabled = false;
     btn.className = 'btn gold wide';
-    btn.textContent = progress.claimed ? '已领取 · 查看领取凭证' : '🎁 领取我的圣诞装扮';
-    $('claim-note').textContent = progress.claimed
-      ? '你已在 ' + new Date(progress.claimedAt).toLocaleString('zh-CN', { hour12: false }) + ' 登记领取，等待站长核对发放。'
-      : '6 枚雪章已集齐！点击领取生成凭证，凭凭证找站长领取奖励。';
+    const hasCode = !!(progress.claimed && progress.claimCode);
+    btn.textContent = hasCode ? '🎉 查看我的兑换码' : '🎁 领取兑换码';
+    $('claim-note').textContent = hasCode
+      ? '兑换码已生成，点击查看并去校园墙「兑换码」入口兑换，奖励会自动发到账号。'
+      : '6 枚雪章已集齐！点击领取兑换码，在校园墙「兑换码」入口输入即可自动发奖，不用再等站长。';
   } else {
     btn.disabled = true;
     btn.className = 'btn ghost wide';
     btn.textContent = '还差 ' + (ORDER.length - count) + ' 枚雪章';
-    $('claim-note').textContent = '活动 12.24–12.31 开放，活动结束后统一发放；领取需站长核对集章记录。';
+    $('claim-note').textContent = '活动 12.24–12.31 开放，集齐 6 枚雪章后领取兑换码，在校园墙「兑换码」入口自助兑换，奖励自动到账。';
   }
   if (phase === 'pre' && !DEV) {
     $('claim-note').textContent = '活动预告已开启：12.24 00:00 正式开放，现在可以先看看任务规则。';
@@ -1041,24 +1060,66 @@ function render() {
   if (phase === 'waiting' && !DEV) {
     $('claim-note').textContent = '圣诞活动将在 12.18 发布预告，12.24–12.31 正式开放。';
   }
-  if (phase === 'ended' && !DEV) {
-    $('claim-note').textContent = '本期活动已结束，等待站长统一发放奖励。';
+  if (phase === 'ended' && !DEV && !doneAll) {
+    $('claim-note').textContent = '本期活动已结束，集齐 6 枚雪章的同学仍可领取兑换码并自助兑换奖励。';
   }
   if (DEV) renderDev();
 }
 
-/* ================= 领取 ================= */
-function onClaimClick() {
-  if (stampCount() < ORDER.length) return;
-  if (!progress.claimed) {
-    progress.claimed = true;
-    progress.claimedAt = Date.now();
-    const suffix = (user && user.username ? user.username : 'guest').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase() || 'GUEST';
-    progress.claimCode = '初雪-' + suffix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    saveProgress();
+/* ================= 领取兑换码 ================= */
+let claiming = false;
+async function onClaimClick() {
+  if (stampCount() < ORDER.length || claiming) return;
+  if (!DEV && (!user || !localStorage.getItem('wall_token'))) {
+    toast('请先登录校园墙账号再领取兑换码', '');
+    setTimeout(function () { jumpLogin(); }, 700);
+    return;
+  }
+  if (!DEV && progress.claimed && progress.claimCode && progress.claimCode.indexOf('XMAS-') === 0) {
+    showClaimModal();
+    return;
+  }
+  claiming = true;
+  const btn = $('claim-btn');
+  btn.disabled = true;
+  btn.textContent = '正在生成兑换码…';
+  try {
+    if (DEV) {
+      progress.claimed = true;
+      progress.claimedAt = Date.now();
+      const suffix = (user && user.username ? user.username : 'guest').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase() || 'GUEST';
+      progress.claimCode = 'XMAS-DEV-' + suffix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      saveProgress();
+      render();
+      showClaimModal();
+      return;
+    }
+    const res = await api('xmasClaimCode', { shared: progress.stamps.share === true });
+    if (res && res.code === 200 && res.redeemCode) {
+      progress.claimed = true;
+      progress.claimedAt = res.createdAt || Date.now();
+      progress.claimCode = res.redeemCode;
+      saveProgress();
+      render();
+      showClaimModal();
+    } else if (res && res.code === 400 && Array.isArray(res.missing) && res.missing.length) {
+      const map = { '许愿章': 'wish', '祝福章': 'bless', '相伴章': 'checkin', '分享章': 'share', '回响章': 'echo', '记忆雪章': 'game' };
+      res.missing.forEach(function (name) { const id = map[name]; if (id) delete progress.stamps[id]; });
+      saveProgress();
+      render();
+      toast(res.message || '任务还没全部完成，已重新核对', '');
+    } else if (res && res.code === 401) {
+      toast('登录已过期，请重新登录', '');
+      setTimeout(function () { jumpLogin(); }, 600);
+    } else {
+      toast((res && res.message) || '领取兑换码失败，请稍后再试', '');
+    }
+  } catch (e) {
+    toast('网络开小差了，请稍后再试', '');
+  } finally {
+    claiming = false;
     render();
   }
-  showClaimModal();
 }
 function showClaimModal() {
   const m = $('claim-modal');
@@ -1066,17 +1127,18 @@ function showClaimModal() {
   const curStars = userXmasStars();
   const nextStars = curStars > 0 ? Math.min(3, curStars + 1) : 1;
   const starLine = curStars > 0
-    ? (curStars >= 3 ? '你已有 3 星满级「初雪之约」，这次继续保留 3 星。' : '你已有 ' + curStars + ' 星「初雪之约」；如果这是下一年度的登记，会升到 ' + nextStars + ' 星（同一年度不重复加星）。')
-    : '首次领取为 1 星；第二、第三年再完成活动并登记，会自动升到 2 星、3 星（满级 3 星）。';
+    ? (curStars >= 3 ? '你已有 3 星满级「初雪之约」，这次继续保留 3 星。' : '你已有 ' + curStars + ' 星「初雪之约」；新一年度完成活动并兑换，会升到 ' + nextStars + ' 星（同一年度不重复加星）。')
+    : '首次领取为 1 星；第二、第三年再完成活动并兑换，会自动升到 2 星、3 星（满级 3 星）。';
   $('claim-body').innerHTML =
-    '<p>你的 6 枚雪章已经全部集齐，圣诞树已被点亮！</p>'
+    '<p>你的 6 枚雪章已经全部集齐，兑换码已生成！</p>'
     + '<div class="claim-code" id="claim-code">' + esc(code) + '</div>'
-    + '<p>请截图或复制上面的凭证，私信 / 找到站长核对，即可领取：<br><b>🎄 圣诞限定头衔「初雪之约 ' + '★'.repeat(nextStars) + '」+ 头像框 + 个人主页背景 + 圣诞主题</b></p>'
-    + '<p>' + starLine + ' 最终以站长核对发放为准。</p>'
-    + '<p>预计活动结束后统一发放；发放前请保留本页进度。</p>'
-    + (DEV ? '<p class="dev-warn">🧪 当前是测试模式，此凭证仅用于走通流程，不会真的发放奖励。</p>' : '')
-    + '<div class="dev-btns" style="justify-content:center;margin-top:14px">'
-    + '<button type="button" class="btn primary" onclick="copyClaimCode()">复制凭证</button>'
+    + '<p>打开校园墙「兑换码」入口输入上面的兑换码，系统会自动发放：<br><b>🎄 圣诞限定头衔「初雪之约 ' + '★'.repeat(nextStars) + '」+ 头像框 + 个人主页背景 + 圣诞主题</b></p>'
+    + '<p>' + starLine + '</p>'
+    + '<p>兑换码绑定当前账号，只能使用一次，不用再找站长核对。</p>'
+    + (DEV ? '<p class="dev-warn">🧪 当前是测试模式，此兑换码仅用于走通流程，不会真的发放奖励。</p>' : '')
+    + '<div class="dev-btns" style="justify-content:center;margin-top:14px;flex-wrap:wrap">'
+    + '<button type="button" class="btn primary" onclick="goRedeem()">去兑换 →</button>'
+    + '<button type="button" class="btn ghost" onclick="copyClaimCode()">复制兑换码</button>'
     + '<button type="button" class="btn ghost" onclick="closeClaimModal()">关闭</button>'
     + '</div>';
   m.classList.add('open');
@@ -1088,14 +1150,23 @@ function closeClaimModal() {
   $('claim-modal').setAttribute('aria-hidden', 'true');
   if (!$('game-modal').classList.contains('open') && !$('rank-modal').classList.contains('open')) document.body.style.overflow = '';
 }
+function goRedeem() {
+  const code = progress.claimCode || '';
+  if (DEV) { toast('🧪 测试模式不会调用真实兑换接口', ''); return; }
+  closeClaimModal();
+  if (EMBED && window.parent && typeof window.parent.openFromSubpage === 'function') {
+    window.parent.openFromSubpage('redeem', code);
+    return;
+  }
+  location.href = './app.html?go=redeem&code=' + encodeURIComponent(code);
+}
 function copyClaimCode() {
   const code = progress.claimCode || '';
   if (!code) return;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).then(function () { toast('凭证已复制', 'ok'); }).catch(function () { toast('请长按 / 手动复制凭证', ''); });
-  } else toast('请长按 / 手动复制凭证', '');
+    navigator.clipboard.writeText(code).then(function () { toast('兑换码已复制', 'ok'); }).catch(function () { toast('请长按 / 手动复制兑换码', ''); });
+  } else toast('请长按 / 手动复制兑换码', '');
 }
-
 /* ================= 姜饼翻翻乐 ================= */
 const GAME_MS = 120000;
 const CARD_KEYS = ['ginger', 'sock', 'gift', 'bell', 'snowman', 'star'];

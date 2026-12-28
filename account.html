@@ -113,6 +113,8 @@
             h1 { font-size: 26px; }
             .card { padding: 20px 16px; }
         }
+html.embed .bg-media, html.embed .back { display: none !important; }
+        html.embed body { padding-top: 16px; }
     </style>
 <link rel="icon" href="./images/icon-192.png">
     <link rel="manifest" href="./manifest.json">
@@ -216,6 +218,7 @@
 </div>
 
 <script>
+    const IS_EMBED = new URLSearchParams(location.search).get('embed') === '1';
     const API = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
         const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
     const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23202020'/><text x='50' y='70' font-size='54' text-anchor='middle'>🍍</text></svg>";
@@ -278,6 +281,11 @@
             localStorage.setItem('wall_user', JSON.stringify(res.user));
             // 记住头衔，进墙时圣诞主题不用等接口就能点亮
             try { localStorage.setItem('wall_titles', JSON.stringify((res.user && res.user.titles) || [])); } catch (e) { }
+            if (IS_EMBED && window.parent !== window) {
+                parent.postMessage({ type: 'wall-account-login', ok: true }, location.origin);
+                showMsg('login-msg', '登录成功，正在返回…', true);
+                return;
+            }
             showMsg('login-msg', '登录成功，正在跳转…', true);
             // 从墙里被踢过来的（比如点首页的「发布新帖」）登完直接回原来那个功能
             const nextQ = new URLSearchParams(location.search).get('next') || '';
@@ -359,6 +367,7 @@
         localStorage.removeItem('xmas_theme_off');
         localStorage.removeItem('festival_theme');
         localStorage.removeItem('wall_gate_pass');
+        if (IS_EMBED && window.parent !== window) { parent.postMessage({ type: 'wall-account-logout' }, location.origin); return; }
         location.reload();
     }
 
