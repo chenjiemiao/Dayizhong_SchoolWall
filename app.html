@@ -2610,6 +2610,36 @@
             .feed-tabs button { padding: 7px 9px; font-size: 11.5px; }
             .online-pill { padding: 7px 9px; font-size: 11px; }
         }
+        /* ===== V23：帖子详情 / 消息中心 / 私信改为悬浮面板，不再整页单开 ===== */
+        #detail-overlay.sheet-overlay, #notice-overlay.sheet-overlay, #dm-overlay.sheet-overlay { position: fixed; inset: 0; display: none; flex-direction: row; align-items: center; justify-content: center; padding: clamp(12px, 4vh, 34px) clamp(10px, 3vw, 28px); background: rgba(5, 6, 8, .56) !important; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); transform: none !important; transition: none; overflow: hidden; }
+        #detail-overlay.sheet-overlay.active, #notice-overlay.sheet-overlay.active, #dm-overlay.sheet-overlay.active { display: flex !important; }
+        .sheet-panel { position: relative; display: flex; flex-direction: column; width: min(920px, 100%); max-height: min(92vh, 920px); background: var(--bg-color); border: 1px solid var(--line-2); border-radius: 22px; box-shadow: 0 24px 80px rgba(0,0,0,.58); overflow: hidden; animation: sheetIn .24s cubic-bezier(.2,.8,.2,1); }
+        @keyframes sheetIn { from { opacity: 0; transform: translateY(18px) scale(.975); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .sheet-panel { animation: none; } }
+        #detail-overlay .detail-sheet { width: min(880px, 100%); overflow-y: auto; overscroll-behavior: contain; }
+        #detail-overlay .detail-header { position: sticky; top: 0; background: var(--header-bg); }
+        #detail-overlay .detail-body { padding: 22px 24px 40px; }
+        #notice-overlay .notice-sheet { width: min(640px, 100%); overflow-y: auto; overscroll-behavior: contain; }
+        #notice-overlay .notice-sheet .detail-header { position: sticky; top: 0; }
+        #notice-overlay .notice-sheet .pf-body { max-width: none; padding: 14px 18px 24px; }
+        #dm-overlay .dm-sheet { width: min(760px, 100%); height: min(780px, 88vh); max-height: 88vh; overflow: hidden; }
+        #dm-overlay .dm-sheet .dm-bar { padding: 12px 16px; flex: 0 0 auto; }
+        #dm-overlay .dm-sheet .dm-scroll { padding: 18px 16px 8px; }
+        #dm-overlay .dm-sheet .dm-send { padding: 10px 14px 14px; flex: 0 0 auto; }
+        @media (min-width: 900px) {
+            #dm-overlay .dm-sheet .dm-bar,
+            #dm-overlay .dm-sheet .dm-send { padding-left: 16px; padding-right: 16px; }
+            #dm-overlay .dm-sheet .dm-scroll { padding-left: 16px; padding-right: 16px; }
+        }
+        @media (max-width: 720px) {
+            #detail-overlay.sheet-overlay, #notice-overlay.sheet-overlay, #dm-overlay.sheet-overlay { padding: 10px 6px calc(10px + env(safe-area-inset-bottom, 0px)); align-items: flex-end; }
+            .sheet-panel { max-height: 94vh; border-radius: 20px; }
+            #dm-overlay .dm-sheet { height: 88vh; max-height: 88vh; }
+            #detail-overlay .detail-sheet { max-height: 94vh; }
+            .sheet-panel .detail-header { padding: 12px 14px; }
+            #detail-overlay .detail-body { padding: 16px 16px 28px; }
+            #notice-overlay .notice-sheet .pf-body { padding: 12px 14px 22px; }
+        }
     </style>
 <link rel="stylesheet" href="./festival-themes.css?v=5">
     <link rel="stylesheet" href="./glass/glass.css?v=3.0.1">
@@ -3048,11 +3078,13 @@
         </div>
     </div>
 
-    <div id="detail-overlay">
-        <div class="detail-header">
-            <button class="back-btn" onclick="closeDetail()">⬅ 返回列表</button>
+    <div id="detail-overlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-label="帖子详情">
+        <div class="sheet-panel detail-sheet">
+            <div class="detail-header">
+                <button class="back-btn" onclick="closeDetail()">⬅ 返回列表</button>
+            </div>
+            <div class="detail-body" id="detail-body"></div>
         </div>
-        <div class="detail-body" id="detail-body"></div>
     </div>
 
     <div id="profile-overlay">
@@ -3217,7 +3249,8 @@
         </div>
     </div>
 
-    <div id="notice-overlay">
+    <div id="notice-overlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-label="消息中心">
+      <div class="sheet-panel notice-sheet">
         <div class="detail-header">
             <button class="back-btn" onclick="closeNotices()">⬅ 返回</button>
         </div>
@@ -3239,9 +3272,11 @@
                 </div>
             </div>
         </div>
+      </div>
     </div>
 
-    <div id="dm-overlay">
+    <div id="dm-overlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-label="私信对话">
+      <div class="sheet-panel dm-sheet">
         <div class="dm-bar">
             <button class="back-btn" onclick="closeDm()">⬅ 返回</button>
             <b id="dm-name">聊天</b>
@@ -3251,6 +3286,7 @@
             <textarea id="dm-input" maxlength="500" placeholder="说点什么… 回车发送，Shift+回车换行" onkeydown="dmKeydown(event)"></textarea>
             <button onclick="sendDm()">发送</button>
         </div>
+      </div>
     </div>
 
     <div id="online-panel" class="online-panel" hidden>
@@ -4026,6 +4062,7 @@
             `;
 
             overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
             if (typeof hydrateIcons === 'function') hydrateIcons();
             if (post.created_by && !canDelete) initDetailFollow(post.created_by);
             loadComments(post._id);
@@ -4385,6 +4422,8 @@
         function closeDetail() {
             document.getElementById('detail-overlay').classList.remove('active');
             currentPostId = '';
+            var keep = document.querySelector('.sheet-overlay.active, #profile-overlay.active, #publish-overlay.active, #sponsor-overlay.active, #user-overlay.active, #subpage-overlay.active, #redeem-overlay.active');
+            if (!keep) document.body.style.overflow = '';
         }
 
         async function deleteOwnPost(id) {            if (!confirm('删了就找不回来了，确定？')) return;
@@ -7182,6 +7221,7 @@
             if (!localStorage.getItem('wall_token')) { alert('登录后才能收发私信'); return; }
             const key = tab || 'notice';
             document.getElementById('notice-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
             msgTab(key);
             if (key !== 'notice') return;
             const box = document.getElementById('notice-list');
@@ -7219,6 +7259,8 @@
 
         function closeNotices() {
             document.getElementById('notice-overlay').classList.remove('active');
+            var keep = document.querySelector('.sheet-overlay.active, #profile-overlay.active, #publish-overlay.active, #sponsor-overlay.active, #user-overlay.active, #subpage-overlay.active, #redeem-overlay.active');
+            if (!keep) document.body.style.overflow = '';
         }
 
         // ==========================================
@@ -7294,11 +7336,23 @@
 
         function closeDm() {
             document.getElementById('dm-overlay').classList.remove('active');
-            document.body.style.overflow = 'auto';
+            var keep = document.querySelector('.sheet-overlay.active, #profile-overlay.active, #publish-overlay.active, #sponsor-overlay.active, #user-overlay.active, #subpage-overlay.active, #redeem-overlay.active');
+            if (!keep) document.body.style.overflow = '';
             if (dmTimer) { clearInterval(dmTimer); dmTimer = null; }
             dmWith = '';
             updateNoticeBadge();
         }
+
+        ['detail-overlay', 'notice-overlay', 'dm-overlay'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('click', function (ev) {
+                if (ev.target !== el) return;
+                if (id === 'detail-overlay') closeDetail();
+                else if (id === 'notice-overlay') closeNotices();
+                else if (id === 'dm-overlay') closeDm();
+            });
+        });
 
         async function loadDmThread(toBottom) {
             if (!dmWith) return;
