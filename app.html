@@ -2250,6 +2250,30 @@
         #time-overlay.v11-retro .post-title { color: #e0e0e0; }
         #time-overlay.v11-retro .post-content { color: #aaa; }
         #time-overlay.v11-retro .time-empty { color: #aaa; }
+        /* 旧版彩蛋里的帖子详情：保持 V11 暗色卡片，不出现现代圆角浮层 */
+        #time-overlay.v11-retro .v11-inline-detail.post-card { padding: 0; animation: none; }
+        #time-overlay.v11-retro .v11-inline-detail .detail-header { background: rgba(18,18,18,.94); border-bottom: 1px solid #333; padding: 12px 20px; }
+        #time-overlay.v11-retro .v11-inline-detail .back-btn { background: rgba(30,30,30,.85); border: 1px solid #333; color: #e0e0e0; border-radius: 20px; padding: 6px 12px; font-size: 13px; }
+        #time-overlay.v11-retro .v11-inline-detail .back-btn:hover { border-color: #ff7675; color: #ff7675; }
+        #time-overlay.v11-retro .v11-inline-detail .detail-body { padding: 20px; }
+        #time-overlay.v11-retro .v11-inline-detail .detail-title { color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        #time-overlay.v11-retro .v11-inline-detail .detail-author-info .author-name,
+        #time-overlay.v11-retro .v11-inline-detail .detail-content strong { color: #e0e0e0; }
+        #time-overlay.v11-retro .v11-inline-detail .post-meta { color: #888; }
+        #time-overlay.v11-retro .v11-inline-detail .detail-content { color: #aaa; }
+        #time-overlay.v11-retro .v11-inline-detail .like-btn,
+        #time-overlay.v11-retro .v11-inline-detail .react-btn,
+        #time-overlay.v11-retro .v11-inline-detail .detail-follow-btn { background: rgba(30,30,30,.85); border-color: #333; color: #e0e0e0; }
+        #time-overlay.v11-retro .v11-inline-detail .like-btn.liked,
+        #time-overlay.v11-retro .v11-inline-detail .detail-follow-btn.on,
+        #time-overlay.v11-retro .v11-inline-detail .react-btn.on { border-color: #ff7675; color: #ff7675; background: rgba(255,118,117,.12); }
+        #time-overlay.v11-retro .v11-inline-detail .comment-title,
+        #time-overlay.v11-retro .v11-inline-detail .comment-item,
+        #time-overlay.v11-retro .v11-inline-detail .comment-text { color: #aaa; }
+        #time-overlay.v11-retro .v11-inline-detail .comment-input,
+        #time-overlay.v11-retro .v11-inline-detail #comment-input,
+        #time-overlay.v11-retro .v11-inline-detail textarea { background: rgba(30,30,30,.9); border-color: #333; color: #e0e0e0; }
+        #time-overlay.v11-retro .v11-inline-detail .btn-del { background: rgba(255,118,117,.12); border-color: #ff7675; color: #ff7675; }
         /* 时光穿梭特效 */
         #time-warp { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; flex-direction: column;
             background: radial-gradient(circle at center, rgba(30,10,40,.72), rgba(0,0,0,.94)); overflow: hidden; pointer-events: none; }
@@ -3888,7 +3912,7 @@
         function renderPosts() {
             if (document.querySelector('#board-grid .board-cell')) syncBoardActive();
             else renderBoards();
-            if (currentFilter === '时光机') { if (inlineDetailState) closeInlineDetail(); syncTimeBoard(true); if (timeData) renderTimeMachine(); return; }
+            if (currentFilter === '时光机') { syncTimeBoard(true); if (timeData) renderTimeMachine(); return; }
             syncTimeBoard(false);
             const container = document.getElementById('posts-container');
             // 只有首次渲染播放淡入，之后重排不再让整屏卡片重新渐显（避免每次操作都"闪一下"）
@@ -4015,17 +4039,23 @@
             currentPostId = id;
             const overlay = document.getElementById('detail-overlay');
             overlay.classList.remove('active');
-            const feedCard = document.querySelector('#posts-container .post-card[data-post-id="' + String(id).replace(/"/g, '\\"') + '"]');
+            const idEsc = String(id).replace(/"/g, '\\"');
+            const feedCard = document.querySelector('#posts-container .post-card[data-post-id="' + idEsc + '"]');
+            const timeCard = document.querySelector('#time-list .post-card[data-post-id="' + idEsc + '"]');
+            const targetCard = (feedCard && feedCard.offsetParent !== null) ? feedCard
+                : ((timeCard && timeCard.offsetParent !== null) ? timeCard : null);
             let body;
-            if (feedCard && feedCard.offsetParent !== null) {
+            if (targetCard) {
+                const inTimeList = targetCard === timeCard;
+                const v11Mode = document.body.classList.contains('v11-retro') || document.getElementById('time-overlay').classList.contains('v11-retro');
                 const inline = document.createElement('article');
-                inline.className = 'inline-detail';
+                inline.className = 'inline-detail' + (inTimeList ? ' v11-inline-detail' : '') + (inTimeList && v11Mode ? ' post-card' : '');
                 inline.id = 'inline-detail';
                 inline.setAttribute('data-post-id', String(id));
                 inline.innerHTML = '<div class="detail-header"><button class="back-btn" onclick="closeDetail()">⬅ 返回列表</button></div><div class="detail-body"></div>';
-                feedCard.parentNode.insertBefore(inline, feedCard.nextSibling);
-                feedCard.style.display = 'none';
-                inlineDetailState = { id: id, card: feedCard, el: inline };
+                targetCard.parentNode.insertBefore(inline, targetCard.nextSibling);
+                targetCard.style.display = 'none';
+                inlineDetailState = { id: id, card: targetCard, el: inline, inTimeList: inTimeList };
                 body = inline.querySelector('.detail-body');
                 if (!document.querySelector('.sheet-overlay.active, #profile-overlay.active, #publish-overlay.active, #sponsor-overlay.active, #user-overlay.active, #subpage-overlay.active, #redeem-overlay.active')) document.body.style.overflow = '';
                 setTimeout(function () { if (inline.isConnected) inline.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
@@ -4115,7 +4145,7 @@
 
         // 帖子详情页直接关注作者：打开时查询是否已关注，点击切换关注状态
         async function initDetailFollow(username) {
-            const btn = document.getElementById('detail-follow-btn');
+            const btn = detailEl('detail-follow-btn');
             if (!btn || !username || !localStorage.getItem('wall_token')) return;
             try {
                 const token = localStorage.getItem('wall_token');
@@ -4125,7 +4155,7 @@
                     body: JSON.stringify({ username, token })
                 });
                 const d = await r.json();
-                if (document.getElementById('detail-follow-btn') !== btn) return;
+                if (detailEl('detail-follow-btn') !== btn) return;
                 if (d.code === 200 && d.is_me) { btn.style.display = 'none'; return; }
                 if (d.code === 200) {
                     btn.classList.toggle('on', !!d.is_following);
@@ -4135,7 +4165,7 @@
         }
 
         async function toggleDetailFollow() {
-            const btn = document.getElementById('detail-follow-btn');
+            const btn = detailEl('detail-follow-btn');
             if (!btn) return;
             const username = decodeURIComponent(btn.getAttribute('data-username') || '');
             if (!username) return;
@@ -4247,7 +4277,7 @@
                 const cur = wallData.find(function (p) { return p.id === postId || p._id === postId; })
                     || (collectionData || []).find(function (p) { return p.id === postId || p._id === postId; })
                     || (followingData || []).find(function (p) { return p.id === postId || p._id === postId; });
-                const box = document.getElementById('poll-box');
+                const box = detailEl('poll-box');
                 if (box && cur) box.innerHTML = pollInnerHtml(cur);
                 renderPosts();
             } catch (e) { alert('网络出错，稍后再试'); if (btn) btn.disabled = false; }
@@ -4290,7 +4320,7 @@
                 const cur = wallData.find(function (p) { return p.id === postId || p._id === postId; })
                     || (collectionData || []).find(function (p) { return p.id === postId || p._id === postId; })
                     || (followingData || []).find(function (p) { return p.id === postId || p._id === postId; });
-                const bar = document.getElementById('react-bar');
+                const bar = detailEl('react-bar');
                 if (bar && cur) bar.innerHTML = reactionButtonsHtml(cur);
                 renderPosts();
             } catch (e) {
@@ -4307,7 +4337,7 @@
         }
 
         async function loadComments(postId) {
-            const box = document.getElementById('comment-list');
+            const box = detailEl('comment-list');
             if (!box) return;
             box.textContent = '加载中…';
             try {
@@ -4357,7 +4387,7 @@
         function replyTo(id, name) {
             replyParent = id;
             replyName = name;
-            const hint = document.getElementById('reply-hint');
+            const hint = detailEl('reply-hint');
             if (!hint) return;
             hint.hidden = false;
             hint.textContent = '正在回复 @' + name + '（点这里取消）';
@@ -4366,11 +4396,11 @@
                 replyName = '';
                 hint.hidden = true;
             };
-            document.getElementById('comment-input').focus();
+            detailEl('comment-input').focus();
         }
 
         async function submitComment(postId) {
-            const input = document.getElementById('comment-input');
+            const input = detailEl('comment-input');
             const text = input.value.trim();
             if (!text) { alert('评论不能空'); return; }
             const token = localStorage.getItem('wall_token');
@@ -4386,7 +4416,7 @@
                     input.value = '';
                     replyParent = null;
                     replyName = '';
-                    const hint = document.getElementById('reply-hint');
+                    const hint = detailEl('reply-hint');
                     if (hint) hint.hidden = true;
                     try { localStorage.setItem('wall_commented', '1'); } catch (e) {}
                     if (typeof refreshAchievementsUI === 'function') refreshAchievementsUI();
@@ -4417,7 +4447,7 @@
             if (d.code !== 200) { alert(d.message || '操作失败'); return; }
             // 请求已经成功，界面更新里的任何小异常都不能再误报成“网络请求失败”
             try {
-                const btn = document.getElementById('collect-btn');
+                const btn = detailEl('collect-btn');
                 if (btn) { btn.classList.toggle('liked', !!d.collected); btn.innerHTML = '<span class="ico-btn">' + svgIcon('star', 16) + '</span><span class="btn-txt">' + (d.collected ? '已收藏' : '收藏') + '</span>'; }
                 [wallData, followingData, collectionData].forEach(function (arr) {
                     if (!arr) return;
@@ -4463,6 +4493,13 @@
             }
         }
 
+        function detailRoot() {
+            return (inlineDetailState && inlineDetailState.el) ? inlineDetailState.el : document.getElementById('detail-overlay');
+        }
+        function detailEl(id) {
+            const root = detailRoot();
+            return root ? root.querySelector('#' + id) : null;
+        }
         function closeInlineDetail() {
             if (!inlineDetailState) return;
             const st = inlineDetailState;
@@ -4677,6 +4714,7 @@
             on = !!on;
             const ov = document.getElementById('time-overlay');
             const pc = document.getElementById('posts-container');
+            if (!on && inlineDetailState && inlineDetailState.inTimeList) closeInlineDetail();
             if (ov) ov.classList.toggle('active', on);
             if (pc) pc.style.display = on ? 'none' : '';
             if (timeInlineOn === on) return;
@@ -6537,6 +6575,7 @@
             const titleEl = document.getElementById('time-title');
             const subEl = document.getElementById('time-sub');
             if (!timeData || !timeData.years.length) {
+                if (inlineDetailState && inlineDetailState.inTimeList) closeInlineDetail();
                 ybox.innerHTML = '';
                 if (mbox) mbox.innerHTML = '';
                 list.innerHTML = '<div class="time-empty">时光机还没有收录到往年的帖子，等积累一段时间再来看看吧～</div>';
@@ -6560,7 +6599,10 @@
             const all = timeData.groups[timeYear] || [];
             let posts = all.filter(function (p) { return timeMonthKey(p) === timeMonth; });
             if (timeV11Mode && v11Cat !== '全部') posts = posts.filter(function (p) { return catOf(p) === v11Cat; });
+            const keptTimeInline = (inlineDetailState && inlineDetailState.inTimeList && inlineDetailState.el) ? inlineDetailState.el : null;
+            if (keptTimeInline && keptTimeInline.parentNode) keptTimeInline.parentNode.removeChild(keptTimeInline);
             if (!posts.length) {
+                if (inlineDetailState && inlineDetailState.inTimeList) { inlineDetailState = null; currentPostId = ''; }
                 list.innerHTML = '<div class="time-empty">' + timeYear + ' 年 ' + Number(timeMonth) + ' 月' +
                     (timeV11Mode && v11Cat !== '全部' ? '的「' + esc(v11Cat) + '」' : '') + '还没有帖子</div>';
                 return;
@@ -6568,7 +6610,7 @@
             list.innerHTML = posts.map(function (item) {
                 var shortContent = esc(String(item.content || '').replace(/<[^>]+>/g, ''));
                 if (shortContent.length > 72) shortContent = shortContent.substring(0, 72) + '…';
-                return '<div class="post-card" onclick="openDetail(\'' + item.id + '\')">' +
+                return '<div class="post-card" data-post-id="' + esc(item.id) + '" onclick="openDetail(\'' + item.id + '\')">' +
                     '<div class="post-header"><span class="post-tag">' + esc(catOf(item)) + '</span><span>' + esc(fmtTime(item.created_at, item.date)) + '</span></div>' +
                     '<div class="post-author">' + avatarHtml(item.author_avatar, false, item.author_frame) + '<span class="author-name">@' + esc(item.author) + '</span>' + titlesHtml(item) + '</div>' +
                     '<div class="post-title">' + esc(item.title || '（无标题）') + '</div>' +
@@ -6576,6 +6618,17 @@
                     '<div class="post-footer"><span class="like-count">👍 ' + ((item.likes || []).length) + '</span>' + reactionSummary(item) + '</div>' +
                     '</div>';
             }).join('');
+            if (keptTimeInline && inlineDetailState && inlineDetailState.inTimeList) {
+                const stillTimeCard = list.querySelector('.post-card[data-post-id="' + String(inlineDetailState.id).replace(/"/g, '\\"') + '"]');
+                if (stillTimeCard) {
+                    stillTimeCard.style.display = 'none';
+                    stillTimeCard.parentNode.insertBefore(keptTimeInline, stillTimeCard.nextSibling);
+                    inlineDetailState.card = stillTimeCard;
+                } else {
+                    inlineDetailState = null;
+                    currentPostId = '';
+                }
+            }
         }
         function pickTimeYear(y) {
             timeYear = y;
@@ -7601,7 +7654,7 @@
         }
 
         async function bumpViews(id, post) {
-            const el = document.getElementById('view-num');
+            const el = detailEl('view-num');
             try {
                 const res = await pfApi('viewPost', { id: id });
                 if (res.code === 200 && res.views) {
