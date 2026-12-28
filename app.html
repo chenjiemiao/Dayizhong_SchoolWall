@@ -2250,30 +2250,6 @@
         #time-overlay.v11-retro .post-title { color: #e0e0e0; }
         #time-overlay.v11-retro .post-content { color: #aaa; }
         #time-overlay.v11-retro .time-empty { color: #aaa; }
-        /* 旧版彩蛋里的帖子详情：保持 V11 暗色卡片，不出现现代圆角浮层 */
-        #time-overlay.v11-retro .v11-inline-detail.post-card { padding: 0; animation: none; }
-        #time-overlay.v11-retro .v11-inline-detail .detail-header { background: rgba(18,18,18,.94); border-bottom: 1px solid #333; padding: 12px 20px; }
-        #time-overlay.v11-retro .v11-inline-detail .back-btn { background: rgba(30,30,30,.85); border: 1px solid #333; color: #e0e0e0; border-radius: 20px; padding: 6px 12px; font-size: 13px; }
-        #time-overlay.v11-retro .v11-inline-detail .back-btn:hover { border-color: #ff7675; color: #ff7675; }
-        #time-overlay.v11-retro .v11-inline-detail .detail-body { padding: 20px; }
-        #time-overlay.v11-retro .v11-inline-detail .detail-title { color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        #time-overlay.v11-retro .v11-inline-detail .detail-author-info .author-name,
-        #time-overlay.v11-retro .v11-inline-detail .detail-content strong { color: #e0e0e0; }
-        #time-overlay.v11-retro .v11-inline-detail .post-meta { color: #888; }
-        #time-overlay.v11-retro .v11-inline-detail .detail-content { color: #aaa; }
-        #time-overlay.v11-retro .v11-inline-detail .like-btn,
-        #time-overlay.v11-retro .v11-inline-detail .react-btn,
-        #time-overlay.v11-retro .v11-inline-detail .detail-follow-btn { background: rgba(30,30,30,.85); border-color: #333; color: #e0e0e0; }
-        #time-overlay.v11-retro .v11-inline-detail .like-btn.liked,
-        #time-overlay.v11-retro .v11-inline-detail .detail-follow-btn.on,
-        #time-overlay.v11-retro .v11-inline-detail .react-btn.on { border-color: #ff7675; color: #ff7675; background: rgba(255,118,117,.12); }
-        #time-overlay.v11-retro .v11-inline-detail .comment-title,
-        #time-overlay.v11-retro .v11-inline-detail .comment-item,
-        #time-overlay.v11-retro .v11-inline-detail .comment-text { color: #aaa; }
-        #time-overlay.v11-retro .v11-inline-detail .comment-input,
-        #time-overlay.v11-retro .v11-inline-detail #comment-input,
-        #time-overlay.v11-retro .v11-inline-detail textarea { background: rgba(30,30,30,.9); border-color: #333; color: #e0e0e0; }
-        #time-overlay.v11-retro .v11-inline-detail .btn-del { background: rgba(255,118,117,.12); border-color: #ff7675; color: #ff7675; }
         /* 时光穿梭特效 */
         #time-warp { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; flex-direction: column;
             background: radial-gradient(circle at center, rgba(30,10,40,.72), rgba(0,0,0,.94)); overflow: hidden; pointer-events: none; }
@@ -2659,6 +2635,36 @@
         .inline-detail .detail-header { position: sticky; top: 0; z-index: 6; background: var(--header-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
         .inline-detail .detail-body { max-width: none; padding: 20px 24px 28px; }
         body.theme-liquid .inline-detail { overflow: hidden !important; }
+        /* ===== 2026-11 旧版彩蛋：完整还原 V11 的帖子详情全屏滑入浮层 ===== */
+        body.v11-retro #detail-overlay.sheet-overlay { display: none; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; background: rgba(18,18,18,.72) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow-y: auto; transform: translateX(100%) !important; transition: transform .3s ease !important; }
+        body.v11-retro #detail-overlay.sheet-overlay.active { display: flex !important; transform: translateX(0) !important; }
+        body.v11-retro #detail-overlay .detail-sheet { width: 100% !important; max-width: none !important; max-height: none !important; min-height: 100%; margin: 0; padding: 0; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; animation: none !important; display: flex; flex-direction: column; }
+        body.v11-retro #detail-overlay .detail-header { position: sticky; top: 0; z-index: 10; background: rgba(18,18,18,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 15px 20px; display: flex; align-items: center; border-bottom: 1px solid #333; }
+        body.v11-retro #detail-overlay .back-btn { background: rgba(30,30,30,.85); border: 1px solid #333; color: #e0e0e0; padding: 6px 15px; border-radius: 20px; cursor: pointer; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body.v11-retro #detail-overlay .back-btn:hover { border-color: #ff7675; color: #ff7675; }
+        body.v11-retro #detail-overlay .detail-body { max-width: 800px; width: 100%; margin: 0 auto; padding: 20px; box-sizing: border-box; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body.v11-retro #detail-overlay .detail-title { color: #e0e0e0; font-size: 22px; margin: 0 0 14px; line-height: 1.4; font-family: inherit; }
+        body.v11-retro #detail-overlay .detail-author { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #333; }
+        body.v11-retro #detail-overlay .detail-author .author-name { color: #e0e0e0; }
+        body.v11-retro #detail-overlay .post-meta { font-size: 12px; color: #aaa; }
+        body.v11-retro #detail-overlay .detail-content { font-size: 16px; line-height: 1.8; color: #e0e0e0; }
+        body.v11-retro #detail-overlay .detail-content strong { color: #e0e0e0; }
+        body.v11-retro #detail-overlay .like-btn { padding: 9px 18px; border-radius: 20px; border: 1px solid #333; background: transparent; color: #e0e0e0; font-size: 14px; cursor: pointer; }
+        body.v11-retro #detail-overlay .like-btn.liked { border-color: #ff7675; color: #ff7675; opacity: .75; cursor: default; }
+        body.v11-retro #detail-overlay .comment-section { margin-top: 40px; border-top: 1px solid #333; padding-top: 20px; }
+        body.v11-retro #detail-overlay .comment-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #ff7675; }
+        body.v11-retro #detail-overlay .comment-list { display: flex; flex-direction: column; gap: 10px; }
+        body.v11-retro #detail-overlay .comment-item { background: rgba(0,0,0,.18); border: 1px solid #333; border-radius: 10px; padding: 10px 12px; color: #aaa; }
+        body.v11-retro #detail-overlay .comment-head { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #aaa; margin-bottom: 6px; }
+        body.v11-retro #detail-overlay .comment-head .avatar { width: 22px; height: 22px; }
+        body.v11-retro #detail-overlay .comment-name { color: #e0e0e0; font-weight: bold; font-size: 13px; }
+        body.v11-retro #detail-overlay .comment-text { font-size: 14px; line-height: 1.6; color: #e0e0e0; word-break: break-word; }
+        body.v11-retro #detail-overlay .comment-child { margin-left: 24px; border-left: 2px solid #333; }
+        body.v11-retro #detail-overlay .reply-hint { font-size: 12px; color: #ff7675; cursor: pointer; }
+        body.v11-retro #detail-overlay .comment-form { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+        body.v11-retro #detail-overlay .comment-form textarea { width: 100%; min-height: 70px; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #161616; color: #e0e0e0; font-family: inherit; font-size: 14px; resize: vertical; outline: none; }
+        body.v11-retro #detail-overlay .comment-form .like-btn { align-self: flex-end; }
+        body.v11-retro #detail-overlay .btn-del { background: rgba(255,118,117,.12); border: 1px solid #ff7675; color: #ff7675; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
         @media (max-width: 720px) {
             #detail-overlay.sheet-overlay, #notice-overlay.sheet-overlay, #dm-overlay.sheet-overlay { padding: 10px 6px calc(10px + env(safe-area-inset-bottom, 0px)); align-items: flex-end; }
             .inline-detail .detail-header { padding: 12px 14px; }
@@ -4038,18 +4044,24 @@
             if (inlineDetailState) closeInlineDetail();
             currentPostId = id;
             const overlay = document.getElementById('detail-overlay');
+            const v11Mode = document.body.classList.contains('v11-retro') || document.getElementById('time-overlay').classList.contains('v11-retro');
             overlay.classList.remove('active');
             const idEsc = String(id).replace(/"/g, '\\"');
             const feedCard = document.querySelector('#posts-container .post-card[data-post-id="' + idEsc + '"]');
-            const timeCard = document.querySelector('#time-list .post-card[data-post-id="' + idEsc + '"]');
+            const timeCard = v11Mode ? null : document.querySelector('#time-list .post-card[data-post-id="' + idEsc + '"]');
             const targetCard = (feedCard && feedCard.offsetParent !== null) ? feedCard
                 : ((timeCard && timeCard.offsetParent !== null) ? timeCard : null);
             let body;
-            if (targetCard) {
+            let v11Detail = false;
+            if (v11Mode) {
+                v11Detail = true;
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                body = document.getElementById('detail-body');
+            } else if (targetCard) {
                 const inTimeList = targetCard === timeCard;
-                const v11Mode = document.body.classList.contains('v11-retro') || document.getElementById('time-overlay').classList.contains('v11-retro');
                 const inline = document.createElement('article');
-                inline.className = 'inline-detail' + (inTimeList ? ' v11-inline-detail' : '') + (inTimeList && v11Mode ? ' post-card' : '');
+                inline.className = 'inline-detail';
                 inline.id = 'inline-detail';
                 inline.setAttribute('data-post-id', String(id));
                 inline.innerHTML = '<div class="detail-header"><button class="back-btn" onclick="closeDetail()">⬅ 返回列表</button></div><div class="detail-body"></div>';
@@ -4101,6 +4113,37 @@
                 ? '<div style="margin:18px 0;"><button class="btn-del" onclick="deleteOwnPost(\'' + post._id + '\')">删除这条帖子</button></div>'
                 : '';
 
+            if (v11Detail) {
+                body.innerHTML = `
+        <h2 class="detail-title">${esc(post.title || '')}</h2>
+                <div class="detail-author">
+                    <span onclick="openUser('${post.created_by || ''}')" style="cursor:pointer">${avatarHtml(post.author_avatar, true, post.author_frame)}</span>
+                    <div class="detail-author-info">
+                        <div class="author-name author-name-lg">@${esc(post.author)}${utag(post.author_tag)}${titlesHtml(post)}${daysBadge(post.author_days)}</div>
+                        <div class="post-meta">${fmtTime(post.created_at, post.date)} · ${post.category}${post.class_name ? ' · ' + esc(post.class_name) : ''}</div>
+                    </div>
+                </div>
+                <div class="detail-content">${contentHtml}</div>
+                <div class="like-bar">
+                    <button class="like-btn ${post.liked ? 'liked' : ''}" id="detail-like-btn" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
+                        👍 ${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
+                    </button>
+                </div>
+                ${deleteHtml}
+                <div class="comment-section">
+                    <div class="comment-title">💬 评论</div>
+                    <div id="comment-list" class="comment-list">加载中…</div>
+                    <div class="comment-form">
+                        <div id="reply-hint" class="reply-hint" hidden></div>
+                        <textarea id="comment-input" maxlength="500" placeholder="说点什么…"></textarea>
+                        <button class="like-btn" onclick="submitComment('${post._id}')">发表评论</button>
+                    </div>
+                </div>
+            `;
+                loadComments(post._id);
+                return;
+            }
+
             body.innerHTML = `
         <h2 class="detail-title">${esc(post.title || '')}</h2>
                 <div class="detail-author">
@@ -4116,7 +4159,7 @@
                 ${tagsHtml(post)}
                 ${pollHtml(post)}
                 <div class="like-bar">
-                    <button class="like-btn ${post.liked ? 'liked' : ''}" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
+                    <button class="like-btn ${post.liked ? 'liked' : ''}" id="detail-like-btn" ${post.liked ? 'disabled' : ''} onclick="likePost('${post._id}')">
                         <span class="ico-btn" data-icon="heart"></span>${post.liked ? '已赞' : '点赞'} <span id="like-num">${(post.likes || []).length}</span>
                     </button>
                     <button class="like-btn ${post.collected ? 'liked' : ''}" id="collect-btn" onclick="toggleCollect('${post._id}')"><span class="ico-btn" data-icon="star"></span><span class="btn-txt">${post.collected ? '已收藏' : '收藏'}</span></button>
@@ -4221,11 +4264,11 @@
                 });
                 const data = await res.json();
                 if (data.code === 200) {
-                    const btn = document.querySelector('.like-btn');
+                    const btn = detailEl('detail-like-btn');
                     if (btn) {
                         btn.classList.add('liked');
                         btn.disabled = true;
-                        btn.innerHTML = '<span class="ico-btn">' + svgIcon('heart', 16) + '</span>已赞 <span>' + data.count + '</span>';
+                        btn.innerHTML = document.body.classList.contains('v11-retro') ? ('👍 已赞 <span>' + data.count + '</span>') : ('<span class="ico-btn">' + svgIcon('heart', 16) + '</span>已赞 <span>' + data.count + '</span>');
                     }
                     const post = wallData.find((p) => p._id === id);
                     if (post) { post.liked = true; post.likes = new Array(data.count).fill('x'); }
@@ -7459,7 +7502,7 @@
             if (!el) return;
             el.addEventListener('click', function (ev) {
                 if (ev.target !== el) return;
-                if (id === 'detail-overlay') closeDetail();
+                if (id === 'detail-overlay') { if (document.body.classList.contains('v11-retro')) return; closeDetail(); }
                 else if (id === 'notice-overlay') closeNotices();
                 else if (id === 'dm-overlay') closeDm();
             });
