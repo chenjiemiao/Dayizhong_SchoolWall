@@ -2631,8 +2631,14 @@
             #dm-overlay .dm-sheet .dm-send { padding-left: 16px; padding-right: 16px; }
             #dm-overlay .dm-sheet .dm-scroll { padding-left: 16px; padding-right: 16px; }
         }
+        .inline-detail { background: var(--surface-blur); border: 1px solid var(--line-2); border-radius: var(--r-lg, 22px); margin-bottom: 14px; box-shadow: var(--sh-md); overflow: hidden; animation: sheetIn .22s cubic-bezier(.2,.8,.2,1); cursor: default; }
+        .inline-detail .detail-header { position: sticky; top: 0; z-index: 6; background: var(--header-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
+        .inline-detail .detail-body { max-width: none; padding: 20px 24px 28px; }
+        body.theme-liquid .inline-detail { overflow: hidden !important; }
         @media (max-width: 720px) {
             #detail-overlay.sheet-overlay, #notice-overlay.sheet-overlay, #dm-overlay.sheet-overlay { padding: 10px 6px calc(10px + env(safe-area-inset-bottom, 0px)); align-items: flex-end; }
+            .inline-detail .detail-header { padding: 12px 14px; }
+            .inline-detail .detail-body { padding: 14px 14px 22px; }
             .sheet-panel { max-height: 94vh; border-radius: 20px; }
             #dm-overlay .dm-sheet { height: 88vh; max-height: 88vh; }
             #detail-overlay .detail-sheet { max-height: 94vh; }
@@ -3589,6 +3595,7 @@
 
         let currentFilter = '全部';
         let currentPostId = '';
+        let inlineDetailState = null;
         let wallData = []; // 用来存从数据库拉下来的数据
         let searchQuery = ''; // 搜索关键词
         let searchTimer = null; // 防抖定时器
@@ -3881,12 +3888,14 @@
         function renderPosts() {
             if (document.querySelector('#board-grid .board-cell')) syncBoardActive();
             else renderBoards();
-            if (currentFilter === '时光机') { syncTimeBoard(true); if (timeData) renderTimeMachine(); return; }
+            if (currentFilter === '时光机') { if (inlineDetailState) closeInlineDetail(); syncTimeBoard(true); if (timeData) renderTimeMachine(); return; }
             syncTimeBoard(false);
             const container = document.getElementById('posts-container');
             // 只有首次渲染播放淡入，之后重排不再让整屏卡片重新渐显（避免每次操作都"闪一下"）
             container.classList.toggle('no-anim', !!window.__feedRendered);
             window.__feedRendered = true;
+            const keptInline = inlineDetailState && inlineDetailState.el ? inlineDetailState.el : null;
+            if (keptInline && keptInline.parentNode) keptInline.parentNode.removeChild(keptInline);
             container.innerHTML = '';
             
             let list = feedTab === 'following' && followingData ? followingData.slice()
@@ -3918,6 +3927,7 @@
             if (feedCount) feedCount.textContent = '共 ' + list.length + ' 条';
 
             if (!list.length) {
+                if (inlineDetailState) { inlineDetailState = null; currentPostId = ''; }
                 container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted);">' +
                     (feedTab === 'collections' ? '还没有收藏的帖子，在帖子详情里点「收藏」就会出现在这里' :
                     (activeTag ? '没有挂了「' + esc(activeTag) + '」标签的帖子' : (searchQuery ? '搜不到相关内容，换个词试试' : '还没有帖子哦~'))) + '</div>';
@@ -3937,6 +3947,7 @@
             filteredData.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'post-card';
+                card.setAttribute('data-post-id', String(item.id));
                 // 每张卡随机挂一对不同的圣诞小物（按 id 定，刷新不会跳）
                 var _d = 0, _id = String(item.id || item._id || item.created_at || '');
                 for (var _i = 0; _i < _id.length; _i++) _d = (_d * 31 + _id.charCodeAt(_i)) % 9973;
@@ -3966,6 +3977,18 @@
                 `;
                 container.appendChild(card);
             });
+
+            if (keptInline && inlineDetailState) {
+                const stillCard = container.querySelector('.post-card[data-post-id="' + String(inlineDetailState.id).replace(/"/g, '\\"') + '"]');
+                if (stillCard) {
+                    stillCard.style.display = 'none';
+                    stillCard.parentNode.insertBefore(keptInline, stillCard.nextSibling);
+                    inlineDetailState.card = stillCard;
+                } else {
+                    inlineDetailState = null;
+                    currentPostId = '';
+                }
+            }
         }
 
         // ==========================================
@@ -3984,10 +4007,33 @@
                     return null;
                 })();
             if (!post) return;
+            if (inlineDetailState && inlineDetailState.id === id) {
+                if (inlineDetailState.el && inlineDetailState.el.scrollIntoView) inlineDetailState.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+            if (inlineDetailState) closeInlineDetail();
             currentPostId = id;
-
             const overlay = document.getElementById('detail-overlay');
-            const body = document.getElementById('detail-body');
+            overlay.classList.remove('active');
+            const feedCard = document.querySelector('#posts-container .post-card[data-post-id="' + String(id).replace(/"/g, '\\"') + '"]');
+            let body;
+            if (feedCard && feedCard.offsetParent !== null) {
+                const inline = document.createElement('article');
+                inline.className = 'inline-detail';
+                inline.id = 'inline-detail';
+                inline.setAttribute('data-post-id', String(id));
+                inline.innerHTML = '<div class="detail-header"><button class="back-btn" onclick="closeDetail()">⬅ 返回列表</button></div><div class="detail-body"></div>';
+                feedCard.parentNode.insertBefore(inline, feedCard.nextSibling);
+                feedCard.style.display = 'none';
+                inlineDetailState = { id: id, card: feedCard, el: inline };
+                body = inline.querySelector('.detail-body');
+                if (!document.querySelector('.sheet-overlay.active, #profile-overlay.active, #publish-overlay.active, #sponsor-overlay.active, #user-overlay.active, #subpage-overlay.active, #redeem-overlay.active')) document.body.style.overflow = '';
+                setTimeout(function () { if (inline.isConnected) inline.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+            } else {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                body = document.getElementById('detail-body');
+            }
 
             let contentHtml = String(post.content || '');
             const hadNewline = contentHtml.indexOf('<p1>') !== -1;
@@ -4061,8 +4107,6 @@
                 </div>
             `;
 
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
             if (typeof hydrateIcons === 'function') hydrateIcons();
             if (post.created_by && !canDelete) initDetailFollow(post.created_by);
             loadComments(post._id);
@@ -4419,7 +4463,21 @@
             }
         }
 
+        function closeInlineDetail() {
+            if (!inlineDetailState) return;
+            const st = inlineDetailState;
+            inlineDetailState = null;
+            if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+            let restored = false;
+            if (st.card && st.card.parentNode) {
+                st.card.style.display = '';
+                restored = true;
+            }
+            currentPostId = '';
+            if (!restored && typeof renderPosts === 'function') renderPosts();
+        }
         function closeDetail() {
+            if (inlineDetailState) { closeInlineDetail(); return; }
             document.getElementById('detail-overlay').classList.remove('active');
             currentPostId = '';
             var keep = document.querySelector('.sheet-overlay.active, #profile-overlay.active, #publish-overlay.active, #sponsor-overlay.active, #user-overlay.active, #subpage-overlay.active, #redeem-overlay.active');
