@@ -6759,7 +6759,21 @@
 
         /* ===== 主站内嵌子页面：头衔申请 / 圣诞活动 / 账号设置 ===== */
         let subpageCurrent = '';
+        // 圣诞活动只在每年 12.18 00:00 — 12.31 23:59（北京时间）显示入口；活动结束后横幅和快捷按钮自动消失
+        function isXmasEventWindow(now) {
+            const d = new Date((now || Date.now()) + 8 * 3600 * 1000);
+            return (d.getUTCMonth() + 1) === 12 && d.getUTCDate() >= 18;
+        }
+        function syncXmasEntryVisibility() {
+            const show = isXmasEventWindow();
+            document.querySelectorAll('.xmas-event-banner, .xmas-entry').forEach(function (el) {
+                el.hidden = !show;
+                el.style.display = show ? '' : 'none';
+            });
+            if (!show && subpageCurrent === 'xmas') closeSubpage();
+        }
         function openSubpage(kind) {
+            if (kind === 'xmas' && !isXmasEventWindow()) return false;
             const conf = {
                 title: { url: './title.html?embed=1', title: '✨ 头衔申请' },
                 xmas: { url: './christmas-event.html?embed=1', title: '🎄 初雪集章' },
@@ -7724,7 +7738,7 @@
                 codex: function () { openCodex(); },
                 profile: function () { openProfile(); },
                 title: function () { openSubpage('title'); },
-                xmas: function () { openSubpage('xmas'); },
+                xmas: function () { if (isXmasEventWindow()) openSubpage('xmas'); },
                 account: function () { openSubpage('account'); },
                 redeem: function () { openRedeemCode(codeParam); }
             };
@@ -7744,6 +7758,9 @@
             }, 400);
         }
 
+
+        syncXmasEntryVisibility();
+        setInterval(syncXmasEntryVisibility, 60000);
 
         if (readGatePass()) {
             // 之前输过暗号：不要弹出暗号层，后台验证通过直接进墙

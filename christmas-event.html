@@ -592,7 +592,13 @@ function makeEvent(year) {
   };
 }
 // 每年自动套用：12.18 开启预告，12.24 00:00 — 12.31 23:59 正式开放
-const EVENT = makeEvent(beijingYear(Date.now()));
+// 1–11 月仍沿用上一年度的活动（显示「活动已结束」），不把倒计时滚到下一年 12.18
+function latestEventYear(ts) {
+  const d = new Date(ts + 8 * 3600 * 1000);
+  const y = d.getUTCFullYear();
+  return (d.getUTCMonth() + 1) === 12 ? y : y - 1;
+}
+const EVENT = makeEvent(latestEventYear(Date.now()));
 const API_ROOT = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
 const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
 const STORE_PREFIX = 'xmas_event_' + EVENT.year + '_';
