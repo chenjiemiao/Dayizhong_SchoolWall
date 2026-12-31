@@ -208,11 +208,17 @@
             background: url('https://media-allied-chameleon-d0ehvgsf3098b23.webapps.tcloudbase.com/xmas-frame.png') center / 100% 100% no-repeat;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); animation: xmas-glow 3s ease-in-out infinite alternate; }
         @keyframes xmas-glow { from { filter: drop-shadow(0 0 3px rgba(120,220,160,.3)); } to { filter: drop-shadow(0 0 9px rgba(160,255,200,.65)); } }
-        img.frame-gold, img.frame-diamond, img.frame-hundred {
+        img.frame-gold, img.frame-diamond, img.frame-hundred, img.frame-spring {
             border: 4px solid transparent;
             background-origin: border-box;
             background-clip: content-box, border-box;
             animation: ring-spin 5s linear infinite;
+        }
+        img.frame-spring {
+            background-image: linear-gradient(#1e1e1e, #1e1e1e),
+                conic-gradient(from var(--ring-angle), #a8201b, #ffd166, #fff3c4, #ff7a45, #e2402f, #a8201b);
+            box-shadow: 0 0 14px rgba(255, 150, 70, .65), 0 0 0 1px rgba(255, 209, 102, .4), inset 0 0 5px rgba(255, 230, 170, .45);
+            animation-duration: 4.5s;
         }
         img.frame-gold {
             background-image: linear-gradient(#1e1e1e, #1e1e1e),
@@ -322,6 +328,28 @@
                 mask-image: linear-gradient(180deg, #000 0, #000 66%, transparent 100%); }
         }
         .pf-bg.on { display: block; }
+        /* 春节「除夕灯火」主页背景：红金夜色 + 灯笼光晕 + 金色光点；遮掉圣诞雪景与雪 */
+        .pf-bg.bg-spring { background:
+            radial-gradient(38% 30% at 14% 20%, rgba(255, 190, 90, .42), transparent 70%),
+            radial-gradient(30% 26% at 86% 16%, rgba(255, 130, 70, .38), transparent 72%),
+            radial-gradient(42% 32% at 52% 8%, rgba(255, 210, 120, .22), transparent 72%),
+            radial-gradient(60% 40% at 50% 108%, rgba(255, 170, 70, .28), transparent 68%),
+            linear-gradient(180deg, #3a0a0e 0%, #5a1113 42%, #35090d 78%, #1f0507 100%); }
+        .pf-bg.bg-spring .pf-scene, .pf-bg.bg-spring .snow { display: none; }
+        .pf-bg.bg-spring .pf-sky { background: radial-gradient(50% 36% at 50% 6%, rgba(255, 220, 150, .35), transparent 72%); }
+        .pf-bg.bg-spring::before { opacity: .85; background-image:
+            radial-gradient(circle at 12% 26%, rgba(255, 80, 50, .95) 0 10px, rgba(255, 190, 90, .7) 11px 13px, transparent 15px),
+            radial-gradient(circle at 84% 20%, rgba(255, 90, 55, .95) 0 12px, rgba(255, 200, 100, .7) 13px 15px, transparent 17px),
+            radial-gradient(circle at 68% 34%, rgba(255, 180, 80, .55) 0 3px, transparent 5px),
+            radial-gradient(circle at 26% 12%, rgba(255, 220, 160, .6) 0 2px, transparent 4px),
+            radial-gradient(circle at 44% 22%, rgba(255, 220, 160, .5) 0 2px, transparent 4px),
+            radial-gradient(circle at 90% 42%, rgba(255, 210, 130, .45) 0 3px, transparent 5px); background-size: auto; background-repeat: no-repeat; }
+        .pf-bg.bg-spring::after { background: linear-gradient(180deg, rgba(30, 4, 6, .42) 0%, rgba(30, 4, 6, .10) 34%, rgba(20, 3, 5, .58) 100%); }
+        body.light-theme .pf-bg.bg-spring { background:
+            radial-gradient(38% 30% at 14% 20%, rgba(255, 190, 90, .34), transparent 70%),
+            radial-gradient(30% 26% at 86% 16%, rgba(255, 120, 70, .26), transparent 72%),
+            linear-gradient(180deg, #7a1a18 0%, #a83224 46%, #6a1514 100%); }
+        body.light-theme .pf-bg.bg-spring::after { background: linear-gradient(180deg, rgba(40, 6, 8, .28) 0%, rgba(40, 6, 8, .06) 34%, rgba(30, 5, 7, .42) 100%); }
         /* 浅色：个人主页也换成白天的雪景，别一块深绿压在白卡后面 */
         body.light-theme .pf-bg {
             background: radial-gradient(120% 62% at 82% -12%, rgba(255, 224, 170, .38), rgba(0, 0, 0, 0) 60%),
@@ -598,6 +626,17 @@
         .hero-btn.ghost:hover { background: rgba(255,158,198,.1); color: var(--p600); }
   .hero-btn.xmas-entry { background: linear-gradient(135deg, #ffd166, #f4a62a); color: #2a1706; font-weight: 800; box-shadow: 0 6px 18px rgba(255,193,74,.28); }
   .hero-btn.xmas-entry:hover { background: linear-gradient(135deg, #ffe08a, #ffb843); color: #2a1706; }
+  .hero-btn.spring-entry { background: linear-gradient(135deg, #ff6a52, #d92d25); color: #fff8ec; font-weight: 800; box-shadow: 0 6px 18px rgba(226,64,47,.3); }
+  .hero-btn.spring-entry:hover { background: linear-gradient(135deg, #ff7b62, #e4392e); color: #fff; }
+  /* ===== 春节活动醒目横幅入口（2.1–2.21 显示，结束后自动隐藏） ===== */
+  .spring-event-banner { position: relative; display: flex; align-items: center; gap: 16px; max-width: 1180px; margin: 0 auto 22px; padding: 16px 22px; border-radius: var(--r-lg, 22px); text-decoration: none; color: #fff; overflow: hidden; background: linear-gradient(105deg, #5b0d12 0%, #a51e1e 48%, #7a360f 100%); border: 1px solid rgba(255,209,102,.62); box-shadow: 0 10px 26px rgba(52,8,8,.34), inset 0 0 0 1px rgba(255,255,255,.06); transition: transform .2s ease, box-shadow .2s ease; box-sizing: border-box; }
+  .spring-event-banner::before { content: ''; position: absolute; right: -40px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,.34), rgba(255,120,60,.14) 45%, transparent 70%); pointer-events: none; }
+  .spring-event-banner::after { content: ''; position: absolute; left: 12%; bottom: -22px; width: 180px; height: 70px; background: radial-gradient(ellipse, rgba(255,209,102,.16), transparent 70%); pointer-events: none; }
+  .spring-event-banner:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(52,8,8,.4); }
+  .spring-event-banner .xeb-icon { border-color: rgba(255,209,102,.55); background: rgba(255,255,255,.1); }
+  @media (min-width: 1025px) { .spring-event-banner { max-width: 1320px; padding: 18px 26px; } }
+  @media (max-width: 640px) { .spring-event-banner { width: calc(100% - 12px); margin: 0 6px 12px; padding: 12px; gap: 11px; border-radius: 18px; flex-wrap: wrap; } .spring-event-banner .xeb-cta { width: 100%; padding: 9px 14px; font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .spring-event-banner { transition: none; } }
         /* ===== 圣诞活动醒目横幅入口 ===== */
         .xmas-event-banner { position: relative; display: flex; align-items: center; gap: 16px; max-width: 1180px; margin: 0 auto 22px; padding: 16px 22px; border-radius: var(--r-lg, 22px); text-decoration: none; color: #fff; overflow: hidden; background: linear-gradient(105deg, #0f3c2b 0%, #165941 48%, #7b2230 100%); border: 1px solid rgba(255,209,102,.58); box-shadow: 0 10px 26px rgba(9,24,18,.28), inset 0 0 0 1px rgba(255,255,255,.06); transition: transform .2s ease, box-shadow .2s ease; }
         .xmas-event-banner::before { content: ''; position: absolute; right: -40px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,.30), rgba(255,143,163,.12) 45%, transparent 70%); pointer-events: none; }
@@ -728,6 +767,7 @@
         .frame-tag.f-diamond { border-color: #74b9ff; color: #74b9ff; }
         .frame-tag.f-xmas { border-color: #55efc4; color: #55efc4; }
         .frame-tag.f-hundred { border-color: #ff9a3c; color: #ff9a3c; }
+        .frame-tag.f-spring { border-color: #ffd166; color: #ffe08a; background: rgba(226,64,47,.18); }
         .pf-frames-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
             .codex-item.locked { opacity: .45; }
         .codex-badge { float: right; font-size: 11px; color: #55efc4; border: 1px solid rgba(85,239,196,.4); border-radius: 6px; padding: 1px 6px; }
@@ -2229,7 +2269,7 @@
         /* 2026-11 彩蛋：V11 旧版配色与卡片 */
         body.v11-retro { background: #121212 !important; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body.v11-retro .xmas-bokeh, body.v11-retro .xmas-fall, body.v11-retro .fest-fall,
-        body.v11-retro .xmas-gutter, body.v11-retro .countdown-strip, body.v11-retro .xmas-event-banner,
+        body.v11-retro .xmas-gutter, body.v11-retro .countdown-strip, body.v11-retro .xmas-event-banner, body.v11-retro .spring-event-banner,
         body.v11-retro #mobile-nav, body.v11-retro .music-btn, body.v11-retro #media-hint,
         body.v11-retro > .header, body.v11-retro .hero, body.v11-retro .section-title,
         body.v11-retro .board-grid, body.v11-retro .feed-head, body.v11-retro #filter-bar,
@@ -2981,6 +3021,7 @@
                     </button>
                     <button class="btn hero-btn ghost" onclick="openRedeemCode()" title="输入兑换码自助领取奖励">🎁 兑换码</button>
                     <button class="btn hero-btn xmas-entry" onclick="openSubpage('xmas')" title="查看圣诞活动">🎄 圣诞活动</button>
+                    <button class="btn hero-btn spring-entry" onclick="openSubpage('spring')" title="查看春节活动">🧧 春节活动</button>
                 </div>
                 <button class="hero-slide-hint" id="hero-slide-hint" type="button" onclick="scrollHeroActions()" aria-label="左右滑动查看更多快捷入口">滑动 ›</button>
                 <div class="hero-scene" aria-hidden="true">
@@ -2998,6 +3039,16 @@
                 <small>12.18 预告 · 12.24–12.31 正式开放 · 6 枚雪章赢限定头衔与圣诞装扮</small>
             </span>
             <span class="xeb-cta">进入活动 →</span>
+        </a>
+
+        <!-- 春节活动醒目入口 -->
+        <a class="spring-event-banner" href="./spring-festival.html" onclick="return openSubpage('spring');" aria-label="进入新春集福活动">
+            <span class="xeb-icon" aria-hidden="true">🧧</span>
+            <span class="xeb-copy">
+                <strong>喜气洋洋 · 新春集福 <em>春节限定</em></strong>
+                <small>2.6 大年初一 · 2.1–2.21 开放 · 6 枚福章 + 爆竹驱年兽赢限定头衔与春节装扮</small>
+            </span>
+            <span class="xeb-cta">去集福 →</span>
         </a>
 
         <div class="section-title">
@@ -3554,8 +3605,8 @@
             <button type="button" class="redeem-x" onclick="closeRedeemCode()" aria-label="关闭">×</button>
             <div class="redeem-ico">🎁</div>
             <h3 id="redeem-title">输入兑换码</h3>
-            <p class="redeem-tip" id="redeem-tip">圣诞集章领到的兑换码填在这里，系统会自动发放头衔、头像框、主页背景和圣诞主题，不用再找站长。</p>
-            <input id="redeem-code" class="redeem-input" maxlength="40" placeholder="XMAS-2026-XXXXXX" autocomplete="off" spellcheck="false">
+            <p class="redeem-tip" id="redeem-tip">圣诞集章 / 春节集福领到的兑换码填在这里，系统会自动发放头衔、头像框、主页背景和对应节日主题，不用再找站长。</p>
+            <input id="redeem-code" class="redeem-input" maxlength="40" placeholder="XMAS-2026-XXXXXX / SPRING-2027-XXXXXX" autocomplete="off" spellcheck="false">
             <div class="redeem-msg" id="redeem-msg"></div>
             <div class="redeem-btns">
                 <button type="button" class="redeem-btn primary" id="redeem-submit" onclick="submitRedeemCode()">立即兑换</button>
@@ -5810,7 +5861,7 @@
                 uav.src = avatarSrc(d.user.avatar);
                 var fl = document.getElementById('u-frames');
                 if (fl) {
-                    var names = { gold: '金色框', diamond: '钻石框', xmas: '圣诞框', hundred: '百日框' };
+                    var names = { gold: '金色框', diamond: '钻石框', xmas: '圣诞框', hundred: '百日框', spring: '福羊灯笼框' };
                     var owned = d.user.frames || [];
                     fl.innerHTML = owned.length ? owned.map(function (f) { return '<span class="frame-tag f-' + f + '">' + (names[f] || f) + '</span>'; }).join('') : '<span style="font-size:12px;color:#777">没有头像框</span>';
                 }
@@ -5839,7 +5890,7 @@
                 else if (wrap) wrap.classList.remove('ring-bday');
                 const titles = d.user.titles || [];
                 const ubg = document.getElementById('u-bg');
-                if (ubg) ubg.className = 'pf-bg' + (d.user.bg === 'xmas' ? ' on' : '');
+                if (ubg) ubg.className = 'pf-bg' + (d.user.bg === 'spring' ? ' bg-spring on' : (d.user.bg === 'xmas' ? ' on' : ''));
                 document.getElementById('u-titles').innerHTML = titles.length
                     ? titles.map((t) => titleSpan(t)).join(' ')
                     : '<span style="font-size:12px;color:#777">还没有头衔</span>';
@@ -5896,7 +5947,7 @@
             { name: '自定义七彩称号', desc: '亲手写下自己的名字。十元及以上，可指定专属文字。' },
             { name: '🎄初雪之约', desc: '圣诞限定。首次完成圣诞活动获得 1 星；第二、第三年再次完成活动并登记，头衔会自动升到 2 星、3 星（满级 3 星，对应初中三年）。' },
             { name: '🎃不给糖就捣蛋！', desc: '万圣节限定。只在万圣节活动期间发放，拿到后自动解锁万圣节主题和会飞的小幽灵。' },
-            { name: '🧧新春同庆', desc: '春节限定。只在春节活动期间发放，拿到后自动解锁春节主题。' },
+            { name: '🧧新春同庆', desc: '春节限定。首次集齐六福为 1 星，以后每年春节再次集齐领取自动升到 2 星、3 星（满级 3 星），同时解锁春节主题、福羊灯笼头像框和除夕灯火主页背景。' },
             { name: '🏮灯宵团圆', desc: '元宵节限定。只在元宵节活动期间发放，拿到后自动解锁元宵节主题。' },
             { name: '🐉端午安康', desc: '端午节限定。只在端午节活动期间发放，拿到后自动解锁端午节主题。' },
             { name: '🌕月满中秋', desc: '中秋节限定。只在中秋节活动期间发放，拿到后自动解锁中秋节主题。' },
@@ -5911,7 +5962,8 @@
             { id: 'gold', name: '金色框', desc: '第一抹金。与 StarsPro 一同到来。' },
             { id: 'diamond', name: '钻石框', desc: '冷光。随 Stars++ 或自定义称号附赠。' },
             { id: 'xmas', name: '圣诞框', desc: '花环与雪。初雪之约的伴手礼，松枝、彩球、落雪。' },
-            { id: 'hundred', name: '百日框', desc: '一百天。累计签到满一百天，与百日守候一起点亮。' }
+            { id: 'hundred', name: '百日框', desc: '一百天。累计签到满一百天，与百日守候一起点亮。' },
+            { id: 'spring', name: '福羊灯笼框', desc: '红金流光与灯笼暖意。集齐六福领取「🧧新春同庆」的伴手礼。' }
         ];
 
         function codexStatus(owned) {
@@ -6797,11 +6849,26 @@
             });
             if (!show && subpageCurrent === 'xmas') closeSubpage();
         }
+        // 春节活动只在 2027.02.01 00:00 — 02.21 23:59（北京时间）显示入口；活动结束后横幅和快捷按钮自动消失
+        function isSpringEventWindow(now) {
+            const t = now || Date.now();
+            return t >= Date.parse('2027-02-01T00:00:00+08:00') && t <= Date.parse('2027-02-21T23:59:59+08:00');
+        }
+        function syncSpringEntryVisibility() {
+            const show = isSpringEventWindow();
+            document.querySelectorAll('.spring-event-banner, .spring-entry').forEach(function (el) {
+                el.hidden = !show;
+                el.style.display = show ? '' : 'none';
+            });
+            if (!show && subpageCurrent === 'spring') closeSubpage();
+        }
         function openSubpage(kind) {
             if (kind === 'xmas' && !isXmasEventWindow()) return false;
+            if (kind === 'spring' && !isSpringEventWindow()) return false;
             const conf = {
                 title: { url: './title.html?embed=1', title: '✨ 头衔申请' },
                 xmas: { url: './christmas-event.html?embed=1', title: '🎄 初雪集章' },
+                spring: { url: './spring-festival.html?embed=1', title: '🧧 新春集福' },
                 account: { url: './account.html?embed=1', title: '👤 账号设置' }
             }[kind];
             if (!conf) return false;
@@ -6890,7 +6957,8 @@
             btn.textContent = '兑换中…';
             msg.textContent = ''; msg.className = 'redeem-msg';
             try {
-                const res = await pfApi('xmasRedeemCode', { redeemCode: code });
+                const redeemAction = code.indexOf('SPRING-') === 0 ? 'springRedeemCode' : 'xmasRedeemCode';
+                const res = await pfApi(redeemAction, { redeemCode: code });
                 if (res && res.code === 200) {
                     msg.textContent = (res.message || '兑换成功！奖励已发放到账号') + ' 去「我的 → 装扮柜」即可佩戴头衔与头像框。';
                     msg.className = 'redeem-msg ok';
@@ -7112,7 +7180,7 @@
             const frames = pfMe.frames || [];
             if (!frames.length) { box.innerHTML = ''; return; }
             const src = esc(avatarSrc(pfMe.avatar));
-            const opts = [{ id: '', label: '不戴' }].concat(frames.map((f) => ({ id: f, label: f === 'gold' ? '金色' : (f === 'diamond' ? '钻石' : (f === 'hundred' ? '百日' : '圣诞')) })));
+            const opts = [{ id: '', label: '不戴' }].concat(frames.map((f) => ({ id: f, label: f === 'gold' ? '金色' : (f === 'diamond' ? '钻石' : (f === 'hundred' ? '百日' : (f === 'spring' ? '灯笼' : '圣诞'))) })));
             box.innerHTML = '<div class="pf-frame-row">' + opts.map((o) => {
                     const active = pfMe.frame === o.id;
                     if (o.id === 'xmas') {
@@ -7191,7 +7259,8 @@
             if (!box) return;
             const owned = Array.isArray(pfMe.bg_owned) ? pfMe.bg_owned : [];
             const xmas = owned.indexOf('xmas') !== -1 || (pfMe.titles || []).some((t) => String(t).indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1);
-            const opts = [{ id: '', label: '默认' }].concat(xmas ? [{ id: 'xmas', label: '圣诞雪夜' }] : []);
+            const spring = owned.indexOf('spring') !== -1 || (pfMe.titles || []).some((t) => String(t).indexOf('新春同庆') !== -1);
+            const opts = [{ id: '', label: '默认' }].concat(xmas ? [{ id: 'xmas', label: '圣诞雪夜' }] : []).concat(spring ? [{ id: 'spring', label: '除夕灯火' }] : []);
             box.innerHTML = opts.map((o) => {
                 const active = (pfMe.bg || '') === o.id;
                 return '<button class="pf-save' + (active ? '' : ' ghost') +
@@ -7210,7 +7279,7 @@
 
         function applyProfileBg(bg) {
             const el = document.getElementById('pf-bg');
-            if (el) el.className = 'pf-bg' + (bg === 'xmas' ? ' on' : '');
+            if (el) el.className = 'pf-bg' + (bg === 'spring' ? ' bg-spring on' : (bg === 'xmas' ? ' on' : ''));
         }
 
         async function pfLoadPosts() {            const box = document.getElementById('pf-posts');
@@ -7764,6 +7833,7 @@
                 profile: function () { openProfile(); },
                 title: function () { openSubpage('title'); },
                 xmas: function () { if (isXmasEventWindow()) openSubpage('xmas'); },
+                spring: function () { if (isSpringEventWindow()) openSubpage('spring'); },
                 account: function () { openSubpage('account'); },
                 redeem: function () { openRedeemCode(codeParam); }
             };
@@ -7786,6 +7856,8 @@
 
         syncXmasEntryVisibility();
         setInterval(syncXmasEntryVisibility, 60000);
+        syncSpringEntryVisibility();
+        setInterval(syncSpringEntryVisibility, 60000);
 
         if (readGatePass()) {
             // 之前输过暗号：不要弹出暗号层，后台验证通过直接进墙

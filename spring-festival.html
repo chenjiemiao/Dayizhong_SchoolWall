@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>喜气洋洋 · 新春集福 | 达一中校园墙</title>
+<meta name="theme-color" content="#21080a">
+<style>
+  :root {
+    --bg: #1b0608;
+    --panel: rgba(255,255,255,.055);
+    --line: rgba(255,222,160,.16);
+    --line-2: rgba(255,222,160,.28);
+    --ink: #fff7e8;
+    --ink-2: #f0d7b8;
+    --muted: #b99b82;
+    --red: #e2402f;
+    --red-2: #b8231e;
+    --gold: #ffd166;
+    --gold-2: #f2a93b;
+    --green: #63e6a8;
+    --radius: 22px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; font-family: var(--font); color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(255,190,90,.18), transparent 60%),
+      radial-gradient(760px 520px at 4% 10%, rgba(226,64,47,.24), transparent 62%),
+      radial-gradient(700px 460px at 50% 108%, rgba(255,209,102,.10), transparent 65%),
+      linear-gradient(180deg, #2a090b 0%, #1b0608 48%, #100304 100%);
+    background-attachment: fixed; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  button, input { font-family: inherit; }
+  a { color: inherit; }
+
+  /* 金色火花/灯笼光点 */
+  .sparks { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .sparks i { position: absolute; bottom: -14px; width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+    background: radial-gradient(circle, #fff3c4, #ffd166 55%, rgba(255,209,102,0) 72%); opacity: .55;
+    animation: sparkRise var(--d, 12s) linear infinite; animation-delay: var(--delay, 0s); }
+  @keyframes sparkRise { to { transform: translate3d(var(--dx, 20px), -108vh, 0) scale(.7); opacity: 0; } }
+
+  .topbar { position: relative; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 16px clamp(14px,4vw,40px); max-width: 1180px; margin: 0 auto; }
+  .back { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: 13.5px; color: var(--ink-2);
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.05); transition: .18s; }
+  .back:hover { color: #fff; border-color: var(--line-2); background: rgba(255,255,255,.09); }
+  .brand { font-size: 13.5px; color: var(--muted); letter-spacing: .4px; margin-left: auto; white-space: nowrap; }
+  .dev-chip { font-size: 12px; font-weight: 700; color: #2a1706; background: linear-gradient(135deg,#ffe08a,#ffc04d); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+  html.embed .back { display: none; } html.embed .topbar { justify-content: center; } html.embed .brand { margin-left: 0; }
+
+  .wrap { position: relative; z-index: 3; max-width: 1180px; margin: 0 auto; padding: 8px clamp(14px,4vw,40px) 64px; }
+  .hero { padding: 14px 2px 22px; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--gold); letter-spacing: 1px;
+    padding: 6px 13px; border-radius: 999px; background: rgba(255,209,102,.10); border: 1px solid rgba(255,209,102,.28); }
+  .hero h1 { margin: 14px 0 8px; font-size: clamp(27px,5vw,44px); line-height: 1.18; letter-spacing: .5px; font-weight: 800;
+    background: linear-gradient(120deg,#ffffff 8%,#ffe9c7 42%,#ffd166 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0; color: var(--ink-2); font-size: clamp(13.5px,2.2vw,15px); line-height: 1.8; max-width: 720px; }
+  .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.08); color: var(--ink-2); border: 1px solid var(--line); }
+  .pill.live { color: #7af0bb; background: rgba(99,230,168,.12); border-color: rgba(99,230,168,.32); }
+  .pill.pre { color: var(--gold); background: rgba(255,209,102,.12); border-color: rgba(255,209,102,.3); }
+  .pill.ended { color: #ffb3b3; background: rgba(255,107,107,.12); border-color: rgba(255,107,107,.3); }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .countdown { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .countdown b { color: #fff; font-size: 14px; }
+
+  .login-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; margin-bottom: 16px;
+    border-radius: 16px; border: 1px solid rgba(255,209,102,.28); background: rgba(255,209,102,.08); color: #ffe8b0; font-size: 13px; }
+  .login-tip a { color: #2a1706; font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: linear-gradient(135deg,#ffd166,#f4a62a); }
+
+  .card { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035)); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+  .layout { display: grid; grid-template-columns: 340px minmax(0,1fr); gap: 22px; align-items: start; }
+
+  /* 六福袋 */
+  .lucky-card { padding: 18px 16px 16px; position: sticky; top: 16px; overflow: hidden; }
+  .lucky-card::before { content: ""; position: absolute; inset: -30% -20% auto; height: 70%; background: radial-gradient(closest-side, rgba(255,209,102,.18), transparent); pointer-events: none; }
+  .lucky-head { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 8px; }
+  .lucky-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: .3px; }
+  .lucky-count { font-size: 12.5px; font-weight: 700; color: var(--gold); padding: 4px 10px; border-radius: 999px; background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.22); }
+  .fu-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .fu-item { position: relative; aspect-ratio: 1 / 1.06; border-radius: 18px; border: 1px solid rgba(255,216,107,.18); cursor: default;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px;
+    background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.08), rgba(40,8,10,.86) 70%);
+    transition: transform .25s, box-shadow .25s, border-color .25s, background .25s; }
+  .fu-item .ico { font-size: clamp(22px, 4vw, 28px); filter: grayscale(1) brightness(.62); opacity: .42; transition: .3s; }
+  .fu-item .txt { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .5px; }
+  .fu-item .no { position: absolute; right: 7px; top: 6px; font-size: 10px; color: var(--muted); opacity: .7; }
+  .fu-item.on { border-color: rgba(255,209,102,.8); background: radial-gradient(circle at 34% 26%, rgba(255,237,190,.36), rgba(226,64,47,.28) 48%, rgba(52,9,12,.94) 80%);
+    box-shadow: 0 0 0 3px rgba(255,209,102,.12), 0 8px 20px rgba(0,0,0,.35), 0 0 24px rgba(255,170,80,.36); transform: translateY(-2px); }
+  .fu-item.on .ico { filter: none; opacity: 1; }
+  .fu-item.on .txt { color: #ffe8b0; }
+  .fu-item.on::after { content: "✓"; position: absolute; right: 7px; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); color: #4a1800; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 8px rgba(255,209,102,.8); }
+  .lucky-tip { text-align: center; font-size: 12px; color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
+
+  .tasks-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 12px; }
+  .tasks-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .user-chip { font-size: 12px; color: var(--ink-2); padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .task-list { display: flex; flex-direction: column; gap: 12px; }
+  .task { display: flex; gap: 14px; padding: 15px 16px; transition: border-color .2s; }
+  .task.done { border-color: rgba(255,209,102,.38); }
+  .task-ico { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(255,209,102,.09); border: 1px solid rgba(255,209,102,.2); }
+  .task-main { min-width: 0; flex: 1; }
+  .task-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .task-top h3 { margin: 0; font-size: 15px; font-weight: 800; }
+  .task-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .task-badge.done { color: #ffe8b0; background: rgba(255,209,102,.14); border: 1px solid rgba(255,209,102,.34); }
+  .task-badge.todo { color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+  .task p { margin: 6px 0 10px; font-size: 12.8px; line-height: 1.7; color: var(--ink-2); }
+  .task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .task-mini { font-size: 12px; color: var(--muted); }
+  .task-mini b { color: var(--gold); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 999px; padding: 8px 15px; font-size: 12.8px; font-weight: 700; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: .18s; }
+  .btn.primary { background: linear-gradient(135deg,#f25a45,#d32f25); color: #fff; box-shadow: 0 5px 14px rgba(226,64,47,.28); }
+  .btn.primary:hover { background: linear-gradient(135deg,#ff7058,#e23b2d); }
+  .btn.gold { background: linear-gradient(135deg,#ffe08a,#f2a93b); color: #351805; box-shadow: 0 6px 16px rgba(242,169,59,.25); }
+  .btn.ghost { background: rgba(255,255,255,.05); color: var(--ink-2); border-color: var(--line); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+  .wide { width: 100%; padding: 12px 16px; font-size: 14px; }
+
+  .claim { margin-top: 14px; padding: 18px; }
+  .claim-top { display: flex; align-items: center; gap: 14px; }
+  .badge-preview { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 800; color: #ffe8b0; border: 1px solid rgba(255,255,255,.4); background: linear-gradient(180deg,#e5433a,#a8201b); text-shadow: 0 1px 2px rgba(0,0,0,.45); white-space: nowrap; }
+  .badge-preview .badge-stars { font-style: normal; color: #ffe07a; font-size: 11px; letter-spacing: 1px; margin-left: 2px; }
+  .claim h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .claim-top p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .badge-star-hint { margin: 10px 0 12px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+  .claim-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 14px; }
+  .claim-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg,#f25a45,#ffd166); transition: width .3s; }
+  .claim-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .footnote { margin: 26px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+  /* 弹窗 */
+  .modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8,2,3,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .modal.open { display: flex; }
+  .modal-box { position: relative; width: min(620px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 24px; padding: 22px 20px 18px; background: linear-gradient(180deg, #2b0b0e, #1b0608); border: 1px solid rgba(255,209,102,.32); box-shadow: 0 28px 80px rgba(0,0,0,.55); }
+  .modal-x { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; color: var(--ink-2); font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+  .game-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-right: 26px; }
+  .game-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+  .game-stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .game-stats b { color: var(--gold); font-size: 14px; }
+  .game-tip { margin: 8px 0 12px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+
+  .game-stage { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px; padding: 10px; height: clamp(300px, 52vh, 420px); border-radius: 18px; overflow: hidden;
+    background: radial-gradient(circle at 78% 12%, rgba(255,235,175,.24), transparent 22%), linear-gradient(180deg, #39090d 0%, #1d0508 60%, #120305 100%); border: 1px solid rgba(255,209,102,.25); }
+  .game-stage::before { content: ""; position: absolute; left: 6%; right: 6%; top: 10px; height: 10px; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle, #ffd166 0 3px, transparent 4px) 0 0 / 22px 10px repeat-x; opacity: .6; }
+  .den { position: relative; border-radius: 15px; border: 1px solid rgba(255,216,107,.2); background: linear-gradient(180deg, rgba(118,24,28,.72), rgba(42,7,10,.9)); cursor: pointer; overflow: hidden; padding: 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .den::before { content: ""; position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); width: 56%; height: 32%; border-radius: 50% 50% 6px 6px; background: radial-gradient(ellipse at 50% 0, rgba(255,209,102,.2), rgba(0,0,0,.35) 70%); pointer-events: none; }
+  .den:active { transform: scale(.985); }
+  .den .den-label { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); font-size: 10px; color: rgba(255,222,160,.35); letter-spacing: 1px; pointer-events: none; white-space: nowrap; }
+  .beast { position: absolute; left: 50%; top: 48%; transform: translate(-50%, 115%); transition: transform .13s ease-out; font-size: clamp(32px, 8vw, 54px); line-height: 1; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); will-change: transform; }
+  .den.up .beast { transform: translate(-50%, -50%); }
+  .den.boss .beast { font-size: clamp(46px, 11vw, 72px); filter: drop-shadow(0 0 14px rgba(255,120,60,.85)); }
+  .den.decoy .beast { font-size: clamp(28px, 7vw, 44px); }
+  .den.boss { border-color: rgba(255,209,102,.85); box-shadow: inset 0 0 24px rgba(255,144,60,.35); background: linear-gradient(180deg, rgba(156,44,28,.82), rgba(60,9,8,.94)); }
+  .den.hit { animation: denHit .22s ease; }
+  @keyframes denHit { 0% { transform: scale(.94); } 55% { transform: scale(1.035); } 100% { transform: scale(1); } }
+  .den.miss .beast { transform: translate(-50%, 115%); }
+  .float-score { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 3; font-size: 16px; font-weight: 900; color: #ffe07a; text-shadow: 0 2px 5px rgba(0,0,0,.7); pointer-events: none; white-space: nowrap; animation: floatScore .72s ease-out forwards; }
+  .float-score.decoy { color: #ffb3a8; font-size: 13px; }
+  .float-score.bad { color: #ff9a8a; }
+  @keyframes floatScore { 0% { opacity: 1; transform: translate(-50%, -40%) scale(.85); } 100% { opacity: 0; transform: translate(-50%, -150%) scale(1.12); } }
+  .game-stage.shake { animation: stageShake .25s linear; }
+  @keyframes stageShake { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-3px,1px); } 50% { transform: translate(3px,-1px); } 75% { transform: translate(-2px,-1px); } }
+  .game-stage.overlay::after { content: "点「开始驱年兽」开局"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5; font-size: 16px; font-weight: 800; color: #ffe8b0; background: rgba(16,3,5,.5); pointer-events: none; text-align: center; padding: 20px; }
+  .combo-banner { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 6; padding: 4px 12px; border-radius: 999px; background: rgba(20,4,5,.7); border: 1px solid rgba(255,209,102,.4); color: #ffe07a; font-size: 12px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+  .combo-banner.on { opacity: 1; }
+
+  .game-result { margin-top: 12px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,209,102,.3); background: rgba(255,209,102,.07); font-size: 13px; line-height: 1.75; }
+  .game-result h3 { margin: 0 0 4px; font-size: 16px; color: #ffe8b0; }
+  .game-result .big-score { color: var(--gold); font-size: 24px; font-weight: 900; }
+  .game-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+  .rank-box { width: min(520px, 100%); }
+  .rank-season { font-size: 12px; color: var(--gold); padding: 4px 10px; border-radius: 999px; background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.24); }
+  .rank-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; max-height: 48vh; overflow-y: auto; }
+  .rank-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); font-size: 13px; }
+  .rank-row.me { border-color: rgba(255,209,102,.5); background: rgba(255,209,102,.1); }
+  .rank-row .rk { flex: 0 0 28px; font-weight: 800; color: var(--gold); }
+  .rank-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rank-row .sc { font-weight: 800; color: #ffe8b0; font-variant-numeric: tabular-nums; }
+  .rank-row .cb { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .rank-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 18px 0; margin: 0; }
+  .rank-me { font-size: 12.5px; color: var(--ink-2); text-align: center; min-height: 20px; }
+
+  .claim-box { width: min(440px, 100%); text-align: center; }
+  .claim-box .big-ico { font-size: 42px; line-height: 1; margin-bottom: 8px; }
+  .claim-box h2 { margin: 0 0 10px; font-size: 20px; }
+  .claim-code { margin: 12px 0; padding: 13px 12px; border-radius: 14px; background: rgba(255,209,102,.1); border: 1px dashed rgba(255,209,102,.5); font-size: 19px; font-weight: 900; letter-spacing: 2px; color: #ffe8b0; user-select: all; word-break: break-all; }
+  .claim-box p { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; margin: 6px 0; }
+  .claim-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 18px); z-index: 90; max-width: min(520px, calc(100vw - 32px)); padding: 11px 16px; border-radius: 14px; background: rgba(20,5,6,.94); border: 1px solid rgba(255,209,102,.3); color: #fff3d8; font-size: 13px; line-height: 1.6; box-shadow: 0 12px 34px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: .2s; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.ok { border-color: rgba(99,230,168,.5); color: #d8ffe9; }
+  .toast.err { border-color: rgba(255,130,115,.55); color: #ffe1dc; }
+
+  /* 测试面板 */
+  .dev-fab { position: fixed; right: 14px; bottom: 16px; z-index: 80; border: 1px solid rgba(255,209,102,.45); background: rgba(24,6,7,.92); color: var(--gold); border-radius: 999px; padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+  .dev-panel { position: fixed; right: 14px; bottom: 62px; z-index: 81; width: min(360px, calc(100vw - 28px)); max-height: 70vh; overflow-y: auto; padding: 13px 14px; border-radius: 16px; background: rgba(18,4,5,.97); border: 1px solid rgba(255,209,102,.32); font-size: 12px; color: var(--ink-2); box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  .dev-head { display: flex; justify-content: space-between; align-items: center; color: #ffe8b0; margin-bottom: 6px; }
+  .dev-head button { background: rgba(255,255,255,.08); border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px; padding: 3px 8px; cursor: pointer; }
+  .dev-note { color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
+  .dev-row { margin: 8px 0; }
+  .dev-row > span { display: block; color: #ffe8b0; margin-bottom: 5px; }
+  .dev-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dev-btns button { background: rgba(255,255,255,.07); border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px; padding: 4px 8px; font-size: 11.5px; cursor: pointer; }
+  .dev-btns button.on { border-color: var(--gold); color: var(--gold); }
+  .dev-dump { margin: 8px 0 0; padding: 8px; background: rgba(0,0,0,.3); border-radius: 8px; white-space: pre-wrap; word-break: break-all; font-size: 10.5px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 14px; }
+    .lucky-card { position: static; }
+    .fu-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .fu-item { aspect-ratio: 1.35 / 1; flex-direction: row; gap: 7px; padding: 6px 4px; }
+    .fu-item .txt { font-size: 11px; }
+    .task { padding: 13px 12px; gap: 11px; }
+    .task-ico { width: 40px; height: 40px; font-size: 21px; border-radius: 12px; }
+    .game-stage { height: clamp(280px, 50vh, 380px); gap: 6px; padding: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sparks { display: none; } .den.hit, .game-stage.shake, .float-score { animation: none; } .beast { transition: none; } }
+  html.embed body { padding-top: 0; }
+</style>
+</head>
+<body>
+<div class="sparks" id="sparks" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="./app.html">← 返回校园墙</a>
+  <span class="brand">达一中校园墙 · 春节限定活动</span>
+  <span class="dev-chip" id="dev-chip" hidden>🧪 测试模式</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">🧧 2.1 开放 · 2.6 大年初一 · 喜气洋洋</span>
+    <h1>喜气洋洋 · 新春集福</h1>
+    <p>完成 6 枚福章，把新年的福气攒满。集齐后在校园墙用兑换码领取「🧧新春同庆」限定头衔、福羊灯笼头像框、除夕灯火主页背景和春节主题。</p>
+    <div class="status-line">
+      <span class="pill" id="phase-pill"><span class="dot"></span><span id="phase-text">加载中</span></span>
+      <span class="countdown" id="countdown"></span>
+    </div>
+  </section>
+
+  <div class="login-tip" id="login-tip" hidden>
+    <span>你还没登录校园墙账号，登录后才能完成任务和领取奖励。</span>
+    <a href="./account.html?next=%2Fspring-festival.html" onclick="return jumpLogin()">去登录 →</a>
+  </div>
+
+  <div class="layout">
+    <aside class="lucky-card card" aria-label="我的六福袋">
+      <div class="lucky-head">
+        <h2>我的六福袋</h2>
+        <span class="lucky-count" id="fu-count">0 / 6 集齐</span>
+      </div>
+      <div class="fu-grid" id="fu-grid"></div>
+      <p class="lucky-tip" id="fu-tip">每完成一项任务，点亮一枚福章</p>
+    </aside>
+
+    <section class="tasks-col">
+      <div class="tasks-head">
+        <h2>集福任务</h2>
+        <span class="user-chip" id="user-chip">加载中…</span>
+      </div>
+      <div class="task-list" id="task-list"></div>
+
+      <div class="claim card" id="claim-card">
+        <div class="claim-top">
+          <div class="badge-preview" id="badge-preview" aria-label="新春同庆 1 星">🧧<span>新春同庆</span><em class="badge-stars" id="badge-stars">★</em></div>
+          <div>
+            <h3>集满 6 枚福章即可领取</h3>
+            <p>春节限定头衔 · 福羊灯笼头像框 · 除夕灯火主页背景 · 春节主题</p>
+          </div>
+        </div>
+        <p class="badge-star-hint" id="badge-star-hint">首次领取为 1 星；以后每年春节再次集齐并领取，会自动升到 2 星、3 星（满级 3 星，同一年不重复加星）。</p>
+        <div class="claim-bar"><i id="claim-bar"></i></div>
+        <button type="button" class="btn gold wide" id="claim-btn" onclick="onClaimClick()" disabled>还差 6 枚福章</button>
+        <p class="claim-note" id="claim-note">活动 2.1–2.21 开放，集齐 6 枚福章后领取兑换码，在校园墙「兑换码」入口自助兑换，奖励自动到账。</p>
+      </div>
+    </section>
+  </div>
+
+  <p class="footnote">进度会保存在当前设备；兑换码绑定账号、只能使用一次，有效期到 2027-02-28 23:59。祝你在新的一年里喜气洋洋、福气满满 🧧</p>
+</main>
+
+<!-- 爆竹驱年兽 -->
+<div class="modal" id="game-modal" aria-hidden="true">
+  <div class="modal-box game-box" role="dialog" aria-modal="true" aria-labelledby="game-title">
+    <button type="button" class="modal-x" onclick="closeGame()" aria-label="关闭">×</button>
+    <div class="game-head">
+      <h2 id="game-title">🧨 爆竹驱年兽</h2>
+      <div class="game-stats">
+        <span>⏱ <b id="game-time">30.0</b>s</span>
+        <span>得分 <b id="game-score">0</b></span>
+        <span>连击 <b id="game-combo">x1</b></span>
+      </div>
+    </div>
+    <p class="game-tip">30 秒一局：年兽从福门里探头时点它，扔出爆竹把它吓回去；连续命中提升得分倍率（最高 x5）。点到福娃、灯笼、小羊不会扣分，只是会扑空；年兽王出现时狂点它，赶跑有额外奖励。拿到 200 分就算过关并点亮「驱年福」。</p>
+    <div class="game-stage overlay" id="game-stage" aria-label="爆竹驱年兽游戏区">
+      <div class="combo-banner" id="combo-banner"></div>
+    </div>
+    <div class="game-result" id="game-result" hidden></div>
+    <div class="game-foot">
+      <button type="button" class="btn ghost" onclick="openRank()">🏆 驱年榜</button>
+      <button type="button" class="btn ghost" onclick="startGame()">重新开始</button>
+      <button type="button" class="btn primary" id="game-start-btn" onclick="startGame()">开始驱年兽</button>
+      <button type="button" class="btn ghost" onclick="closeGame()">回到集福</button>
+    </div>
+  </div>
+</div>
+
+<!-- 驱年榜 -->
+<div class="modal" id="rank-modal" aria-hidden="true">
+  <div class="modal-box rank-box" role="dialog" aria-modal="true" aria-labelledby="rank-title">
+    <button type="button" class="modal-x" onclick="closeRank()" aria-label="关闭">×</button>
+    <div class="game-head rank-head">
+      <h2 id="rank-title">🏆 新春驱年榜</h2>
+      <span class="rank-season" id="rank-season">2027 春节</span>
+    </div>
+    <p class="game-tip">按单局最高分从高到低排名，同分比最高连击，再比先达到的时间。每个账号只记录最高分。</p>
+    <div class="rank-list" id="rank-list"><p class="rank-empty">正在读取榜单…</p></div>
+    <div class="rank-me" id="rank-me"></div>
+    <div class="game-foot">
+      <button type="button" class="btn ghost" onclick="loadRank()">刷新</button>
+      <button type="button" class="btn primary" onclick="closeRank()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 领取兑换码 -->
+<div class="modal" id="claim-modal" aria-hidden="true">
+  <div class="modal-box claim-box" role="dialog" aria-modal="true" aria-labelledby="claim-title">
+    <button type="button" class="modal-x" onclick="closeClaimModal()" aria-label="关闭">×</button>
+    <div class="big-ico">🧧</div>
+    <h2 id="claim-title">你的新春兑换码</h2>
+    <div id="claim-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 测试面板 -->
+<button type="button" class="dev-fab" id="dev-fab" onclick="toggleDevPanel()" hidden>🧪 测试面板</button>
+<div class="dev-panel" id="dev-panel" hidden>
+  <div class="dev-head"><b>🧪 测试面板（仅 ?dev=1 可见）</b><button type="button" onclick="toggleDevPanel()">收起</button></div>
+  <div class="dev-note">测试进度存在独立 dev 区，不影响正式进度。正式入口不要带 ?dev=1。</div>
+  <div class="dev-row"><span>活动阶段</span><div class="dev-btns" id="dev-phases"></div></div>
+  <div class="dev-row"><span>福章（可单独点亮 / 熄灭）</span><div class="dev-btns" id="dev-stamps"></div></div>
+  <div class="dev-row"><span>快捷操作</span><div class="dev-btns">
+    <button type="button" onclick="devFillAll()">一键全部点亮</button>
+    <button type="button" onclick="devReset()">全部重置</button>
+    <button type="button" onclick="devGamePass()">游戏直接过关</button>
+  </div></div>
+  <pre class="dev-dump" id="dev-dump"></pre>
+</div>
+
+<script>
+/* ================= 活动配置 ================= */
+const EVENT = {
+  year: 2027,
+  start: '2027-02-01T00:00:00+08:00',
+  end: '2027-02-21T23:59:59+08:00',
+  claimEnd: '2027-02-28T23:59:59+08:00',
+  startDate: '2027-02-01',
+  endDate: '2027-02-21',
+  tag: '新春集福',
+  passScore: 200
+};
+const API_ROOT = 'https://syxpvkhmkvpenogatwkd.supabase.co/functions/v1/api';
+const SB_KEY = 'sb_publishable_loNoSfQ63RzVjHHRieKjpg_6HP0m5jk';
+const STORE_PREFIX = 'spring_event_' + EVENT.year + '_';
+
+const TASKS = [
+  { id: 'wish', name: '祈愿福', short: '祈愿', emoji: '🧧', desc: '带 #新春集福 发一条新年愿望或给某位同学的祝福，正文不少于 20 字。', actions: 'wish' },
+  { id: 'echo', name: '回响福', short: '回响', emoji: '💌', desc: '你的集福帖收到至少 2 个赞，让新年愿望被同学看见。', actions: 'echo' },
+  { id: 'bless', name: '祝福福', short: '祝福', emoji: '🏮', desc: '给 3 条不同的帖子各写一条不少于 10 字的新年祝福评论（不能刷同一句）。', actions: 'bless' },
+  { id: 'checkin', name: '相伴福', short: '相伴', emoji: '📅', desc: '活动期间（2.1–2.21）累计签到满 3 天，每天来校园墙打个卡。', actions: 'checkin' },
+  { id: 'game', name: '驱年福', short: '驱年兽', emoji: '🧨', desc: '玩「爆竹驱年兽」，30 秒内拿到 200 分就算过关；分数越高越能冲上新春驱年榜，可无限重试。', actions: 'game' },
+  { id: 'share', name: '分享福', short: '分享', emoji: '🎁', desc: '把校园墙或本活动页分享给至少 1 位同学，一起集福过新年。', actions: 'share' }
+];
+const ORDER = TASKS.map(t => t.id);
+
+/* ================= 基础状态 ================= */
+const params = new URLSearchParams(location.search);
+const EMBED = params.get('embed') === '1';
+const DEV = params.get('dev') === '1';
+if (EMBED) document.documentElement.classList.add('embed');
+let devPhase = ['waiting', 'live', 'ended'].indexOf(params.get('phase')) >= 0 ? params.get('phase') : 'auto';
+let user = null;
+let progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' };
+let lastPhase = '';
+let toastTimer = 0;
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+function loadUser() {
+  try { user = JSON.parse(localStorage.getItem('wall_user') || 'null'); } catch (e) { user = null; }
+  if (user && !user.username) user = null;
+  if (user && !Array.isArray(user.titles)) {
+    try { user.titles = JSON.parse(localStorage.getItem('wall_titles') || '[]'); } catch (e) { user.titles = []; }
+  }
+  if (DEV && !user) user = { username: 'devtester', nickname: '测试同学', titles: [] };
+}
+
+/* 通用头衔星级：所有头衔末尾带 ★ 数量，旧的无星头衔默认 1 星 */
+function titleInfo(t) {
+  const raw = String(t == null ? '' : t).split('圣诞限定').join('初雪之约').trim();
+  const starMatch = raw.match(/★+$/);
+  const stars = starMatch ? Math.min(3, starMatch[0].length) : 1;
+  return { base: raw.replace(/\s*★+$/, '').trim(), stars: Math.max(1, stars) };
+}
+function userSpringStars() {
+  const list = (user && Array.isArray(user.titles)) ? user.titles : [];
+  let stars = 0;
+  list.forEach(function (t) { const info = titleInfo(t); if (info.base === '🧧新春同庆' && info.stars > stars) stars = info.stars; });
+  return stars;
+}
+function renderSpringBadge() {
+  const ownedStars = userSpringStars();
+  const stars = Math.max(1, Math.min(3, ownedStars || 1));
+  const el = $('badge-stars');
+  if (el) el.textContent = '★'.repeat(stars);
+  const bp = $('badge-preview');
+  if (bp) bp.setAttribute('aria-label', '新春同庆 ' + stars + ' 星');
+  const hint = $('badge-star-hint');
+  if (hint) {
+    if (ownedStars > 0) {
+      hint.textContent = ownedStars >= 3
+        ? '你已有「新春同庆」3 星（满级）；以后每年春节再次集齐，继续保留 3 星。'
+        : '你已有「新春同庆」' + ownedStars + ' 星；明年春节再次集齐并领取，会升到 ' + (ownedStars + 1) + ' 星（同一年度不重复加星）。';
+    } else {
+      hint.textContent = '首次领取为 1 星；以后每年春节再次集齐并领取，会自动升到 2 星、3 星（满级 3 星，同一年度不重复加星）。';
+    }
+  }
+}
+function refreshUserTitles() {
+  if (DEV || !user || !localStorage.getItem('wall_token')) return;
+  api('me', {}).then(function (res) {
+    if (!res || res.code !== 200 || !res.user) return;
+    user = Object.assign({}, user, { titles: res.user.titles || [], nickname: res.user.nickname || user.nickname });
+    try {
+      const saved = JSON.parse(localStorage.getItem('wall_user') || '{}');
+      saved.titles = user.titles;
+      localStorage.setItem('wall_user', JSON.stringify(saved));
+      localStorage.setItem('wall_titles', JSON.stringify(user.titles));
+    } catch (e) {}
+    $('user-chip').textContent = (user.nickname || user.username);
+    renderSpringBadge();
+  }).catch(function () {});
+}
+
+function storageKey() {
+  return STORE_PREFIX + (DEV ? 'dev_' : '') + (user ? user.username : 'guest');
+}
+function loadProgress() {
+  progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' };
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey()) || 'null');
+    if (raw && typeof raw === 'object') {
+      progress = Object.assign(progress, raw);
+      if (!progress.stamps || typeof progress.stamps !== 'object') progress.stamps = {};
+    }
+  } catch (e) {}
+  if (!progress.claimCode || progress.claimCode.indexOf('SPRING-') !== 0) { progress.claimed = false; progress.claimedAt = 0; progress.claimCode = ''; }
+  ORDER.forEach(function (k) { if (progress.stamps[k] !== true) delete progress.stamps[k]; });
+  // 未登录时赢过游戏，登录后把驱年福带过来（仍需在登录状态下补传成绩）
+  if (user && !DEV && progress.stamps.game !== true) {
+    try {
+      const guestKey = STORE_PREFIX + 'guest';
+      const g = JSON.parse(localStorage.getItem(guestKey) || 'null');
+      if (g && g.stamps && g.stamps.game === true) {
+        progress.stamps.game = true;
+        const gb = Number(g.gameBest) || 0;
+        if (gb > (Number(progress.gameBest) || 0)) progress.gameBest = gb;
+        saveProgress();
+        delete g.stamps.game;
+        if (Object.keys(g.stamps).length) localStorage.setItem(guestKey, JSON.stringify(g));
+        else localStorage.removeItem(guestKey);
+      }
+    } catch (e) {}
+  }
+}
+function saveProgress() {
+  try { localStorage.setItem(storageKey(), JSON.stringify(progress)); } catch (e) {}
+}
+function stampCount() { return ORDER.filter(function (k) { return progress.stamps[k] === true; }).length; }
+function isDone(id) { return progress.stamps[id] === true; }
+function setStamp(id, on, silent) {
+  if (on) progress.stamps[id] = true; else delete progress.stamps[id];
+  if (!on && id === 'game') progress.gameBest = 0;
+  saveProgress(); render();
+  if (!silent) toast(on ? '✨ 已点亮「' + taskName(id) + '」' : '已熄灭「' + taskName(id) + '」', on ? 'ok' : '');
+}
+function taskName(id) { const t = TASKS.find(function (x) { return x.id === id; }); return t ? t.name : id; }
+
+/* ================= 活动阶段 ================= */
+function eventStart() { return new Date(EVENT.start).getTime(); }
+function eventEnd() { return new Date(EVENT.end).getTime(); }
+function eventClaimEnd() { return new Date(EVENT.claimEnd).getTime(); }
+function phaseAt(now) {
+  if (now < eventStart()) return 'waiting';
+  if (now > eventEnd()) return 'ended';
+  return 'live';
+}
+function getPhase() {
+  if (DEV && devPhase !== 'auto') return devPhase;
+  return phaseAt(Date.now());
+}
+function fmtLeft(ms) {
+  ms = Math.max(0, ms);
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  if (d > 0) return d + ' 天 ' + String(h).padStart(2, '0') + ' 小时 ' + String(m).padStart(2, '0') + ' 分';
+  return String(h).padStart(2, '0') + ' 小时 ' + String(m).padStart(2, '0') + ' 分 ' + String(ss).padStart(2, '0') + ' 秒';
+}
+function updateClock() {
+  const phase = getPhase();
+  const pill = $('phase-pill'), ptext = $('phase-text'), cd = $('countdown');
+  pill.classList.remove('pre', 'live', 'ended');
+  pill.classList.add(phase === 'waiting' ? 'pre' : phase);
+  if (phase === 'waiting') {
+    ptext.textContent = '活动预告 · 2.1 开放';
+    cd.innerHTML = '距活动开始 <b>' + fmtLeft(eventStart() - Date.now()) + '</b>';
+  } else if (phase === 'live') {
+    ptext.textContent = '活动进行中';
+    cd.innerHTML = '距截止还有 <b>' + fmtLeft(eventEnd() - Date.now()) + '</b>';
+  } else {
+    ptext.textContent = '活动已结束';
+    const now = Date.now();
+    cd.innerHTML = now <= eventClaimEnd()
+      ? '感谢参与，集齐六福的同学仍可在 2.28 前领取兑换码自助兑换奖励'
+      : '本期活动已结束，兑换码有效期也已截止，明年春节再来集福';
+  }
+  if (phase !== lastPhase) { lastPhase = phase; render(); }
+}
+
+/* ================= 接口 ================= */
+async function api(action, data) {
+  const token = localStorage.getItem('wall_token') || '';
+  const r = await fetch(API_ROOT + '?action=' + action, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.assign({ token: token }, data || {}))
+  });
+  return r.json();
+}
+function requireLoginAndLive() {
+  if (!DEV && !user) { toast('请先登录校园墙账号再完成任务', 'err'); return false; }
+  if (getPhase() !== 'live') {
+    const ph = getPhase();
+    toast(ph === 'waiting' ? '活动预告中，2.1 00:00 正式开放' : '活动已经结束啦，明年春节早点来', 'err');
+    return false;
+  }
+  return true;
+}
+function cleanLen(s) { return String(s || '').replace(/#?新春集福#?/g, '').replace(/\s+/g, '').length; }
+function findByCreated(posts) {
+  const s = eventStart(), e = eventEnd();
+  const uname = user ? user.username : '';
+  const list = (posts || []).filter(function (p) {
+    if (!p || p.created_by !== uname) return false;
+    const t = Number(p.created_at || 0);
+    if (t < s || t > e) return false;
+    const text = (p.title || '') + ' ' + (p.content || '');
+    const tags = Array.isArray(p.tags) ? p.tags : [];
+    return tags.indexOf(EVENT.tag) !== -1 || text.indexOf(EVENT.tag) !== -1;
+  });
+  if (!list.length) return null;
+  list.sort(function (a, b) {
+    const la = cleanLen((a.title || '') + (a.content || ''));
+    const lb = cleanLen((b.title || '') + (b.content || ''));
+    if (lb !== la) return lb - la;
+    return ((b.likes && b.likes.length) || 0) - ((a.likes && a.likes.length) || 0);
+  });
+  return list[0];
+}
+function apiFailMessage(res, fallback) {
+  if (res && res.code === 503) return '校园墙现在不在开放时段，等到开放时间再来验证吧（' + (res.message || '非开放时间') + '）';
+  return (res && res.message) || fallback;
+}
+async function fetchMyWishPost() {
+  const res = await api('wall', {});
+  if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取集福帖失败'));
+  const hit = findByCreated(res.data || []);
+  if (hit) return hit;
+  if (!localStorage.getItem('wall_token')) return null;
+  try {
+    const mine = await api('myPosts', {});
+    if (mine && mine.code === 200) return findByCreated(mine.data || []);
+  } catch (e) {}
+  return null;
+}
+
+/* ================= 任务操作 ================= */
+async function verifyWish() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('wish')) { toast('祈愿福已经点亮啦', 'ok'); return; }
+  toast('正在检查你的集福帖…');
+  try {
+    const post = await fetchMyWishPost();
+    if (!post) { toast('还没找到你带 #新春集福 的帖子。发帖时写清新年愿望或祝福，别忘了带上 #新春集福（2.1–2.21 活动期间发布的有效）。', 'err'); return; }
+    const len = cleanLen((post.title || '') + (post.content || ''));
+    if (len < 20) { toast('找到你的集福帖了，不过正文只有 ' + len + ' 字，再补到 20 字以上才算哦。', 'err'); return; }
+    setStamp('wish', true, true);
+    toast('✨ 祈愿福点亮！新的一年愿望成真', 'ok');
+  } catch (e) {
+    toast((e && e.message) || '网络不太稳，稍后再点一次验证', 'err');
+  }
+}
+function confirmBless() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('bless')) { toast('祝福福已经点亮啦', 'ok'); return; }
+  if (!window.confirm('确认已经在 3 条不同的帖子下各写了一条不少于 10 字的新年祝福评论吗？\n（领奖时服务端会核对，复制粘贴同一句和纯表情不算哦）')) return;
+  setStamp('bless', true, true);
+  toast('✨ 祝福福点亮！谢谢你把好话送给大家', 'ok');
+}
+async function verifyCheckin() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('checkin')) { toast('相伴福已经点亮啦', 'ok'); return; }
+  toast('正在核对签到记录…');
+  try {
+    const res = await api('me', {});
+    if (!res || res.code !== 200) throw new Error(apiFailMessage(res, '读取签到记录失败'));
+    const days = (res.user && Array.isArray(res.user.checkin_days)) ? res.user.checkin_days : [];
+    const hit = days.filter(function (d) { return d >= EVENT.startDate && d <= EVENT.endDate; });
+    if (hit.length >= 3) {
+      setStamp('checkin', true, true);
+      toast('✨ 相伴福点亮！活动期间已签到 ' + hit.length + ' 天', 'ok');
+    } else {
+      toast('活动期间（2.1–2.21）你已签到 ' + hit.length + ' 天，还差 ' + (3 - hit.length) + ' 天。', 'err');
+    }
+  } catch (e) {
+    toast((e && e.message) || '网络不太稳，稍后再试', 'err');
+  }
+}
+function copyShare() {
+  const url = location.href.split('?')[0];
+  const text = '来达一中校园墙一起集福过新年！集齐六福领「🧧新春同庆」头衔、头像框和春节主题：' + url;
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    toast(ok ? '链接已复制，快去发给同学吧！记得再点「我已分享」哦' : '复制失败，请手动复制地址栏链接分享给同学', ok ? 'ok' : 'err');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast('链接已复制，快去发给同学吧！记得再点「我已分享」哦', 'ok'); }).catch(fallback);
+  } else fallback();
+}
+function confirmShare() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('share')) { toast('分享福已经点亮啦', 'ok'); return; }
+  if (!window.confirm('确认已经把校园墙或活动页分享给至少 1 位同学了吗？')) return;
+  setStamp('share', true, true);
+  toast('✨ 分享福点亮！新年福气要一起分享', 'ok');
+}
+async function verifyEcho() {
+  if (!requireLoginAndLive()) return;
+  if (isDone('echo')) { toast('回响福已经点亮啦', 'ok'); return; }
+  toast('正在看你的集福帖收到了多少赞…');
+  try {
+    const post = await fetchMyWishPost();
+    if (!post) { toast('先完成祈愿福：发一条带 #新春集福 的帖子，再来检查点赞。', 'err'); return; }
+    const likes = Array.isArray(post.likes) ? post.likes.length : 0;
+    if (likes >= 2) {
+      setStamp('echo', true, true);
+      toast('✨ 回响福点亮！你的集福帖收到了 ' + likes + ' 个赞', 'ok');
+    } else {
+      toast('你的集福帖目前有 ' + likes + ' 个赞，还差 ' + (2 - likes) + ' 个，去邀请同学看看吧。', 'err');
+    }
+  } catch (e) {
+    toast((e && e.message) || '网络不太稳，稍后再试', 'err');
+  }
+}
+
+/* ================= 渲染 ================= */
+function actionButtons(t) {
+  const done = isDone(t.id);
+  const live = getPhase() === 'live';
+  const dis = live ? '' : ' disabled';
+  const disAttr = live ? '' : ' title="活动未在进行中"';
+  if (t.actions === 'wish') {
+    return (live ? appLink('publish', '去发帖', 'btn primary') : '<button type="button" class="btn primary" disabled>去发帖</button>')
+      + '<button type="button" class="btn ghost" onclick="verifyWish()"' + dis + disAttr + '>我已发布，验证</button>';
+  }
+  if (t.actions === 'echo') {
+    return (live ? appLink('home', '看看我的帖子', 'btn ghost') : '')
+      + '<button type="button" class="btn ghost" onclick="verifyEcho()"' + dis + disAttr + '>检查集福帖点赞</button>';
+  }
+  if (t.actions === 'bless') {
+    return (live ? appLink('home', '去帖子广场', 'btn primary') : '<button type="button" class="btn primary" disabled>去帖子广场</button>')
+      + (done ? '' : '<button type="button" class="btn ghost" onclick="confirmBless()"' + dis + disAttr + '>我评论完 3 条了</button>');
+  }
+  if (t.actions === 'checkin') {
+    return (live ? appLink('checkin', '去签到', 'btn primary') : '<button type="button" class="btn primary" disabled>去签到</button>')
+      + '<button type="button" class="btn ghost" onclick="verifyCheckin()"' + dis + disAttr + '>检查签到记录</button>';
+  }
+  if (t.actions === 'game') {
+    return '<button type="button" class="btn primary" onclick="openGame()"' + dis + disAttr + '>开始驱年兽</button>'
+      + '<button type="button" class="btn ghost" onclick="openRank()">🏆 驱年榜</button>'
+      + (progress.gameBest ? '<span class="task-mini">最高分 <b>' + Number(progress.gameBest) + '</b></span>' : '');
+  }
+  if (t.actions === 'share') {
+    return '<button type="button" class="btn primary" onclick="copyShare()">复制活动链接</button>'
+      + (done ? '' : '<button type="button" class="btn ghost" onclick="confirmShare()"' + dis + disAttr + '>我已分享给同学</button>');
+  }
+  return '';
+}
+function jumpLogin() {
+  if (EMBED && window.parent && typeof window.parent.openSubpage === 'function') { window.parent.openSubpage('account'); return false; }
+  return true;
+}
+function appJump(go) {
+  if (EMBED && window.parent && typeof window.parent.openFromSubpage === 'function') { window.parent.openFromSubpage(go); return false; }
+  return true;
+}
+function appLink(go, label, cls) {
+  const c = cls || 'btn primary';
+  if (EMBED) return '<a class="' + c + '" href="./app.html?go=' + go + '" onclick="return appJump(\'' + go + '\')">' + label + '</a>';
+  return '<a class="' + c + '" href="./app.html?go=' + go + '" target="_blank" rel="noopener">' + label + '</a>';
+}
+function render() {
+  const phase = getPhase();
+  const count = stampCount();
+  const doneAll = count === ORDER.length;
+  if (DEV) $('dev-chip').hidden = false;
+  $('user-chip').textContent = user ? (DEV ? '🧪 ' : '') + (user.nickname || user.username) : '未登录';
+  $('login-tip').hidden = !!(user || DEV);
+  renderSpringBadge();
+
+  $('fu-grid').innerHTML = TASKS.map(function (t, i) {
+    const done = isDone(t.id);
+    return '<div class="fu-item' + (done ? ' on' : '') + '" data-task="' + t.id + '" title="' + esc(t.name) + '">'
+      + '<span class="no">' + (i + 1) + '</span><span class="ico">' + t.emoji + '</span><span class="txt">' + esc(t.short) + '</span></div>';
+  }).join('');
+  $('fu-count').textContent = count + ' / ' + ORDER.length + ' 集齐';
+  $('fu-tip').textContent = doneAll ? '🎉 六福集齐！快去领取你的新春兑换码' : '每完成一项任务，点亮一枚福章';
+
+  $('task-list').innerHTML = TASKS.map(function (t) {
+    const done = isDone(t.id);
+    return '<article class="task card' + (done ? ' done' : '') + '" id="task-' + t.id + '">'
+      + '<div class="task-ico">' + t.emoji + '</div>'
+      + '<div class="task-main">'
+      + '<div class="task-top"><h3>' + esc(t.name) + '</h3>'
+      + '<span class="task-badge ' + (done ? 'done' : 'todo') + '">' + (done ? '✓ 已点亮' : '未完成') + '</span></div>'
+      + '<p>' + esc(t.desc) + '</p>'
+      + '<div class="task-actions">' + actionButtons(t) + '</div>'
+      + '</div></article>';
+  }).join('');
+
+  $('claim-bar').style.width = Math.round(count / ORDER.length * 100) + '%';
+  const btn = $('claim-btn');
+  const canClaimTime = phase === 'live' || (phase === 'ended' && Date.now() <= eventClaimEnd());
+  if (doneAll) {
+    btn.disabled = !(canClaimTime || DEV);
+    btn.className = 'btn ' + (btn.disabled ? 'ghost' : 'gold') + ' wide';
+    const hasCode = !!(progress.claimed && progress.claimCode);
+    btn.textContent = hasCode ? '🎉 查看我的兑换码' : (DEV ? '🎁 领取兑换码（测试）' : '🎁 领取兑换码');
+    $('claim-note').textContent = hasCode
+      ? '兑换码已生成，点击查看并去校园墙「兑换码」入口兑换，奖励会自动发到账号。'
+      : '6 枚福章已集齐！点击领取兑换码，在校园墙「兑换码」入口输入即可自动发奖，不用再等站长。';
+  } else {
+    btn.disabled = true;
+    btn.className = 'btn ghost wide';
+    btn.textContent = '还差 ' + (ORDER.length - count) + ' 枚福章';
+    $('claim-note').textContent = '活动 2.1–2.21 开放，集齐 6 枚福章后领取兑换码，在校园墙「兑换码」入口自助兑换，奖励自动到账。';
+  }
+  if (phase === 'waiting' && !DEV) $('claim-note').textContent = '春节活动将在 2027-02-01 00:00 正式开放，现在可以先看看任务规则。';
+  if (phase === 'ended' && !DEV) {
+    if (Date.now() <= eventClaimEnd()) $('claim-note').textContent = '本期活动已结束，集齐 6 枚福章的同学仍可在 2.28 前领取兑换码并自助兑换奖励。';
+    else $('claim-note').textContent = '本期活动已结束，兑换码有效期也已截止，明年春节再来集福。';
+  }
+  if (DEV) renderDev();
+}
+
+/* ================= 领取兑换码 ================= */
+let claiming = false;
+async function onClaimClick() {
+  if (stampCount() < ORDER.length || claiming) return;
+  if (!DEV && (!user || !localStorage.getItem('wall_token'))) {
+    toast('请先登录校园墙账号再领取兑换码', '');
+    setTimeout(function () { jumpLogin(); }, 700);
+    return;
+  }
+  if (!DEV && progress.claimed && progress.claimCode && progress.claimCode.indexOf('SPRING-') === 0) {
+    showClaimModal();
+    return;
+  }
+  claiming = true;
+  const btn = $('claim-btn');
+  btn.disabled = true;
+  btn.textContent = '正在生成兑换码…';
+  try {
+    if (DEV) {
+      progress.claimed = true;
+      progress.claimedAt = Date.now();
+      const suffix = (user && user.username ? user.username : 'guest').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase() || 'GUEST';
+      progress.claimCode = 'SPRING-DEV-' + suffix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      saveProgress();
+      claiming = false;
+      render();
+      showClaimModal();
+      return;
+    }
+    const res = await api('springClaimCode', { shared: progress.stamps.share === true });
+    if (res && res.code === 200) {
+      progress.claimed = true;
+      progress.claimedAt = res.createdAt || Date.now();
+      progress.claimCode = res.redeemCode;
+      saveProgress();
+      claiming = false;
+      render();
+      showClaimModal();
+      return;
+    }
+    if (res && res.code === 400 && Array.isArray(res.missing)) {
+      const map = { '祈愿福': 'wish', '回响福': 'echo', '祝福福': 'bless', '相伴福': 'checkin', '驱年福': 'game', '分享福': 'share' };
+      res.missing.forEach(function (name) { const id = map[name]; if (id) delete progress.stamps[id]; });
+      saveProgress();
+    }
+    toast((res && res.message) || '领取失败，请稍后再试', 'err');
+    if (res && res.code === 401) setTimeout(function () { jumpLogin(); }, 600);
+  } catch (e) {
+    toast('网络开小差了，稍后再试', 'err');
+  } finally {
+    claiming = false;
+    render();
+  }
+}
+function showClaimModal() {
+  const code = progress.claimCode || '';
+  $('claim-body').innerHTML =
+    '<p>六福已经集齐，这是属于你的新春兑换码：</p>' +
+    '<div class="claim-code" id="claim-code-text">' + esc(code) + '</div>' +
+    '<p>绑定当前账号 <b>' + esc((user && user.username) || '未登录') + '</b>，只能使用一次，有效期到 2027-02-28 23:59。</p>' +
+    '<p>去校园墙「🎁 兑换码」入口输入，即可自动领取「🧧新春同庆」头衔、福羊灯笼头像框、除夕灯火背景和春节主题。</p>' +
+    '<div class="claim-btns">' +
+      '<button type="button" class="btn ghost" onclick="copyClaimCode()">复制兑换码</button>' +
+      '<button type="button" class="btn gold" onclick="goRedeem()">去兑换 →</button>' +
+    '</div>';
+  $('claim-modal').classList.add('open');
+  $('claim-modal').setAttribute('aria-hidden', 'false');
+}
+function closeClaimModal() {
+  $('claim-modal').classList.remove('open');
+  $('claim-modal').setAttribute('aria-hidden', 'true');
+}
+function goRedeem() {
+  const code = progress.claimCode || '';
+  closeClaimModal();
+  if (EMBED && window.parent && typeof window.parent.openFromSubpage === 'function') { window.parent.openFromSubpage('redeem', code); return; }
+  location.href = './app.html?go=redeem&code=' + encodeURIComponent(code);
+}
+function copyClaimCode() {
+  const code = progress.claimCode || '';
+  if (!code) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(function () { toast('兑换码已复制', 'ok'); }).catch(function () { toast('请长按 / 手动复制兑换码', ''); });
+  } else toast('请长按 / 手动复制兑换码', '');
+}
+
+/* ================= 爆竹驱年兽 ================= */
+const DEN_COUNT = 9;
+const BEAST_EMOJI = '👹';
+const BOSS_EMOJI = '🐲';
+const DECOY_EMOJI = ['🐑', '🏮', '🧒'];
+let gameRunning = false;
+let gameScore = 0, gameHits = 0, gameCombo = 0, gameMaxCombo = 0;
+let gameStartAt = 0, gameDuration = 30000;
+let gameTickTimer = 0, gameSpawnTimer = 0, gameBossTimer = 0, gameFinishTimer = 0;
+let gameDens = [];
+let gameBossDen = -1;
+
+function initGameStage() {
+  const stage = $('game-stage');
+  let html = '<div class="combo-banner" id="combo-banner"></div>';
+  for (let i = 0; i < DEN_COUNT; i++) {
+    html += '<button type="button" class="den" data-den="' + i + '" aria-label="福门 ' + (i + 1) + '">'
+      + '<span class="beast">' + BEAST_EMOJI + '</span><span class="den-label">福门</span></button>';
+  }
+  stage.innerHTML = html;
+  stage.classList.add('overlay');
+  gameDens = [];
+  for (let i = 0; i < DEN_COUNT; i++) gameDens.push({ active: false, type: '', hp: 0, expireAt: 0, timer: 0 });
+  stage.querySelectorAll('.den').forEach(function (btn) {
+    btn.addEventListener('pointerdown', function (ev) { ev.preventDefault(); hitDen(Number(btn.getAttribute('data-den'))); });
+  });
+}
+function denEl(i) { return document.querySelector('#game-stage .den[data-den="' + i + '"]'); }
+function clearDen(i) {
+  const d = gameDens[i];
+  if (!d) return;
+  if (d.timer) { clearTimeout(d.timer); d.timer = 0; }
+  d.active = false; d.type = ''; d.hp = 0; d.expireAt = 0;
+  const el = denEl(i);
+  if (el) {
+    el.classList.remove('up', 'boss', 'decoy', 'hit');
+    const b = el.querySelector('.beast');
+    if (b) b.textContent = BEAST_EMOJI;
+  }
+  if (gameBossDen === i) gameBossDen = -1;
+}
+function clearAllDens() { for (let i = 0; i < DEN_COUNT; i++) clearDen(i); }
+function comboMultiplier() { return Math.min(5, 1 + Math.floor(gameCombo / 4)); }
+function updateGameStats() {
+  const gt = $('game-time'); if (gt) gt.textContent = Math.max(0, (gameRunning ? (gameStartAt + gameDuration - performance.now()) : 0) / 1000).toFixed(1);
+  const gs = $('game-score'); if (gs) gs.textContent = String(gameScore);
+  const gc = $('game-combo');
+  const mult = comboMultiplier();
+  if (gc) gc.textContent = 'x' + mult + (gameCombo > 1 ? ' · ' + gameCombo + ' 连' : '');
+  const cb = $('combo-banner');
+  if (cb) {
+    if (gameRunning && gameCombo >= 4) { cb.textContent = '🔥 ' + gameCombo + ' 连击 · 得分 x' + mult; cb.classList.add('on'); }
+    else cb.classList.remove('on');
+  }
+}
+function pushFloat(denIndex, text, cls) {
+  const el = denEl(denIndex);
+  if (!el) return;
+  const tip = document.createElement('span');
+  tip.className = 'float-score' + (cls ? ' ' + cls : '');
+  tip.textContent = text;
+  el.appendChild(tip);
+  setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 760);
+}
+function shakeStage() {
+  const stage = $('game-stage');
+  if (!stage) return;
+  stage.classList.remove('shake');
+  void stage.offsetWidth;
+  stage.classList.add('shake');
+  setTimeout(function () { stage.classList.remove('shake'); }, 280);
+}
+function spawnOne(kind) {
+  if (!gameRunning) return;
+  const free = [];
+  for (let i = 0; i < DEN_COUNT; i++) if (!gameDens[i].active) free.push(i);
+  if (!free.length) return;
+  const idx = free[Math.floor(Math.random() * free.length)];
+  const el = denEl(idx);
+  const d = gameDens[idx];
+  if (!el) return;
+  const isBoss = kind === 'boss';
+  const isDecoy = kind === 'decoy';
+  d.active = true;
+  d.type = isBoss ? 'boss' : (isDecoy ? 'decoy' : 'beast');
+  const elapsedRatio = Math.min(1, Math.max(0, (performance.now() - gameStartAt) / gameDuration));
+  const life = isBoss ? 3200 : (isDecoy ? 900 : Math.max(700, 1200 - 500 * elapsedRatio));
+  d.hp = isBoss ? 6 : 1;
+  d.expireAt = performance.now() + life;
+  el.classList.remove('boss', 'decoy', 'hit');
+  if (isBoss) el.classList.add('boss');
+  if (isDecoy) el.classList.add('decoy');
+  const b = el.querySelector('.beast');
+  if (b) b.textContent = isBoss ? BOSS_EMOJI : (isDecoy ? DECOY_EMOJI[Math.floor(Math.random() * DECOY_EMOJI.length)] : BEAST_EMOJI);
+  el.classList.add('up');
+  if (isBoss) gameBossDen = idx;
+  d.timer = setTimeout(function () {
+    if (!gameRunning || !d.active) return;
+    const wasBoss = d.type === 'boss';
+    if (wasBoss) {
+      pushFloat(idx, '年兽王溜了…', 'bad');
+      gameCombo = 0;
+      clearDen(idx);
+      updateGameStats();
+    } else if (d.type === 'beast') {
+      pushFloat(idx, '没打中', 'bad');
+      gameCombo = 0;
+      clearDen(idx);
+      updateGameStats();
+    } else {
+      clearDen(idx);
+    }
+  }, life);
+}
+function spawnLoop() {
+  if (!gameRunning) return;
+  if (gameBossDen < 0) {
+    const elapsed = performance.now() - gameStartAt;
+    const roll = Math.random();
+    const decoyChance = elapsed < 8000 ? 0.12 : 0.2;
+    spawnOne(roll < decoyChance ? 'decoy' : 'beast');
+    if (elapsed > 14000 && Math.random() < 0.18) spawnOne('beast');
+  }
+  const elapsed = performance.now() - gameStartAt;
+  const progress = Math.min(1, elapsed / gameDuration);
+  const delay = Math.max(300, 620 - 300 * progress) * (0.86 + Math.random() * 0.28);
+  gameSpawnTimer = setTimeout(spawnLoop, delay);
+}
+function scheduleBoss() {
+  if (!gameRunning) return;
+  gameBossTimer = setTimeout(function () {
+    if (!gameRunning) return;
+    if (gameBossDen < 0) {
+      spawnOne('boss');
+      shakeStage();
+      const cb = $('combo-banner');
+      if (cb) { cb.textContent = '⚠️ 年兽王出现！狂点它！'; cb.classList.add('on'); }
+    }
+    scheduleBoss();
+  }, 8500);
+}
+function hitDen(i) {
+  if (!gameRunning) return;
+  const d = gameDens[i];
+  const el = denEl(i);
+  if (!d || !d.active || !el) return;
+  if (d.type === 'decoy') {
+    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    pushFloat(i, '扑空啦～', 'decoy');
+    return;
+  }
+  if (d.type === 'boss') {
+    gameHits++; gameCombo++; if (gameCombo > gameMaxCombo) gameMaxCombo = gameCombo;
+    const gain = 25 * comboMultiplier();
+    gameScore += gain; d.hp--;
+    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    pushFloat(i, '+' + gain, '');
+    shakeStage();
+    if (d.hp <= 0) {
+      const bonus = 200;
+      gameScore += bonus;
+      pushFloat(i, '年兽王逃跑 +' + bonus, '');
+      clearDen(i);
+    }
+    updateGameStats();
+    return;
+  }
+  // 普通年兽
+  gameHits++; gameCombo++; if (gameCombo > gameMaxCombo) gameMaxCombo = gameCombo;
+  const gain = 10 * comboMultiplier();
+  gameScore += gain;
+  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  pushFloat(i, '+' + gain, '');
+  clearDen(i);
+  updateGameStats();
+}
+function stopGameTimers() {
+  clearInterval(gameTickTimer); gameTickTimer = 0;
+  clearTimeout(gameSpawnTimer); gameSpawnTimer = 0;
+  clearTimeout(gameBossTimer); gameBossTimer = 0;
+  clearTimeout(gameFinishTimer); gameFinishTimer = 0;
+}
+function resetGameState() {
+  stopGameTimers();
+  gameRunning = false;
+  gameScore = 0; gameHits = 0; gameCombo = 0; gameMaxCombo = 0; gameBossDen = -1;
+  clearAllDens();
+  updateGameStats();
+}
+function openGame() {
+  $('game-modal').classList.add('open');
+  $('game-modal').setAttribute('aria-hidden', 'false');
+  if (!gameRunning) {
+    resetGameState();
+    $('game-result').hidden = true;
+    $('game-stage').classList.add('overlay');
+    $('game-time').textContent = '30.0';
+  }
+}
+function closeGame() {
+  stopGameTimers();
+  gameRunning = false;
+  clearAllDens();
+  $('game-modal').classList.remove('open');
+  $('game-modal').setAttribute('aria-hidden', 'true');
+}
+function startGame() {
+  // 页面按钮在非活动期已禁用；这里不再重复拦截，未登录也能试玩（只是不记章、不上榜）
+  resetGameState();
+  $('game-result').hidden = true;
+  $('game-stage').classList.remove('overlay');
+  gameRunning = true;
+  gameStartAt = performance.now();
+  gameDuration = 30000;
+  gameScore = 0; gameHits = 0; gameCombo = 0; gameMaxCombo = 0; gameBossDen = -1;
+  $('game-time').textContent = '30.0';
+  $('combo-banner').classList.remove('on');
+  updateGameStats();
+  gameTickTimer = setInterval(function () {
+    if (!gameRunning) return;
+    const left = gameStartAt + gameDuration - performance.now();
+    $('game-time').textContent = Math.max(0, left / 1000).toFixed(1);
+    if (left <= 0) finishGame();
+  }, 50);
+  gameSpawnTimer = setTimeout(spawnLoop, 420);
+  scheduleBoss();
+  // 自动结束兜底
+  gameFinishTimer = setTimeout(function () { if (gameRunning) finishGame(); }, gameDuration + 150);
+}
+function finishGame() {
+  if (!gameRunning) return;
+  gameRunning = false;
+  stopGameTimers();
+  clearAllDens();
+  const durationMs = Math.round(performance.now() - gameStartAt);
+  const passed = gameScore >= EVENT.passScore;
+  const stage = $('game-stage');
+  $('combo-banner').classList.remove('on');
+  const result = $('game-result');
+  result.hidden = false;
+  result.innerHTML = '<h3>' + (passed ? '🎉 驱年成功！' : '💪 差一点，再来一局！') + '</h3>'
+    + '<div>本局得分 <span class="big-score">' + gameScore + '</span> · 最高连击 <b>' + gameMaxCombo + '</b> · 命中 <b>' + gameHits + '</b> 次</div>'
+    + '<div>' + (passed ? '达到 ' + EVENT.passScore + ' 分，满足「驱年福」过关线。' : '还差 ' + (EVENT.passScore - gameScore) + ' 分达到过关线，再点几下年兽就够了。') + '</div>'
+    + '<div id="game-submit-msg" style="color:var(--muted)">' + (DEV ? '测试模式：不提交排行榜' : (user && localStorage.getItem('wall_token') ? '正在把成绩记入驱年榜…' : '未登录：成绩不会计入排行榜，登录后再玩一局即可点亮驱年福')) + '</div>';
+  if (DEV) {
+    if (passed) setStamp('game', true, true);
+    if (gameScore > (Number(progress.gameBest) || 0)) { progress.gameBest = gameScore; saveProgress(); }
+    $('game-submit-msg').textContent = '测试模式：本局成绩只保存在本机';
+    render();
+    return;
+  }
+  if (!user || !localStorage.getItem('wall_token')) {
+    if (gameScore > (Number(progress.gameBest) || 0)) { progress.gameBest = gameScore; saveProgress(); render(); }
+    return;
+  }
+  submitSpringScore(gameScore, gameHits, gameMaxCombo, durationMs, passed);
+}
+async function submitSpringScore(score, hits, maxCombo, durationMs, passed) {
+  const msg = $('game-submit-msg');
+  try {
+    const res = await api('springScoreSubmit', { score: score, hits: hits, maxCombo: maxCombo, durationMs: durationMs });
+    if (res && res.code === 200) {
+      const best = res.best || { score: score, max_combo: maxCombo };
+      if (Number(best.score) > (Number(progress.gameBest) || 0)) progress.gameBest = Number(best.score);
+      saveProgress();
+      if (passed) progress.stamps.game = true;
+      saveProgress();
+      if (msg) msg.textContent = '成绩已记入驱年榜：第 ' + res.rank + ' 名 / 共 ' + res.total + ' 人' + (res.improved ? '（刷新个人最高分！）' : '') + (passed ? ' · 已点亮「驱年福」' : '');
+      render();
+      return;
+    }
+    if (msg) msg.innerHTML = '<span style="color:#ffb3a8">成绩上传失败：' + esc((res && res.message) || '请稍后再试') + '</span>' + (passed ? '（驱年福尚未点亮，请检查网络后再玩一局）' : '');
+    if (res && res.code === 401) setTimeout(function () { jumpLogin(); }, 800);
+  } catch (e) {
+    if (msg) msg.innerHTML = '<span style="color:#ffb3a8">网络开小差了，成绩没有上传成功' + (passed ? '，驱年福尚未点亮，请稍后再玩一局' : '') + '</span>';
+  }
+}
+
+/* ================= 驱年榜 ================= */
+function openRank() {
+  $('rank-modal').classList.add('open');
+  $('rank-modal').setAttribute('aria-hidden', 'false');
+  loadRank();
+}
+function closeRank() {
+  $('rank-modal').classList.remove('open');
+  $('rank-modal').setAttribute('aria-hidden', 'true');
+}
+function rankRowHtml(r, idx) {
+  const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : (r.rank || (idx + 1))));
+  return '<div class="rank-row' + (r.isMe ? ' me' : '') + '">'
+    + '<span class="rk">' + medal + '</span>'
+    + '<span class="nm">' + esc(r.nickname || '同学') + (r.isMe ? '（我）' : '') + '</span>'
+    + '<span class="cb">最高连击 ' + Number(r.maxCombo || r.max_combo || 0) + '</span>'
+    + '<span class="sc">' + Number(r.score || 0) + ' 分</span></div>';
+}
+async function loadRank() {
+  const box = $('rank-list'), meBox = $('rank-me');
+  box.innerHTML = '<p class="rank-empty">正在读取排行榜…</p>';
+  try {
+    const res = await api('springScoreList', {});
+    if (!res || res.code !== 200) {
+      box.innerHTML = '<p class="rank-empty">' + esc((res && res.message) || '排行榜暂时打不开，稍后再试') + '</p>';
+      meBox.textContent = '';
+      return;
+    }
+    const list = res.list || [];
+    if (!list.length) {
+      box.innerHTML = '<p class="rank-empty">还没有人上榜，快去玩一局「爆竹驱年兽」抢占第一名！</p>';
+      meBox.textContent = '';
+      return;
+    }
+    box.innerHTML = list.map(rankRowHtml).join('');
+    meBox.textContent = res.me ? ('我的排名：第 ' + res.me.rank + ' 名 · ' + res.me.score + ' 分 · 最高连击 ' + (res.me.maxCombo || 0)) : ('当前共 ' + (res.total || list.length) + ' 人上榜，还没看到你的成绩');
+  } catch (e) {
+    box.innerHTML = '<p class="rank-empty">网络开小差了，稍后再试</p>';
+    meBox.textContent = '';
+  }
+}
+
+/* ================= 测试面板 ================= */
+function toggleDevPanel() { $('dev-panel').hidden = !$('dev-panel').hidden; }
+function devSetPhase(p) { devPhase = p; lastPhase = ''; updateClock(); render(); }
+function devToggleStamp(id) { setStamp(id, !isDone(id), true); }
+function devFillAll() { ORDER.forEach(function (k) { progress.stamps[k] = true; }); saveProgress(); render(); toast('已全部点亮', 'ok'); }
+function devReset() { progress = { stamps: {}, gameBest: 0, claimed: false, claimedAt: 0, claimCode: '' }; saveProgress(); render(); toast('已全部重置', ''); }
+function devGamePass() {
+  progress.stamps.game = true;
+  progress.gameBest = Math.max(Number(progress.gameBest) || 0, 260);
+  saveProgress(); render(); toast('已标记驱年福过关', 'ok');
+}
+function renderDev() {
+  $('dev-fab').hidden = !DEV;
+  if (!DEV || $('dev-panel').hidden) return;
+  const phases = [['auto', '自动'], ['waiting', '未开始'], ['live', '进行中'], ['ended', '已结束']];
+  $('dev-phases').innerHTML = phases.map(function (p) {
+    return '<button type="button" class="' + (devPhase === p[0] ? 'on' : '') + '" onclick="devSetPhase(\'' + p[0] + '\')">' + p[1] + '</button>';
+  }).join('');
+  $('dev-stamps').innerHTML = TASKS.map(function (t) {
+    return '<button type="button" class="' + (isDone(t.id) ? 'on' : '') + '" onclick="devToggleStamp(\'' + t.id + '\')">' + esc(t.name) + '</button>';
+  }).join('');
+  $('dev-dump').textContent = JSON.stringify({ phase: getPhase(), user: user && user.username, progress: progress }, null, 2);
+}
+
+/* ================= 杂项 ================= */
+function toast(msg, kind) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (kind ? ' ' + kind : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.className = 'toast'; }, 3400);
+}
+function makeSparks() {
+  const box = $('sparks');
+  if (!box) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { box.innerHTML = ''; return; }
+  const n = window.innerWidth < 768 ? 16 : 30;
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const s = (Math.random() * 3 + 2).toFixed(1);
+    const d = (Math.random() * 12 + 9).toFixed(1);
+    const delay = (-Math.random() * 21).toFixed(1);
+    const dx = (Math.random() * 100 - 50).toFixed(0);
+    html += '<i style="--s:' + s + 'px;--d:' + d + 's;--delay:' + delay + 's;--dx:' + dx + 'px;left:' + (Math.random() * 100).toFixed(1) + 'vw"></i>';
+  }
+  box.innerHTML = html;
+}
+
+function init() {
+  loadUser();
+  initGameStage();
+  loadProgress();
+  makeSparks();
+  $('dev-fab').hidden = !DEV;
+  $('rank-season').textContent = EVENT.year + ' 春节';
+  render();
+  updateClock();
+  setInterval(updateClock, 1000);
+  refreshUserTitles();
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (ev) {
+      if (ev.target !== m) return;
+      if (m.id === 'game-modal') { if (!gameRunning) closeGame(); }
+      else if (m.id === 'rank-modal') closeRank();
+      else if (m.id === 'claim-modal') closeClaimModal();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if ($('claim-modal').classList.contains('open')) closeClaimModal();
+      else if ($('rank-modal').classList.contains('open')) closeRank();
+      else if ($('game-modal').classList.contains('open') && !gameRunning) closeGame();
+    }
+  });
+  if (DEV && params.get('fill') === '1') setTimeout(devFillAll, 100);
+  if (DEV && params.get('opengame') === '1') setTimeout(function () { openGame(); if (params.get('autostart') === '1') startGame(); }, 150);
+}
+init();
+</script>
+</body>
+</html>
