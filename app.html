@@ -520,7 +520,9 @@
             background-image: radial-gradient(circle, #fff 1px, transparent 1.3px); background-size: 12px 12px;
             animation: snow-fall 3s linear infinite; }
         .badge-xmas .badge-txt { position: relative; z-index: 1; }
-        .badge-xmas .title-stars { position: relative; z-index: 1; margin-left: 3px; color: #ffd86b; font-size: 10px; letter-spacing: 1px; text-shadow: 0 0 6px rgba(255,216,107,.7); }
+        /* 所有头衔通用 1–3 星：末尾带几个 ★ 就显示几颗星；旧的无星头衔默认 1 星 */
+        .title-stars { display: inline-block; position: relative; z-index: 2; margin-left: 3px; color: #ffd86b; -webkit-text-fill-color: #ffd86b; font-size: 10px; letter-spacing: 1px; text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 6px rgba(255,216,107,.7); white-space: nowrap; }
+        .badge-xmas .title-stars { margin-left: 3px; }
         @keyframes snow-fall { from { background-position: 0 0; } to { background-position: 0 12px; } }
         @keyframes title-flow {
             0% { background-position: 0% 50%; }
@@ -3465,7 +3467,7 @@
             <div class="pf-card">
                 <h3>📖 头衔图鉴</h3>
                 <div id="title-codex-list" class="codex-list"></div>
-                <p class="codex-foot">普通用户最多同时佩戴 3 个头衔，站长和管理员 4 个。</p>
+                <p class="codex-foot">所有头衔都有 1–3 星：首次获得 1 星，之后每跨一年再次获得同一头衔升 1 星，3 星封顶；同一年度重复发放不重复加星。<br>普通用户最多同时佩戴 3 个头衔，站长和管理员 4 个。</p>
             </div>
         </div>
     </div>
@@ -3652,28 +3654,45 @@
             return 'text-rainbow';
         }
 
+        function titleInfo(t) {
+            var raw = String(t == null ? '' : t).split('圣诞限定').join('初雪之约').trim();
+            var starMatch = raw.match(/★+$/);
+            var stars = starMatch ? Math.min(3, starMatch[0].length) : 1;
+            var base = raw.replace(/\s*★+$/, '').trim();
+            return { base: base, stars: Math.max(1, stars) };
+        }
+
+        function titleBaseName(t) {
+            return titleInfo(t).base;
+        }
+
+        function titleStarsMark(n) {
+            var count = Math.max(1, Math.min(3, Number(n) || 1));
+            return '<span class="title-stars" aria-label="' + count + ' 星">' + '★'.repeat(count) + '</span>';
+        }
+
         function titleSpan(t) {
-            const name = String(t).split('圣诞限定').join('初雪之约');
+            var info = titleInfo(t);
+            var name = info.base;
+            var stars = titleStarsMark(info.stars);
             if (name.indexOf('百日') !== -1) {
-                return '<span class="badge badge-hundred">' + esc(name) + '</span>';
+                return '<span class="badge badge-hundred">' + esc(name) + stars + '</span>';
             }
             if (name.indexOf('名人堂') !== -1) {
-                return '<span class="badge badge-hall">' + esc(name) + '</span>';
+                return '<span class="badge badge-hall">' + esc(name) + stars + '</span>';
             }
             if (name.indexOf('见证者') !== -1) {
-                return '<span class="badge badge-witness">' + esc(name) + '</span>';
+                return '<span class="badge badge-witness">' + esc(name) + stars + '</span>';
             }
-            if (name.indexOf('初雪') !== -1 || String(t).indexOf('圣诞') !== -1) {
-                var xmStars = name.match(/★{1,3}/);
-                var xmCount = xmStars ? Math.min(3, xmStars[0].length) : 1;
-                return '<span class="badge badge-xmas"><span class="badge-txt">🎄初雪之约</span><span class="title-stars" aria-label="' + xmCount + ' 星">' + '★'.repeat(xmCount) + '</span></span>';
+            if (name.indexOf('初雪') !== -1) {
+                return '<span class="badge badge-xmas"><span class="badge-txt">🎄初雪之约</span>' + stars + '</span>';
             }
             for (var i = 0; i < FEST_BADGES.length; i++) {
                 if (FEST_BADGES[i][0].test(name)) {
-                    return '<span class="badge ' + FEST_BADGES[i][1] + '"><span class="badge-txt">' + esc(name) + '</span></span>';
+                    return '<span class="badge ' + FEST_BADGES[i][1] + '"><span class="badge-txt">' + esc(name) + '</span>' + stars + '</span>';
                 }
             }
-            return '<span class="' + titleClass(name) + '">' + esc(name) + '</span>';
+            return '<span class="' + titleClass(name) + '">' + esc(name) + stars + '</span>';
         }
         // 节日限定头衔对应的徽章样式（样式在 festival-themes.css）
         var FEST_BADGES = [
@@ -5885,7 +5904,7 @@
             { name: '🎆山河同庆', desc: '国庆节限定。只在国庆节活动期间发放，拿到后自动解锁国庆节主题。' },
             { name: '🍍StarsMaster', desc: '网站建设人员，参与过建站、写代码、做设计的成员。由站长直接发放，不能申请。' },
             { name: '🍍StarsAdmin', desc: '管理员，负责审核和日常维护。由站长任命，同时会获得后台权限。' },
-            { name: '🏅百日守候', desc: '每日签到累计满 100 天自动获得，断签不清零，慢慢攒就行。' },
+            { name: '💯百日守候', desc: '每日签到累计满 100 天自动获得，断签不清零，慢慢攒就行。' },
             { name: '🏆名人堂', desc: '对校园墙有特别贡献的人，比如长期供稿、组织活动、帮忙推广，由站长授予。' }
         ];
         var FRAME_CODEX = [
@@ -5905,8 +5924,9 @@
             var owned = (pfMe && pfMe.titles) || [];
             var fixedNames = TITLE_CODEX.map(function (t) { return t.name; }).filter(function (n) { return n !== '自定义七彩称号'; });
             var custom = owned.filter(function (x) {
-                if (fixedNames.indexOf(x) !== -1) return false;
-                if (/见证|初雪|圣诞|百日|名人堂|Stars|不给糖|捣蛋|新春同庆|灯宵团圆|端午安康|月满中秋|彩蛋奇遇|山河同庆/.test(x)) return false;
+                var base = titleBaseName(x);
+                if (fixedNames.indexOf(base) !== -1) return false;
+                if (/见证|初雪|圣诞|百日|名人堂|Stars|不给糖|捣蛋|新春同庆|灯宵团圆|端午安康|月满中秋|彩蛋奇遇|山河同庆/.test(base)) return false;
                 return true;
             });
             box.innerHTML = TITLE_CODEX.map(function (t) {
@@ -5916,11 +5936,16 @@
                     has = custom.length > 0;
                     if (has) preview = custom[0];
                 } else if (t.name === '🎄初雪之约') {
-                    var xmasOwned = owned.filter(function (x) { return /初雪|圣诞/.test(String(x)); });
+                    var xmasOwned = owned.filter(function (x) { return /初雪|圣诞/.test(titleBaseName(x)); });
                     has = xmasOwned.length > 0;
                     preview = has ? xmasOwned[0] : '🎄初雪之约 ★';
                 } else {
-                    has = owned.indexOf(t.name) !== -1;
+                    var matched = owned.filter(function (x) { return titleBaseName(x) === t.name; });
+                    has = matched.length > 0;
+                    if (has) {
+                        matched.sort(function (a, b) { return titleInfo(b).stars - titleInfo(a).stars; });
+                        preview = matched[0];
+                    }
                 }
                 return '<div class="codex-item' + (has ? '' : ' locked') + '">' +
                     '<div class="codex-name">' + codexStatus(has) + '</div>' +

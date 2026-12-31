@@ -89,3 +89,24 @@ alter table public.xmas_title_stars enable row level security;
 
 grant usage on schema public to service_role;
 grant select, insert, update, delete on table public.xmas_title_stars to service_role;
+
+-- ============================================================
+-- v24：全头衔通用星级（1–3 星）
+-- ============================================================
+
+create table if not exists public.title_stars (
+  username   text not null,
+  title_key  text not null,
+  stars      int  not null default 1,
+  last_year  int  not null,
+  updated_at bigint,
+  primary key (username, title_key)
+);
+
+create index if not exists title_stars_user_idx
+  on public.title_stars (username);
+
+alter table public.title_stars enable row level security;
+
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.title_stars to service_role;
